@@ -15,6 +15,8 @@ npm run dev
 
 Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Flat material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
 
+Huddle toggles a centered, narrow, vertically scrolling chat-style list with one left-aligned avatar/group per row, 12px of space above and below, and gray dividers. The studio stays full-width and its controls remain centered. It automatically selects 48px on entry; size controls remain usable, and leaving Huddle keeps the selected size. The list starts 24px below the tab underline and fills the available height above the controls. The 25-avatar cast forms 10 single-avatar rows, three pairs, and three trios, mixed through the list, with at most three avatars per group. Trios form triangles with a randomly upward- or downward-pointing tip; resizing preserves each triangle's direction. A color-aware shuffle favors coordinated companions and distinct colors where bodies overlap, preserving each avatar's original color. Switching it off returns everyone to the original responsive grid. Faces and motions keep working; each new huddle shuffles the companions. Huddle starts off on page load and has its own row above body motions; controls remain below the scroll area.
+
 ## Build and verify
 
 Python 3 is required for regeneration and builds; it uses only the standard library.
@@ -28,7 +30,7 @@ npm run check:animations
 
 `dist/` is the deployable static app. Serve it over HTTP using Vite preview or a static host. The build uses relative asset URLs and keeps media in separate local files. Do not open `dist/index.html` through `file://` and expect browser ES modules to load.
 
-`npm test` verifies React-rendered markup, controls, source media fidelity, SVG identities, and controller cleanup/remount behavior. The animation harness adds exact pose, ground contact, deadline, interruption, reduced-motion, and automatic/manual face checks. SVG visual proofs were also inspected for light/dark materials and facial contrast. These checks do not claim a browser end-to-end pass.
+`npm test` verifies React-rendered markup, controls, source media fidelity, SVG identities, color-aware Huddle grouping and responsive layout, and controller cleanup/remount behavior. The animation harness adds exact pose, ground contact, deadline, interruption, reduced-motion, and automatic/manual face checks. SVG visual proofs were also inspected for light/dark materials and facial contrast. These checks do not claim a browser end-to-end pass. Use local tests and source review; browser-based checks are disabled by user preference unless explicitly requested again.
 
 ## Source map
 
@@ -40,6 +42,7 @@ npm run check:animations
 | `src/components/RotationGallery.jsx` | Click-to-play videos and cancellation of pending playback |
 | `src/avatar/controller.js` | Canonical animation engine; pure time sampling and SVG updates |
 | `src/avatar/expressions.js` | Canonical facial geometry, morph targets, resolutions, and orbital tracks |
+| `src/avatar/huddle.js` | Responsive group layout, overlap, smooth toggling, and resize/animation cleanup |
 | `src/styles.css` | Shared page/header/theme styling for React and standalone output |
 | `work/flat-avatar/avatar.css` | Canonical avatar/material/control styling |
 | `work/flat-avatar/build_markup.py` | Shape catalog, trusted SVG markup, procedural material definitions |

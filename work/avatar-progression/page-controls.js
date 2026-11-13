@@ -53,4 +53,25 @@
   }
   wireSegments(textures,button=>selectTexture(button.dataset.avatarTexture));
   selectTexture('flat');
+
+  const huddleButton=demo.querySelector?.('[data-avatar-huddle]');
+  if (huddleButton && typeof window.createHuddleLayout==='function') {
+    const huddle=window.createHuddleLayout(demo);
+    const viewport=demo.querySelector('.flat-avatar-viewport');
+    let huddled=false;
+    huddleButton.addEventListener('click',()=>{
+      huddled=!huddled;
+      huddleButton.setAttribute('aria-pressed',String(huddled));
+      if (huddled) {
+        selectSize(48);
+        viewport.setAttribute('role','region');
+        viewport.setAttribute('aria-label','Huddle chat list');
+        viewport.setAttribute('tabindex','0');
+      } else {
+        ['role','aria-label','tabindex'].forEach(attribute=>viewport.removeAttribute(attribute));
+      }
+      huddle.setEnabled(huddled);
+    });
+    window.addEventListener('pagehide',event=>{ if (!event.persisted) huddle.destroy(); });
+  }
 })();

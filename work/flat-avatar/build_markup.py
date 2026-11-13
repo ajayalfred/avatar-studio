@@ -329,11 +329,14 @@ def build_markup():
         svg, found = re.subn(r'(<path id="flat-' + name + r'-smile"[^>]+/>)',
                              lambda match: match[1] + '\n' + extra_paths, svg)
         assert found == 1
-        avatars.append(f'    <div class="flat-avatar"><div class="flat-stage">{svg}</div>'
+        avatars.append(f'    <div class="flat-avatar" data-avatar-color="{color}"><div class="flat-stage">{svg}</div>'
                        f'<div class="flat-label">{label}</div></div>')
     return ('<div id="flat-avatar-demo" data-texture="flat">\n  <div class="flat-avatar-viewport"><div class="flat-avatars">\n'
             + '\n'.join(avatars)
             + '\n  </div></div>\n  <div class="flat-action-rows">\n'
+            + '  <div class="flat-controls" role="group" aria-label="Avatar arrangement">\n'
+            + '    <button type="button" data-avatar-huddle aria-pressed="false">Huddle</button>\n'
+            + '  </div>\n'
             + '  <div class="flat-controls" role="group" aria-label="Movement actions for all avatars">\n'
             + '\n'.join(f'    <button type="button" data-flat-action="{action}">{label}</button>'
                         for action, label in [('enter-up', 'Enter up'), ('jump', 'Jump'), ('bounce', 'Bounce'),

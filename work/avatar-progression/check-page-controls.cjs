@@ -21,15 +21,18 @@ for(const [,color] of html.matchAll(/--(?:selected-bg|selected-border|selected-t
 }
 
 function element(dataset={}){
- return {dataset,attrs:{},events:{},tabIndex:-1,setAttribute(k,v){this.attrs[k]=v},addEventListener(k,fn){this.events[k]=fn},focus(){this.focused=true},click(){this.events.click()}};
+ return {dataset,attrs:{},events:{},tabIndex:-1,setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},addEventListener(k,fn){this.events[k]=fn},focus(){this.focused=true},click(){this.events.click()}};
 }
 function load(){
  const root={dataset:{theme:'dark'}},themes=themeTags.map(match=>element({themeChoice:match[1]})),sizes=sizeTags.map(match=>element({avatarSize:match[1]}));
  const textures=textureTags.map(match=>element({avatarTexture:match[1]}));
- const demo={dataset:{texture:'felt'},style:{values:{'--avatar-size':'160px'},setProperty(k,v){this.values[k]=v}}};
+ const huddle=element(),viewport=element(),huddleStates=[],pageEvents={};
+ let huddleDestroyed=false;
+ const demo={dataset:{texture:'felt'},style:{values:{'--avatar-size':'160px'},setProperty(k,v){this.values[k]=v}},querySelector:selector=>selector==='[data-avatar-huddle]'?huddle:selector==='.flat-avatar-viewport'?viewport:null};
+ const window={createHuddleLayout:()=>({setEnabled:value=>huddleStates.push(value),destroy:()=>{huddleDestroyed=true}}),addEventListener:(name,handler)=>{pageEvents[name]=handler}};
  const document={documentElement:root,getElementById:()=>demo,querySelectorAll:selector=>selector==='[data-theme-choice]'?themes:selector==='[data-avatar-size]'?sizes:selector==='[data-avatar-texture]'?textures:[]};
- vm.runInNewContext(script,{document});
- return {root,themes,sizes,textures,demo};
+ vm.runInNewContext(script,{document,window});
+ return {root,themes,sizes,textures,demo,huddle,viewport,huddleStates,pageEvents,get huddleDestroyed(){return huddleDestroyed}};
 }
 const {root,themes,sizes,textures,demo}=load();
 function selected(size){
@@ -79,4 +82,27 @@ textures[3].events.keydown({key:'Home',preventDefault(){}});selectedTexture('fla
 textures[1].click();sizes[0].click();selectedTexture('felt');assert.equal(demo.style.values['--felt-detail'],'.55','small avatars use softer fiber detail');
 sizes[6].click();assert.equal(demo.style.values['--felt-detail'],'1','128px avatars show full fiber detail');
 themes[0].click();selectedTexture('felt');assert.equal(load().demo.dataset.texture,'flat','each page load starts with Flat');
+const list=load();
+assert.equal(list.viewport.attrs.role,undefined,'the normal grid has no extra scrolling tab stop');
+list.huddle.click();
+assert.equal(list.huddle.attrs['aria-pressed'],'true');
+assert.equal(list.demo.style.values['--avatar-size'],'48px','entering Huddle switches avatars to 48px');
+assert.equal(list.sizes.find(button=>button.attrs['aria-checked']==='true').dataset.avatarSize,'48','the size segments reflect the automatic switch');
+assert.equal(list.viewport.attrs.role,'region');
+assert.equal(list.viewport.attrs['aria-label'],'Huddle chat list');
+assert.equal(list.viewport.attrs.tabindex,'0','the Huddle list supports keyboard scrolling');
+list.sizes.find(button=>button.dataset.avatarSize==='80').click();
+assert.equal(list.demo.style.values['--avatar-size'],'80px','size controls remain usable in Huddle');
+list.huddle.click();
+assert.equal(list.huddle.attrs['aria-pressed'],'false');
+assert.equal(list.viewport.attrs.role,undefined);
+assert.equal(list.viewport.attrs['aria-label'],undefined);
+assert.equal(list.viewport.attrs.tabindex,undefined,'leaving Huddle restores normal grid focus behavior');
+assert.equal(list.demo.style.values['--avatar-size'],'80px','leaving Huddle keeps the selected size');
+list.huddle.click();
+assert.equal(list.demo.style.values['--avatar-size'],'48px','each new Huddle starts at 48px');
+assert.deepEqual(list.huddleStates,[true,false,true]);
+list.pageEvents.pagehide({persisted:true});assert(!list.huddleDestroyed,'cached pages keep their working Huddle controller');
+list.pageEvents.pagehide({persisted:false});assert(list.huddleDestroyed,'unloaded pages clean up the Huddle controller');
 console.log('Passed: theme, size and all four material segments, keyboard selection, independent controls, size-aware fibers and default 96px Flat on load.');
+console.log('Passed: Huddle toggles a labeled keyboard-scrollable region and restores grid focus behavior, with page lifecycle cleanup.');

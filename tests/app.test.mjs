@@ -18,6 +18,7 @@ test('React renders the current studio, accessible controls and all historical m
     assert(html.includes('<h1 class="app-title">Omnitar Studio</h1>'));
     assert(html.includes('id="tab-flat" role="tab" aria-controls="panel-flat" aria-selected="true"'));
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);
+    assert.deepEqual([...html.matchAll(/data-avatar-color="([^"]+)"/g)].map(match => match[1]), catalog.avatars.map(avatar => avatar.color), 'Huddle receives every avatar’s original primary color');
     assert.equal([...html.matchAll(/<video\b/g)].length, 3);
     assert.equal([...html.matchAll(/<img\b/g)].length, 16);
     assert(!html.includes('<iframe'), 'the app renders React components and live SVGs');
@@ -30,6 +31,7 @@ test('React renders the current studio, accessible controls and all historical m
     assert(defaultSize?.includes('aria-checked="true"'), '96px is selected on page load');
     assert(html.includes('--avatar-size:96px'), 'the initial avatar canvas is 96px');
     assert(html.includes('data-texture="flat"'));
+    assert(/<button\b[^>]*data-avatar-huddle[^>]*aria-pressed="false"[^>]*>Huddle<\/button>/.test(html), 'Huddle starts off');
     const expressionNames = [...html.matchAll(/data-flat-expression="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(expressionNames, ['happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure']);
     assert(!html.includes('data-flat-face-action'), 'there is no facial Random button');

@@ -22,6 +22,20 @@ Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 96px avatars, Flat material. The
 
 The avatar grid has up to seven columns and 40px gaps. It reflows with viewport width and selected size, centers the complete group, and retains a minimum 80px label cell. Avatar size is the complete SVG canvas, not the exact colored silhouette. Keep controls below the grid and accessible on short/narrow screens.
 
+### Huddle layout
+
+Huddle is an off-by-default `aria-pressed` toggle in its own centered row above the body motions. It is a layout state, not a gesture and not a Random candidate. Groups contain at most three avatars: the 25-avatar cast forms 10 single-avatar rows, three pairs, and three trios, mixed through the list. Do not restore groups of four. Each trio forms a triangle with its tip independently, randomly pointing up or down. Sample direction once on toggle-on and retain it through size/viewport/tab changes. Keep the upper tip behind the two lower avatars, or the lower tip in front of the two upper avatars, so faces stay readable. Individual labels fade while huddled; SVG accessible names remain available. Switching off restores the original grid order and spacing.
+
+Huddle presents a single vertical column like a sidebar chat list, up to 360px wide. Keep the studio full-width: its parent is a horizontal flex container, so retain its flex growth rather than letting it shrink to its contents. Center the scroll container and action controls on the page; left alignment applies only to avatar groups inside the list rows. Entering Huddle selects 48px and updates the size segments in React and standalone controls. Size controls remain available; leaving Huddle keeps the current size, and the next toggle-on selects 48px again. Put one group in each compact row, aligned to a shared 16px left inset, with a neutral gray horizontal divider at each row boundary. Fit each row to its avatar/group canvas bounds plus exactly 12px above and 12px below. Singles have height `avatar size + 24px` (72px at the 48px entry size); pairs and trios use taller rows to preserve their poses and the same vertical padding. Compute divider positions from these individual row boundaries rather than repeating a uniform row height. Huddled cards use the avatar canvas width rather than the regular grid's 80px minimum label width.
+
+Start the scroll container 24px below the tab underline: the header's 12px bottom margin plus 12px top padding on the huddled studio. Remove vertical auto margins. Size the studio to the viewport height below its document position, with 12px bottom page padding and a 240px minimum for short screens. Let the scroll region flex to fill the space above the controls; keep its 96px minimum and allow page scrolling on short screens so controls remain accessible. Recalculate on viewport/header position changes, compensating for page scroll rather than inflating the height. Use the theme's neutral line color so dividers remain subdued in dark mode. The scroll area is a labeled, keyboard-focusable region. Keep the action controls outside it and below the list. Switching off restores the responsive grid and removes the fixed height.
+
+`src/avatar/huddle.js` moves existing card containers, never reparents or replaces SVGs. Capture the current displayed positions before cancelling an interrupted transition, apply the layout state, then measure the sidebar's new width and animate to the new layout over 800ms. Group membership and triangle direction survive size/viewport changes and tab changes; a fresh toggle-on reshuffles. ResizeObserver recalculates positions and divider spacing. Preserve scroll position on resize; toggle-on and toggle-off start at the top. Body gestures, automatic/manual faces, texture, and theme stay independent. Reduced motion applies the final layout immediately. Cleanup cancels layout animations and RAF, disconnects the observer, removes listeners, and clears layout/divider styles. The standalone export uses a generated adapter from the same source.
+
+Huddle uses each card's `data-avatar-color`, sourced from its original primary color in React and standalone markup. It scores 192 shuffled groupings using OKLab color separation and hue harmony, then chooses randomly among up to eight strong candidates within 0.5 of the best total score. Favor related or complementary pairs and two related colors plus an accent for trios. Strongly penalize duplicate and near-duplicate colors. Try every seating order within each group to put the most distinct colors along touching edges; all three triangle edges contribute, with the slightly wider base weighted less. This is an aesthetic preference, not a recoloring operation or a fixed companion list. Preserve variety, every avatar, and the one-to-three group limit.
+
+Pairs retain their slightly looser spacing, with centers at X -0.31 and +0.31 of the avatar canvas width. Trios use tighter overlap: base centers sit at X -0.32 and +0.32, Y +0.21, with the tip at X 0, Y -0.30; invert Y for downward triangles. Small offsets and 6 to 7 degrees of leaning retain the cozy feel. Left-align the complete group within its list row and compress horizontal offsets on narrow screens to prevent overflow. The regular grid's 40px spacing is independent of huddle overlap and list rows.
+
 ### Cast and primary colors
 
 | Shape key | Name | Primary color |
@@ -118,7 +132,7 @@ Automatic faces suspend on hidden document/tab exit and resume only if still in 
 
 ### Blinking
 
-First automatic blink: 1200ms after activation. Subsequent interval: 2200–3200ms. Blink duration: 190ms. Facial selection defers the next blink by 1800ms. Preserve glyph `blinkable` weight, so already closed Happy/Reassure lids do not collapse unnaturally. No Blink button.
+Each avatar owns its own blink start, next deadline, and eyelid scale; never use one shared blink clock or scale across the cast. Both eyes on one avatar blink together. First automatic blink: independently randomized 1200–3000ms after activation or returning to the page. Subsequent intervals: independently randomized 2200–3200ms. Blink duration: 190ms. Facial selection defers each avatar's next blink by a separately randomized 1800–2800ms, so named faces still share their expression without synchronizing their blinks. Sample a fresh interval after every blink. The controller's shared RAF advances these local states without adding timers. Reset local blinks on hide, tab exit, destroy, and reduced-motion changes; reschedule them when playback resumes. Reduced motion suppresses automatic blinking. Preserve glyph `blinkable` weight, so already closed Happy/Reassure lids do not collapse unnaturally. No Blink button.
 
 ## Body motions
 
@@ -187,6 +201,8 @@ Static image renderers do not support every browser CSS feature. The bundled Sha
 
 ## Verification and change workflow
 
+Use local tests and source review. The user stopped browser-based checks; do not use browser automation, screenshots, or browser-based test runners for verification unless explicitly requested again. The checks below describe outcomes to cover with local harnesses and source review, not permission to resume browser checks.
+
 1. Identify whether the request changes geometry, expression sampling, body timing, material, controls, or playback policy. Change the smallest corresponding source.
 2. Preserve the approved character while changing one requested variable. A stronger emotion does not require changing the silhouette or eye dimensions.
 3. Exercise exact start, anticipation/peak/hold, interruption, completion, and return-to-rest states. For loops, inspect more than one cycle.
@@ -214,3 +230,5 @@ The legacy Node harness covers Look, blink, every emotion and deadline, all body
 ## Scope and collaboration
 
 Handle all project work directly without subagents, including avatar production. This supersedes earlier requests to parallelize or delegate; use subagents only if the user explicitly requests them again. Do not restart Blender/image-generation work or add dependencies on image APIs. No messages, deployment, GitHub publication, or global skill installation is implied by this handoff.
+
+Keep this repository handoff current in `AGENTS.md`, this guide, and `work/character-baseline.json`. These are the active project instructions and specification; no global skill installation is required. A future reusable skill may extract general SVG construction and animation methods, while exact cast geometry, UI defaults, and project-specific preferences stay here.

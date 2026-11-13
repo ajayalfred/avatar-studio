@@ -23,7 +23,8 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     avatar.groundY=Math.max(...avatar.points.map(p=>p[1]));
     avatar.topY=Math.min(...avatar.points.map(p=>p[1]));
   });
-  avatars.forEach(avatar=>Object.assign(avatar,{action:null,movementPose:null,celebration:0,spinEyes:0,faceVisibility:1}));
+  avatars.forEach(avatar=>Object.assign(avatar,{action:null,movementPose:null,celebration:0,spinEyes:0,faceVisibility:1,
+    blinkStart:null,nextBlink:Infinity,blinkScale:1}));
   avatars.forEach(avatar=>{avatar.face.setAttribute('opacity','1');avatar.face.setAttribute('display','inline');});
   const mouth=avatars[0].mouth;
   const mouthSmile = mouth.getAttribute('d');
@@ -52,9 +53,9 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     target.addEventListener(type,handler);
     removers.push(()=>target.removeEventListener?.(type,handler));
   }
-  let active=false, frame=0, blinkStart=null, lookStart=null;
-  let nextBlink=0, phase=0, lastTime=0;
-  let lookYaw=0, lookPitch=0, blinkScale=1, lookFromYaw=0, lookFromPitch=0;
+  let active=false, frame=0, lookStart=null;
+  let phase=0, lastTime=0;
+  let lookYaw=0, lookPitch=0, lookFromYaw=0, lookFromPitch=0;
   let mouthRoundness=0, lookFromMouth=0;
   let lookFaceWeight=0, lookFromFaceWeight=0;
   let emotionStart=null, emotionYaw=0, emotionPitch=0, emotionFromYaw=0, emotionFromPitch=0;
@@ -259,7 +260,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     }
     return visible;
   }
-  function renderEyes({eyes}) {
+  function renderEyes({eyes,blinkScale}) {
     [-28.618,31.382].forEach((eyeX,index)=>{
       const perimeter=[];
       for (const cap of [1,-1]) {
@@ -313,7 +314,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     mouth.setAttribute('d',visible.length<3 ? '' : visible.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(3)},${p.y.toFixed(3)}`).join('')+'Z');
     mouth.setAttribute('transform','');
   }
-  function drawGlyph(node,glyph,turnScale,{eye=false,offsetY=0,lookMouth=false,orbitYawScale=1,orbitPitchScale=1}={}) {
+  function drawGlyph(node,glyph,turnScale,{eye=false,blinkScale=1,offsetY=0,lookMouth=false,orbitYawScale=1,orbitPitchScale=1}={}) {
     if (glyph.opacity<=0) {
       node.setAttribute('d','');node.setAttribute('opacity','0');
       node.setAttribute('fill',glyph.color);node.setAttribute('transform','');
@@ -350,7 +351,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     return lookFaceWeight>0 ? expressions.blend(face,expressions.presets.default,lookFaceWeight) : face;
   }
   function renderExpression(avatar,face,pose) {
-    face.eyes.forEach((eye,i)=>drawGlyph(avatar.eyes[i],eye,eyeLookDegrees/faceLookDegrees,{eye:true}));
+    face.eyes.forEach((eye,i)=>drawGlyph(avatar.eyes[i],eye,eyeLookDegrees/faceLookDegrees,{eye:true,blinkScale:avatar.blinkScale}));
     const mouthMotion={orbitYawScale:pose.mouthYawScale,orbitPitchScale:pose.mouthPitchScale};
     drawGlyph(avatar.mouth,face.mouth,mouthLookDegrees/faceLookDegrees,{lookMouth:true,...mouthMotion});
     avatar.mouth.setAttribute('stroke-width',String(face.mouthStroke*(1-mouthRoundness)));
@@ -466,7 +467,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       if (avatar.spinEyes>0) face={...face,eyes:expressions.blend(face,expressions.presets.happy,avatar.spinEyes).eyes};
       setBody(avatar);
       if (pose.neutral && !cheering) {
-        if (avatar.spinEyes>0) face.eyes.forEach((eye,i)=>drawGlyph(avatar.eyes[i],eye,eyeLookDegrees/faceLookDegrees,{eye:true}));
+        if (avatar.spinEyes>0) face.eyes.forEach((eye,i)=>drawGlyph(avatar.eyes[i],eye,eyeLookDegrees/faceLookDegrees,{eye:true,blinkScale:avatar.blinkScale}));
         else renderEyes(avatar);
         renderMouth(avatar);
       } else renderExpression(avatar,face,pose);
@@ -682,12 +683,17 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       face.setAttribute('opacity',String(faceOpacity));
       face.setAttribute('display',faceOpacity>0 ? 'inline' : 'none');
     });
-    if (!reduceMotion.matches && now>=nextBlink && blinkStart===null) { blinkStart=now; nextBlink=now+2200+Math.random()*1000; }
-    if (blinkStart!==null) {
-      const t=Math.min(1,(now-blinkStart)/190);
-      blinkScale=1-.94*Math.sin(Math.PI*t);
-      if (t===1) { blinkStart=null; blinkScale=1; }
-    }
+    avatars.forEach(avatar=>{
+      if (!reduceMotion.matches && now>=avatar.nextBlink && avatar.blinkStart===null) {
+        avatar.blinkStart=now;
+        avatar.nextBlink=now+2200+Math.random()*1000;
+      }
+      if (avatar.blinkStart!==null) {
+        const t=Math.min(1,(now-avatar.blinkStart)/190);
+        avatar.blinkScale=1-.94*Math.sin(Math.PI*t);
+        if (t===1) { avatar.blinkStart=null; avatar.blinkScale=1; }
+      }
+    });
     if (lookStart!==null) {
       const t=Math.min(1,(now-lookStart)/5600);
       updateLook(t);
@@ -697,7 +703,13 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       }
     } else updateEmotion(now);
     renderAvatars();
-    if (!reduceMotion.matches || avatars.some(avatar=>avatar.action) || blinkStart!==null || lookStart!==null || faceTransition) wake();
+    if (!reduceMotion.matches || avatars.some(avatar=>avatar.action || avatar.blinkStart!==null) || lookStart!==null || faceTransition) wake();
+  }
+  function scheduleBlinks(now,delay=1200,jitter=1800) {
+    avatars.forEach(avatar=>{
+      avatar.blinkStart=null;avatar.blinkScale=1;
+      avatar.nextBlink=now+delay+Math.random()*jitter;
+    });
   }
   function selectExpression(name,now,preserveLook=false) {
     handoffRandomFaces(now);
@@ -708,8 +720,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     faceTransition=reduceMotion.matches || !active || document.hidden ? null : {from:currentFace,start:now};
     if (!faceTransition) {currentFace=expressions.presets[name];emotionYaw=0;emotionPitch=0;}
     if (!preserveLook) {lookStart=null;lookYaw=0;lookPitch=0;mouthRoundness=0;lookFaceWeight=0;}
-    blinkStart=null;blinkScale=1;
-    nextBlink=now+1800;
+    scheduleBlinks(now,1800,1000);
     clearTimeout(expressionTimer);expressionTimer=null;
     expressionDeadline=name==='default' ? null : now+5000;
     if (expressionDeadline!==null) expressionTimer=setTimeout(()=>{
@@ -789,7 +800,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   function play(kind) {
     if(destroyed)return;
     const now=performance.now();
-    if (kind==='blink') blinkStart=now;
+    if (kind==='blink') avatars.forEach(avatar=>{avatar.blinkStart=now;});
     else if (kind==='look') {
       automaticFaces=false;
       handoffRandomFaces(now);
@@ -807,16 +818,17 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   if(bindControls)demo.querySelectorAll('[data-flat-action]').forEach(button=>listen(button,'click',()=>play(button.dataset.flatAction)));
   function resetTransient() {
     if (faceTransition) { currentFace=expressions.presets[selectedExpression]; faceTransition=null; }
-    blinkStart=null; lookStart=null; lastTime=0;
+    lookStart=null; lastTime=0;
     avatars.forEach(avatar=>{
       const {character,face}=avatar;
       avatar.action=null; avatar.movementPose=null; avatar.celebration=0; avatar.spinEyes=0; avatar.faceVisibility=1;
       avatar.facial=null;
+      avatar.blinkStart=null;avatar.blinkScale=1;avatar.nextBlink=Infinity;
       character.setAttribute('transform','translate(200 205)');
       face.setAttribute('opacity','1');
       face.setAttribute('display','inline');
     });
-    lookYaw=0; lookPitch=0; blinkScale=1; mouthRoundness=0;lookFaceWeight=0;
+    lookYaw=0; lookPitch=0; mouthRoundness=0;lookFaceWeight=0;
     emotionStart=null;emotionYaw=0;emotionPitch=0;emotionFromYaw=0;emotionFromPitch=0;
     emotionResolution=0;
     renderAvatars();
@@ -826,7 +838,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     express,
     activate() {
       if (destroyed || active) return;
-      active=true; const now=performance.now(); nextBlink=now+1200;
+      active=true; const now=performance.now(); scheduleBlinks(now);
       expireExpression(now);
       emotionStart=now;
       startAutomaticFaces(now);
@@ -847,9 +859,9 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   };
   listen(document,'visibilitychange',()=>{
     if (document.hidden) { cancelAnimationFrame(frame); frame=0; resetTransient(); }
-    else if (active) { const now=performance.now();expireExpression(now);nextBlink=now+1200;emotionStart=now;startAutomaticFaces(now);wake(); }
+    else if (active) { const now=performance.now();expireExpression(now);scheduleBlinks(now);emotionStart=now;startAutomaticFaces(now);wake(); }
   });
-  listen(reduceMotion,'change',()=>{ resetTransient(); startAutomaticFaces(performance.now()); wake(); });
+  listen(reduceMotion,'change',()=>{ const now=performance.now();resetTransient();scheduleBlinks(now);startAutomaticFaces(now);wake(); });
   renderAvatars();
   return controller;
 }

@@ -1,12 +1,13 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import catalog from '../avatar/catalog.generated.json';
 import { createFlatAvatarController } from '../avatar/controller.js';
+import { createHuddleLayout } from '../avatar/huddle.js';
 import { SegmentedControl } from './SegmentedControl.jsx';
 
 // These trusted, build-generated SVGs remain stable while the controller animates paths.
 const AvatarCard = memo(function AvatarCard({ avatar }) {
   return (
-    <div className="flat-avatar">
+    <div className="flat-avatar" data-avatar-color={avatar.color}>
       <div className="flat-stage" dangerouslySetInnerHTML={{ __html: avatar.svg }} />
       <div className="flat-label">{avatar.name}</div>
     </div>
@@ -16,6 +17,8 @@ const AvatarCard = memo(function AvatarCard({ avatar }) {
 export function FlatStudio({ active }) {
   const root = useRef(null);
   const controller = useRef(null);
+  const layout = useRef(null);
+  const [huddled, setHuddled] = useState(false);
   const [expression, setExpression] = useState(null);
   const [size, setSize] = useState(96);
   const [texture, setTexture] = useState('flat');
@@ -23,8 +26,11 @@ export function FlatStudio({ active }) {
   useEffect(() => {
     const instance = createFlatAvatarController(root.current, { onExpressionChange: setExpression });
     controller.current = instance;
-    return () => { instance.destroy(); controller.current = null; };
+    const huddle = createHuddleLayout(root.current);
+    layout.current = huddle;
+    return () => { huddle.destroy(); layout.current = null; instance.destroy(); controller.current = null; };
   }, []);
+  useEffect(() => { layout.current?.setEnabled(huddled); }, [huddled]);
   useEffect(() => {
     if (active) controller.current?.activate();
     else controller.current?.deactivate();
@@ -34,6 +40,10 @@ export function FlatStudio({ active }) {
     if (id === 'look') controller.current?.play('look');
     else controller.current?.express(id);
   }
+  function toggleHuddle() {
+    if (!huddled) setSize(48);
+    setHuddled(!huddled);
+  }
   return (
     <div
       id="flat-avatar-demo"
@@ -41,10 +51,13 @@ export function FlatStudio({ active }) {
       data-texture={texture}
       style={{ '--avatar-size': `${size}px`, '--felt-detail': size < 64 ? '.55' : size < 96 ? '.8' : '1' }}
     >
-      <div className="flat-avatar-viewport">
+      <div className="flat-avatar-viewport" role={huddled ? 'region' : undefined} aria-label={huddled ? 'Huddle chat list' : undefined} tabIndex={huddled ? 0 : undefined}>
         <div className="flat-avatars">{catalog.avatars.map(avatar => <AvatarCard key={avatar.id} avatar={avatar} />)}</div>
       </div>
       <div className="flat-action-rows">
+        <div className="flat-controls" role="group" aria-label="Avatar arrangement">
+          <button type="button" data-avatar-huddle aria-pressed={huddled} onClick={toggleHuddle}>Huddle</button>
+        </div>
         <div className="flat-controls" role="group" aria-label="Movement actions for all avatars">
           {catalog.motions.map(motion => <button type="button" key={motion.id} data-flat-action={motion.id} onClick={() => controller.current?.play(motion.id)}>{motion.label}</button>)}
         </div>

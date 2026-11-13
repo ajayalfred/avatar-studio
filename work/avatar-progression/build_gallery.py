@@ -25,7 +25,7 @@ flat_directory = ROOT / 'work/flat-avatar'
 flat_markup = runpy.run_path(str(flat_directory / 'build_markup.py'))['build_markup']()
 (flat_directory / 'avatar.html').write_text(flat_markup)
 flat_styles = (flat_directory / 'avatar.css').read_text()
-flat_script = (flat_directory / 'expressions.js').read_text() + '\n' + (flat_directory / 'avatar.js').read_text()
+flat_script = '\n'.join((flat_directory / name).read_text() for name in ['expressions.js', 'avatar.js', 'huddle.js'])
 controls_script = (Path(__file__).parent / 'page-controls.js').read_text()
 image_sources = {}
 cells = []
