@@ -14,13 +14,13 @@ This guide records the approved Omnitar Studio system and the reasoning behind i
 
 ## Product contract
 
-Omnitar Studio is a restrained, friendly character system for a serious developer tool. Its appeal comes from clear silhouettes, simple faces, pauses, anticipation, and continuity. Avoid exaggerated anger, sadness, cartoon props, decorative emojis, or extra facial anatomy.
+Omnitar Studio is a restrained, friendly character system for a serious developer tool. Its appeal comes from clear silhouettes, simple faces, pauses, anticipation, and continuity. Avoid exaggerated anger, sadness, decorative emojis, or extra facial anatomy. The four approved task activities introduce a temporary blue blueprint, a page, an editor, and a processing gear; task props should be simple, purposeful, and legible at 48px.
 
 Three tabs remain available: Images, 360° rotation, and Flat 2D. Flat 2D opens by default. Historical Images contains 16 cards; Rotations contains only completed cards 1, 5, and 6. Videos play only after clicking Play and pause on tab exit or hiding. Do not resume the canceled Blender rotations.
 
-Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 96px avatars, Flat material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 36, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
+Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 96px avatars, Flat material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 40, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
 
-The avatar grid has up to seven columns and 40px gaps. It reflows with viewport width and selected size, centers the complete group, and retains a minimum 80px label cell. Avatar size is the complete SVG canvas, not the exact colored silhouette. Keep controls below the grid and accessible on short/narrow screens.
+The avatar grid has up to seven columns and 80px gaps. It reflows with viewport width and selected size, centers the complete group, and retains a minimum 80px label cell. Avatar size is the complete SVG canvas, not the exact colored silhouette. Keep controls below the grid and accessible on short/narrow screens.
 
 ### Huddle layout
 
@@ -34,7 +34,7 @@ Start the scroll container 24px below the tab underline: the header's 12px botto
 
 Huddle uses each card's `data-avatar-color`, sourced from its original primary color in React and standalone markup. It scores 192 shuffled groupings using OKLab color separation and hue harmony, then chooses randomly among up to eight strong candidates within 0.5 of the best total score. Favor related or complementary pairs and two related colors plus an accent for trios. Strongly penalize duplicate and near-duplicate colors. Try every seating order within each group to put the most distinct colors along touching edges; all three triangle edges contribute, with the slightly wider base weighted less. This is an aesthetic preference, not a recoloring operation or a fixed companion list. Preserve variety, every avatar, and the one-to-three group limit.
 
-Pairs retain their slightly looser spacing, with centers at X -0.31 and +0.31 of the avatar canvas width. Trios use tighter overlap: base centers sit at X -0.32 and +0.32, Y +0.21, with the tip at X 0, Y -0.30; invert Y for downward triangles. Small offsets and 6 to 7 degrees of leaning retain the cozy feel. Left-align the complete group within its list row and compress horizontal offsets on narrow screens to prevent overflow. The regular grid's 40px spacing is independent of huddle overlap and list rows.
+Pairs retain their slightly looser spacing, with centers at X -0.31 and +0.31 of the avatar canvas width. Trios use tighter overlap: base centers sit at X -0.32 and +0.32, Y +0.21, with the tip at X 0, Y -0.30; invert Y for downward triangles. Small offsets and 6 to 7 degrees of leaning retain the cozy feel. Left-align the complete group within its list row and compress horizontal offsets on narrow screens to prevent overflow. The regular grid's 80px spacing is independent of huddle overlap and list rows.
 
 ### Cast and primary colors
 
@@ -66,7 +66,7 @@ Pairs retain their slightly looser spacing, with centers at X -0.31 and +0.31 of
 | fan | Faye | `#EE9273` |
 | wavy-cushion | Puff | `#879CD9` |
 
-There are 25 shapes. Margo is a soft ticket with one shallow scoop per side. Bibi (butterfly), Echo (three-arm octopus), Faye (fan), and Puff (wavy cushion) are added for review; keep them until the user decides which to retain. Echo has a rounded head and exactly three soft lower arms; do not restore the speech-bubble tail. Puff uses broad shallow waves with a smooth continuous contour rather than small uneven edge bumps, with a deeper inward curve at the center of each side. These silhouettes inherit the standard face, materials, and animation engine without accessories or extra facial anatomy. Rumi and Tapered triangle were deleted. Preserve Blob, Bean, Mochi, and Squircle as names. Otto has five rounded arms, slight asymmetry, and a 0.95 vertical geometry scale. Do not replace it with a generic symmetric five-point star. Stamp notches and Sun rays are sparse and generously rounded.
+There are 25 shapes. Margo is a soft ticket with one shallow scoop per side. Bibi (butterfly), Echo (three-arm octopus), Faye (fan), and Puff (wavy cushion) are added for review; keep them until the user decides which to retain. Echo has a rounded head and exactly three soft lower arms; do not restore the speech-bubble tail. Puff uses broad shallow waves with a smooth continuous contour rather than small uneven edge bumps, with a deeper inward curve at the center of each side. These silhouettes inherit the standard face, materials, and animation engine. Their default poses have no accessories; explicit task activities can introduce their approved temporary props. Rumi and Tapered triangle were deleted. Preserve Blob, Bean, Mochi, and Squircle as names. Otto has five rounded arms, slight asymmetry, and a 0.95 vertical geometry scale. Do not replace it with a generic symmetric five-point star. Stamp notches and Sun rays are sparse and generously rounded.
 
 ## Geometry and face construction
 
@@ -134,9 +134,32 @@ Automatic faces suspend on hidden document/tab exit and resume only if still in 
 
 Each avatar owns its own blink start, next deadline, and eyelid scale; never use one shared blink clock or scale across the cast. Both eyes on one avatar blink together. First automatic blink: independently randomized 1200–3000ms after activation or returning to the page. Subsequent intervals: independently randomized 2200–3200ms. Blink duration: 190ms. Facial selection defers each avatar's next blink by a separately randomized 1800–2800ms, so named faces still share their expression without synchronizing their blinks. Sample a fresh interval after every blink. The controller's shared RAF advances these local states without adding timers. Reset local blinks on hide, tab exit, destroy, and reduced-motion changes; reschedule them when playback resumes. Reduced motion suppresses automatic blinking. Preserve glyph `blinkable` weight, so already closed Happy/Reassure lids do not collapse unnaturally. No Blink button.
 
+## Task activities
+
+Planning, Reading, Writing code, and Using tools are off-by-default `aria-pressed` toggles in the body animations row, after the eight gestures and before Random. Facial actions have their own separate row. Both rows stay on one horizontal line, centered when they fit and horizontally scrollable when they do not; retain accessible movement/task/face group labels and keyboard access. Celebration hop is deleted.
+
+Tasks remain absent from automatic face bags. Body Random includes all four tasks alongside the eight gestures. Clicking a task starts a continuing activity; clicking that same task again stops it. Clicking a different task immediately selects the new one, blends from the displayed face/body pose, and fades out the old prop over 320ms while the new prop enters over 420ms. A named facial action or body action ends the task. React owns selection via `onActivityChange`/`setActivity`; the existing controller RAF owns all live attributes. Standalone controls bind through `data-flat-activity` to the same API. No per-avatar timers or extra RAF loops. Random deals shuffled bags of all twelve choices independently across the cast. Each random task runs one full cycle, then fades out over 320ms and returns that avatar to its prior automatic/manual facial mode; directly selected tasks still loop. Local task state lives on `avatar.randomTask`, uses the same task sampler/prop renderer/RAF, and never selects a shared task button. Keep per-avatar incoming body/face state and outgoing props for continuous reshuffles and shared overrides. Short internal 120ms body handoffs unwind an interrupted gesture into a task without snapping its contour or eye closure. Capture the current base movement pose even when only a task is active, so switching to a gesture preserves the idle height. Hiding cancels random tasks without replaying them on return. Reduced motion shows static random task poses without a continuing clock. Named face/body/task actions replace local random tasks; retain named facial deadlines and independent blinks.
+
+| Task | Approved sequence |
+| --- | --- |
+| Planning | 7200ms loop. A blue blueprint draws its outline (8–30%), internal partitions (36–57%), then dimension lines (62–72%). Within each stage, draw exactly one straight segment at a time; finish each before starting the next. Full-size eyes follow the drawing with a quiet forward lean. Inspect the finished plan with a small satisfied smile (80–90%), then fade the drawing over the final 6% before restarting. No checkmark; do not restore the block stack. |
+| Reading | 6600ms three-line left-to-right scan. Start with the whole face looking slightly down (pitch -4 degrees), lower to -8 degrees on line two, then -12 degrees on line three. Eyes, mouth, and brows move together while preserving eye size. Keep short return-and-down movements, the interested understanding pause, 2.2-degree lean and 1.015 scale. The body slowly pitches down with the scan while the page stays still. The document has static neutral lines; do not restore highlighting. |
+| Writing code | 6200ms loop. Type three indented strokes in short bursts into an editor with rounded code chevrons and a blinking cursor. Hold the text while eyes lift into a pondering pause, return to typing, then review. Use Focused and Thinking faces with full-size eyes. |
+| Using tools | 5700ms loop. An eight-tooth rounded gear rotates at a slow constant speed of about 44 degrees/second during processing, pauses from 46% through 74% while the avatar inspects it, then resumes at exactly the same speed. Sample angle linearly from active elapsed time rather than easing between angle keyframes. A half-turn per loop is visually seamless with the eight-fold symmetric gear. The face moves from focused processing to an interested inspection and back. |
+
+All open eyes retain the shared 28-by-50-unit capsules. Express activity through gaze, brows, mouth, body timing, and the prop. Task body transforms compose with the existing grounded body renderer; preserve every cast silhouette, material, blink, and layout identity. Starting a task clears the selected named face and its deadline while retaining whether the session was automatic or manual. Suspend local automatic faces during the task. On stop, resume independent cycles only if automatic mode was already enabled. Named face controls still switch the session to manual mode until reload.
+
+Props are initially hidden SVG groups outside the character transform. Give every controller-owned group/path a per-avatar unique ID, including props, so local frame exporters can address them. Groups are decorative `aria-hidden` with pointer events disabled; buttons carry the accessible state. The document and gear use primary avatar colors with theme-aware surfaces. The blueprint stays blue (`#2866c4`, pale blue border/grid, white drawing, no completion check) in both themes. The gear has a large transparent center hole and eight broad rounded teeth, without the old wrench/nut assembly. The code snippet uses a fixed dark `#222631` panel and `#596276` border in both themes, with light lavender/mint/blue code strokes, mint chevrons, and an `#edf2fa` cursor. Glassy face colors remain independent.
+
+Reading's source page is 84 by 100 SVG units with a softly folded 24-unit upper-right corner, primary-color fold edges and a subtle translucent tint in both themes. It has static lines at Y 28, 49, and 70. It renders at 1.85 scale (155 by 185 units) at `(262,220)`. Planning's 104-by-104-unit blueprint uses 1.75 scale at `(262,222)`. The 112-by-104-unit code editor uses 1.65 scale at `(262,228)`. These panels are about 40% larger than the previous versions and always upright; remove the former 6-degree slant and page float. Allow their modest right-side SVG overflow (up to X≈447); at 48px it adds about 6px within the existing cell/row space. Do not shrink the artwork to accommodate overflow. Document activities shift the avatar 8 units left. All task accessories were moved 24 SVG units left to partially hide more of the right eye; preserve this intentional overlap. Only the avatar follows the downward scan: task face frames carry `taskPitch = pitch * 1.5`, blended through handoffs and projected with the body's existing 8/30 turn ratio. Preserve full-size eye contours. Do not apply the pitch to the document group.
+
+Blueprint artwork has eleven separate straight paths: four outline edges, four interior partition segments, and three dimension strokes. Each path stores its stage, cumulative distance offset, and stage total (222, 104, 78 units). Use linear stage progress to advance one cumulative drawing distance, clamp each segment to its own range, then ease that segment independently. Each line gets a readable drawing interval and a gentle stop before the next begins. This prevents SVG dash patterns restarting on multiple subpaths and drawing separate boxes simultaneously. Use each segment's actual length for its dash array and controller-sampled dash offset; hide undrawn strokes to avoid round-cap dots and keep the subtle grid static. Actual lengths also render correctly in local rasterizers without `pathLength` support. The gear renders at 1.5 scale near `(244,252)` and rotates only its internal group about `(50,50)`. Generate its rounded eight-tooth outline with a 17-unit center hole; avoid fine teeth that disappear at 40px. Use a pure time-sampled angle so hidden/resumed, reduced-motion, and outgoing prop transitions remain deterministic.
+
+Hide props and suspend animation on hidden document/tab exit. Retain the selected task and softly restart on return. Size, texture, theme, and Huddle changes preserve task selection and mounted SVG nodes. Reduced motion presents a static full-size task face and appropriate completed/waiting prop with no continuing RAF or cursor blink. Teardown hides all props, clears outgoing transitions, and cleans up the controller as usual.
+
 ## Body motions
 
-Body actions are click-only. Shared buttons play the same motion on all avatars. Body Random independently deals all nine body gestures and remains last in that row. Facial mode and deadlines remain independent.
+Body actions are click-only. Shared buttons play the same motion on all avatars. Body Random independently deals all eight body gestures plus the four task activities and remains last in that row. Facial mode and deadlines remain independent.
 
 | Motion | Contract |
 | --- | --- |
@@ -146,11 +169,10 @@ Body actions are click-only. Shared buttons play the same motion on all avatars.
 | Lean in | 1800ms; grows to 1.16×, moves forward with a six-degree tilt, pauses, eases home. |
 | Hop back & return | 2500ms; two distinct backward hops to 0.76× then 0.54×, each with landing compression; one forward hop to default. |
 | Shuffle | 1550ms; two low sideways steps with ground contact, then home. |
-| Celebration hop | 2100ms; smooth 66-unit main hop, 22-unit encore, continuous midair sway and temporary happy face. |
 | Jump & Spin | Uses **the same Jump sampler** and 1200ms trajectory. Turn only near the apex, approximately 34–66% of the action. |
 | Vertical spin | 1800ms; shape winds into a broad-topped, tapered tornado and unwinds to its own exact silhouette. |
 
-Deleted motions stay deleted: Slide in, Float, settle, Nod, Peek, Wiggle, Pop in, standalone Spin, Spin back, Twirl. Wave was discussed, then explicitly canceled; do not add it.
+Deleted motions stay deleted: Celebration hop, Slide in, Float, settle, Nod, Peek, Wiggle, Pop in, standalone Spin, Spin back, Twirl. Wave was discussed, then explicitly canceled; do not add it.
 
 ### Ground contact and easing
 
@@ -158,7 +180,7 @@ Find each shape's own lowest contour point. During scale/tilt, recompute the tra
 
 Scale X inversely with the square root of Y stretch to suggest volume preservation. Use eased anticipation and recovery; flight can follow `4*t*(1-t)`. Keyframes describe poses, not discrete jumps. Keep the start and end pose exact.
 
-Rotation changes the lowest point and can introduce vertical bobbing. For airborne full turns and celebration apex sways, blend to a center pivot; do not continuously ground-anchor the rotating silhouette in midair. The original celebration was janky because angular/ground extrema changed abruptly. One continuous sinusoidal sway with a smooth envelope fixed it.
+Rotation changes the lowest point and can introduce vertical bobbing. For airborne full turns, blend to a center pivot; do not continuously ground-anchor the rotating silhouette in midair. The original celebration was janky because angular/ground extrema changed abruptly. One continuous sinusoidal sway with a smooth envelope fixed it.
 
 Spin variants close the eyes locally before/during the turn and reopen during settle. Do not overwrite the selected emotion globally. Back faces and invisible vortices hide facial features at both parent and feature levels.
 
@@ -176,13 +198,19 @@ Closed-eye face appears early during filling, from 46–60%. Eyes open during 80
 
 ## Continuity and state composition
 
-Separate body pose, base emotion, local automatic face, Look orbit, blink, spin eye closure, celebration face, and material. Render by composing these layers rather than replacing the entire character.
+Separate body pose, base emotion, local automatic face, Look orbit, blink, spin eye closure, local task state, and material. Render by composing these layers rather than replacing the entire character.
 
 When interrupted, capture the displayed pose and blend into the new pose over the handoff interval. For rotations, use the nearest equivalent angle instead of unwinding full revolutions. Preserve local morph amount/phase and face visibility during transitions out of Enter up or a tornado. Switching Random again must not teleport or snap a face.
 
 Compute pure samples from normalized time. Do not increment positions every frame: that creates frame-rate dependence and makes interruption testing unreliable. One controller RAF can render the cast; independent per-avatar state does not require 25 timers/RAF loops.
 
 For React, keep the controller on stable SVG nodes. Memoize static avatar markup so UI re-renders do not replace live paths. Use an effect for creation/activation and a complete cleanup for RAF, timeouts, visibility listeners, media-query listeners, and any bound controls. Never evaluate the old standalone script against `document` on every React render. Never embed the entire legacy app in an iframe and call that a migration.
+
+## Production delivery recommendation
+
+The full interactive delivery should be a React component plus inline SVG templates, the shared animation controller/expression engine, and material CSS, distributed as an ES-module package or copied into the product source. An extracted component should expose avatar identity, size, theme/material, activity, expression, and motion, with cleanup and reduced-motion/visibility behavior intact. Namespace all SVG definitions per mounted instance so multiple copies of Otto or any other character can coexist. Share scheduling where appropriate for lists. The existing ZIP is the Studio source package; a reusable library has not yet been extracted.
+
+Plain SVG artwork alone does not include these JavaScript-driven morphs or playback state. Embedded SVG scripts do not execute when loaded through an image element. Static SVG export is useful for stills; use the component runtime when a product needs live task changes, random faces, blinking, responsive size/material changes, and continuous handoffs. Export recorded loops separately only when interactivity is unnecessary. Do not replace the current controller with static animation clips as part of an unrelated visual change.
 
 ## Procedural materials
 
@@ -207,7 +235,7 @@ Use local tests and source review. The user stopped browser-based checks; do not
 2. Preserve the approved character while changing one requested variable. A stronger emotion does not require changing the silhouette or eye dimensions.
 3. Exercise exact start, anticipation/peak/hold, interruption, completion, and return-to-rest states. For loops, inspect more than one cycle.
 4. Check all 25 shapes, especially Ring's hole, Otto's concavities, Stamp's notches, and tall/narrow shapes.
-5. Check 36px and 128/160px where detail or clipping changes; check both themes for transparent materials.
+5. Check 40px and 128/160px where detail or clipping changes; check both themes for transparent materials.
 6. Verify real outcomes: full-size eyes, unchanged ground, exact final contour, no NaN/Infinity, no stale deadlines, no unwanted autoplay, and correct independent/shared handoffs.
 7. A monotonic fake clock is essential. Capture an action's start once; `step(now + 130); step(now + 260)` accidentally advances 390ms when `step` mutates `now`.
 8. Run proportional checks. Styling changes need targeted visual/contrast checks; engine changes need motion, interruption, reduced-motion, and lifecycle coverage. Do not weaken assertions merely to pass.
@@ -222,7 +250,7 @@ The legacy Node harness covers Look, blink, every emotion and deadline, all body
 - Pondering, reading, reassurance, and observing need different temporal stories, not just different static mouths.
 - Anticipation, grounded squeeze, and eased landing make Jump feel intentional. Bounce works best as its original coherent small-hop sequence.
 - Top-down material formation made Enter up feel alive; a prolonged skinny intermediate shape did not.
-- Keep eye closure and celebratory expressions local to the moving avatar so body Random can coexist with facial playback.
+- Keep eye closure and task state local to the moving avatar so body Random can mix gestures and tasks with independent facial playback.
 - Transparent material makes page contrast part of character design. Use the primary color for Glassy faces, not white.
 - Crisp artificial highlight ellipses read as distracting circular lines. Diffused contour color produced the approved bubble appearance.
 - Respect explicit cancellations and deleted controls. History explains decisions; it does not authorize restoring abandoned features.

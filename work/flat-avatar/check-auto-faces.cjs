@@ -16,10 +16,12 @@ function scene(reduced=false){
   return {parts,dataset:{points:source.match(/data-points="([^"]+)"/)[1],holes:source.match(/data-holes="([^"]+)"/)?.[1]},querySelector:selector=>parts[selector.match(/data-part="([^"]+)"/)[1]]};
  });
  const buttons=attribute=>[...markup.matchAll(new RegExp(`<button[^>]*${attribute}="([^"]+)"[^>]*>`,'g'))].map(match=>{
-  const button=node();button.dataset={[attribute==='data-flat-action'?'flatAction':'flatExpression']:match[1]};return button;
+  const button=node();button.dataset={[attribute==='data-flat-action'?'flatAction':attribute==='data-flat-activity'?'flatActivity':'flatExpression']:match[1]};
+  for(const attr of match[0].matchAll(/([\w-]+)="([^"]*)"/g))button.attrs[attr[1]]=attr[2];
+  return button;
  });
- const actions=buttons('data-flat-action'),expressions=buttons('data-flat-expression');
- const demo={querySelectorAll:selector=>selector==='[data-flat-avatar]'?avatars:selector==='[data-flat-action]'?actions:selector==='[data-flat-expression]'?expressions:[]};
+ const actions=buttons('data-flat-action'),expressions=buttons('data-flat-expression'),activities=buttons('data-flat-activity');
+ const demo={querySelectorAll:selector=>selector==='[data-flat-avatar]'?avatars:selector==='[data-flat-action]'?actions:selector==='[data-flat-expression]'?expressions:selector==='[data-flat-activity]'?activities:[]};
  const document={hidden:false,events:{},getElementById:()=>demo,addEventListener(k,cb){this.events[k]=cb;},removeEventListener(k,cb){if(this.events[k]===cb)delete this.events[k];}};
  const window={matchMedia:()=>media},math=Object.create(Math);
  math.random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
@@ -39,10 +41,10 @@ function scene(reduced=false){
   avatars.forEach(avatar=>Object.values(avatar.parts).forEach(part=>assert(!/NaN|undefined|Infinity/.test((part.attrs.d||'')+(part.attrs.transform||'')),'facial cycling stays finite')));
  }
  const click=name=>{
-  const button=[...actions,...expressions].find(button=>(button.dataset.flatAction||button.dataset.flatExpression)===name);
+  const button=[...actions,...expressions,...activities].find(button=>(button.dataset.flatAction||button.dataset.flatExpression||button.dataset.flatActivity)===name);
   assert(button,`accessible ${name} control exists`);button.events.click();
  };
- return {window,document,avatars,expressions,faces,bodies,rest,restBodies,step,click,media,timers,pending:()=>pending,
+ return {window,document,avatars,expressions,activities,faces,bodies,rest,restBodies,step,click,media,timers,pending:()=>pending,
   activate:()=>window.flatAvatar.activate(),deactivate:()=>window.flatAvatar.deactivate(),remount(){vm.runInContext(scripts[1],context);},hide(){document.hidden=true;document.events.visibilitychange();},show(){document.hidden=false;document.events.visibilitychange();}};
 }
 

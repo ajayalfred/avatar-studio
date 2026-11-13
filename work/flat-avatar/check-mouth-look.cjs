@@ -18,7 +18,7 @@ const avatars=[...markup.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].map(([source])=>{
 });
 assert.deepEqual(avatars.map(a=>a.dataset.flatAvatar),["starfish","circle","blob","squircle","mochi","rounded-diamond","teardrop","bean","cloud","four-petal-flower","soft-hexagon","ring","rounded-triangle","beveled-rectangle","tall-hexagon","rounded-polygon","capsule","soft-ticket","stamp","asymmetric-triangle","sun","butterfly","three-arm-octopus","fan","wavy-cushion"]);
 const actionNames=[...markup.matchAll(/data-flat-action="([^"]+)"/g)].map(match=>match[1]);
-assert.deepEqual(actionNames,['enter-up','jump','bounce','lean','hop-return','shuffle','celebrate','jump-spin','vertical-spin','random','look'],'Random is last in the body controls, with Look in the separate facial row');
+assert.deepEqual(actionNames,['enter-up','jump','bounce','lean','hop-return','shuffle','jump-spin','vertical-spin','random','look'],'Random is last in the body controls, with Look in the separate facial row');
 assert(!markup.includes('data-flat-action="slide"'),'Slide in is removed');
 assert(!fs.readFileSync('work/flat-avatar/avatar.js','utf8').includes('slide:'),'Slide in cannot be selected by Random');
 // A synthetic blink control lets the harness exercise the automatic blink handler.
@@ -426,8 +426,7 @@ function movementGeometry(avatar){
 for(const [kind,duration,poses] of [
  ['lean',1800,[[.40,'forward']]],
  ['hop-return',2500,[[.21,'first-backward-flight',43],[.30,'first-landing',22],[.35,'first-cushion',22],[.48,'second-backward-flight',65],[.57,'second-landing',44],[.62,'second-cushion',44],[.68,'back-away',44],[.785,'return-flight',80],[.94,'landing',0]]],
- ['shuffle',1550,[[.22,'first-step',10],[.48,'second-step',8],[.67,'two-steps',0]]],
- ['celebrate',2100,[[.10,'crouch',0],[.37,'airborne-tilt',66],[.63,'landing',0],[.80,'encore-hop',22],[.95,'settling',0]]]
+ ['shuffle',1550,[[.22,'first-step',10],[.48,'second-step',8],[.67,'two-steps',0]]]
 ]){
  now+=600;const start=now;click(kind);step(start);
  for(const [progress,label,lift=0] of poses){
@@ -436,28 +435,20 @@ for(const [kind,duration,poses] of [
    const pose=movementGeometry(avatar);
    assert.equal(avatar.parts.body.attrs.d,resting[i].body.d,'body gestures preserve each silhouette');
    const expectedLift=reduced ? 0 : lift;
-   if(!reduced && kind==='celebrate' && ['airborne-tilt','encore-hop'].includes(label))
-    assert(Math.abs(pose.y-(205-lift))<.001,'celebration has a shorter centered flight without ground-induced bobbing');
-   else assert(Math.abs(pose.lift-expectedLift)<.001,`${kind}/${label}/${avatar.dataset.flatAvatar}: expected lift ${expectedLift}, got ${pose.lift}`);
+   assert(Math.abs(pose.lift-expectedLift)<.001,`${kind}/${label}/${avatar.dataset.flatAvatar}: expected lift ${expectedLift}, got ${pose.lift}`);
    if(reduced){assert.equal(pose.x,200);assert.equal(pose.angle,0);assert.equal(pose.sx,1);assert.equal(pose.sy,1);}
    else if(kind==='lean')assert(pose.sx>1.15 && pose.sy>1.15 && pose.angle>5,'lean moves visibly closer with a stronger tilt');
    else if(kind==='hop-return' && label==='first-landing')assert(pose.sx>.7 && pose.sx<.8,'the first hop recedes to an intermediate size');
    else if(kind==='hop-return' && ['first-cushion','second-cushion'].includes(label))assert(pose.sy<pose.sx,'both backward hops have their own landing compression');
    else if(kind==='hop-return' && label==='back-away')assert(pose.sx<.60 && pose.sy<.60,'the backward hop shrinks to almost half size deep in the distance');
    else if(kind==='shuffle' && label==='two-steps')assert(pose.x>260,'two small side steps travel farther than one');
-   else if(kind==='celebrate' && label==='airborne-tilt')assert(Math.abs(pose.angle)<4,'celebration passes gently through the top of its continuous sway');
-   else if(kind==='celebrate' && label==='landing')assert(pose.sy<.87,'celebration has a cushioned landing');
-   if(!reduced && kind==='celebrate' && ['airborne-tilt','encore-hop'].includes(label)){
-    assert(bounds(avatar.parts['eye-left'].attrs.d).height<bounds(resting[i]['eye-left'].d).height*.75,'celebration has the approved smiling eye arches');
-    assert(bounds(avatar.parts.smile.attrs.d).height>bounds(resting[i].smile.d).height+3,'celebration beams while it hops');
-   }
   });
   exportExpression(`body-${kind}-${label}`);
  }
  renderAt(start+duration);
  avatars.forEach(avatar=>{
   assert.equal(avatar.parts.character.attrs.transform,'translate(200 205) scale(1 1)','every new movement ends exactly at rest');
-  assert.equal(avatar.parts.smile.attrs.d,resting[avatars.indexOf(avatar)].smile.d,'the celebratory smile returns to the original resting mouth');
+  assert.equal(avatar.parts.smile.attrs.d,resting[avatars.indexOf(avatar)].smile.d,'the mouth returns to the original resting shape');
  });
 }
 now+=600;click('enter-up');const entryStart=now;
@@ -541,23 +532,6 @@ if(!reduced){
   assert.equal(avatar.parts.face.attrs.opacity,'1','hiding during entry restores the face');
  });
  doc.hidden=false;doc.handlers.visibilitychange();renderAt(now);
-}
-if(!reduced){
- now+=600;click('celebrate');const start=now;
- const recent=[];
- for(let frame=0;frame<24;frame++){
-  step(start+2100*.29+frame*16);
-  const poses=avatars.map(movementGeometry);
-  if(recent.length){
-   poses.forEach((pose,i)=>{
-    assert(Math.abs(pose.angle-recent.at(-1)[i].angle)<4,'the wave has no abrupt angular changes at the apex');
-    assert(Math.abs(pose.y-recent.at(-1)[i].y)<3.2,'the shorter leap follows a smooth arc through the apex');
-    if(recent.length>1)assert(Math.abs(pose.y-2*recent.at(-1)[i].y+recent.at(-2)[i].y)<.3,'the center has no vertical acceleration spikes while waving');
-   });
-  }
-  recent.push(poses);
- }
- step(start+2100);
 }
 for(const [kind,duration,poses] of [
  ['vertical-spin',1800,[[.22,'forming'],[.36,'vortex-left'],[.50,'vortex'],[.64,'vortex-right'],[.82,'unwinding'],[.95,'front']]]
@@ -670,8 +644,9 @@ if(reduced){
 }else{
  const gestureCount=actionNames.length-2;
  assert(new Set(avatars.map(a=>a.parts.character.attrs.transform)).size>=gestureCount-1,'Random plays a varied collection including the spin variants');
- const cheering=avatars.filter((a,i)=>a.parts.smile.attrs.d!==resting[i].smile.d).length;
- assert(cheering>0 && cheering<=Math.ceil(avatars.length/gestureCount),'the celebration smile is local to the randomly selected celebrators');
+ const taskParts=['building-prop','reading-page','coding-prop','tools-prop'];
+ for(const part of taskParts)assert(avatars.some(avatar=>avatar.parts[part].attrs.display==='inline'),'Random includes each task alongside body gestures');
+ assert(avatars.some(avatar=>taskParts.every(part=>avatar.parts[part].attrs.display==='none')),'other avatars receive body gestures without task props');
  const closed=avatars.filter(avatar=>bounds(avatar.parts['eye-left'].attrs.d).height<40).length;
  assert(closed>0 && closed<avatars.length,'random spin eye closure remains local while other avatars keep their eyes open');
  avatars.forEach((avatar,i)=>exportExpression(`body-random-${avatar.dataset.flatAvatar}`,i));
@@ -691,13 +666,13 @@ if(reduced){
  step(now+1200);
  avatars.forEach((avatar,i)=>{
   assert.equal(avatar.parts.character.attrs.transform,'translate(200 205) scale(1 1)');
-  assert.equal(avatar.parts.smile.attrs.d,resting[i].smile.d,'interruption clears the temporary celebration face');
+  assert.equal(avatar.parts.smile.attrs.d,resting[i].smile.d,'interruption restores the selected face');
  });
  now+=600;chooseExpression('focused');const expressionStart=now;renderAt(now+3200);
  const randomStart=now;click('random');step(now+2100);
  assert(expressionButtons.every(button=>button.attrs['aria-pressed']==='false'),'Random does not extend the five-second emotion deadline');
  assert(now>=expressionStart+5260);
- renderAt(randomStart+2500);
+ renderAt(randomStart+8000);
  avatars.forEach(avatar=>{
   const pose=movementGeometry(avatar);
   assert.equal(pose.x,200);assert.equal(pose.sx,1);assert.equal(pose.sy,1);assert.equal(pose.angle,0);
@@ -706,7 +681,7 @@ if(reduced){
  now+=600;click('random');step(now+400);doc.hidden=true;doc.handlers.visibilitychange();
  avatars.forEach((avatar,i)=>{
   assert.equal(avatar.parts.character.attrs.transform,'translate(200 205)','hiding cancels all random gestures');
-  assert.equal(avatar.parts.smile.attrs.d,resting[i].smile.d,'hiding clears local celebration faces');
+  assert.equal(avatar.parts.smile.attrs.d,resting[i].smile.d,'hiding clears random task faces');
  });
  doc.hidden=false;doc.handlers.visibilitychange();step(now);
  avatars.forEach(avatar=>assert.equal(movementGeometry(avatar).sy,1,'Random never restarts on visibility changes'));
@@ -715,7 +690,7 @@ win.flatAvatar.deactivate();
 console.log(`Passed (${reduced?'reduced motion':'normal'}): ${avatars.length} shapes, grounded Jump and four-hop Bounce, shared actions, no autoplay, Look/blink and visibility resets.`);
 console.log('Passed: eight expressions including Wink, Aha, Listening and closed-eye Reassure nods, full-size facial orbits, reading, automatic five-second reset, renewed timers, reduced motion, Look handoff, blinking, Jump compatibility and hidden/inactive expiry.');
 console.log('Passed: all remaining gestures, two backward hops and one return hop, ground contact, return to rest, interruption continuity, reduced motion and visibility cancellation.');
-console.log('Passed: independent Random gestures and faces, mixed interruption, individual completion, unchanged emotion deadlines and celebratory double hop.');
+console.log('Passed: independent Random gestures and faces, mixed interruption, individual completion, unchanged emotion deadlines and independently completing task cycles.');
 console.log('Passed: temporary tornado morph with clipped wind bands and full silhouette restoration, Jump & Spin matching Jump, exact final orientation and interruption continuity.');
 console.log('Passed: smooth local eye closure for every spin, reopening to full-size selected eyes, continuous random handoff and explicit back-face feature masking.');
 console.log('Passed: Enter up drains a swirling pool into the final silhouette from top to bottom, reveals closed eyes, opens them fully, restores each shape and handles interruption, cancellation and reduced motion.');

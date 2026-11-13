@@ -81,7 +81,6 @@
       "lean",
       "hop-return",
       "shuffle",
-      "celebrate",
       "jump-spin",
       "vertical-spin",
       "random",
@@ -141,7 +140,7 @@
       96
     ],
     "mouth_stroke_width_svg": 5,
-    "layout": "25 unique shapes in a centered responsive grid with up to seven columns and 40px gaps. Avatar canvas size is selectable, defaulting to 96px; cells retain an 80px minimum width for labels. Controls follow the grid and remain reachable by page scrolling on short screens.",
+    "layout": "25 unique shapes in a centered responsive grid with up to seven columns and 80px gaps. Avatar canvas size is selectable, defaulting to 96px; cells retain an 80px minimum width for labels. Controls follow the grid and remain reachable by page scrolling on short screens.",
     "shape_controls": false,
     "shared_actions": true,
     "bounce_autoplay": false,
@@ -179,7 +178,7 @@
       "stamp"
     ],
     "grid_columns": 7,
-    "grid_responsive": "Up to seven centered columns. Columns reflow automatically to fit the viewport and selected avatar size, preserving 40px gaps and an 80px minimum label cell width.",
+    "grid_responsive": "Up to seven centered columns. Columns reflow automatically to fit the viewport and selected avatar size, preserving 80px gaps and an 80px minimum label cell width.",
     "actions_placement": "bottom of page",
     "action_labels": {
       "jump": "Jump",
@@ -188,13 +187,12 @@
       "lean": "Lean in",
       "hop-return": "Hop back & return",
       "shuffle": "Shuffle",
-      "celebrate": "Celebration hop",
       "random": "Random",
       "jump-spin": "Jump & Spin",
       "vertical-spin": "Vertical spin",
       "enter-up": "Enter up"
     },
-    "grid_gap_px": 40,
+    "grid_gap_px": 80,
     "jump": {
       "duration_ms": 1200,
       "sequence": [
@@ -231,7 +229,6 @@
         "lean",
         "hop-return",
         "shuffle",
-        "celebrate",
         "jump-spin",
         "vertical-spin",
         "random"
@@ -289,7 +286,7 @@
     ],
     "face_scaling": "The eyes, mouth, and expression brows scale together around the center of the default face. The body and canvas retain their existing size; the eye clipping mask retains its original body alignment.",
     "avatar_size_options_px": [
-      36,
+      40,
       48,
       64,
       80,
@@ -322,7 +319,7 @@
         "duration_ms": 1800,
         "motion": "Enlarges to 1.16x with a six-degree tilt, pauses attentively, then eases home."
       },
-      "shared_behavior": "Click-only. Regular buttons apply the same motion to all avatars; Random assigns gestures independently. Each shape keeps its own ground and movement state. Interruptions blend continuously. Hiding or leaving the tab cancels gestures and local celebration faces. Reduced motion suppresses body gestures; facial-expression deadlines remain independent.",
+      "shared_behavior": "Click-only. Regular buttons apply the same motion to all avatars; Random assigns gestures independently. Each shape keeps its own ground and movement state. Interruptions blend continuously. Hiding or leaving the tab cancels gestures and random tasks. Reduced motion suppresses body gestures; facial-expression deadlines remain independent.",
       "hop-return": {
         "duration_ms": 2500,
         "motion": "Two separate backward hops with individual landing compressions: first to 76% size and then to the same 54% distant size. One forward hop returns to the default size with a cushioned landing.",
@@ -336,19 +333,9 @@
         "duration_ms": 1550,
         "motion": "Two low sideways steps, with brief ground contact between them, then glides home."
       },
-      "celebrate": {
-        "duration_ms": 2100,
-        "motion": "Excited anticipation, a shorter 66-unit victory hop with one continuous gentle midair sway and a warm beam, followed by a 22-unit encore hop and a soft landing.",
-        "face": "Temporary approved happy arches and a beaming mouth belong only to the celebrating avatar. They fade back to the selected facial expression without extending its timer. Look retains priority.",
-        "hop_heights_svg": [
-          66,
-          22
-        ],
-        "midair_motion": "Continuous sinusoidal sway with a smooth envelope and a center pivot through the top of the hop. Removes abrupt tilt reversals and vertical bobbing from changing ground extrema."
-      },
       "random": {
         "position": "Last button in body motions",
-        "behavior": "Each click deals a shuffled selection of all nine current body gestures across the 25 avatars, including Enter up, Jump & Spin and Vertical spin. Each avatar has independent motion, eye closure and temporary celebration face. Repeated clicks reshuffle with continuous transitions.",
+        "behavior": "Each click independently deals all eight body gestures plus Planning, Reading, Writing code, and Using tools across the 25 avatars. A random task plays one full cycle and fades out; direct task buttons keep looping. Repeated clicks reshuffle with continuous face, prop, and body handoffs. Random stays last in the body row.",
         "autoplay": false
       },
       "jump-spin": {
@@ -493,6 +480,17 @@
       "status": "Added for user review; retain until the user decides which to keep.",
       "echo": "Rounded octopus-like dome with exactly three short soft arms below; no speech-bubble tail. Retains Echo\u2019s teal color and the standard face.",
       "puff": "Smooth, continuous cushion contour with broad shallow waves and slight asymmetry; deeper inward curves at the left and right centers, with no abrupt small edge bumps."
+    },
+    "task_activities": {
+      "choices": ["building", "reading", "coding", "tools"],
+      "labels": {"building": "Planning", "reading": "Reading", "coding": "Writing code", "tools": "Using tools"},
+      "props": {"document_tilt_degrees": 0, "left_shift_svg_units": 24, "eye_overlap": "Intentional partial overlap of the right eye", "scales": {"building": 1.75, "reading": 1.85, "coding": 1.65, "tools": 1.5}, "blueprint_surface": "#2866c4", "gear_pivot": [50, 50], "code_surface": "#222631", "code_border": "#596276", "code_cursor": "#edf2fa"},
+      "default": null,
+      "row": "Body animations, before Random; facial actions are in a separate row",
+      "building": "7200ms loop: a blue blueprint draws its outer plan, room partitions, and dimension lines in three stages. All eleven straight segments draw strictly one at a time; each finishes before the next begins, including the four interior lines. Full-size eyes follow the plan with a quiet lean, inspect the completed design with a satisfied smile and no checkmark, then fade the drawing before repeating.",
+      "coding": "6200ms loop: an enlarged upright fixed-dark code snippet with light syntax strokes types three lines in short bursts, with a blinking cursor, a visible pondering pause, full-size attentive eyes, and a quiet forward lean.",
+      "tools": "5700ms loop: an enlarged eight-tooth gear rotates at a slow constant speed of about 44 degrees per second during processing, pauses from 46 to 74 percent while the avatar inspects, then resumes at the same speed. Sample the angle linearly from active elapsed time. A half-turn joins the next loop seamlessly through the eight-fold symmetric geometry. No wrench or nut.",
+      "reading": "Click-only toggle in the body animations row before Random, which grows horizontally and scrolls instead of wrapping. Loop a 6600ms three-line scan with the complete face looking slightly down at -4 degrees for line one, lowered to -8 degrees for line two and -12 degrees for line three. Move eyes, mouth, and brows together, retaining full-size eyes, gentle focused brows, an understanding pause, a quiet forward lean, and a 1.85-scale upright primary-color page at the lower right for 40–48px legibility. Keep the panel still while only the avatar pitches down with the scan. The page has a softly folded 24-unit upper-right corner with primary-colored edges and translucent tint, plus static neutral lines without highlighting. Fade in over 420ms and out over 320ms. Another face/body action ends Reading; automatic faces resume only if the page was in automatic mode. Suspend while hidden; resume on tab/visibility return. Reduced motion shows a static reading pose and page. Keep out of automatic face choices; body Random may select one full Reading cycle for an individual avatar."
     },
     "huddle": {
       "default": false,

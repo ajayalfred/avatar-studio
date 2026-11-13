@@ -32,6 +32,15 @@ test('React renders the current studio, accessible controls and all historical m
     assert(html.includes('--avatar-size:96px'), 'the initial avatar canvas is 96px');
     assert(html.includes('data-texture="flat"'));
     assert(/<button\b[^>]*data-avatar-huddle[^>]*aria-pressed="false"[^>]*>Huddle<\/button>/.test(html), 'Huddle starts off');
+    assert(html.includes('role="group" aria-label="Task activities for all avatars"'));
+    const bodyRow = html.indexOf('aria-label="Movement actions for all avatars"');
+    const faceRow = html.indexOf('aria-label="Facial actions for all avatars"');
+    const taskRow = html.indexOf('aria-label="Task activities for all avatars"');
+    const random = html.indexOf('data-flat-action="random"');
+    assert(bodyRow < taskRow && taskRow < random && random < faceRow, 'tasks share the body row before Random, with faces separate');
+    assert(html.includes('>Planning</button>'));
+    assert(!html.includes('Celebration hop'), 'the deleted gesture has no control');
+    assert(/<button\b[^>]*data-flat-activity="reading"[^>]*aria-pressed="false"[^>]*>Reading<\/button>/.test(html), 'Reading starts off and has its own accessible task control');
     const expressionNames = [...html.matchAll(/data-flat-expression="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(expressionNames, ['happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure']);
     assert(!html.includes('data-flat-face-action'), 'there is no facial Random button');
@@ -54,12 +63,16 @@ test('all copied images and rotations preserve the original media bytes', () => 
 
 test('generated cast, primary-color Glassy faces and current choices are complete', () => {
   assert.equal(catalog.avatars.length, 25);
-  assert.deepEqual(catalog.sizes, [36, 48, 64, 80, 96, 112, 128, 144, 160]);
+  assert.deepEqual(catalog.sizes, [40, 48, 64, 80, 96, 112, 128, 144, 160]);
   assert.deepEqual(catalog.textures, ['flat', 'felt', 'satin', 'glassy']);
-  assert.deepEqual(catalog.motions.map(motion => motion.id), ['enter-up', 'jump', 'bounce', 'lean', 'hop-return', 'shuffle', 'celebrate', 'jump-spin', 'vertical-spin', 'random']);
+  assert.deepEqual(catalog.activities, [{id:'building',label:'Planning'}, {id:'reading',label:'Reading'}, {id:'coding',label:'Writing code'}, {id:'tools',label:'Using tools'}]);
+  assert.deepEqual(catalog.motions.map(motion => motion.id), ['enter-up', 'jump', 'bounce', 'lean', 'hop-return', 'shuffle', 'jump-spin', 'vertical-spin', 'random']);
   for (const avatar of catalog.avatars) {
     assert(avatar.svg.includes(`--avatar-color: ${avatar.color}`));
     assert(avatar.svg.includes('clip-rule="evenodd"'));
     assert(!avatar.svg.includes('<ellipse'), 'rejected white reflection ellipses stay removed');
+    assert(/data-part="reading-page"[^>]*display="none"/.test(avatar.svg), 'task props are hidden until requested');
+    assert(!avatar.svg.includes('reading-highlight'), 'the reading page keeps only static neutral lines');
+    for (const part of ['building-prop', 'coding-prop', 'tools-prop']) assert(new RegExp(`data-part="${part}"[^>]*display="none"`).test(avatar.svg), 'each task artifact starts hidden');
   }
 });

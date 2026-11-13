@@ -329,6 +329,50 @@ def build_markup():
         svg, found = re.subn(r'(<path id="flat-' + name + r'-smile"[^>]+/>)',
                              lambda match: match[1] + '\n' + extra_paths, svg)
         assert found == 1
+        page = (f'<g id="flat-{name}-reading-page" data-part="reading-page" class="reading-page" display="none" opacity="0" '
+                'aria-hidden="true" pointer-events="none" transform="translate(286 248)">'
+                '<path class="reading-sheet" d="M12 0 H58 Q60 0 62 2 L82 22 Q84 24 84 27 V88 Q84 100 72 100 H12 Q0 100 0 88 V12 Q0 0 12 0Z"/>'
+                '<path class="reading-fold" d="M60 1 V17 Q60 24 67 24 H83"/>'
+                '<path class="reading-ink" d="M16 28 H62 M16 49 H62 M16 70 H62"/>'
+                '</g>')
+        blueprint_stages = [
+            [('M20 33 H82', 62), ('M82 33 V82', 49), ('M82 82 H20', 62), ('M20 82 V33', 49)],
+            [('M47 33 V55', 22), ('M47 55 H82', 35), ('M20 62 H47', 27), ('M47 62 V82', 20)],
+            [('M20 94 H82', 62), ('M20 90 V98', 8), ('M82 90 V98', 8)],
+        ]
+        blueprint_lines = []
+        for stage, strokes in enumerate(blueprint_stages):
+            offset, total = 0, sum(length for _, length in strokes)
+            for path, length in strokes:
+                i = len(blueprint_lines)
+                blueprint_lines.append(
+                    f'<path id="flat-{name}-blueprint-line-{i}" data-part="blueprint-line-{i}" '
+                    f'data-blueprint-stage="{stage}" data-blueprint-offset="{offset}" data-blueprint-total="{total}" '
+                    f'class="blueprint-ink blueprint-stage-{stage}" stroke-dasharray="{length}" '
+                    f'stroke-dashoffset="{length}" opacity="0" d="{path}"/>')
+                offset += length
+        blueprint = (f'<g id="flat-{name}-building-prop" data-part="building-prop" display="none" opacity="0" aria-hidden="true" pointer-events="none">'
+                     '<path class="blueprint-sheet" d="M12 0 H92 Q104 0 104 12 V92 Q104 104 92 104 H12 Q0 104 0 92 V12 Q0 0 12 0Z"/>'
+                     '<path class="blueprint-grid" d="M26 20 V92 M44 20 V92 M62 20 V92 M80 20 V92 M12 38 H92 M12 56 H92 M12 74 H92 M12 92 H92"/>'
+                     '<path class="blueprint-heading" d="M14 13 H43 M14 19 H31"/>'
+                     + ''.join(blueprint_lines)
+                     + '</g>')
+        editor = (f'<g id="flat-{name}-coding-prop" data-part="coding-prop" display="none" opacity="0" aria-hidden="true" pointer-events="none">'
+                  '<path class="code-sheet" d="M12 0 H100 Q112 0 112 12 V92 Q112 104 100 104 H12 Q0 104 0 92 V12 Q0 0 12 0Z"/>'
+                  '<path class="code-accent" d="M26 13 L15 24 L26 35 M45 13 L56 24 L45 35 M38 12 L32 36"/>'
+                  + ''.join(f'<path id="flat-{name}-code-line-{i}" data-part="code-line-{i}" class="code-ink" d=""/>' for i in range(3))
+                  + f'<path id="flat-{name}-code-cursor" data-part="code-cursor" class="code-cursor" d=""/></g>')
+        gear_vertices = [[50 + radius * math.cos((tooth + offset) * math.tau / 8),
+                          50 + radius * math.sin((tooth + offset) * math.tau / 8)]
+                         for tooth in range(8)
+                         for offset, radius in [(-.44, 33), (-.25, 45), (.25, 45), (.44, 33)]]
+        gear_path = curve(rounded_polygon(gear_vertices, .18))
+        tool = (f'<g id="flat-{name}-tools-prop" data-part="tools-prop" display="none" opacity="0" aria-hidden="true" pointer-events="none">'
+                f'<g id="flat-{name}-tool-gear" data-part="tool-gear">'
+                f'<path class="task-gear" fill-rule="evenodd" d="{gear_path} '
+                'M67 50 A17 17 0 1 1 33 50 A17 17 0 1 1 67 50Z"/>'
+                '</g></g>')
+        svg = svg.replace('</svg>', page + blueprint + editor + tool + '</svg>')
         avatars.append(f'    <div class="flat-avatar" data-avatar-color="{color}"><div class="flat-stage">{svg}</div>'
                        f'<div class="flat-label">{label}</div></div>')
     return ('<div id="flat-avatar-demo" data-texture="flat">\n  <div class="flat-avatar-viewport"><div class="flat-avatars">\n'
@@ -337,23 +381,24 @@ def build_markup():
             + '  <div class="flat-controls" role="group" aria-label="Avatar arrangement">\n'
             + '    <button type="button" data-avatar-huddle aria-pressed="false">Huddle</button>\n'
             + '  </div>\n'
-            + '  <div class="flat-controls" role="group" aria-label="Movement actions for all avatars">\n'
+            + '  <div class="flat-body-action-scroll"><div class="flat-body-actions" role="group" aria-label="Movement actions for all avatars">\n'
             + '\n'.join(f'    <button type="button" data-flat-action="{action}">{label}</button>'
                         for action, label in [('enter-up', 'Enter up'), ('jump', 'Jump'), ('bounce', 'Bounce'),
                                               ('lean', 'Lean in'),
                                               ('hop-return', 'Hop back &amp; return'), ('shuffle', 'Shuffle'),
-                                              ('celebrate', 'Celebration hop'),
                                               ('jump-spin', 'Jump &amp; Spin'),
-                                              ('vertical-spin', 'Vertical spin'),
-                                              ('random', 'Random')])
-            + '\n  </div>\n  <div class="flat-controls" role="group" aria-label="Facial actions for all avatars">\n'
+                                              ('vertical-spin', 'Vertical spin')])
+            + '\n  <div class="flat-inline-controls" role="group" aria-label="Task activities for all avatars">\n'
+            + '\n'.join(f'    <button type="button" data-flat-activity="{key}" aria-pressed="false">{label}</button>' for key, label in [('building', 'Planning'), ('reading', 'Reading'), ('coding', 'Writing code'), ('tools', 'Using tools')])
+            + '\n  </div>\n    <button type="button" data-flat-action="random">Random</button>\n  </div></div>\n'
+            + '  <div class="flat-face-action-scroll"><div class="flat-face-actions" role="group" aria-label="Facial actions for all avatars">\n'
             + '    <button type="button" data-flat-action="look">Look</button>\n'
             + '\n'.join(f'    <button type="button" data-flat-expression="{expression}" aria-pressed="false">{expression.title()}</button>'
                         for expression in EXPRESSIONS)
-            + '\n  </div>\n  <div class="flat-size-row">\n'
+            + '\n  </div></div>\n  <div class="flat-size-row">\n'
             + '    <span>Size</span><div class="size-segments segmented-control" role="radiogroup" aria-label="Avatar size in pixels">\n'
             + '\n'.join(f'      <button type="button" role="radio" data-avatar-size="{size}" aria-label="{size} pixels" aria-checked="{str(size == 96).lower()}" tabindex="{0 if size == 96 else -1}">{size}</button>'
-                        for size in [36, 48, 64, 80, 96, 112, 128, 144, 160])
+                        for size in [40, 48, 64, 80, 96, 112, 128, 144, 160])
             + '\n    </div>\n  </div>\n  <div class="flat-texture-row">\n'
             + '    <span>Texture</span><div class="texture-segments segmented-control" role="radiogroup" aria-label="Avatar texture">\n'
             + '\n'.join(f'      <button type="button" role="radio" data-avatar-texture="{texture}" aria-label="{texture.title()} texture" aria-checked="{str(texture == "flat").lower()}" tabindex="{0 if texture == "flat" else -1}">{texture.title()}</button>'

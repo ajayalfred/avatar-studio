@@ -17,6 +17,8 @@ Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Fl
 
 Huddle toggles a centered, narrow, vertically scrolling chat-style list with one left-aligned avatar/group per row, 12px of space above and below, and gray dividers. The studio stays full-width and its controls remain centered. It automatically selects 48px on entry; size controls remain usable, and leaving Huddle keeps the selected size. The list starts 24px below the tab underline and fills the available height above the controls. The 25-avatar cast forms 10 single-avatar rows, three pairs, and three trios, mixed through the list, with at most three avatars per group. Trios form triangles with a randomly upward- or downward-pointing tip; resizing preserves each triangle's direction. A color-aware shuffle favors coordinated companions and distinct colors where bodies overlap, preserving each avatar's original color. Switching it off returns everyone to the original responsive grid. Faces and motions keep working; each new huddle shuffles the companions. Huddle starts off on page load and has its own row above body motions; controls remain below the scroll area.
 
+Planning, Reading, Writing code, and Using tools are task toggles in the body animations row before Random. Facial actions have their own row. The body row uses the available page width and scrolls horizontally on narrow screens; new actions never wrap onto another row. Planning draws a blue blueprint outline, room partitions, and dimensions one line segment at a time before inspecting the completed design, Reading starts with a slightly downward gaze and lowers its gaze line by line over a large upright dog-eared document with static gray lines, Writing code types into a small editor with a pondering pause, and Using tools slowly rotates a gear at a constant speed, pauses while the avatar inspects it, then resumes at the same speed. Click the selected task again to stop, switch directly to another task, or select a facial/body action. Tasks resume automatic facial cycling only if the session was already automatic. Props are enlarged for 40–48px icons. Document panels stay upright and still while the avatar gently pitches down through the scan. The code snippet stays dark in both themes with light syntax strokes; the blueprint stays blue in both themes, and the page/gear use primary avatar colors. Random independently deals the eight gestures and four tasks across the cast. Random tasks play one cycle and fade out; direct task toggles keep looping. Random preserves automatic/manual facial mode, cancels on hide, and supports continuous reshuffles. Celebration hop was removed. Reduced motion shows static task poses.
+
 ## Build and verify
 
 Python 3 is required for regeneration and builds; it uses only the standard library.
@@ -30,7 +32,7 @@ npm run check:animations
 
 `dist/` is the deployable static app. Serve it over HTTP using Vite preview or a static host. The build uses relative asset URLs and keeps media in separate local files. Do not open `dist/index.html` through `file://` and expect browser ES modules to load.
 
-`npm test` verifies React-rendered markup, controls, source media fidelity, SVG identities, color-aware Huddle grouping and responsive layout, and controller cleanup/remount behavior. The animation harness adds exact pose, ground contact, deadline, interruption, reduced-motion, and automatic/manual face checks. SVG visual proofs were also inspected for light/dark materials and facial contrast. These checks do not claim a browser end-to-end pass. Use local tests and source review; browser-based checks are disabled by user preference unless explicitly requested again.
+`npm test` verifies React-rendered markup, controls, source media fidelity, SVG identities, color-aware Huddle grouping and responsive layout, all four task activities, their handoffs and interruption, and controller cleanup/remount behavior. The animation harness adds exact pose, ground contact, deadline, interruption, reduced-motion, and automatic/manual face checks. SVG visual proofs were also inspected for light/dark materials and facial contrast. These checks do not claim a browser end-to-end pass. Use local tests and source review; browser-based checks are disabled by user preference unless explicitly requested again.
 
 ## Source map
 
@@ -64,6 +66,12 @@ Read [the complete animation guide](docs/SVG_AVATAR_ANIMATION.md) and [AGENTS.md
 
 The approved finishes are Flat, Felt, Satin, and Glassy. Glassy retains a clear center and diffused colored edges, with primary-colored eyes, mouth, and eyebrows in both light and dark mode. Glossy, white Glassy faces, and white reflection ellipses were removed by request.
 
+## Production integration
+
+For an interactive React product, the recommended delivery is a small component library containing the inline SVG templates, shared controller/expression engine, and material CSS. The component API should select avatar, size, activity, expression, motion, texture, and theme. This is the recommended integration format; the current source ZIP packages the Studio app, not an extracted component library.
+
+A plain SVG file exports the vector artwork but does not carry the controller-driven morphs, blinking, activity sequencing, or interruption behavior. An SVG containing scripts is not a reliable `<img>` asset because image embedding disables its scripts. Use static SVGs for stills; use the component and animation runtime for the full interactive avatars. When extracting the library, namespace SVG IDs per mounted instance, support many copies of the same avatar, retain visibility/reduced-motion handling, and exclude the Studio controls and historical gallery media.
+
 ## Standalone export and source package
 
 ```sh
@@ -80,9 +88,10 @@ Historical Blender rendering and verification scripts are retained under `work/`
 ## Manual acceptance check
 
 1. Open the app: confirm 96px avatars begin varied face cycles, with no jumping or video autoplay.
-2. Resize the window and select small/large sizes: confirm the centered grid reflows with 40px gaps and controls remain reachable.
+2. Resize the window and select small/large sizes: confirm the centered grid reflows with 80px gaps and controls remain reachable.
 3. Select Glassy in both themes: verify primary-colored facial details, transparent centers, soft colored rims, and no white reflection arcs. Orbit's hole stays clear.
 4. Select Happy, Focused, Reassure, or Look: all avatars synchronize smoothly. Expressions reset after five seconds; Look finishes its observing sequence. Automatic faces remain off until reload.
 5. Try Jump, Bounce, Enter up, and Vertical spin; interrupt them with another motion. Check smooth handoff, grounded landings, eye closure, and exact restoration.
 6. Visit Rotations, click Play, then change tabs: playback pauses. Return to Flat: automatic faces resume only if still in automatic mode.
-7. Enable reduced motion in the OS/browser: automatic faces become static and body gestures are suppressed. Named faces and keyboard controls remain usable.
+7. Try all four tasks and switch directly between them: inspect the blue blueprint, upright reading document, dark typing editor, and rotating/pausing gear. Face/body controls release the task. Resize or enable Huddle; SVGs and task state persist, and the body control row scrolls horizontally instead of wrapping.
+8. Enable reduced motion in the OS/browser: automatic faces become static and body gestures are suppressed. Named faces and keyboard controls remain usable.

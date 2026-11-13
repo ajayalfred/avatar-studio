@@ -85,7 +85,7 @@ test('rows fit each group with exactly 12px above and below at every supported s
   const small = getHuddleTargets(groups, 360, 48, 48);
   assert.equal(small.rows[groups.findIndex(group => group.length === 1)].height, 72, '48px singles use 72px rows');
   for (const width of [260, 366, 760, 1120]) {
-    for (const size of [36, 48, 64, 80, 96, 112, 128, 144, 160]) {
+    for (const size of [40, 48, 64, 80, 96, 112, 128, 144, 160]) {
       const cardWidth = size;
       for (const direction of ['up', 'down']) {
         const { targets, rows, height } = getHuddleTargets(groups, width, size, cardWidth, groups.map(() => direction));

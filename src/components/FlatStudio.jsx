@@ -20,11 +20,12 @@ export function FlatStudio({ active }) {
   const layout = useRef(null);
   const [huddled, setHuddled] = useState(false);
   const [expression, setExpression] = useState(null);
+  const [activity, setActivity] = useState(null);
   const [size, setSize] = useState(96);
   const [texture, setTexture] = useState('flat');
 
   useEffect(() => {
-    const instance = createFlatAvatarController(root.current, { onExpressionChange: setExpression });
+    const instance = createFlatAvatarController(root.current, { onExpressionChange: setExpression, onActivityChange: setActivity });
     controller.current = instance;
     const huddle = createHuddleLayout(root.current);
     layout.current = huddle;
@@ -58,13 +59,22 @@ export function FlatStudio({ active }) {
         <div className="flat-controls" role="group" aria-label="Avatar arrangement">
           <button type="button" data-avatar-huddle aria-pressed={huddled} onClick={toggleHuddle}>Huddle</button>
         </div>
-        <div className="flat-controls" role="group" aria-label="Movement actions for all avatars">
-          {catalog.motions.map(motion => <button type="button" key={motion.id} data-flat-action={motion.id} onClick={() => controller.current?.play(motion.id)}>{motion.label}</button>)}
-        </div>
-        <div className="flat-controls" role="group" aria-label="Facial actions for all avatars">
+        <div className="flat-body-action-scroll">
+        <div className="flat-body-actions" role="group" aria-label="Movement actions for all avatars">
+          {catalog.motions.filter(motion => motion.id !== 'random').map(motion => <button type="button" key={motion.id} data-flat-action={motion.id} onClick={() => controller.current?.play(motion.id)}>{motion.label}</button>)}
+          <div className="flat-inline-controls" role="group" aria-label="Task activities for all avatars">
+            {catalog.activities.map(item => (
+              <button type="button" key={item.id} data-flat-activity={item.id} aria-pressed={activity === item.id} onClick={() => controller.current?.setActivity(item.id)}>{item.label}</button>
+            ))}
+          </div>
+          <button type="button" data-flat-action="random" onClick={() => controller.current?.play('random')}>Random</button>
+        </div></div>
+        <div className="flat-face-action-scroll">
+        <div className="flat-face-actions" role="group" aria-label="Facial actions for all avatars">
           {catalog.expressions.map(item => (
             <button type="button" key={item.id} aria-pressed={item.id === expression} data-flat-expression={item.id === 'look' ? undefined : item.id} data-flat-action={item.id === 'look' ? 'look' : undefined} onClick={() => face(item.id)}>{item.label}</button>
           ))}
+        </div>
         </div>
         <div className="flat-size-row">
           <span>Size</span>

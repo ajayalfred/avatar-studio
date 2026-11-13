@@ -1,7 +1,7 @@
 import { createFlatExpressions } from './expressions.js';
 
 // React owns controls; this controller owns only live SVG attributes.
-export function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=()=>{}}={}) {
+export function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=()=>{},onActivityChange=()=>{}}={}) {
   if (!demo) return;
   const avatars=Array.from(demo.querySelectorAll('[data-flat-avatar]'),svg=>({
     points:JSON.parse(svg.dataset.points),
@@ -15,6 +15,14 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     eyeClip:svg.querySelector('[data-part="eye-clip-shape"]'),
     eyes:[svg.querySelector('[data-part="eye-left"]'),svg.querySelector('[data-part="eye-right"]')],
     mouth:svg.querySelector('[data-part="smile"]'),
+    page:svg.querySelector('[data-part="reading-page"]'),
+    building:svg.querySelector('[data-part="building-prop"]'),
+    blueprintLines:Array.from({length:11},(_,i)=>svg.querySelector(`[data-part="blueprint-line-${i}"]`)),
+    editor:svg.querySelector('[data-part="coding-prop"]'),
+    codeLines:[0,1,2].map(i=>svg.querySelector(`[data-part="code-line-${i}"]`)),
+    cursor:svg.querySelector('[data-part="code-cursor"]'),
+    tools:svg.querySelector('[data-part="tools-prop"]'),
+    gear:svg.querySelector('[data-part="tool-gear"]'),
     extras:Object.fromEntries(['brow-left','brow-right','tear-left','tear-right','sweat','tongue','tongue-mark','teeth','halo']
       .map(part=>[part,svg.querySelector(`[data-part="${part}"]`)]))
   }));
@@ -23,7 +31,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     avatar.groundY=Math.max(...avatar.points.map(p=>p[1]));
     avatar.topY=Math.min(...avatar.points.map(p=>p[1]));
   });
-  avatars.forEach(avatar=>Object.assign(avatar,{action:null,movementPose:null,celebration:0,spinEyes:0,faceVisibility:1,
+  avatars.forEach(avatar=>Object.assign(avatar,{action:null,movementPose:null,spinEyes:0,faceVisibility:1,
     blinkStart:null,nextBlink:Infinity,blinkScale:1}));
   avatars.forEach(avatar=>{avatar.face.setAttribute('opacity','1');avatar.face.setAttribute('display','inline');});
   const mouth=avatars[0].mouth;
@@ -44,6 +52,9 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   let selectedExpression='default', currentFace=expressions.presets.default, faceTransition=null;
   let expressionDeadline=null, expressionTimer=null;
   let automaticFaces=true;
+  const activityNames=['building','reading','coding','tools'];
+  const activityDurations={building:7200,reading:6600,coding:6200,tools:5700};
+  let activity=null,outgoingActivity=null;
   const facialChoices=['look',...Object.keys(expressions.presets).filter(name=>name!=='default')];
   const bodyLookDegrees=8, eyeLookDegrees=25, mouthLookDegrees=22, faceLookDegrees=30;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -189,7 +200,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     const left=Math.min(...intersections),right=Math.max(...intersections);
     return {center:(left+right)/2,width:(right-left)*.40};
   }
-  function setBody(avatar) {
+  function setBody(avatar,pose) {
     const {points,holes,body,eyeClip,vortexClip,wind,bands}=avatar;
     const morph=avatar.movementPose?.vortex || 0;
     const entry=avatar.movementPose?.entry || 0;
@@ -212,7 +223,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       return hole.map(p=>p.map((value,j)=>center[j]+(value-center[j])*scale));
     }) : holes;
     const d=[outline,...openings].map(contour=>path(contour.map(([x,y])=>{
-      const p=projectPoint(x,y,bodyLookDegrees/faceLookDegrees*(1-entry));
+      const p=projectPoint(x,y,bodyLookDegrees/faceLookDegrees*(1-entry),lookYaw,lookPitch+(pose.taskPitch || 0));
       return [p.x,p.y];
     }))).join('');
     body.setAttribute('d',d);
@@ -412,6 +423,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       observing:weight===0 ? from.observing : to.observing};
     for(const key of ['lookYaw','lookPitch','mouthRoundness','emotionYaw','emotionPitch','mouthYawScale','mouthPitchScale','browYawScale'])
       pose[key]=from[key]+(to[key]-from[key])*weight;
+    pose.taskPitch=(from.taskPitch || 0)+((to.taskPitch || 0)-(from.taskPitch || 0))*weight;
     return pose;
   }
   function randomFaceFrame(avatar,now,shared) {
@@ -452,21 +464,150 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     }
     return reduceMotion.matches ? pose : blendFaceFrames(playback.from,pose,ease(Math.min(1,age/260)));
   }
+  const restTaskBody={x:0,tilt:0,xScale:1,yScale:1,height:0};
+  function blendTaskBody(from,to,weight) {
+    return Object.fromEntries(Object.keys(restTaskBody).map(key=>[key,from[key]+(to[key]-from[key])*weight]));
+  }
+  function sampleTaskTrack(stops,t) {
+    let index=1;
+    while(index<stops.length-1 && t>stops[index][0])index++;
+    const a=stops[index-1],b=stops[index],k=ease((t-a[0])/(b[0]-a[0]));
+    return a.slice(1).map((value,i)=>value+(b[i+1]-value)*k);
+  }
+  function taskPose(name,t) {
+    const clamp=value=>Math.max(0,Math.min(1,value));
+    if(name==='building') {
+      const [yaw,pitch,interest]=sampleTaskTrack([
+        [0,8,-10,0],[.08,8,-10,0],[.30,16,-16,0],[.36,10,-12,0],
+        [.57,15,-18,0],[.62,9,-20,0],[.72,16,-20,0],[.80,8,-4,1],
+        [.90,8,-4,1],[1,8,-10,0]
+      ],t);
+      return {yaw,pitch,interest,clear:1-ease(clamp((t-.94)/.06)),
+        drawing:[[.08,.30],[.36,.57],[.62,.72]].map(([start,end])=>clamp((t-start)/(end-start))),
+        body:{...restTaskBody,tilt:2*(1-.5*interest),x:-8,xScale:1.01,yScale:1.01}};
+    }
+    if(name==='coding') {
+      // Short typing bursts alternate with a visible pondering pause and review.
+      const [yaw,pitch,typed,ponder,interest]=sampleTaskTrack([
+        [0,8,-12,0,0,0],[.12,11,-12,.35,0,0],[.19,11,-12,.35,1,0],
+        [.27,6,2,.35,1,0],[.34,12,-12,.6,0,0],[.43,16,-12,1,0,0],
+        [.49,8,-16,1,0,0],[.66,16,-16,2,0,0],[.72,8,-20,2,0,0],
+        [.84,16,-20,3,0,0],[.92,10,-6,3,0,1],[1,8,-12,0,0,0]
+      ],t);
+      return {yaw,pitch,typed,ponder,interest,clear:1-ease(clamp((t-.94)/.06)),
+        body:{...restTaskBody,x:-8,tilt:1.8*(1-.65*ponder),xScale:1.012,yScale:1.012}};
+    }
+    if(name==='tools') {
+      const [yaw,pitch,waiting,interest,lean]=sampleTaskTrack([
+        [0,8,-9,0,0,.2],[.08,14,-12,0,0,.6],
+        [.40,14,-12,0,0,.6],[.46,14,-12,0,0,.6],
+        [.54,9,-7,1,1,.2],[.66,9,-7,1,1,.2],
+        [.74,14,-12,0,0,.6],[1,8,-9,0,0,.2]
+      ],t);
+      // Constant ~44 degrees/second while processing, with the inspection pause.
+      // A half-turn is seamless because the rounded eight-tooth gear is symmetric.
+      const turn=180/.72*(Math.min(t,.46)+Math.max(0,t-.74));
+      return {yaw,pitch,turn,waiting,interest,
+        body:{...restTaskBody,x:5*lean,tilt:3*lean,xScale:1+.012*lean,yScale:1+.012*lean}};
+    }
+    // Start looking slightly down and lower the complete face once per line.
+    const [yaw,pitch,interest]=sampleTaskTrack([
+      [0,8,-4,0],[.08,8,-4,0],[.24,16,-4,0],
+      [.29,8,-8,0],[.45,16,-8,0],
+      [.50,8,-12,0],[.68,16,-12,0],[.75,16,-12,0],
+      [.83,9,-6,1],[.88,9,-6,1],[.96,8,-4,0],[1,8,-4,0]
+    ],t);
+    return {yaw,pitch,interest,
+      body:{...restTaskBody,x:-8,tilt:2.2,xScale:1.015,yScale:1.015}};
+  }
+  function sampleActivity(now,playback=activity,fromBody=playback?.fromBody) {
+    if (!playback || !active || document.hidden) return null;
+    if (playback.ending!==null) {
+      const weight=reduceMotion.matches ? 0 : 1-ease(Math.min(1,(now-playback.ending)/320));
+      return {...playback.last,weight:playback.last.weight*weight,body:blendTaskBody(restTaskBody,playback.last.body,weight)};
+    }
+    const elapsed=Math.max(0,now-playback.start);
+    const name=playback.name,duration=activityDurations[name];
+    const t=reduceMotion.matches ? {building:.78,reading:.36,coding:.84,tools:.6}[name]
+      : playback.oneShot ? Math.min(1,elapsed/duration) : (elapsed%duration)/duration;
+    const sample=taskPose(name,t),weight=reduceMotion.matches ? 1 : ease(Math.min(1,elapsed/420));
+    return {...sample,name,t,yaw:sample.yaw*Math.PI/180,pitch:sample.pitch*Math.PI/180,weight,
+      body:reduceMotion.matches ? restTaskBody : blendTaskBody(fromBody || restTaskBody,sample.body,weight)};
+  }
+  function sampleAvatarActivity(avatar,now) {
+    return avatar.randomTask ? sampleActivity(now,avatar.randomTask)
+      : sampleActivity(now,activity,avatar.activityBodyFrom || activity?.fromBody);
+  }
+  function activityFaceFrame(avatar,sample) {
+    let face=expressions.blend(expressions.presets.focused,expressions.presets.curious,.22*sample.interest);
+    if(sample.name==='building')face=expressions.blend(expressions.presets.focused,expressions.presets.listening,.75*sample.interest);
+    if(sample.name==='coding')face=expressions.blend(face,expressions.presets.thinking,.65*sample.ponder);
+    if(sample.name==='tools')face=expressions.blend(expressions.blend(expressions.presets.focused,expressions.presets.curious,.8*sample.waiting),expressions.presets.listening,sample.interest);
+    const pose={face,name:sample.name,neutral:false,observing:false,
+      lookYaw:0,lookPitch:0,mouthRoundness:0,emotionYaw:sample.yaw,emotionPitch:sample.pitch,
+      taskPitch:sample.name==='tools' ? 0 : sample.pitch*1.5,
+      mouthYawScale:.55,mouthPitchScale:.65,browYawScale:1};
+    return blendFaceFrames(avatar.activityFrom,pose,sample.weight);
+  }
+  function renderActivityProps(avatar,sample,now) {
+    const props={reading:avatar.page,building:avatar.building,coding:avatar.editor,tools:avatar.tools};
+    Object.values(props).forEach(prop=>{prop.setAttribute('display','none');prop.setAttribute('opacity','0');});
+    function show(pose) {
+      if(!pose || pose.weight<=0)return;
+      const {name,weight}=pose,prop=props[name];
+      prop.setAttribute('display','inline');prop.setAttribute('opacity',String(weight));
+      // Documents stay upright and still; only the avatar follows the scan.
+      const place=(x,y,scale,lift=12)=>prop.setAttribute('transform',
+        `translate(${x} ${y+lift*(1-weight)}) scale(${scale*(.92+.08*weight)})`);
+      if(name==='reading') {
+        // The larger document remains readable when the complete avatar is 40–48px.
+        place(262,220,1.85,14);
+      } else if(name==='building') {
+        place(262,222,1.75);
+        avatar.blueprintLines.forEach(line=>{
+          const length=Number(line.getAttribute('stroke-dasharray'));
+          const stage=Number(line.getAttribute('data-blueprint-stage'));
+          const distance=pose.drawing[stage]*Number(line.getAttribute('data-blueprint-total'));
+          const progress=ease(Math.max(0,Math.min(1,(distance-Number(line.getAttribute('data-blueprint-offset')))/length)));
+          line.setAttribute('stroke-dashoffset',String((1-progress)*length));
+          line.setAttribute('opacity',String((progress>0 ? 1 : 0)*pose.clear));
+        });
+      } else if(name==='coding') {
+        place(262,228,1.65);
+        avatar.codeLines.forEach((line,i)=>{
+          const progress=Math.max(0,Math.min(1,pose.typed-i)),x=i===1 ? 26 : 15;
+          line.setAttribute('opacity',String((progress>0 ? 1 : 0)*pose.clear));
+          line.setAttribute('d',`M${x} ${50+18*i} H${x+62*progress}`);
+        });
+        const row=Math.min(2,Math.floor(pose.typed)),progress=Math.max(0,Math.min(1,pose.typed-row));
+        const x=(row===1 ? 26 : 15)+62*progress+5,y=50+18*row;
+        avatar.cursor.setAttribute('d',`M${x} ${y-6} V${y+6}`);
+        avatar.cursor.setAttribute('opacity',String((reduceMotion.matches || Math.floor(pose.t*6200/450)%2===0 ? 1 : .15)*pose.clear));
+      } else {
+        place(244,252,1.5);
+        avatar.gear.setAttribute('transform',`rotate(${pose.turn} 50 50)`);
+      }
+    }
+    const outgoing=avatar.outgoingTask || outgoingActivity;
+    if(active && !document.hidden && outgoing && outgoing.sample.name!==sample?.name) {
+      const weight=reduceMotion.matches ? 0 : 1-ease(Math.min(1,(now-outgoing.start)/320));
+      show({...outgoing.sample,weight:outgoing.sample.weight*weight});
+    }
+    show(sample);
+  }
   function renderAvatars() {
     const shared=sharedFaceFrame(),now=performance.now();
     avatars.forEach(avatar=>{
-      const pose=randomFaceFrame(avatar,now,shared);
+      const task=sampleAvatarActivity(avatar,now);
+      const taskPlaying=(avatar.randomTask || activity)?.ending===null;
+      const pose=task && taskPlaying ? activityFaceFrame(avatar,task) : randomFaceFrame(avatar,now,shared);
       avatar.faceFrame=pose;
       lookYaw=pose.lookYaw;lookPitch=pose.lookPitch;mouthRoundness=pose.mouthRoundness;
       emotionYaw=pose.emotionYaw;emotionPitch=pose.emotionPitch;
-      const baseFace=pose.face;
-      // A celebratory beam belongs to this avatar's gesture. It does not
-      // change the selected emotion, its deadline, or another avatar's face.
-      const cheering=avatar.celebration>0 && !pose.observing;
-      let face=cheering ? expressions.blend(baseFace,expressions.resolutions.happy.face,avatar.celebration) : baseFace;
+      let face=pose.face;
       if (avatar.spinEyes>0) face={...face,eyes:expressions.blend(face,expressions.presets.happy,avatar.spinEyes).eyes};
-      setBody(avatar);
-      if (pose.neutral && !cheering) {
+      setBody(avatar,pose);
+      if (pose.neutral) {
         if (avatar.spinEyes>0) face.eyes.forEach((eye,i)=>drawGlyph(avatar.eyes[i],eye,eyeLookDegrees/faceLookDegrees,{eye:true,blinkScale:avatar.blinkScale}));
         else renderEyes(avatar);
         renderMouth(avatar);
@@ -482,6 +623,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       if (avatar.faceVisibility<1) [avatar.mouth,...avatar.eyes,...Object.values(avatar.extras)].forEach(node=>{
         node.setAttribute('opacity',String(Number(node.getAttribute('opacity'))*avatar.faceVisibility));
       });
+      renderActivityProps(avatar,task,now);
     });
     lookYaw=shared.lookYaw;lookPitch=shared.lookPitch;mouthRoundness=shared.mouthRoundness;
     emotionYaw=shared.emotionYaw;emotionPitch=shared.emotionPitch;
@@ -567,15 +709,11 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       [0,0,0,1,1],[.12,-8,-3,1.02,.96],[.32,34,6,1,1],
       [.37,34,0,1.025,.96],[.59,68,6,1,1],[.67,68,0,1,1],[1,0,0,1,1]
     ],flights:[[.12,.32,10],[.37,.59,8]]},
-    celebrate:{duration:2100,track:[
-      [0,0,0,1,1],[.10,0,-3,1.08,.82],[.18,0,-5,.95,1.12],
-      [.56,0,0,1,1],[.63,0,0,1.10,.84],[.69,0,3,.97,1.07],
-      [.91,0,0,1,1],[.95,0,0,1.045,.94],[1,0,0,1,1]
-    ],flights:[[.18,.56,66],[.69,.91,22]]},
     'jump-spin':{duration:1200},
     'vertical-spin':{duration:1800}
   };
   function gesturePose(kind,t) {
+    if (kind==='handoff')return {x:0,rotation:0,xScale:1,yScale:1,height:0};
     if (kind==='enter-up') {
       const settle=Math.max(0,Math.min(1,(t-.78)/.22));
       const stretch=1+.045*Math.sin(2*Math.PI*settle)*Math.sin(Math.PI*settle);
@@ -604,23 +742,10 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     const weight=ease(progress);
     const values=[1,2,3,4,5,6,7].map(i=>(from[i]??0)+((to[i]??0)-(from[i]??0))*weight);
     let height=values[4];
-    for (const [hop,[takeoff,landing,peak]] of flights.entries()) {
+    for (const [takeoff,landing,peak] of flights) {
       if (t<=takeoff || t>=landing) continue;
       const flight=(t-takeoff)/(landing-takeoff);
       height+=peak*4*flight*(1-flight);
-      if (kind==='celebrate') {
-        // One continuous sway replaces the sharp midair direction changes.
-        const settle=flight**3*(flight*(6*flight-15)+10);
-        const envelope=Math.sin(Math.PI*flight)**2;
-        const wave=Math.sin(2*Math.PI*flight)*envelope;
-        values[0]=hop===0 ? -6*wave : 0;
-        values[1]=(hop===0 ? -5 : 3)*(1-settle)+(hop===0 ? -10*wave : -6*envelope);
-        values[2]=1+(hop===0 ? -.05 : -.03)*(1-settle);
-        values[3]=1+(hop===0 ? .12 : .07)*(1-settle);
-        // Keep the airborne wave centered so changing ground extrema cannot
-        // shift the body up and down at the top of the hop.
-        values[6]=ease(Math.min(1,flight/.18,(1-flight)/.18));
-      }
     }
     return {x:values[0],rotation:values[1],xScale:values[2],yScale:values[3],height,edgeWeight:values[5],centerWeight:values[6]};
   }
@@ -631,20 +756,25 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     lastTime=now; phase+=dt;
     expireExpression(now);
     advanceExpression(now);
+    if (activity && activity.ending!==null && now-activity.ending>=320) activity=null;
+    if (outgoingActivity && now-outgoingActivity.start>=320)outgoingActivity=null;
     avatars.forEach(avatar=>{
+      if (avatar.randomTask?.ending===null && !reduceMotion.matches && now-avatar.randomTask.start>=activityDurations[avatar.randomTask.name]) {
+        stopRandomTask(avatar,avatar.randomTask.start+activityDurations[avatar.randomTask.name]);
+      }
+      if (avatar.randomTask?.ending!=null && now-avatar.randomTask.ending>=320)avatar.randomTask=null;
+      if (avatar.outgoingTask && now-avatar.outgoingTask.start>=320)avatar.outgoingTask=null;
+      const task=sampleAvatarActivity(avatar,now);
       const {character,face,groundY,points,action}=avatar;
       let pose={x:0,rotation:0,yaw:0,vortex:0,vortexPhase:0,entry:0,entryProgress:0,risePhase:0,arrivalFace:1,edgeWeight:0,centerWeight:0,centerGroundWeight:0,xScale:1,yScale:1,height:reduceMotion.matches ? 0 : -Math.sin(phase/1050)*1.5};
-      avatar.celebration=0;
       avatar.spinEyes=0;
       if (action) {
         const t=Math.min(1,(now-action.start)/action.duration);
         const moving=action.kind==='jump' ? jumpPose(t) : action.kind==='bounce' ? bouncePose(t) : gesturePose(action.kind,t);
         pose={x:0,rotation:0,yaw:0,vortex:0,vortexPhase:0,entry:0,entryProgress:0,risePhase:0,arrivalFace:1,edgeWeight:0,centerWeight:0,centerGroundWeight:0,...moving};
-        const cheer=action.kind==='celebrate' ? ease(Math.min(1,t/.16))*ease(Math.min(1,(1-t)/.14)) : 0;
         const closeEyes=action.kind==='enter-up' ? 1-ease(Math.max(0,Math.min(1,(t-.80)/.15)))
           : ['jump-spin','vertical-spin'].includes(action.kind)
             ? ease(Math.min(1,t/.10))*ease(Math.min(1,(1-t)/.10)) : 0;
-        avatar.celebration=cheer;
         avatar.spinEyes=closeEyes;
         if (action.from) {
           const weight=ease(Math.min(1,(now-action.start)/120));
@@ -656,16 +786,22 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
             if ((key==='vortexPhase' || key==='risePhase') && weight<1) delta=((delta+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
             pose[key]=action.from[key]+delta*weight;
           }
-          avatar.celebration=action.fromCelebration+(cheer-action.fromCelebration)*weight;
           avatar.spinEyes=action.fromSpinEyes+(closeEyes-action.fromSpinEyes)*weight;
         }
         if (t===1) {
           pose.rotation=((pose.rotation%360)+360)%360;
           pose.yaw=((pose.yaw%360)+360)%360;
-          avatar.action=null; phase=0; avatar.celebration=0; avatar.spinEyes=0;
+          avatar.action=null; phase=0; avatar.spinEyes=0;
         }
       }
-      avatar.movementPose=pose;
+      avatar.movementPose={...pose};
+      if (task) {
+        pose.rotation+=task.body.tilt;
+        pose.x+=task.body.x;
+        pose.xScale*=task.body.xScale;
+        pose.yScale*=task.body.yScale;
+        pose.height+=task.body.height;
+      }
       const {x,rotation,yaw,vortex,yScale,height,edgeWeight,centerWeight,centerGroundWeight}=pose;
       const facing=Math.cos(yaw*Math.PI/180);
       const yawScale=Math.abs(facing)<.025 ? (facing<0 ? -.025 : .025) : facing;
@@ -741,6 +877,8 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   }
   function express(name) {
     if(destroyed || !expressions.presets[name] || name==='default')return;
+    stopActivity(performance.now(),false);
+    avatars.forEach(avatar=>stopRandomTask(avatar,performance.now(),false));
     automaticFaces=false;
     selectExpression(name,performance.now());
   }
@@ -768,9 +906,10 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     avatar.facial={mode:'random',name,start:now,from,pause:350+Math.random()*650};
   }
   function startAutomaticFaces(now) {
-    if(!automaticFaces || !active || document.hidden)return;
+    if(!automaticFaces || !active || document.hidden || (activity && activity.ending===null))return;
     let bag=[];
     avatars.forEach(avatar=>{
+      if(avatar.randomTask?.ending===null)return;
       if(!bag.length)bag=shuffledFaces(facialChoices);
       const name=bag.pop();
       avatar.faceBag=shuffledFaces(facialChoices.filter(choice=>choice!==name));
@@ -778,13 +917,66 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     });
     renderAvatars();wake();
   }
+  function notifyActivity(name) {
+    if(bindControls)demo.querySelectorAll('[data-flat-activity]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.flatActivity===name)));
+    onActivityChange(name);
+  }
+  function stopActivity(now,resume=true) {
+    if (!activity || activity.ending!==null) return;
+    const last=sampleActivity(now);
+    avatars.forEach(avatar=>{
+      avatar.facial={mode:'handoff',start:now,from:avatar.faceFrame || sharedFaceFrame()};
+    });
+    activity=last && !reduceMotion.matches ? {...activity,ending:now,last} : null;
+    notifyActivity(null);
+    if (resume) startAutomaticFaces(now);
+  }
+  function setActivity(name) {
+    if (destroyed || (name!==null && !activityNames.includes(name)))return;
+    const now=performance.now();
+    if (name===null || (activity?.name===name && activity.ending===null))stopActivity(now);
+    else {
+      const previous=sampleActivity(now);
+      const local=avatars.map(avatar=>sampleAvatarActivity(avatar,now));
+      const from=avatars.map(avatar=>avatar.faceFrame || sharedFaceFrame());
+      selectExpression('default',now);
+      outgoingActivity=previous && previous.name!==name ? {sample:previous,start:now} : null;
+      activity={name,start:now,ending:null,fromBody:previous?.body};
+      avatars.forEach((avatar,i)=>{
+        avatar.outgoingTask=local[i] && local[i].name!==name ? {sample:local[i],start:now} : null;
+        avatar.activityBodyFrom=local[i]?.body;
+        avatar.randomTask=null;
+        avatar.activityFrom=from[i];avatar.facial=null;
+        if(avatar.action && !reduceMotion.matches)startMovement(avatar,'handoff',now);
+      });
+      notifyActivity(name);
+    }
+    renderAvatars();wake();
+  }
+  function resumeActivity(now) {
+    if (!activity) return;
+    if (activity.ending!==null) {activity=null;return;}
+    activity.start=now;
+    activity.fromBody=null;
+    avatars.forEach(avatar=>{avatar.activityBodyFrom=null;avatar.activityFrom=avatar.faceFrame || sharedFaceFrame();});
+  }
+  if(bindControls)demo.querySelectorAll('[data-flat-activity]').forEach(button=>listen(button,'click',()=>setActivity(button.dataset.flatActivity)));
   function startMovement(avatar,kind,now) {
-    const from=avatar.action && avatar.movementPose ? {...avatar.movementPose} : null;
-    avatar.action={kind,start:now,duration:movements[kind]?.duration || (kind==='jump' ? 1200 : 1400),
-      from,fromCelebration:avatar.celebration,fromSpinEyes:avatar.spinEyes};
+    const from=(avatar.action || avatar.randomTask || activity || avatar.outgoingTask) && avatar.movementPose ? {...avatar.movementPose} : null;
+    avatar.action={kind,start:now,duration:kind==='handoff' ? 120 : movements[kind]?.duration || (kind==='jump' ? 1200 : 1400),
+      from,fromSpinEyes:avatar.spinEyes};
+  }
+  function stopRandomTask(avatar,now,resume=true) {
+    const playback=avatar.randomTask;
+    if(!playback || playback.ending!==null)return;
+    const last=sampleActivity(now,playback);
+    const from=avatar.faceFrame || sharedFaceFrame();
+    avatar.randomTask=last && !reduceMotion.matches ? {...playback,ending:now,last} : null;
+    avatar.facial={mode:'handoff',start:now,from};
+    if(resume && automaticFaces)beginAutomaticFace(avatar,nextFacialChoice(avatar),now,from);
   }
   function randomMovements(now) {
-    const choices=['jump','bounce',...Object.keys(movements)];
+    const choices=['jump','bounce',...Object.keys(movements),...activityNames];
     let bag=[];
     avatars.forEach(avatar=>{
       if (!bag.length) {
@@ -794,12 +986,24 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
           [bag[i],bag[j]]=[bag[j],bag[i]];
         }
       }
-      startMovement(avatar,bag.pop(),now);
+      const choice=bag.pop();
+      if(activityNames.includes(choice)) {
+        const previous=sampleAvatarActivity(avatar,now);
+        avatar.outgoingTask=previous && previous.name!==choice ? {sample:previous,start:now} : null;
+        avatar.activityFrom=avatar.faceFrame || sharedFaceFrame();
+        avatar.randomTask={name:choice,start:now,ending:null,fromBody:previous?.body,oneShot:true};
+        avatar.facial=null;
+        if(avatar.action && !reduceMotion.matches)startMovement(avatar,'handoff',now);
+      } else if(!reduceMotion.matches) startMovement(avatar,choice,now);
     });
   }
   function play(kind) {
     if(destroyed)return;
     const now=performance.now();
+    if(kind!=='blink') {
+      stopActivity(now,kind!=='look');
+      avatars.forEach(avatar=>stopRandomTask(avatar,now,kind!=='look'));
+    }
     if (kind==='blink') avatars.forEach(avatar=>{avatar.blinkStart=now;});
     else if (kind==='look') {
       automaticFaces=false;
@@ -810,7 +1014,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       lookFromEmotionResolution=emotionResolution;
       lookStart=now;
     }
-    else if (kind==='random' && !reduceMotion.matches) randomMovements(now);
+    else if (kind==='random') randomMovements(now);
     else if ((kind==='jump' || kind==='bounce' || movements[kind]) && !reduceMotion.matches)
       avatars.forEach(avatar=>startMovement(avatar,kind,now));
     wake();
@@ -818,11 +1022,12 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   if(bindControls)demo.querySelectorAll('[data-flat-action]').forEach(button=>listen(button,'click',()=>play(button.dataset.flatAction)));
   function resetTransient() {
     if (faceTransition) { currentFace=expressions.presets[selectedExpression]; faceTransition=null; }
-    lookStart=null; lastTime=0;
+    lookStart=null; lastTime=0;outgoingActivity=null;
     avatars.forEach(avatar=>{
       const {character,face}=avatar;
-      avatar.action=null; avatar.movementPose=null; avatar.celebration=0; avatar.spinEyes=0; avatar.faceVisibility=1;
+      avatar.action=null; avatar.movementPose=null; avatar.spinEyes=0; avatar.faceVisibility=1;
       avatar.facial=null;
+      avatar.randomTask=null;avatar.outgoingTask=null;avatar.activityBodyFrom=null;
       avatar.blinkStart=null;avatar.blinkScale=1;avatar.nextBlink=Infinity;
       character.setAttribute('transform','translate(200 205)');
       face.setAttribute('opacity','1');
@@ -836,11 +1041,13 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   const controller={
     play,
     express,
+    setActivity,
     activate() {
       if (destroyed || active) return;
       active=true; const now=performance.now(); scheduleBlinks(now);
       expireExpression(now);
       emotionStart=now;
+      resumeActivity(now);
       startAutomaticFaces(now);
       wake();
     },
@@ -853,15 +1060,16 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       destroyed=true;active=false;cancelAnimationFrame(frame);frame=0;
       clearTimeout(expressionTimer);expressionTimer=null;expressionDeadline=null;
       selectedExpression='default';currentFace=expressions.presets.default;faceTransition=null;
+      activity=null;
       resetTransient();
       removers.splice(0).forEach(remove=>remove());
     }
   };
   listen(document,'visibilitychange',()=>{
     if (document.hidden) { cancelAnimationFrame(frame); frame=0; resetTransient(); }
-    else if (active) { const now=performance.now();expireExpression(now);scheduleBlinks(now);emotionStart=now;startAutomaticFaces(now);wake(); }
+    else if (active) { const now=performance.now();expireExpression(now);scheduleBlinks(now);emotionStart=now;resumeActivity(now);startAutomaticFaces(now);wake(); }
   });
-  listen(reduceMotion,'change',()=>{ const now=performance.now();resetTransient();scheduleBlinks(now);startAutomaticFaces(now);wake(); });
+  listen(reduceMotion,'change',()=>{ const now=performance.now();resetTransient();scheduleBlinks(now);resumeActivity(now);startAutomaticFaces(now);wake(); });
   renderAvatars();
   return controller;
 }
