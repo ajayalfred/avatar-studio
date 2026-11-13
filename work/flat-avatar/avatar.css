@@ -2,7 +2,7 @@
 #flat-avatar-demo { --avatar-size: 96px; flex: 1; min-width: 0; padding: 24px 0 12px; display: flex; flex-direction: column; background: transparent; }
 #flat-avatar-demo .flat-avatar-viewport { display: flex; flex: 1; min-width: 0; overflow-x: auto; }
 #flat-avatar-demo .flat-avatars { display: grid; width: 100%; max-width: calc(7 * max(80px, var(--avatar-size)) + 480px); min-width: 0; grid-template-columns: repeat(auto-fit, max(80px, var(--avatar-size))); justify-content: center; gap: 80px; margin: auto; }
-#flat-avatar-demo .flat-avatar { width: max(80px, var(--avatar-size)); }
+#flat-avatar-demo .flat-avatar { width: max(80px, var(--avatar-size)); transform-origin: 0 0; }
 #flat-avatar-demo .flat-stage { width: var(--avatar-size); height: var(--avatar-size); margin: 0 auto 4px; background: transparent; }
 #flat-avatar-demo svg { display: block; width: 100%; height: auto; overflow: visible; }
 #flat-avatar-demo .reading-sheet { fill: var(--page-bg); stroke: var(--avatar-color); stroke-width: 5; }

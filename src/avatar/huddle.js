@@ -59,7 +59,7 @@ function permutations(items) {
     permutations(items.filter((_, other) => other !== index)).map(rest => [item, ...rest]));
 }
 const orders = [[], ...[1, 2, 3].map(count => permutations(Array.from({ length: count }, (_, index) => index)))];
-// Triangle base neighbors overlap slightly less than either does with the tip.
+// Front neighbors overlap slightly less than either does with the back avatar.
 const neighbors = {
   1: [], 2: [[0, 1, 1]], 3: [[0, 1, 1], [1, 2, 1], [0, 2, .7]],
 };
@@ -106,31 +106,31 @@ export function createHuddleGroups(colors, random = Math.random) {
 }
 
 const poses = {
-  1: [[0, 0, 0, 0]],
-  2: [[-.31, .04, -6, 0], [.31, -.02, 6, 1]],
-  up: [[-.32, .21, -7, 1], [0, -.30, 0, 0], [.32, .21, 7, 2]],
-  down: [[-.32, -.21, -7, 0], [0, .30, 0, 2], [.32, -.21, 7, 1]],
+  // Center offsets, tilt, stacking depth, and scale relative to the selected size.
+  1: [[0, 0, 0, 0, 1]],
+  2: [[-.31, .04, -6, 0, 1], [.31, -.02, 6, 1, 1]],
+  3: [[-.27, .12, -7, 1, .72], [0, -.30, 0, 0, 1.12], [.27, .12, 7, 2, .72]],
 };
 
-export function getHuddleTargets(groups, width, size, cardWidth, directions = []) {
+export function getHuddleTargets(groups, width, size, cardWidth) {
   const inset = Math.min(16, Math.max(0, (width - cardWidth) / 2));
   const xScale = Math.max(0, Math.min(1, (width - cardWidth - 2 * inset) / (1.10 * size)));
   const targets = [], rows = [];
   let height = 0;
   groups.forEach((group, groupIndex) => {
-    const groupPoses = group.length === 3 ? poses[directions[groupIndex] === 'down' ? 'down' : 'up'] : poses[group.length];
-    const minY = Math.min(...groupPoses.map(pose => pose[1]));
-    const maxY = Math.max(...groupPoses.map(pose => pose[1]));
-    const rowHeight = (1 + maxY - minY) * size + 24;
+    const groupPoses = poses[group.length];
+    const minY = Math.min(...groupPoses.map(([ , y, , , scale]) => y - scale / 2));
+    const maxY = Math.max(...groupPoses.map(([ , y, , , scale]) => y + scale / 2));
+    const rowHeight = (maxY - minY) * size + 24;
     const originY = height + 12 - minY * size;
     rows.push({ top: height, height: rowHeight });
-    const originX = inset - Math.min(...groupPoses.map(pose => pose[0])) * size * xScale;
+    const originX = inset - Math.min(...groupPoses.map(([x, , , , scale]) => x * size * xScale - scale * cardWidth / 2));
     group.forEach((index, member) => {
-      const [x, y, tilt, depth] = groupPoses[member];
+      const [x, y, tilt, depth, scale] = groupPoses[member];
       targets[index] = {
-        x: originX + x * size * xScale,
-        y: originY + y * size,
-        tilt, depth: groupIndex * 3 + depth, group: groupIndex,
+        x: originX + x * size * xScale - scale * cardWidth / 2,
+        y: originY + (y - scale / 2) * size,
+        tilt, scale, depth: groupIndex * 3 + depth, group: groupIndex,
       };
     });
     height += rowHeight;
@@ -146,7 +146,7 @@ export function createHuddleLayout(root, { random = Math.random } = {}) {
   const stage = cards[0]?.querySelector('.flat-stage');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const animations = new Map();
-  let enabled = false, groups = [], directions = [], frame = 0, destroyed = false;
+  let enabled = false, groups = [], frame = 0, destroyed = false;
   let lastWidth = 0, lastSize = 0;
 
   function cancelAnimations() {
@@ -172,7 +172,10 @@ export function createHuddleLayout(root, { random = Math.random } = {}) {
     if (destroyed) return;
     const size = stage?.offsetWidth;
     if (!grid.clientWidth || !size) return;
-    const before = cards.map(card => card.getBoundingClientRect());
+    const before = cards.map(card => {
+      const rect = card.getBoundingClientRect();
+      return { left: rect.left, top: rect.top, scale: rect.width / card.offsetWidth };
+    });
     cancelAnimations();
     root.dataset.huddled = String(enabled);
     fitHeight();
@@ -182,7 +185,7 @@ export function createHuddleLayout(root, { random = Math.random } = {}) {
     lastWidth = width; lastSize = size;
     let targets;
     if (enabled) {
-      const layout = getHuddleTargets(groups, width, size, cards[0].offsetWidth, directions);
+      const layout = getHuddleTargets(groups, width, size, cards[0].offsetWidth);
       targets = layout.targets;
       grid.style.height = `${layout.height}px`;
       const dividers = layout.rows.map(row => {
@@ -192,7 +195,7 @@ export function createHuddleLayout(root, { random = Math.random } = {}) {
       grid.style.setProperty('--huddle-dividers', `linear-gradient(to bottom, transparent 0px, ${dividers.join(', ')})`);
       cards.forEach((card, index) => {
         const target = targets[index];
-        card.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
+        card.style.transform = `translate3d(${target.x}px, ${target.y}px, 0) scale(${target.scale})`;
         card.style.zIndex = String(target.depth);
         card.style.setProperty('--huddle-tilt', `${target.tilt}deg`);
         card.dataset.huddleGroup = String(target.group);
@@ -202,11 +205,12 @@ export function createHuddleLayout(root, { random = Math.random } = {}) {
     if (!animate || motion.matches) return;
     cards.forEach((card, index) => {
       const x = targets?.[index].x ?? 0, y = targets?.[index].y ?? 0;
+      const scale = targets?.[index].scale ?? 1;
       const dx = before[index].left - after[index].left, dy = before[index].top - after[index].top;
-      if (Math.abs(dx) + Math.abs(dy) < .5 || !card.animate) return;
+      if ((Math.abs(dx) + Math.abs(dy) < .5 && Math.abs(before[index].scale - scale) < .001) || !card.animate) return;
       const animation = card.animate([
-        { transform: `translate3d(${x + dx}px, ${y + dy}px, 0)` },
-        { transform: `translate3d(${x}px, ${y}px, 0)` },
+        { transform: `translate3d(${x + dx}px, ${y + dy}px, 0) scale(${before[index].scale})` },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(${scale})` },
       ], { duration: 800, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       animations.set(card, animation);
       animation.onfinish = () => { if (animations.get(card) === animation) animations.delete(card); };
@@ -232,7 +236,6 @@ export function createHuddleLayout(root, { random = Math.random } = {}) {
       enabled = value;
       if (enabled) {
         groups = createHuddleGroups(colors, random);
-        directions = groups.map(group => group.length === 3 ? (random() < .5 ? 'up' : 'down') : null);
       }
       arrange(true, true);
     },

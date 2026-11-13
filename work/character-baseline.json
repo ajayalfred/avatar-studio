@@ -498,7 +498,7 @@
       "max_group_size": 3,
       "entry_size_px": 48,
       "presentation": "Keep the studio full-width and the chat column and controls centered on the page. Only avatar groups inside rows are left-aligned, with a shared 16px inset inside the vertically scrolling chat-style column, up to 360px wide. Start 24px below the tabs; fill the viewport height above the controls. Each row fits its avatar/group canvas bounds with 12px above and 12px below. Singles are avatar size + 24px tall (72px at 48px); groups get taller rows with the same padding. Dividers follow individual row boundaries. Theme-aware gray dividers separate rows. Keyboard-focusable region; actions stay below the scroll area. Resizing preserves scroll position; toggling resets it. Entering Huddle selects 48px; size controls remain usable and leaving keeps the selected size.",
-      "trio_layout": "Triangle with an independently random up/down tip on each toggle-on. Keep the orientation through size, viewport, and tab changes; layer an upper tip behind its pair and a lower tip in front.",
+      "trio_layout": "Fixed pyramid for every trio: one 112%-scale avatar centered at the back, with two equally sized 72%-scale avatars at the lower left and right, both always in front. Keep seating index 1 as the large back center; no randomized orientation. Compute row padding and bounds from scaled canvases; animate position and scale together, including interrupted transitions.",
       "group_sizes": [
         1,
         1,

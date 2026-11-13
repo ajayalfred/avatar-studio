@@ -53,30 +53,34 @@ test('near-identical colors group with a contrasting companion instead of mergin
   assert.deepEqual(createHuddleGroups(['#ED50A2'], seededRandom(1)), [[0]]);
 });
 
-test('when similar colors share a trio, the contrasting avatar takes the triangle tip', () => {
+test('when similar colors share a trio, the contrasting avatar takes the large back-center position', () => {
   const colors = Array.from({ length: 25 }, (_, index) => index < 19 ? '#ED50A2' : '#71C6C1');
   const trios = createHuddleGroups(colors, seededRandom(17)).filter(group => group.length === 3);
   assert.equal(trios.length, 3);
   for (const group of trios) {
-    assert(group[1] >= 19, 'teal takes the tip; the two pink avatars occupy the less-overlapping base');
+    assert(group[1] >= 19, 'teal sits behind the two smaller pink avatars');
     assert(group[0] < 19 && group[2] < 19);
   }
 });
 
-test('trios form upright or inverted triangles with readable layering', () => {
+test('every trio forms the same pyramid with one large back avatar and two equal smaller front avatars', () => {
   const groups = [[0, 1, 2], [3, 4, 5]];
-  const { targets } = getHuddleTargets(groups, 760, 96, 96, ['up', 'down']);
-  groups.forEach(([left, tip, right], index) => {
-    const [a, b, c] = [targets[left], targets[tip], targets[right]];
-    assert.equal(a.y, c.y, 'two avatars form a level base');
-    assert(Math.abs(b.x - (a.x + c.x) / 2) < .001, 'the tip sits above/below the midpoint');
-    if (index === 0) {
-      assert(b.y < a.y, 'upright tip is above the base');
-      assert(b.depth < a.depth && b.depth < c.depth, 'upright tip sits behind both base avatars');
-    } else {
-      assert(b.y > a.y, 'inverted tip is below the base');
-      assert(b.depth > a.depth && b.depth > c.depth, 'inverted tip sits in front of both base avatars');
-    }
+  const size = 96;
+  const { targets } = getHuddleTargets(groups, 760, size, size);
+  groups.forEach(([left, back, right]) => {
+    const [a, b, c] = [targets[left], targets[back], targets[right]];
+    assert.equal(b.scale, 1.12, 'back avatar is slightly larger than the selected size');
+    assert.equal(a.scale, .72);
+    assert.equal(a.scale, c.scale, 'both front avatars have the same smaller size');
+    assert.equal(a.y, c.y, 'front avatars form a level base');
+    const center = point => point.x + point.scale * size / 2;
+    assert(center(a) < center(b) && center(b) < center(c));
+    assert(Math.abs(center(b) - (center(a) + center(c)) / 2) < .001, 'large avatar is centered behind the pair');
+    assert(b.y < a.y, 'large avatar rises above the front pair');
+    assert(b.depth < a.depth && b.depth < c.depth, 'both smaller avatars always layer in front');
+    const overlapHeight = Math.min(b.y + b.scale * size, a.y + a.scale * size) - a.y;
+    assert(overlapHeight > a.scale * size / 2, 'front avatars overlap more than half their canvas height with the back avatar');
+    assert(a.x + a.scale * size > c.x, 'the front pair also overlap each other');
   });
 });
 
@@ -87,28 +91,27 @@ test('rows fit each group with exactly 12px above and below at every supported s
   for (const width of [260, 366, 760, 1120]) {
     for (const size of [40, 48, 64, 80, 96, 112, 128, 144, 160]) {
       const cardWidth = size;
-      for (const direction of ['up', 'down']) {
-        const { targets, rows, height } = getHuddleTargets(groups, width, size, cardWidth, groups.map(() => direction));
-        assert.equal(targets.length, 25);
-        assert.equal(rows.length, groups.length, 'every group has its own list row');
-        assert.equal(height, rows.at(-1).top + rows.at(-1).height);
-        targets.forEach(target => {
-          assert(Number.isFinite(target.x + target.y + target.tilt));
-          assert(target.x >= -.001 && target.x + cardWidth <= width + .001, 'cards fit the available width');
-          assert(target.y >= 0 && target.y + size <= height, 'each complete avatar fits vertically');
-        });
-        groups.forEach((group, index) => {
-          const points = group.map(avatar => targets[avatar]);
-          const left = Math.min(...points.map(point => point.x));
-          assert(Math.abs(left - 16) < .001, 'singles, pairs and trios share a 16px left inset');
-          const top = Math.min(...points.map(point => point.y));
-          const bottom = Math.max(...points.map(point => point.y + size));
-          const row = rows[index];
-          assert(Math.abs(top - row.top - 12) < .001, 'each group has 12px above its canvas bounds');
-          assert(Math.abs(row.top + row.height - bottom - 12) < .001, 'each group has 12px below its canvas bounds');
-          if (index > 0) assert.equal(row.top, rows[index - 1].top + rows[index - 1].height, 'rows are consecutive');
-        });
-      }
+      const { targets, rows, height } = getHuddleTargets(groups, width, size, cardWidth);
+      assert.equal(targets.length, 25);
+      assert.equal(rows.length, groups.length, 'every group has its own list row');
+      assert.equal(height, rows.at(-1).top + rows.at(-1).height);
+      targets.forEach(target => {
+        assert(Number.isFinite(target.x + target.y + target.tilt + target.scale));
+        assert(target.x >= -.001 && target.x + cardWidth * target.scale <= width + .001, 'scaled cards fit the available width');
+        assert(target.y >= 0 && target.y + size * target.scale <= height, 'each complete avatar fits vertically');
+      });
+      groups.forEach((group, index) => {
+        const points = group.map(avatar => targets[avatar]);
+        if (group.length < 3) assert(points.every(point => point.scale === 1), 'singles and pairs retain their size');
+        const left = Math.min(...points.map(point => point.x));
+        assert(Math.abs(left - 16) < .001, 'singles, pairs and trios share a 16px left inset');
+        const top = Math.min(...points.map(point => point.y));
+        const bottom = Math.max(...points.map(point => point.y + size * point.scale));
+        const row = rows[index];
+        assert(Math.abs(top - row.top - 12) < .001, 'each group has 12px above its canvas bounds');
+        assert(Math.abs(row.top + row.height - bottom - 12) < .001, 'each group has 12px below its canvas bounds');
+        if (index > 0) assert.equal(row.top, rows[index - 1].top + rows[index - 1].height, 'rows are consecutive');
+      });
     }
   }
 });
@@ -122,14 +125,17 @@ function scene(reduced = false, random = () => .4) {
     style: style(), dataset: { avatarColor: palette[index] }, offsetWidth: 96,
     querySelector: () => stage,
     getBoundingClientRect() {
+      if (this.presentation) return this.presentation;
       if (root.dataset.huddled === 'true') {
         const coordinates = this.style.transform.match(/translate3d\(([-.\d]+)px, ([-.\d]+)px/);
-        return { left: Number(coordinates?.[1] || 0), top: Number(coordinates?.[2] || 0) };
+        const scale = Number(this.style.transform.match(/scale\(([-.\d]+)\)/)?.[1] || 1);
+        return { left: Number(coordinates?.[1] || 0), top: Number(coordinates?.[2] || 0), width: this.offsetWidth * scale };
       }
-      return { left: index % 7 * 136, top: Math.floor(index / 7) * 155 };
+      return { left: index % 7 * 136, top: Math.floor(index / 7) * 155, width: this.offsetWidth };
     },
     animate(keyframes) {
-      const animation = { keyframes, cancelled: false, cancel() { this.cancelled = true; } };
+      const card = this;
+      const animation = { card, keyframes, cancelled: false, cancel() { this.cancelled = true; delete card.presentation; } };
       created.push(animation); return animation;
     },
   }));
@@ -155,34 +161,58 @@ function scene(reduced = false, random = () => .4) {
   };
 }
 
-test('trio directions vary randomly and stay fixed through size and viewport changes', () => {
+test('the fixed pyramid survives size changes, narrow viewports and fresh huddles', () => {
   const studio = scene(false, seededRandom(41));
-  function directions() {
+  function assertPyramids() {
     const groups = Map.groupBy(studio.cards, card => card.dataset.huddleGroup);
-    return [...groups.values()].filter(group => group.length === 3).map(group => {
-      const points = group.map(card => {
-        const [, x, y] = card.style.transform.match(/translate3d\(([-.\d]+)px, ([-.\d]+)px/);
-        return { x: Number(x), y: Number(y) };
-      }).sort((a, b) => a.x - b.x);
-      return points[1].y < points[0].y ? 'up' : 'down';
+    const trios = [...groups.values()].filter(group => group.length === 3);
+    assert.equal(trios.length, 3);
+    trios.forEach(group => {
+      const large = group.filter(card => card.style.transform.endsWith('scale(1.12)'));
+      const small = group.filter(card => card.style.transform.endsWith('scale(0.72)'));
+      assert.equal(large.length, 1);
+      assert.equal(small.length, 2);
+      const back = large[0].getBoundingClientRect();
+      const front = small.map(card => card.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+      assert.equal(front[0].top, front[1].top);
+      assert(back.top < front[0].top);
+      assert(Math.abs(back.left + back.width / 2 - (front[0].left + front[1].left + front[0].width) / 2) < .001);
+      assert(small.every(card => Number(card.style.zIndex) > Number(large[0].style.zIndex)));
     });
   }
   try {
     studio.layout.setEnabled(true);
     assert.equal(studio.root.style['--huddle-height'], '816px', 'Huddle fills the viewport below the tabs and reserves bottom padding');
-    const original = directions();
-    assert.equal(original.length, 3);
-    studio.grid.clientWidth = 366;
+    assertPyramids();
+    studio.grid.clientWidth = 260;
     studio.stage.offsetWidth = 160;
+    studio.cards.forEach(card => { card.offsetWidth = 160; });
     studio.resize();
-    assert.deepEqual(directions(), original, 'reflow keeps each triangle direction');
-    const observed = new Set(original);
+    assertPyramids();
     for (let attempt = 0; attempt < 6; attempt++) {
       studio.layout.setEnabled(false);
       studio.layout.setEnabled(true);
-      directions().forEach(direction => observed.add(direction));
+      assertPyramids();
     }
-    assert.deepEqual(observed, new Set(['up', 'down']), 'fresh huddles can point in either direction; a single huddle may match');
+  } finally { studio.restore(); }
+});
+
+test('trio scaling eases in, reverses from its displayed scale and restores full size outside Huddle', () => {
+  const studio = scene();
+  try {
+    studio.layout.setEnabled(true);
+    const card = studio.cards.find(item => item.style.transform.endsWith('scale(0.72)'));
+    const entry = studio.created.find(animation => animation.card === card);
+    assert(entry.keyframes[0].transform.endsWith('scale(1)'));
+    assert(entry.keyframes[1].transform.endsWith('scale(0.72)'));
+    card.presentation = { left: 120, top: 200, width: card.offsetWidth * .86 };
+    studio.layout.setEnabled(false);
+    const exit = studio.created.findLast(animation => animation.card === card);
+    assert(entry.cancelled, 'interrupted entry is cancelled');
+    const rest = card.getBoundingClientRect();
+    assert.equal(exit.keyframes[0].transform, `translate3d(${120 - rest.left}px, ${200 - rest.top}px, 0) scale(0.86)`);
+    assert.equal(exit.keyframes[1].transform, 'translate3d(0px, 0px, 0) scale(1)');
+    assert.equal(card.style.transform, undefined, 'no scale remains on the regular grid');
   } finally { studio.restore(); }
 });
 
