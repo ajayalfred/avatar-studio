@@ -1,0 +1,23 @@
+{
+  "number": 1,
+  "filename": "g-jelly-transparent-01.png",
+  "label": "G \u2014 Soft clear gel",
+  "color_srgb": [
+    247,
+    159,
+    198
+  ],
+  "transmission": 0.88,
+  "subsurface": 0.055,
+  "roughness": 0.12,
+  "density": 0.16,
+  "coat": 0.15,
+  "output": "/Users/ajay.alfred/Documents/omnigent-working-dir/avatar-studio2/outputs/g-jelly-transparent-01.png",
+  "dimensions": [
+    1536,
+    1536
+  ],
+  "background": "pure white RGB 255",
+  "alpha_fading": false,
+  "ior": 1.43
+}

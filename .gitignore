@@ -1,0 +1,33 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Exports can be rebuilt from source and public/media.
+outputs/
+/ChatGPT Image*.png
+
+# Keep reproducible source and historical rendering code, without scratch
+# previews, frame sequences, logs, Blender binaries, or copied package checks.
+work/**
+!work/*.py
+!work/character-baseline.json
+!work/flat-avatar/
+!work/avatar-progression/
+!work/felt/
+!work/styles/
+!work/white-history/
+!work/gummy-transparency/
+!work/pearl-transparency/
+!work/rotations-1-6/
+!work/rotations-5-9/
+!work/rotations-11-14/
+!work/imagegen/
+!work/**/*.py
+!work/**/*.cjs
+!work/**/*.js
+!work/**/*.json
+!work/flat-avatar/avatar.css
+!work/flat-avatar/avatar.html
+!work/flat-avatar/preview.svg

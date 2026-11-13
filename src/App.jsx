@@ -1,0 +1,45 @@
+import { useEffect, useRef, useState } from 'react';
+import catalog from './avatar/catalog.generated.json';
+import { SegmentedControl } from './components/SegmentedControl.jsx';
+import { FlatStudio } from './components/FlatStudio.jsx';
+import { RotationGallery } from './components/RotationGallery.jsx';
+
+const tabs = [
+  { id: 'images', label: 'Images' },
+  { id: 'rotations', label: '360° rotation' },
+  { id: 'flat', label: 'Flat 2D' },
+];
+function ThemeIcon({ dark }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{dark ? <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5" /></>}</svg>;
+}
+export default function App() {
+  const [tab, setTab] = useState('flat');
+  const [theme, setTheme] = useState('light');
+  const tabButtons = useRef([]);
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  function tabKey(event, index) {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault(); tabButtons.current[next]?.focus(); setTab(tabs[next].id);
+  }
+  return (
+    <>
+      <div className="tabs-row">
+        <div role="tablist" aria-label="Avatar views">{tabs.map((item, index) => <button key={item.id} type="button" ref={element => { tabButtons.current[index] = element; }} id={`tab-${item.id}`} role="tab" aria-controls={`panel-${item.id}`} aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => tabKey(event, index)}>{item.label}</button>)}</div>
+        <h1 className="app-title">Avatar Studio</h1>
+        <SegmentedControl label="Color theme" value={theme} onChange={setTheme} className="theme-segments" options={['light', 'dark'].map(value => ({ value, label: `${value === 'light' ? 'Light' : 'Dark'} mode`, content: <ThemeIcon dark={value === 'dark'} /> }))} />
+      </div>
+      <main>
+        <section id="panel-images" className="avatar-grid" role="tabpanel" aria-labelledby="tab-images" hidden={tab !== 'images'}>
+          {catalog.images.map(image => <figure key={image.file}><img src={`${import.meta.env.BASE_URL}media/${image.file}`} alt={image.label} width="1536" height="1536" loading="lazy" /><figcaption>{image.label}</figcaption></figure>)}
+        </section>
+        <section id="panel-rotations" role="tabpanel" aria-labelledby="tab-rotations" hidden={tab !== 'rotations'}><RotationGallery active={tab === 'rotations'} /></section>
+        <section id="panel-flat" role="tabpanel" aria-labelledby="tab-flat" hidden={tab !== 'flat'}><FlatStudio active={tab === 'flat'} /></section>
+      </main>
+    </>
+  );
+}

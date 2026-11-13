@@ -1,0 +1,102 @@
+[
+  {
+    "cell": 1,
+    "file": "avatar-progression/01-felt-bead-eyes.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "a-felt-puppet.png"
+  },
+  {
+    "cell": 2,
+    "file": "avatar-progression/02-felt-large-white-eyes.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": null
+  },
+  {
+    "cell": 3,
+    "file": "avatar-progression/03-felt-soft-round-eyes.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": null
+  },
+  {
+    "cell": 4,
+    "file": "avatar-progression/04-b-claymation.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "b-claymation.png"
+  },
+  {
+    "cell": 5,
+    "file": "avatar-progression/05-c-playful-collectible.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "c-playful-collectible.png"
+  },
+  {
+    "cell": 6,
+    "file": "avatar-progression/06-d-professional-companion.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "d-professional-companion.png"
+  },
+  {
+    "cell": 7,
+    "file": "avatar-progression/07-e-serious-focused.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "e-serious-focused.png"
+  },
+  {
+    "cell": 8,
+    "file": "avatar-progression/08-f-plush-mascot.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "f-plush-mascot.png"
+  },
+  {
+    "cell": 9,
+    "file": "avatar-progression/09-g-jelly-gummy.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "g-jelly-gummy.png"
+  },
+  {
+    "cell": 10,
+    "file": "avatar-progression/10-h-pearlescent-sculpture.png",
+    "size": [
+      1536,
+      1536
+    ],
+    "white_corners": true,
+    "canonical": "h-pearlescent-sculpture.png"
+  }
+]

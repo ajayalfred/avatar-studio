@@ -1,0 +1,300 @@
+"""Build the fixed avatar collection with shared facial features."""
+from pathlib import Path
+import json
+import math
+import random
+import re
+
+FOLDER = Path(__file__).resolve().parent
+EXPRESSIONS = ['happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure']
+FACE_SCALE = 1.1
+FACE_CENTER = (1.382, 24.3845)
+FACE_PARTS = ['brow-left', 'brow-right', 'tear-left', 'tear-right', 'sweat', 'tongue',
+              'tongue-mark', 'teeth', 'halo']
+
+
+def bezier(start, segments, count):
+    points = []
+    for c1, c2, end in segments:
+        for step in range(count // len(segments)):
+            t = step / (count // len(segments))
+            points.append([(1-t)**3*start[j] + 3*(1-t)**2*t*c1[j]
+                           + 3*(1-t)*t*t*c2[j] + t**3*end[j] for j in (0, 1)])
+        start = end
+    return points
+
+
+def rounded_polygon(vertices, rounding=.15):
+    points = []
+    def mix(a, b, t):
+        return [a[j] + (b[j]-a[j])*t for j in (0, 1)]
+    for i, vertex in enumerate(vertices):
+        previous, following = vertices[i-1], vertices[(i+1) % len(vertices)]
+        entry, exit = mix(vertex, previous, rounding), mix(vertex, following, rounding)
+        next_entry = mix(following, vertex, rounding)
+        for step in range(12):
+            t = step/12
+            points.append([(1-t)**2*entry[j] + 2*(1-t)*t*vertex[j] + t*t*exit[j]
+                           for j in (0, 1)])
+        points.extend(mix(exit, next_entry, step/12) for step in range(12))
+    return points
+
+
+def rounded_rectangle(width, height, radius):
+    x, y, k = width/2, height/2, .55228475
+    return bezier((x-radius, -y), [
+        ((x-radius+k*radius,-y),(x,-y+radius-k*radius),(x,-y+radius)),
+        ((x,-y+radius),(x,y-radius),(x,y-radius)),
+        ((x,y-radius+k*radius),(x-radius+k*radius,y),(x-radius,y)),
+        ((x-radius,y),(-x+radius,y),(-x+radius,y)),
+        ((-x+radius-k*radius,y),(-x,y-radius+k*radius),(-x,y-radius)),
+        ((-x,y-radius),(-x,-y+radius),(-x,-y+radius)),
+        ((-x,-y+radius-k*radius),(-x+radius-k*radius,-y),(-x+radius,-y)),
+        ((-x+radius,-y),(x-radius,-y),(x-radius,-y))], 144)
+
+
+def ring_hole():
+    # Keep the shallow oval near the crown: preserve the original 22-unit
+    # top rim instead of thickening the band when reducing the opening height.
+    return [[70*math.cos(i*math.tau/144), -75+18*math.sin(i*math.tau/144)]
+            for i in range(144)]
+
+
+def stamp_outline(width=234, height=278, notch_radius=14, corner_radius=18):
+    """Soft bridges between two top/bottom and three side perforations."""
+    x, y, r = width/2, height/2, corner_radius
+    points = []
+    sides = [
+        ((-x+r, -y), (x-r, -y), 2, (x-r, -y+r), -math.pi/2),
+        ((x, -y+r), (x, y-r), 3, (x-r, y-r), 0),
+        ((x-r, y), (-x+r, y), 2, (-x+r, y-r), math.pi/2),
+        ((-x, y-r), (-x, -y+r), 3, (-x+r, -y+r), math.pi),
+    ]
+    for start, end, notches, center, corner_angle in sides:
+        length = math.dist(start, end)
+        dx, dy = [(end[j]-start[j])/length for j in (0, 1)]
+        def add(distance, inset=0):
+            points.append([start[0]+dx*distance-dy*inset,
+                           start[1]+dy*distance+dx*inset])
+        position = 0
+        for index in range(notches):
+            middle = (index+.5)*length/notches
+            half_width = notch_radius*1.25
+            before = middle-half_width
+            steps = max(1, math.ceil((before-position)/4))
+            for step in range(steps):
+                add(position+(before-position)*step/steps)
+            for step in range(16):
+                t = step/16
+                # Ease into and out of the cutout with a horizontal tangent.
+                add(before+2*half_width*t, notch_radius*math.sin(math.pi*t)**2)
+            position = middle+half_width
+        steps = max(1, math.ceil((length-position)/4))
+        for step in range(steps):
+            add(position+(length-position)*step/steps)
+        for step in range(8):
+            angle = corner_angle+math.pi/2*step/8
+            points.append([center[0]+r*math.cos(angle), center[1]+r*math.sin(angle)])
+    return points
+
+
+def shape_catalog():
+    star = json.loads((FOLDER / 'star-points.json').read_text())
+    star = [[x, y * .95] for x, y in star]
+    count = len(star)
+    angles = [i * math.tau / count for i in range(count)]
+    def polar(radius):
+        return [[radius(a)*math.cos(a), -radius(a)*math.sin(a)] for a in angles]
+    shapes = [
+        ('starfish', 'Otto', '#ED50A2', star),
+        ('circle', 'Pip', '#B1D357', polar(lambda a: 128)),
+        ('blob', 'Blob', '#D75394', polar(lambda a: 125+10*math.sin(3*a+.5)+6*math.cos(2*a))),
+        ('squircle', 'Squircle', '#6F5CAA', polar(lambda a: 116/(abs(math.cos(a))**4+abs(math.sin(a))**4)**.25)),
+        ('mochi', 'Mochi', '#D8CB56', bezier((-135,65), [
+            ((-137,-35),(-72,-115),(0,-115)),
+            ((72,-115),(137,-35),(135,65)),
+            ((134,107),(76,108),(0,108)),
+            ((-76,108),(-134,107),(-135,65))], count)),
+        ('rounded-diamond', 'Gemma', '#71BD5A', polar(lambda a: 150/(abs(math.cos(a))**1.3+abs(math.sin(a))**1.3)**(1/1.3))),
+        ('teardrop', 'Dewey', '#6EC8E3', bezier((0,-150), [
+            ((20,-145),(121,-25),(121,49)),
+            ((121,107),(69,137),(0,137)),
+            ((-69,137),(-121,107),(-121,49)),
+            ((-121,-25),(-20,-145),(0,-150))], count)),
+        ('bean', 'Bean', '#F3B445', bezier((10,-124), [
+            ((120,-157),(161,-63),(128,35)),
+            ((112,119),(11,154),(-77,115)),
+            ((-164,77),(-153,-11),(-95,-22)),
+            ((-34,-34),(-65,-100),(10,-124))], count)),
+        ('cloud', 'Nimbus', '#71C6C1', bezier((-134,25), [
+            ((-158,-10),(-123,-70),(-80,-62)),
+            ((-76,-146),(55,-149),(68,-65)),
+            ((122,-93),(160,-28),(139,16)),
+            ((175,80),(120,112),(69,109)),
+            ((16,116),(-49,111),(-92,105)),
+            ((-151,109),(-173,54),(-134,25))], count)),
+        ('four-petal-flower', 'Clover', '#9762A9', polar(lambda a: 113+26*math.cos(4*a))),
+        ('soft-hexagon', 'Hugo', '#D8CB56', rounded_polygon([
+            [140*math.cos(math.pi/6+i*math.tau/6),140*math.sin(math.pi/6+i*math.tau/6)]
+            for i in range(6)], .22)),
+        ('ring', 'Orbit', '#D75394', [[145*math.cos(a),115*math.sin(a)] for a in angles]),
+        ('rounded-triangle', 'Tilda', '#6EC8E3', rounded_polygon([(0,-155),(145,116),(-145,116)], .2)),
+        ('beveled-rectangle', 'Brio', '#D45954', rounded_polygon([
+            (-88,-135),(88,-135),(124,-99),(124,99),(88,135),(-88,135),(-124,99),(-124,-99)], .07)),
+        ('tall-hexagon', 'Felix', '#4B74B9', rounded_polygon([
+            (0,-153),(125,-100),(125,100),(0,153),(-125,100),(-125,-100)], .12)),
+        ('rounded-polygon', 'Koda', '#69C9E2', rounded_polygon([
+            [138*math.cos(-math.pi/2+i*math.tau/10),138*math.sin(-math.pi/2+i*math.tau/10)]
+            for i in range(10)], .25)),
+        ('capsule', 'Milo', '#E7D74D', rounded_rectangle(224,288,112)),
+        ('wide-rounded-rectangle', 'Margo', '#CB62A5', rounded_rectangle(288,184,32)),
+        ('stamp', 'Penny', '#6EA9DD', stamp_outline()),
+        ('asymmetric-triangle', 'Ziggy', '#71C6C1', rounded_polygon([
+            (-45,-150),(147,98),(-126,128)], .11)),
+        ('sun', 'Sol', '#F3B445', rounded_polygon([
+            [(148 if i % 2 == 0 else 100)*math.cos(-math.pi/2+i*math.pi/8),
+             (148 if i % 2 == 0 else 100)*math.sin(-math.pi/2+i*math.pi/8)]
+            for i in range(16)], .42))
+    ]
+    return shapes
+
+
+def curve(points):
+    result = f'M{points[0][0]:.3f},{points[0][1]:.3f}'
+    for i, b in enumerate(points):
+        a, c, e = [points[j % len(points)] for j in (i - 1, i + 1, i + 2)]
+        c1 = [b[j] + (c[j] - a[j]) / 6 for j in (0, 1)]
+        c2 = [c[j] - (e[j] - b[j]) / 6 for j in (0, 1)]
+        result += (f'C{c1[0]:.3f},{c1[1]:.3f} {c2[0]:.3f},{c2[1]:.3f} '
+                   f'{c[0]:.3f},{c[1]:.3f}')
+    return result + 'Z'
+
+
+def felt_material(name, seed):
+    """Stable, self-contained fibers and a lightweight filter for the body only."""
+    prefix = f'flat-{name}-felt'
+    rng = random.Random(seed)
+    fibers = []
+    for index in range(100):
+        x, y = rng.uniform(0, 64), rng.uniform(0, 64)
+        angle, length = rng.uniform(0, math.tau), rng.uniform(2, 7)
+        dx, dy = math.cos(angle)*length, math.sin(angle)*length
+        bend = rng.uniform(-1, 1)
+        color, opacity = ('#ffffff', '.24') if index % 3 else ('#211823', '.13')
+        fibers.append(f'<path d="M{x:.2f},{y:.2f} q{dx/2+bend:.2f},{dy/2-bend:.2f} {dx:.2f},{dy:.2f}" '
+                      f'stroke="{color}" stroke-opacity="{opacity}" stroke-width="{rng.uniform(.45,.9):.2f}"/>')
+    definitions = f'''<filter id="{prefix}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-215" y="-215" width="430" height="440" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".33 .7" numOctaves="2" seed="{seed}" stitchTiles="stitch" result="nap"/>
+      <feColorMatrix in="nap" type="saturate" values="0" result="gray-nap"/>
+      <feComponentTransfer in="gray-nap" result="nap-tone"><feFuncR type="linear" slope=".5" intercept=".72"/><feFuncG type="linear" slope=".5" intercept=".72"/><feFuncB type="linear" slope=".5" intercept=".72"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="nap-tone" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="felt-color"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="{seed+31}" stitchTiles="stitch" result="edge-nap"/>
+      <feDisplacementMap in="felt-color" in2="edge-nap" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="{prefix}-fibers" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round">{''.join(fibers)}</g></pattern>
+    <radialGradient id="{prefix}-light" gradientUnits="userSpaceOnUse" cx="-48" cy="-90" r="300"><stop stop-color="#ffffff" stop-opacity=".17"/><stop offset=".48" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#231427" stop-opacity=".17"/></radialGradient>'''
+    surface = (f'<g class="material-surface felt-surface" clip-path="url(#flat-{name}-vortex-clip)" aria-hidden="true" pointer-events="none">'
+               f'<rect x="-215" y="-215" width="430" height="440" fill="url(#{prefix}-light)"/>'
+               f'<rect class="felt-fibers" x="-215" y="-215" width="430" height="440" fill="url(#{prefix}-fibers)"/></g>')
+    return definitions, surface
+
+
+def polished_materials(name, color):
+    """Layer soft studio shading over the live contour, with clear glass centers."""
+    p = f'flat-{name}-material'
+    definitions = f'''<radialGradient id="{p}-satin" gradientUnits="userSpaceOnUse" cx="-66" cy="-100" r="285"><stop stop-color="#ffffff" stop-opacity=".42"/><stop offset=".48" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#1c1530" stop-opacity=".24"/></radialGradient>
+    <linearGradient id="{p}-satin-rim" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#24152d" stop-opacity=".26"/></linearGradient>
+    <filter id="{p}-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="{p}-glass-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="{p}-glass-near" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="5"/></filter>
+    <radialGradient id="{p}-glass" gradientUnits="userSpaceOnUse" cx="0" cy="-15" r="185"><stop stop-color="{color}" stop-opacity="0"/><stop offset=".5" stop-color="{color}" stop-opacity="0"/><stop offset=".76" stop-color="{color}" stop-opacity=".07"/><stop offset="1" stop-color="{color}" stop-opacity=".28"/></radialGradient>
+    <linearGradient id="{p}-glass-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{color}" stop-opacity=".85"/><stop offset=".45" stop-color="{color}" stop-opacity=".25"/><stop offset=".74" stop-color="{color}" stop-opacity=".50"/><stop offset="1" stop-color="{color}" stop-opacity=".80"/></linearGradient>'''
+    def rectangle(gradient):
+        return f'<rect x="-215" y="-215" width="430" height="440" fill="url(#{p}-{gradient})"/>'
+    def rim(gradient, width, extra=''):
+        return (f'<use href="#flat-{name}-vortex-clip-shape" fill="none" stroke="url(#{p}-{gradient})" '
+                f'stroke-width="{width}" stroke-linejoin="round" {extra}/>')
+    def surface(material, contents):
+        return (f'<g class="material-surface {material}-surface" clip-path="url(#flat-{name}-vortex-clip)" '
+                f'aria-hidden="true" pointer-events="none">{contents}</g>')
+    satin = surface('satin', rectangle('satin') + rim('satin-rim', 17, f'filter="url(#{p}-soft)"'))
+    glassy = surface('glassy', rectangle('glass')
+                     + rim('glass-rim', 44, f'opacity=".68" filter="url(#{p}-glass-soft)"')
+                     + rim('glass-rim', 20, f'opacity=".48" filter="url(#{p}-glass-near)"')
+                     + rim('glass-rim', 5, f'opacity=".7" filter="url(#{p}-soft)"'))
+    return definitions, satin + glassy
+
+
+def build_markup():
+    source = (FOLDER / 'preview.svg').read_text().strip()
+    avatars = []
+    for index, (name, label, color, points) in enumerate(shape_catalog()):
+        svg = source.replace('flat-', f'flat-{name}-')
+        data = json.dumps(points, separators=(',', ':'))
+        svg = svg.replace('<svg ', f'<svg data-flat-avatar="{name}" data-points="{data}" style="--avatar-color: {color}" ', 1)
+        holes = [ring_hole()] if name == 'ring' else []
+        if holes:
+            svg = svg.replace('<svg ', f'<svg data-holes="{json.dumps(holes, separators=(",", ":"))}" ', 1)
+        svg = svg.replace('Omnigent flat starfish avatar', f'{label}, Omnigent avatar')
+        svg = svg.replace('</defs>', f'<clipPath id="flat-{name}-vortex-clip" clipPathUnits="userSpaceOnUse"><path id="flat-{name}-vortex-clip-shape" data-part="vortex-clip-shape" d="" fill-rule="evenodd" clip-rule="evenodd"/></clipPath></defs>')
+        material_defs, material_surface = felt_material(name, index+7)
+        polished_defs, polished_surface = polished_materials(name, color)
+        material_defs += polished_defs
+        material_surface += polished_surface
+        svg = svg.replace('</defs>', material_defs + '</defs>')
+        wind = (f'<g id="flat-{name}-vortex-wind" data-part="vortex-wind" opacity="0" '
+                f'clip-path="url(#flat-{name}-vortex-clip)" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">'
+                + ''.join(f'<path id="flat-{name}-vortex-band-{i}" data-part="vortex-band-{i}" d="" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>' for i in range(3)) + '</g>')
+        svg = svg.replace(f'<g id="flat-{name}-face"', material_surface + wind + f'<g id="flat-{name}-face"')
+        svg = svg.replace('fill="#e44c9b"', f'fill="{color}"')
+        for part in ['character', 'body', 'face', 'eye-clip-shape', 'eye-left', 'eye-right', 'smile']:
+            svg = svg.replace(f'id="flat-{name}-{part}"',
+                              f'id="flat-{name}-{part}" data-part="{part}"')
+        svg = svg.replace('data-part="body"', f'data-part="body" style="--felt-filter: url(#flat-{name}-felt)"')
+        cx, cy = FACE_CENTER
+        svg = svg.replace('data-part="face"', f'data-part="face" transform="translate({cx} {cy}) scale({FACE_SCALE}) translate({-cx} {-cy})"')
+        # Keep the eye mask aligned with the body while the features grow inside it.
+        svg = svg.replace('data-part="eye-clip-shape"', f'data-part="eye-clip-shape" transform="translate({cx} {cy}) scale({1 / FACE_SCALE}) translate({-cx} {-cy})"')
+        for part in ['body', 'eye-clip-shape']:
+            svg, found = re.subn(
+                r'(<path id="flat-' + name + '-' + part + r'"[^>]*\bd=")[^"]*(")',
+                lambda match: match[1] + curve(points) + ''.join(curve(hole) for hole in holes) + match[2], svg)
+            assert found == 1
+            svg = svg.replace(f'data-part="{part}"', f'data-part="{part}" fill-rule="evenodd" clip-rule="evenodd"')
+        extra_paths = '\n'.join(
+            f'      <path id="flat-{name}-{part}" data-part="{part}" d="" fill="#19151d" opacity="0"'
+            + (' fill-rule="evenodd"' if part == 'halo' else '') + '/>' for part in FACE_PARTS)
+        svg, found = re.subn(r'(<path id="flat-' + name + r'-smile"[^>]+/>)',
+                             lambda match: match[1] + '\n' + extra_paths, svg)
+        assert found == 1
+        avatars.append(f'    <div class="flat-avatar"><div class="flat-stage">{svg}</div>'
+                       f'<div class="flat-label">{label}</div></div>')
+    return ('<div id="flat-avatar-demo" data-texture="flat">\n  <div class="flat-avatar-viewport"><div class="flat-avatars">\n'
+            + '\n'.join(avatars)
+            + '\n  </div></div>\n  <div class="flat-action-rows">\n'
+            + '  <div class="flat-controls" role="group" aria-label="Movement actions for all avatars">\n'
+            + '\n'.join(f'    <button type="button" data-flat-action="{action}">{label}</button>'
+                        for action, label in [('enter-up', 'Enter up'), ('jump', 'Jump'), ('bounce', 'Bounce'),
+                                              ('lean', 'Lean in'),
+                                              ('hop-return', 'Hop back &amp; return'), ('shuffle', 'Shuffle'),
+                                              ('celebrate', 'Celebration hop'),
+                                              ('jump-spin', 'Jump &amp; Spin'),
+                                              ('vertical-spin', 'Vertical spin'),
+                                              ('random', 'Random')])
+            + '\n  </div>\n  <div class="flat-controls" role="group" aria-label="Facial actions for all avatars">\n'
+            + '    <button type="button" data-flat-action="look">Look</button>\n'
+            + '\n'.join(f'    <button type="button" data-flat-expression="{expression}" aria-pressed="false">{expression.title()}</button>'
+                        for expression in EXPRESSIONS)
+            + '\n  </div>\n  <div class="flat-size-row">\n'
+            + '    <span>Size</span><div class="size-segments segmented-control" role="radiogroup" aria-label="Avatar size in pixels">\n'
+            + '\n'.join(f'      <button type="button" role="radio" data-avatar-size="{size}" aria-label="{size} pixels" aria-checked="{str(size == 128).lower()}" tabindex="{0 if size == 128 else -1}">{size}</button>'
+                        for size in [36, 48, 64, 80, 96, 112, 128, 144, 160])
+            + '\n    </div>\n  </div>\n  <div class="flat-texture-row">\n'
+            + '    <span>Texture</span><div class="texture-segments segmented-control" role="radiogroup" aria-label="Avatar texture">\n'
+            + '\n'.join(f'      <button type="button" role="radio" data-avatar-texture="{texture}" aria-label="{texture.title()} texture" aria-checked="{str(texture == "flat").lower()}" tabindex="{0 if texture == "flat" else -1}">{texture.title()}</button>'
+                        for texture in ['flat', 'felt', 'satin', 'glassy'])
+            + '\n    </div>\n  </div>\n  </div>\n</div>\n')
+
+
+if __name__ == '__main__':
+    (FOLDER / 'avatar.html').write_text(build_markup())

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "avatar-rotations/05-vinyl-360.webm",
+    "source_card": 5,
+    "label": "Glossy vinyl",
+    "fps": 24,
+    "frames": 96,
+    "duration": 4,
+    "width": 768,
+    "height": 768,
+    "alpha_verified": true,
+    "direction": "right to left; negative world-Z rotation",
+    "rotation_degrees": 360,
+    "frame_directory": "/Users/ajay.alfred/Documents/omnigent-working-dir/avatar-studio2/work/rotations-5-9/card-05-frames",
+    "attachment_count": 6,
+    "bytes": 409126
+  }
+]

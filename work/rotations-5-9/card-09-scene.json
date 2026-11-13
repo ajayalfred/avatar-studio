@@ -1,0 +1,48 @@
+{
+  "source_card": 9,
+  "axis": "world Z",
+  "rotation_direction": "negative Z, front travels right to left",
+  "frame_angles_degrees": [
+    0,
+    -90,
+    -180,
+    -270
+  ],
+  "cardinal_frame_indices": [
+    0,
+    24,
+    48,
+    72
+  ],
+  "attachments": [
+    "Omnigent | five rounded points",
+    "Original black oval eye 1",
+    "Original black oval eye 2",
+    "Original upward smile",
+    "Rounded smile endpoint",
+    "Rounded smile endpoint.001",
+    "Suspended air bubble 1",
+    "Suspended air bubble 2",
+    "Suspended air bubble 3",
+    "Suspended air bubble 4",
+    "Suspended air bubble 5",
+    "Suspended air bubble 6",
+    "Suspended air bubble 7",
+    "Suspended air bubble 8",
+    "Suspended air bubble 9",
+    "Suspended air bubble 10",
+    "Suspended air bubble 11",
+    "Suspended air bubble 12",
+    "Suspended air bubble 13",
+    "Suspended air bubble 14",
+    "Suspended air bubble 15",
+    "Suspended air bubble 16"
+  ],
+  "fps": 24,
+  "frames": 96,
+  "duration": 4,
+  "resolution": [
+    768,
+    768
+  ]
+}

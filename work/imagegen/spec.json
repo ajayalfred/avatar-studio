@@ -1,0 +1,57 @@
+{
+  "model": "gpt-image-2",
+  "size": "1024x1024",
+  "quality": "high",
+  "output_format": "png",
+  "common_prompt": "Use case: stylized-concept. Create ONE finished, premium three-dimensional studio image of the Omnigent starfish mascot, with a physically convincing material and a plain charcoal backdrop. This is a single image in a coordinated eight-material comparison series.\n\nINPUT REFERENCES, IN THIS EXACT ORDER: Image 1 is the lavender 3D starfish and is the primary authority for silhouette, body proportions, facial placement, and resting pose. Image 2 is the original pink Omnigent logo and supplies ONLY the brand's main pink body color and character identity. Use BOTH references. Do not copy image 2's spots, white eye surrounds, small green starfish, or flatter pointed silhouette.\n\nLOCKED CHARACTER: Closely preserve image 1's recognizable silhouette: exactly five rounded points, comprising one tall rounded top point, two broad rounded side points that extend nearly horizontally, and two short rounded lower points. Generous softly inflated central body, with gentle inward curves at all point junctions. Preserve the original relative dimensions of the points and body; do not make the character a regular five-point star. Two small dark vertical oval eyes at the same relative positions as image 1, plus a simple thin upward-curving smile immediately beneath them. No white eyeballs, eyelids, brows, large mouth, or nose. Resting symmetrical front-facing pose.\n\nLOCKED COMPOSITION: Square 1024 x 1024 artwork. Exactly one complete mascot centered both horizontally and vertically, with all five tips fully visible. The character's bounding box should occupy approximately 80 percent of the square in width and height, with comfortable even margins. Straight-on camera at the center of the character, approximately orthographic product-photography perspective, no camera tilt, no rotation, no action pose. Use the same composition across this series.\n\nLOCKED STUDIO SETUP: Plain neutral charcoal background approximately #1C1B22, with no pattern or visible horizon. Large soft key light above and to camera left, gentle neutral fill from camera right, subtle rim separation. Soft balanced studio lighting; physically believable highlights and three-dimensional volume. Adapt reflections and light transmission to the material described below. Use the brand pink from image 2 as the starting color, adapted naturally to this material. No visible pedestal or added floor props.\n\nABSOLUTE EXCLUSIONS: No text, lettering, labels, borders, watermarks, logos printed on the body, accessories, clothing, extra characters, extra limbs, spots, white eye surrounds, green starfish, protruding nose, large puppet mouth, anger, sadness, frown, melting, dripping, or splashing. The style name and output filename are metadata only and must never appear inside the image.\n\nSTYLE FOR THIS IMAGE:\n",
+  "styles": [
+    {
+      "id": "A",
+      "filename": "a-felt-puppet.png",
+      "title": "Felt puppet / Muppet-like",
+      "prompt": "A handmade puppet made from dense Omnigent-pink felt. Visible short woolly fibers, subtle construction seams, and small authentic craft imperfections. The surface must read as dense felt rather than velvet plush. Bead-like black vertical oval eyes and a thin black felt curved smile, retaining the original small simple face and placement. Warm, slightly mischievous personality expressed through the tactile material and gentle smile. Plump three-dimensional construction with all five points matching the reference. No large puppet mouth, nose, or white eyeballs."
+    },
+    {
+      "id": "B",
+      "filename": "b-claymation.png",
+      "title": "Claymation",
+      "prompt": "A physical stop-motion character sculpted from Omnigent-pink modeling clay. Matte, slightly waxy plasticine with delicate fingerprints, tiny dents, and subtle tool marks visible in a well-lit close studio photograph. Dark clay vertical oval eyes and a thin upward-curving clay smile. Charming handmade construction with plump sculptural volume. The fingerprints and tool marks should be delicate, not dirty or exaggerated."
+    },
+    {
+      "id": "C",
+      "filename": "c-playful-collectible.png",
+      "title": "Playful collectible",
+      "prompt": "A premium glossy vinyl designer collectible desk toy in bright Omnigent pink. Smooth molded surfaces, crisp rounded softbox highlights, glossy dark vertical oval eyes, and the original cheerful thin curved smile. Energetic and approachable character, retaining the locked resting pose and proportions. The finish must clearly read as a real, high-quality solid vinyl collectible, opaque and polished, rather than liquid, gummy, or ceramic."
+    },
+    {
+      "id": "D",
+      "filename": "d-professional-companion.png",
+      "title": "Professional companion",
+      "prompt": "A refined character with a satin, soft-touch resin finish in muted rose pink derived from the Omnigent brand pink. Clean impeccably finished surfaces, restrained broad reflections, balanced facial features, and a quietly friendly simple smile. Polished, trustworthy, and appropriate for a professional productivity app. Express professionalism only through the material and expression. Retain the original small vertical oval eyes and smile placement. No clothing, accessories, or props."
+    },
+    {
+      "id": "E",
+      "filename": "e-serious-focused.png",
+      "title": "Serious / focused",
+      "prompt": "An understated matte mineral-resin sculpture in deeper dusty pink derived from Omnigent pink. Fine authentic mineral surface grain, broad subdued highlights, attentive dark vertical oval eyes, and a very small upward-curving smile at the original smile position. Calm, thoughtful, competent, and quietly focused. Preserve the original facial placement, silhouette, and pose. Make the matte grain clearly distinct from smooth satin resin. No anger, sadness, exaggerated brows, or frown."
+    },
+    {
+      "id": "F",
+      "filename": "f-plush-mascot.png",
+      "title": "Plush mascot",
+      "prompt": "A premium stuffed character made from soft Omnigent-pink short-pile velvet. Cushioned volume with softly stuffed rounded points, delicate perimeter stitching, and neatly embroidered dark vertical oval eyes and a thin embroidered smile. Cozy and reassuring. Clearly visible directional velvet nap with soft directional sheen and individual embroidery threads. Distinguish this from dense felt through velvet nap, softer stuffing, visible embroidered facial features, and plush textile softness. Do not alter the reference silhouette or proportions."
+    },
+    {
+      "id": "G",
+      "filename": "g-jelly-gummy.png",
+      "title": "Jelly / gummy",
+      "prompt": "A translucent Omnigent-pink gummy character with convincing subsurface scattering, rounded moist highlights, softly transmitted light through the body, and a few tiny suspended air bubbles. Dark vertical oval eyes and the thin dark curved smile remain clearly readable at the original placements. Curious and whimsical. The material should read as a thick, solid gummy candy with softly glowing edges and visibly translucent interior, not opaque plastic. Preserve the stable inflated starfish shape precisely. No melting, dripping, liquid puddle, or splashing."
+    },
+    {
+      "id": "H",
+      "filename": "h-pearlescent-sculpture.png",
+      "title": "Pearlescent sculpture",
+      "prompt": "A premium pink glazed-porcelain character with subtle lilac and rose iridescence. Convincing milky glaze depth, elegant softbox reflections, glossy dark vertical oval eyes, and the original simple thin curved smile. Sophisticated and slightly futuristic. Restrained pearlescence with a visibly Omnigent-pink base color; lilac appears only as a delicate secondary reflection, never the dominant body color. The finish must read as high-end glazed porcelain rather than ordinary vinyl, chrome, holographic foil, or transparent jelly."
+    }
+  ]
+}

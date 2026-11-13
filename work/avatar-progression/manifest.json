@@ -1,0 +1,78 @@
+[
+  {
+    "file": "avatar-progression/01-felt-bead-eyes.png",
+    "label": "01 \u00b7 Felt \u2014 bead eyes"
+  },
+  {
+    "file": "avatar-progression/02-felt-large-white-eyes.png",
+    "label": "02 \u00b7 Felt \u2014 large white eyes"
+  },
+  {
+    "file": "avatar-progression/03-felt-soft-round-eyes.png",
+    "label": "03 \u00b7 Felt \u2014 soft round eyes"
+  },
+  {
+    "file": "avatar-progression/04-b-claymation.png",
+    "label": "04 \u00b7 B \u2014 Claymation"
+  },
+  {
+    "file": "avatar-progression/05-c-playful-collectible.png",
+    "label": "05 \u00b7 C \u2014 Playful collectible"
+  },
+  {
+    "file": "avatar-progression/06-d-professional-companion.png",
+    "label": "06 \u00b7 D \u2014 Professional companion"
+  },
+  {
+    "file": "avatar-progression/07-e-serious-focused.png",
+    "label": "07 \u00b7 E \u2014 Serious / focused"
+  },
+  {
+    "file": "avatar-progression/08-f-plush-mascot.png",
+    "label": "08 \u00b7 F \u2014 Plush mascot"
+  },
+  {
+    "file": "avatar-progression/09-g-jelly-gummy.png",
+    "label": "09 \u00b7 G \u2014 Jelly / gummy"
+  },
+  {
+    "file": "avatar-progression/10-h-pearlescent-sculpture.png",
+    "label": "10 \u00b7 H \u2014 Pearlescent sculpture"
+  },
+  {
+    "file": "avatar-progression/11-g-jelly-transparent-01.png",
+    "label": "11 \u00b7 9A \u2014 Soft clear gel",
+    "source_cell": 9,
+    "source_variant": "g-jelly-transparent-01.png"
+  },
+  {
+    "file": "avatar-progression/12-g-jelly-transparent-02.png",
+    "label": "12 \u00b7 9B \u2014 Clear rose gummy",
+    "source_cell": 9,
+    "source_variant": "g-jelly-transparent-02.png"
+  },
+  {
+    "file": "avatar-progression/13-h-pearl-transparent-01.png",
+    "label": "13 \u00b7 10A \u2014 Milky translucent opal",
+    "source_cell": 10,
+    "source_variant": "h-pearl-transparent-01.png"
+  },
+  {
+    "file": "avatar-progression/14-g-jelly-transparent-03.png",
+    "label": "14 \u00b7 9C \u2014 Near-clear blush",
+    "source_cell": 9,
+    "source_variant": "g-jelly-transparent-03.png"
+  },
+  {
+    "file": "avatar-progression/15-h-pearl-transparent-02.png",
+    "label": "15 \u00b7 10B \u2014 Clear pink pearl resin",
+    "source_cell": 10,
+    "source_variant": "h-pearl-transparent-02.png"
+  },
+  {
+    "file": "avatar-progression/16-h-pearl-transparent-03.png",
+    "label": "16 \u00b7 10C \u2014 Iridescent rose glass",
+    "source_cell": 10,
+    "source_variant": "h-pearl-transparent-03.png"
+  }
+]

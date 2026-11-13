@@ -1,0 +1,32 @@
+{
+  "source_card": 5,
+  "axis": "world Z",
+  "rotation_direction": "negative Z, front travels right to left",
+  "frame_angles_degrees": [
+    0,
+    -90,
+    -180,
+    -270
+  ],
+  "cardinal_frame_indices": [
+    0,
+    24,
+    48,
+    72
+  ],
+  "attachments": [
+    "Omnigent | five rounded points",
+    "Original black oval eye 1",
+    "Original black oval eye 2",
+    "Original upward smile",
+    "Rounded smile endpoint",
+    "Rounded smile endpoint.001"
+  ],
+  "fps": 24,
+  "frames": 96,
+  "duration": 4,
+  "resolution": [
+    768,
+    768
+  ]
+}

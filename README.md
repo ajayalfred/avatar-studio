@@ -1,2 +1,83 @@
-# avatar-studio
-Avatar builder 
+# Avatar Studio
+
+A local React app for 21 animated SVG avatars, four procedural materials, and the historical image/rotation gallery. No backend, API key, image service, or external media host is required.
+
+## Run
+
+Requires Node.js 22+ and npm. The generated SVG catalog is included.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. The default is Flat 2D, 128px, light mode, Flat material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
+
+## Build and verify
+
+Python 3 is required for regeneration and builds; it uses only the standard library.
+
+```sh
+npm run build
+npm run preview
+npm test
+npm run check:animations
+```
+
+`dist/` is the deployable static app. Serve it over HTTP using Vite preview or a static host. The build uses relative asset URLs and keeps media in separate local files. Do not open `dist/index.html` through `file://` and expect browser ES modules to load.
+
+`npm test` verifies React-rendered markup, controls, source media fidelity, SVG identities, and controller cleanup/remount behavior. The animation harness adds exact pose, ground contact, deadline, interruption, reduced-motion, and automatic/manual face checks. SVG visual proofs were also inspected for light/dark materials and facial contrast. These checks do not claim a browser end-to-end pass.
+
+## Source map
+
+| Location | Responsibility |
+| --- | --- |
+| `src/App.jsx` | Accessible tabs, theme, historical Images, and section visibility |
+| `src/components/FlatStudio.jsx` | Stable SVG cards, React controls, controller lifecycle |
+| `src/components/SegmentedControl.jsx` | Reusable keyboard-accessible radio segments |
+| `src/components/RotationGallery.jsx` | Click-to-play videos and cancellation of pending playback |
+| `src/avatar/controller.js` | Canonical animation engine; pure time sampling and SVG updates |
+| `src/avatar/expressions.js` | Canonical facial geometry, morph targets, resolutions, and orbital tracks |
+| `src/styles.css` | Shared page/header/theme styling for React and standalone output |
+| `work/flat-avatar/avatar.css` | Canonical avatar/material/control styling |
+| `work/flat-avatar/build_markup.py` | Shape catalog, trusted SVG markup, procedural material definitions |
+| `work/flat-avatar/star-points.json`, `preview.svg` | Approved Otto contour and neutral face source |
+| `work/character-baseline.json` | Current values and cast/product metadata |
+| `scripts/generate_assets.py` | Generates catalog, avatar CSS, legacy adapters, and local media copies |
+| `public/media/` | Original PNG/WebM media, preserved byte-for-byte |
+| `src/avatar/catalog.generated.json` | Generated trusted SVG templates and gallery/control metadata |
+
+React manages the UI, while one scoped controller updates SVG attributes without React re-rendering at frame rate. There is no iframe or embedded legacy page. The only HTML injection is the locally generated, trusted SVG template for each avatar; do not pass user-provided markup through that path.
+
+Edit the canonical sources, then run `npm run generate`. Do not hand-edit `catalog.generated.json`, `src/avatar/avatar.css`, `work/flat-avatar/avatar.html`, or the generated legacy JS adapters. The source SVGs remain mounted when theme, size, material, or facial selection changes.
+
+The SVG catalog is detailed and currently contributes about 1 MB of minified JavaScript (roughly 256 KB compressed for the initial complete app). Vite may report its chunk-size advisory. The historical PNG/WebM files remain separate and use lazy image loading / video `preload="none"`.
+
+## Design knowledge and future-agent handoff
+
+Read [the complete animation guide](docs/SVG_AVATAR_ANIMATION.md) and [AGENTS.md](AGENTS.md) before making changes. The guide records exact coordinates, timing, projection math, contour matching, ground anchoring, interruption rules, materials, rejected experiments, and lessons learned.
+
+The approved finishes are Flat, Felt, Satin, and Glassy. Glassy retains a clear center and diffused colored edges, with primary-colored eyes, mouth, and eyebrows in both light and dark mode. Glossy, white Glassy faces, and white reflection ellipses were removed by request.
+
+## Standalone export and source package
+
+```sh
+npm run build:standalone
+npm run package
+```
+
+The first command writes `outputs/avatar-progression.html`, preserving the original offline gallery workflow. It uses the same engine and geometry as React. The second builds the app and writes `outputs/avatar-studio-react.zip` with source, local media, tests, and the handoff guide. The ZIP excludes `node_modules`, transient previews, and historical Blender work. In an unpacked source package, `public/media` supplies the media for future builds and standalone exports.
+
+Git includes the React sources, animation and geometry generators, tests, documentation, and all 19 finished gallery media files in `public/media`. Generated exports, dependency folders, preview frames, and scratch copies are ignored. A fresh clone can regenerate the standalone HTML from `public/media` using the command above.
+
+Historical Blender rendering and verification scripts are retained under `work/` for reference, alongside their small JSON configuration files. They are separate from the React app and may require Blender, optional image libraries, and the original local reference paths. The React app and its builds do not require those tools or references. Backup snapshots of superseded SVG implementations are not published.
+
+## Manual acceptance check
+
+1. Open the app: confirm 128px avatars begin varied face cycles, with no jumping or video autoplay.
+2. Resize the window and select small/large sizes: confirm the centered grid reflows with 40px gaps and controls remain reachable.
+3. Select Glassy in both themes: verify primary-colored facial details, transparent centers, soft colored rims, and no white reflection arcs. Orbit's hole stays clear.
+4. Select Happy, Focused, Reassure, or Look: all avatars synchronize smoothly. Expressions reset after five seconds; Look finishes its observing sequence. Automatic faces remain off until reload.
+5. Try Jump, Bounce, Enter up, and Vertical spin; interrupt them with another motion. Check smooth handoff, grounded landings, eye closure, and exact restoration.
+6. Visit Rotations, click Play, then change tabs: playback pauses. Return to Flat: automatic faces resume only if still in automatic mode.
+7. Enable reduced motion in the OS/browser: automatic faces become static and body gestures are suppressed. Named faces and keyboard controls remain usable.

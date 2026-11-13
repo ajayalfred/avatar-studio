@@ -1,0 +1,212 @@
+# SVG avatar animation: design and engineering handoff
+
+This guide records the approved Avatar Studio system and the reasoning behind it. Read it before changing shapes, faces, motion, materials, or playback. It documents the current design; historical experiments are not a backlog.
+
+## Start here
+
+- `AGENTS.md` identifies the current sources and verification commands.
+- The React app lives in `src/`. Its animation controller owns SVG attributes; React owns UI state and lifecycle.
+- Canonical animation code is `src/avatar/controller.js` and `src/avatar/expressions.js`. `scripts/generate_assets.py` emits legacy adapters from those exact modules so the standalone export and old regression harness do not become a competing implementation. Run `npm run generate` after editing canonical sources.
+- `work/flat-avatar/build_markup.py`, `star-points.json`, and `preview.svg` define the geometry and procedural materials. The original `preview.svg` is a neutral source, not an output preview. Never overwrite it with a generated frame.
+- `work/character-baseline.json` records detailed approved values. The current size default is **128px**, and the grid is responsive with **up to seven columns**. Prefer current source and this guide if a historical description conflicts.
+- `outputs/avatar-progression.html` is the preserved standalone gallery. Never print the entire file: it embeds roughly 41 MB of historical media.
+- `public/media/` contains the published finished media; preserve their order and pixels. Original local copies also live under `outputs/avatar-progression/` and `outputs/avatar-rotations/`. Exports can be regenerated without those local output folders.
+
+## Product contract
+
+Avatar Studio is a restrained, friendly character system for a serious developer tool. Its appeal comes from clear silhouettes, simple faces, pauses, anticipation, and continuity. Avoid exaggerated anger, sadness, cartoon props, decorative emojis, or extra facial anatomy.
+
+Three tabs remain available: Images, 360° rotation, and Flat 2D. Flat 2D opens by default. Historical Images contains 16 cards; Rotations contains only completed cards 1, 5, and 6. Videos play only after clicking Play and pause on tab exit or hiding. Do not resume the canceled Blender rotations.
+
+Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 128px avatars, Flat material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 36, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
+
+The avatar grid has up to seven columns and 40px gaps. It reflows with viewport width and selected size, centers the complete group, and retains a minimum 80px label cell. Avatar size is the complete SVG canvas, not the exact colored silhouette. Keep controls below the grid and accessible on short/narrow screens.
+
+### Cast and primary colors
+
+| Shape key | Name | Primary color |
+| --- | --- | --- |
+| starfish | Otto | `#ED50A2` |
+| circle | Pip | `#B1D357` |
+| blob | Blob | `#D75394` |
+| squircle | Squircle | `#6F5CAA` |
+| mochi | Mochi | `#D8CB56` |
+| rounded-diamond | Gemma | `#71BD5A` |
+| teardrop | Dewey | `#6EC8E3` |
+| bean | Bean | `#F3B445` |
+| cloud | Nimbus | `#71C6C1` |
+| four-petal-flower | Clover | `#9762A9` |
+| soft-hexagon | Hugo | `#D8CB56` |
+| ring | Orbit | `#D75394` |
+| rounded-triangle | Tilda | `#6EC8E3` |
+| beveled-rectangle | Brio | `#D45954` |
+| tall-hexagon | Felix | `#4B74B9` |
+| rounded-polygon | Koda | `#69C9E2` |
+| capsule | Milo | `#E7D74D` |
+| wide-rounded-rectangle | Margo | `#CB62A5` |
+| stamp | Penny | `#6EA9DD` |
+| asymmetric-triangle | Ziggy | `#71C6C1` |
+| sun | Sol | `#F3B445` |
+
+There are exactly 21 shapes. Rumi and Tapered triangle were deleted. Preserve Blob, Bean, Mochi, and Squircle as names. Otto has five rounded arms, slight asymmetry, and a 0.95 vertical geometry scale. Do not replace it with a generic symmetric five-point star. Stamp notches and Sun rays are sparse and generously rounded.
+
+## Geometry and face construction
+
+Use a `400 × 400` SVG viewBox. Character origin is translated to `(200,205)`; local body points are approximately centered on `(0,0)`. Render contours as smooth closed cubic paths. Ring includes an inner contour; use **both `fill-rule="evenodd"` and `clip-rule="evenodd"`**. A fill rule alone does not guarantee a clipping hole.
+
+Orbit's oval cutout is 140 × 36 SVG units, centered at `(0,-75)`. Its top stays at Y=-93, preserving the original 22-unit pink band below the outer crown at Y=-115. Reduce opening height from its lower edge rather than thickening the upper band. The shallow, raised opening leaves more room for eyebrows, particularly against the dark background. Preserve its width and the outer silhouette when adjusting this clearance.
+
+All SVG IDs must be unique across avatars. Prefix filters, gradients, patterns, clips, titles, and geometry references with the shape/instance identity. If multiple studios are embedded on one page, namespace by instance as well.
+
+Neutral eyes are 28 × 56 SVG-unit capsules, centered at `(-28.618,6.469)` and `(31.382,6.469)`, with radius-14 caps and a 32-unit inner gap. The smile is the approved rounded U-like contour, with its 10-unit Y offset and a 5-unit rounded stroke. Neutral ink is `#19151d`.
+
+Scale the complete face by 1.1 around `(1.382,24.3845)`. Compensate the eye clipping path by the inverse face scale, keeping it aligned with the body. Do not scale just the eyes or inadvertently enlarge the body mask.
+
+Eyes, mouths, brows, and optional details are contour glyphs. Resample each contour to a consistent number of evenly spaced perimeter points (96 in the current implementation). Normalize winding and cyclic start index by matching the reference contour. Interpolate corresponding points; otherwise a pill may twist or cross itself while becoming an arch. Hidden secondary contours collapse to a point so all glyphs retain compatible structure.
+
+Open-eye expressions preserve the full original eye size. Express attention through gaze, brows, mouth, and timing. Happy and closed-eye expressions deliberately bend the capsules into thick, rounded arches; they do not swap to thin chevrons. Wink closes one eye while keeping the other full size.
+
+## The invisible sphere
+
+The perceived turn is a 2.5D projection, not a rotating flat face sticker. The invisible sphere radius is **175 SVG units**, with local X center `1.382`.
+
+For a point `(x,y)`, subtract the X center and compute `z = sqrt(max(0, r² - localX² - y²))`. Apply yaw, then pitch, to its 3D position. Project the resulting X/Y coordinates back into SVG. Preserve and inspect Z for front/back visibility.
+
+Look uses different turn amounts on the same sphere:
+
+- body: **8°**;
+- eyes: **25°**;
+- mouth: **22°**;
+- shared control reference: 30°, with feature scales derived from these ratios.
+
+The body follows less than the face. Emotion motion moves each feature's center around the sphere while preserving its contour size. Look can project the feature itself so it naturally narrows/disappears near the edge. Clip features when they rotate behind the body; hiding only a parent group is insufficient for every handoff case.
+
+Large sphere radii and broad eye turns looked unnatural. Do not increase travel just to make a motion more noticeable. Preserve the approved Look sequence unless the user explicitly asks to redesign it.
+
+### Look: observe the environment
+
+Duration **5600ms**. Notice something up-right, scan up-left, inspect down-left, then down-right, and settle at center. Include actual holds between movements. The mouth softly moves between a small O and a thoughtful smile. Look temporarily relaxes brows and opens eyes even when invoked during another emotion. It does not morph Otto into a blob.
+
+## Facial expressions and playback
+
+Available buttons: Look, Happy, Curious, Focused, Thinking, Wink, Aha, Listening, Reassure. No Blink, Reset, Content, Proud, or facial Random button.
+
+| Expression | Approved character and timing |
+| --- | --- |
+| Happy | Pills bend into rounded arches, face lifts, smile beams, a soft chuckle and small sway settle. 4400ms motion. |
+| Curious | Full-size eyes, one raised right brow, small O; attentive up-right glance, then a smaller glance left. 4400ms. |
+| Focused | Eyes lower and read short lines left-to-right, pause briefly, return left and descend. Gentle focused brows; no angry scowl. 4400ms. |
+| Thinking | Uneven brows, pronounced up-left and up-right pondering holds. Off-center pursed mouth counters the gaze and resolves to a small satisfied smile. 4400ms. |
+| Wink | Right eye closes into an approved arch; left eye stays full size. Small orbit and asymmetric smile; reopens in roughly 700ms. |
+| Aha | Full-size eyes and raised brows lift over a small O, resolving to a knowing smile. 4400ms. |
+| Listening | An attentive sideward gaze, subtly reacting brows, calm small smile, then center. 4400ms. |
+| Reassure | Closed relaxed eyes and warm smile, both 8 SVG units higher than the previous version. Three successively softer facial nods on a 3000ms timeline. Body remains still; eyes reopen on reset. |
+
+Every named emotion owns an absolute **5000ms deadline** and a **260ms** eased return. Motion duration and selection deadline are separate. Clicking another emotion or the same emotion starts a new deadline; body actions and tab/visibility changes must not extend it. Old timeout callbacks must not reset a newer selection. Look retains its independent 5600ms sequence.
+
+### Automatic faces
+
+On page load, each avatar independently cycles through Look plus all eight expressions. Deal an initial shuffled bag across the cast for visible variety. Each avatar then exhausts its own shuffled bag, avoiding immediate repetitions, with a 350–1000ms neutral pause between motions. Facial frame sampling must be the same for automatic and named playback.
+
+Clicking any named facial action permanently switches that page session to synchronized manual facial playback. It blends from every avatar's current face and local orbital state. After the normal deadline they return to neutral; automatic cycling stays off until reload. Changing size, texture, theme, or body action does not change this mode.
+
+Automatic faces suspend on hidden document/tab exit and resume only if still in automatic mode. Reduced motion starts with varied static faces, without an animation loop; named controls still synchronize and reset normally. React remount/StrictMode cleanup must not leave duplicate loops or timeouts.
+
+### Blinking
+
+First automatic blink: 1200ms after activation. Subsequent interval: 2200–3200ms. Blink duration: 190ms. Facial selection defers the next blink by 1800ms. Preserve glyph `blinkable` weight, so already closed Happy/Reassure lids do not collapse unnaturally. No Blink button.
+
+## Body motions
+
+Body actions are click-only. Shared buttons play the same motion on all avatars. Body Random independently deals all nine body gestures and remains last in that row. Facial mode and deadlines remain independent.
+
+| Motion | Contract |
+| --- | --- |
+| Enter up | 2000ms liquid birth, described below. |
+| Jump | 1200ms; grounded crouch, push-off, 52-unit parabolic flight, cushioned landing, settle. Crouch Y scale 0.88; landing 0.84. |
+| Bounce | 1400ms, four small hops of 38, 15, 8, and 4 units. Immediate springy start; no Jump-style first-hop anticipation. |
+| Lean in | 1800ms; grows to 1.16×, moves forward with a six-degree tilt, pauses, eases home. |
+| Hop back & return | 2500ms; two distinct backward hops to 0.76× then 0.54×, each with landing compression; one forward hop to default. |
+| Shuffle | 1550ms; two low sideways steps with ground contact, then home. |
+| Celebration hop | 2100ms; smooth 66-unit main hop, 22-unit encore, continuous midair sway and temporary happy face. |
+| Jump & Spin | Uses **the same Jump sampler** and 1200ms trajectory. Turn only near the apex, approximately 34–66% of the action. |
+| Vertical spin | 1800ms; shape winds into a broad-topped, tapered tornado and unwinds to its own exact silhouette. |
+
+Deleted motions stay deleted: Slide in, Float, settle, Nod, Peek, Wiggle, Pop in, standalone Spin, Spin back, Twirl. Wave was discussed, then explicitly canceled; do not add it.
+
+### Ground contact and easing
+
+Find each shape's own lowest contour point. During scale/tilt, recompute the transformed lowest point and translate to preserve the same implied ground. A shared fixed ground number makes differently shaped avatars float or penetrate the floor.
+
+Scale X inversely with the square root of Y stretch to suggest volume preservation. Use eased anticipation and recovery; flight can follow `4*t*(1-t)`. Keyframes describe poses, not discrete jumps. Keep the start and end pose exact.
+
+Rotation changes the lowest point and can introduce vertical bobbing. For airborne full turns and celebration apex sways, blend to a center pivot; do not continuously ground-anchor the rotating silhouette in midair. The original celebration was janky because angular/ground extrema changed abruptly. One continuous sinusoidal sway with a smooth envelope fixed it.
+
+Spin variants close the eyes locally before/during the turn and reopen during settle. Do not overwrite the selected emotion globally. Back faces and invisible vortices hide facial features at both parent and feature levels.
+
+### Vertical spin / tornado
+
+Map the original contour to a soft tornado template, preserving correspondence. The template has a broad rounded crown, narrower base, traveling side waves, and three curved clipped wind bands. Full vortex occupies 28–72% of the action. Restore the original silhouette by 92%. Keep the vortex broad while rotating; simply scaling X through zero resembles a paper flip.
+
+### Enter up / liquid birth
+
+Start as a **208 × 34-unit** domed pool, bottom at SVG Y=390. The liquid swirls upward while the pool below steadily drains. As the rise begins, the **final shape forms from top to bottom**, following a moving soft reveal front. Do not hold a tall skinny drop and suddenly crossfade to the finished body.
+
+Contour correspondence follows perimeter distance and normalized winding, so concave liquid necks survive on all shapes. Upper regions become exact final contour while the bottom is still flowing. Ring's hole emerges when its region forms. Wind bands stay inside the current fluid region and remain finite when interrupted.
+
+Closed-eye face appears early during filling, from 46–60%. Eyes open during 80–95%. The liquid swirl uses 1.3 turns (`phase = t * π * 2.6`), 35% slower than the original; do not speed it up again. Finish with a small settle and exact restoration.
+
+## Continuity and state composition
+
+Separate body pose, base emotion, local automatic face, Look orbit, blink, spin eye closure, celebration face, and material. Render by composing these layers rather than replacing the entire character.
+
+When interrupted, capture the displayed pose and blend into the new pose over the handoff interval. For rotations, use the nearest equivalent angle instead of unwinding full revolutions. Preserve local morph amount/phase and face visibility during transitions out of Enter up or a tornado. Switching Random again must not teleport or snap a face.
+
+Compute pure samples from normalized time. Do not increment positions every frame: that creates frame-rate dependence and makes interruption testing unreliable. One controller RAF can render the cast; independent per-avatar state does not require 21 timers/RAF loops.
+
+For React, keep the controller on stable SVG nodes. Memoize static avatar markup so UI re-renders do not replace live paths. Use an effect for creation/activation and a complete cleanup for RAF, timeouts, visibility listeners, media-query listeners, and any bound controls. Never evaluate the old standalone script against `document` on every React render. Never embed the entire legacy app in an iframe and call that a migration.
+
+## Procedural materials
+
+Current options: **Flat, Felt, Satin, Glassy**. Glossy was deleted. Default is Flat.
+
+- **Flat:** original solid colors.
+- **Felt:** deterministic fine curved fibers in a tiled SVG pattern, grayscale fractal noise multiplied into the body, small displacement for nap, and restrained matte shading. Filter only the body; keep eyes/mouth/brows crisp. Use stable seeds so fibers do not shimmer. Reduce fiber opacity below 96px and again below 64px.
+- **Satin:** broad soft studio shading and a gently blurred contoured rim. Keep the primary color visible.
+- **Glassy:** a mostly transparent bubble with 5.5% body opacity, primary-colored edges diffused inward using broad, blurred contour strokes and a subtle radial tint. The center reveals the page background. No opaque white backing.
+
+Glassy's eyes, mouth (both fill and stroke), and eyebrows use the avatar's **own primary color in both themes**. Bright white faces were rejected as creepy; do not restore them. Hard white elliptical reflections and bright white rim lines were also rejected. Only the soft colored fade remains.
+
+All material surfaces clip to the **live body contour**. Referenced contour strokes follow morphs automatically. Preserve even-odd holes. Hide inactive layers with `display:none` so unused filters do not render. Switching materials must not restart animations or expression deadlines.
+
+Static image renderers do not support every browser CSS feature. The bundled Sharp/librsvg renderer required explicit grouped selectors instead of `:is(...)`, and resolved per-avatar CSS variables for previews. Diagnose renderer support before changing correct browser geometry. ImageMagick's internal SVG renderer can mishandle inherited group fill and complex filters; prefer Sharp for material checks. Keep helper previews distinct from canonical SVG sources.
+
+## Verification and change workflow
+
+1. Identify whether the request changes geometry, expression sampling, body timing, material, controls, or playback policy. Change the smallest corresponding source.
+2. Preserve the approved character while changing one requested variable. A stronger emotion does not require changing the silhouette or eye dimensions.
+3. Exercise exact start, anticipation/peak/hold, interruption, completion, and return-to-rest states. For loops, inspect more than one cycle.
+4. Check all 21 shapes, especially Ring's hole, Otto's concavities, Stamp's notches, and tall/narrow shapes.
+5. Check 36px and 128/160px where detail or clipping changes; check both themes for transparent materials.
+6. Verify real outcomes: full-size eyes, unchanged ground, exact final contour, no NaN/Infinity, no stale deadlines, no unwanted autoplay, and correct independent/shared handoffs.
+7. A monotonic fake clock is essential. Capture an action's start once; `step(now + 130); step(now + 260)` accidentally advances 390ms when `step` mutates `now`.
+8. Run proportional checks. Styling changes need targeted visual/contrast checks; engine changes need motion, interruption, reduced-motion, and lifecycle coverage. Do not weaken assertions merely to pass.
+9. Rebuild generated catalog/standalone output when geometry or materials change. Never manually edit the large generated HTML or generated catalog.
+
+The legacy Node harness covers Look, blink, every emotion and deadline, all body gestures, interruption continuity, automatic face cycles, hidden/tab lifecycle, reduced motion, and material control semantics. React tests additionally need UI integration and mount/unmount cleanup. A production build proves packaging, not browser appearance. Use local SVG rasterization when browser/file access is restricted; do not bypass an access block through another hosting/browser route.
+
+## Practical lessons from the iterations
+
+- Simple black capsules and a small smile were more appealing than beady eyes or elaborate facial anatomy.
+- Small orbital motion plus thoughtful holds gives more personality than large rotations.
+- Pondering, reading, reassurance, and observing need different temporal stories, not just different static mouths.
+- Anticipation, grounded squeeze, and eased landing make Jump feel intentional. Bounce works best as its original coherent small-hop sequence.
+- Top-down material formation made Enter up feel alive; a prolonged skinny intermediate shape did not.
+- Keep eye closure and celebratory expressions local to the moving avatar so body Random can coexist with facial playback.
+- Transparent material makes page contrast part of character design. Use the primary color for Glassy faces, not white.
+- Crisp artificial highlight ellipses read as distracting circular lines. Diffused contour color produced the approved bubble appearance.
+- Respect explicit cancellations and deleted controls. History explains decisions; it does not authorize restoring abandoned features.
+
+## Scope and collaboration
+
+Handle all project work directly without subagents, including avatar production. This supersedes earlier requests to parallelize or delegate; use subagents only if the user explicitly requests them again. Do not restart Blender/image-generation work or add dependencies on image APIs. No messages, deployment, GitHub publication, or global skill installation is implied by this handoff.

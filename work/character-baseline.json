@@ -1,0 +1,492 @@
+{
+  "baseline_image": "outputs/avatar-progression/01-felt-bead-eyes.png",
+  "face": "Original small black vertical oval eyes and simple upward-curving smile. No white eye surrounds.",
+  "active_styles": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+  ],
+  "gallery": "outputs/avatar-progression.html",
+  "gallery_columns": 8,
+  "gallery_order": "Append each new finished render to the next cell; preserve earlier variants.",
+  "renderer": "Local Blender; no image API",
+  "resolution": [
+    1536,
+    1536
+  ],
+  "image_background": "transparent RGBA canvas",
+  "gallery_card_background": "transparent",
+  "gallery_page_background": "#f7f7f7",
+  "always_parallelize_with_subagents": false,
+  "latest_exploration": "Three more-transparent gummy versions and three more-transparent pearlescent versions, based on gallery cells 9 and 10.",
+  "subagent_scope": "Do not delegate the SVG avatar or page changes. Handle current SVG work directly.",
+  "rotation_tab": {
+    "source_cards": [
+      1,
+      5,
+      6
+    ],
+    "axis": "vertical world Z",
+    "direction": "negative Z, front moves right to left",
+    "duration_seconds": 4,
+    "fps": 24,
+    "transparent_canvas": true,
+    "stopped_cards": [
+      9,
+      11,
+      14
+    ],
+    "pending_work": "Stopped at user request; do not resume unless asked.",
+    "autoplay": false
+  },
+  "flat_tab": {
+    "implemented": true,
+    "format": "inline SVG and JavaScript",
+    "shapes": [
+      "starfish",
+      "circle",
+      "blob",
+      "squircle",
+      "mochi",
+      "rounded-diamond",
+      "teardrop",
+      "bean",
+      "cloud",
+      "four-petal-flower",
+      "soft-hexagon",
+      "ring",
+      "rounded-triangle",
+      "beveled-rectangle",
+      "tall-hexagon",
+      "rounded-polygon",
+      "capsule",
+      "wide-rounded-rectangle",
+      "stamp",
+      "asymmetric-triangle",
+      "sun"
+    ],
+    "actions": [
+      "enter-up",
+      "jump",
+      "bounce",
+      "lean",
+      "hop-return",
+      "shuffle",
+      "celebrate",
+      "jump-spin",
+      "vertical-spin",
+      "random",
+      "look"
+    ],
+    "eyes": "Plain black capsule eyes, enlarged to 28 by 56 SVG units, with rounded ends and a 32-unit inner gap. Turn 25 degrees left/right; blink independently.",
+    "look_angle_degrees": 30,
+    "eye_centers": [
+      [
+        -28.618,
+        6.469
+      ],
+      [
+        31.382,
+        6.469
+      ]
+    ],
+    "eye_dimensions": [
+      28,
+      56
+    ],
+    "mouth_offset_y": 10,
+    "mouth": "Black U-shaped smile with rounded ends, thickened by 1 display pixel at the original 80-pixel canvas size. During Look, smoothly varies between a small rounded oh and a thoughtful smile.",
+    "look_sphere_radius": 175,
+    "look_motion": "Observes four targets with deliberate pauses: up-right, across to up-left, down-left, then down-right before returning to rest. Uses the existing 8-degree body, 25-degree eye, and 22-degree mouth rotation settings with smaller weighted targets. Keeps each body shape fixed. All 21 avatars act together.",
+    "body_look_angle_degrees": 8,
+    "eye_look_angle_degrees": 25,
+    "mouth_look_angle_degrees": 22,
+    "mouth_o_scale": 1.4,
+    "look_morph": {
+      "enabled": false
+    },
+    "silhouette": {
+      "reference": "work/flat-avatar/reference-logo.png",
+      "features": [
+        "Taller, slimmer top point with a rounded tip",
+        "Raised side arms with the right arm slightly higher",
+        "Deeper rounded shoulder valleys",
+        "More splayed lower legs and a deeper central notch"
+      ],
+      "points": 144,
+      "occluded_contour": "Lower-left waist completed from the visible right contour.",
+      "arm_balance": "Side arms blended 40% toward their paired average, fading smoothly near shoulders and waist. Subtle height and shape differences remain.",
+      "vertical_scale": 0.95
+    },
+    "eye_inner_gap": 32,
+    "mouth_color": "#19151d",
+    "mouth_offset_x": 0,
+    "mouth_center": [
+      1.382,
+      60
+    ],
+    "eye_cap_radius": 14,
+    "eye_color": "#19151d",
+    "canvas_size_px": [
+      128,
+      128
+    ],
+    "mouth_stroke_width_svg": 5,
+    "layout": "21 unique shapes in a centered responsive grid with up to seven columns and 40px gaps. Avatar canvas size is selectable, defaulting to 128px; cells retain an 80px minimum width for labels. Controls follow the grid and remain reachable by page scrolling on short screens.",
+    "shape_controls": false,
+    "shared_actions": true,
+    "bounce_autoplay": false,
+    "colors": {
+      "starfish": "#ED50A2",
+      "circle": "#B1D357",
+      "blob": "#D75394",
+      "squircle": "#6F5CAA",
+      "mochi": "#D8CB56",
+      "rounded-diamond": "#71BD5A",
+      "teardrop": "#6EC8E3",
+      "bean": "#F3B445",
+      "cloud": "#71C6C1",
+      "four-petal-flower": "#9762A9",
+      "soft-hexagon": "#D8CB56",
+      "ring": "#D75394",
+      "rounded-triangle": "#6EC8E3",
+      "beveled-rectangle": "#D45954",
+      "tall-hexagon": "#4B74B9",
+      "rounded-polygon": "#69C9E2",
+      "capsule": "#E7D74D",
+      "wide-rounded-rectangle": "#CB62A5",
+      "asymmetric-triangle": "#71C6C1",
+      "stamp": "#6EA9DD",
+      "sun": "#F3B445"
+    },
+    "widened_shapes": [
+      "beveled-rectangle",
+      "tall-hexagon",
+      "capsule",
+      "stamp"
+    ],
+    "grid_columns": 7,
+    "grid_responsive": "Up to seven centered columns. Columns reflow automatically to fit the viewport and selected avatar size, preserving 40px gaps and an 80px minimum label cell width.",
+    "actions_placement": "bottom of page",
+    "action_labels": {
+      "jump": "Jump",
+      "bounce": "Bounce",
+      "look": "Look",
+      "lean": "Lean in",
+      "hop-return": "Hop back & return",
+      "shuffle": "Shuffle",
+      "celebrate": "Celebration hop",
+      "random": "Random",
+      "jump-spin": "Jump & Spin",
+      "vertical-spin": "Vertical spin",
+      "enter-up": "Enter up"
+    },
+    "grid_gap_px": 40,
+    "jump": {
+      "duration_ms": 1200,
+      "sequence": [
+        "grounded crouch",
+        "push off",
+        "parabolic jump",
+        "grounded landing compression",
+        "settle to default"
+      ],
+      "anchor": "bottom of each shape",
+      "jump_height_svg": 52,
+      "crouch_scale_y": 0.88,
+      "landing_scale_y": 0.84,
+      "autoplay": false
+    },
+    "bounce": {
+      "duration_ms": 1400,
+      "hops": 4,
+      "hop_heights_svg": [
+        38,
+        15,
+        8,
+        4
+      ],
+      "grounded_landing_compression": true,
+      "autoplay": false,
+      "first_hop": "Immediate springy hop, without the Jump crouch or push-off."
+    },
+    "action_rows": {
+      "movement": [
+        "enter-up",
+        "jump",
+        "bounce",
+        "lean",
+        "hop-return",
+        "shuffle",
+        "celebrate",
+        "jump-spin",
+        "vertical-spin",
+        "random"
+      ],
+      "face": [
+        "look",
+        "happy",
+        "curious",
+        "focused",
+        "thinking",
+        "wink",
+        "aha",
+        "listening",
+        "reassure"
+      ]
+    },
+    "automatic_blink": true,
+    "expression_presets": [
+      "happy",
+      "curious",
+      "focused",
+      "thinking",
+      "wink",
+      "aha",
+      "listening",
+      "reassure"
+    ],
+    "expression_transition_ms": 260,
+    "expression_selection": "Each emotion returns to the original neutral face after 5000 ms, with a 260 ms return transition. Clicking an emotion starts a fresh five-second timer. Jump, Bounce, Look, tab switching and hiding do not extend the deadline. No Reset button.",
+    "expression_style": "Restrained, monochrome positive and attentive faces for a serious developer tool: gentle happiness, softened curiosity, attentive focus, and an upward thinking glance.",
+    "happy_eyes": "The vertical pills smoothly bend into plump upward arches with rounded ends, matching the supplied happy-eye reference. Contour alignment preserves a clean bend during the transition.",
+    "open_expression_eyes": "Curious, Focused, Thinking, Aha and Listening preserve the original 28-by-56 capsule eye dimensions. Wink preserves its open eye. Reassure keeps its eyes closed through all three nods and reopens on reset.",
+    "expression_facial_motion": {
+      "curious": "Reference-approved full-size capsule eyes, one raised right eyebrow, and a small O mouth. An upward glance to the right, followed by a smaller glance left; 4400 ms single pass.",
+      "focused": "Full-size eyes lower to read short lines left to right with brief word pauses, returning left and dropping down for each new line. A pair of softly arched, gently inward-sloping brows conveys calm concentration; 4400 ms single pass.",
+      "thinking": "Pronounced uneven brows, a pursed off-center mouth that counters the gaze, and full-size eyes looking up-left, holding, then flicking up-right and holding. The brows relax and the mouth becomes a small satisfied smile at the end of its 4400 ms pass, before the five-second automatic reset.",
+      "projection": "Eye and mouth centers orbit the existing 175-unit invisible sphere. Their contours retain their full size. Body stays still during these facial motions.",
+      "playback": "An emotion plays its motion once within its five-second lifetime, then returns smoothly to neutral. Look can finish its existing 5600 ms sequence while the underlying emotion expires. Reduced motion keeps the selected face still and resets it at five seconds.",
+      "happy": "The pill eyes bend into the reference-approved rounded arches, then crinkle slightly as the face lifts and the smile opens into a warm beam. A brief soft chuckle and a small side-to-side facial sway settle into the original closed grin. Facial movement only, 4400 ms single pass before the five-second reset.",
+      "wink": "One right eye bends into the approved soft arch while the left eye retains its full-size capsule. An asymmetric smile and a tiny facial orbit accompany the wink. It gently reopens and returns to neutral in about 700 ms; its selection clears at the existing five-second deadline. Reduced motion keeps a static wink pose until that deadline.",
+      "aha": "Full-size eyes lift with two raised brows and a small oh, then relax into a knowing asymmetric smile. A slight upward-right glance settles back to center; 4400 ms single pass with the existing five-second reset.",
+      "listening": "Full-size eyes hold an attentive sideward gaze, make a small response glance, and return to center. Two gently raised brows subtly react over a small calm smile; 4400 ms single pass with the existing five-second reset.",
+      "reassure": "Three quicker gentle reassuring nods with softly closed eyes and a warm smile, using a 3000 ms motion timeline. The eyes and mouth sit 8 SVG units higher and dip down and lift together along the invisible sphere, with successively softer nods. The body stays still, and the eyes remain closed until the five-second reset. Shared and facial Random playback use the same nods."
+    },
+    "palette_adjustment": "Subtle increase of 0.02 OKLab lightness and 3% chroma, preserving hue and shared colors across shapes.",
+    "expression_auto_reset_ms": 5000,
+    "face_scale": 1.1,
+    "face_scale_pivot_svg": [
+      1.382,
+      24.3845
+    ],
+    "default_face_bounds_display_px": [
+      23.232,
+      24.243384
+    ],
+    "face_scaling": "The eyes, mouth, and expression brows scale together around the center of the default face. The body and canvas retain their existing size; the eye clipping mask retains its original body alignment.",
+    "avatar_size_options_px": [
+      36,
+      48,
+      64,
+      80,
+      96,
+      112,
+      128,
+      144,
+      160
+    ],
+    "avatar_size_default_px": 128,
+    "avatar_size_control": "Segmented radio control in the bottom action row; supports arrow keys, Home and End. Size resets to 128px on each page load.",
+    "look_duration_ms": 5600,
+    "look_mouth": "A small oh when noticing something high, a thoughtful smile while scanning across, another subtle oh for a low detail, then a relaxed smile and return to neutral.",
+    "look_face": "Look smoothly opens the eyes and relaxes expression brows so it can observe even when triggered during Happy or another emotion. It returns fully to rest when the sequence finishes.",
+    "stamp": {
+      "replaces": "upright-rectangle",
+      "cutouts": "Two softly rounded notches on top and bottom, three on each side, with smooth joins into the edges.",
+      "dimensions_svg": [
+        234,
+        278
+      ],
+      "corner_radius_svg": 18
+    },
+    "sun": {
+      "spikes": 8,
+      "style": "Eight broad rays with generously rounded tips and valleys, matching the soft avatar collection."
+    },
+    "body_gestures": {
+      "lean": {
+        "duration_ms": 1800,
+        "motion": "Enlarges to 1.16x with a six-degree tilt, pauses attentively, then eases home."
+      },
+      "shared_behavior": "Click-only. Regular buttons apply the same motion to all avatars; Random assigns gestures independently. Each shape keeps its own ground and movement state. Interruptions blend continuously. Hiding or leaving the tab cancels gestures and local celebration faces. Reduced motion suppresses body gestures; facial-expression deadlines remain independent.",
+      "hop-return": {
+        "duration_ms": 2500,
+        "motion": "Two separate backward hops with individual landing compressions: first to 76% size and then to the same 54% distant size. One forward hop returns to the default size with a cushioned landing.",
+        "distant_scale": 0.54,
+        "distant_ground_lift_svg": 44,
+        "intermediate_scale": 0.76,
+        "backward_hops": 2,
+        "return_hops": 1
+      },
+      "shuffle": {
+        "duration_ms": 1550,
+        "motion": "Two low sideways steps, with brief ground contact between them, then glides home."
+      },
+      "celebrate": {
+        "duration_ms": 2100,
+        "motion": "Excited anticipation, a shorter 66-unit victory hop with one continuous gentle midair sway and a warm beam, followed by a 22-unit encore hop and a soft landing.",
+        "face": "Temporary approved happy arches and a beaming mouth belong only to the celebrating avatar. They fade back to the selected facial expression without extending its timer. Look retains priority.",
+        "hop_heights_svg": [
+          66,
+          22
+        ],
+        "midair_motion": "Continuous sinusoidal sway with a smooth envelope and a center pivot through the top of the hop. Removes abrupt tilt reversals and vertical bobbing from changing ground extrema."
+      },
+      "random": {
+        "position": "Last button in body motions",
+        "behavior": "Each click deals a shuffled selection of all nine current body gestures across the 21 avatars, including Enter up, Jump & Spin and Vertical spin. Each avatar has independent motion, eye closure and temporary celebration face. Repeated clicks reshuffle with continuous transitions.",
+        "autoplay": false
+      },
+      "jump-spin": {
+        "duration_ms": 1200,
+        "motion": "Uses Jump directly for identical anticipation, takeoff, 52-unit flight, compression and landing. One full turn is concentrated between 34% and 66% of the action near the apex.",
+        "shared_jump_pose": true
+      },
+      "spin_pivot": "Jump & Spin shares the full Jump trajectory including its scaled-center offset. Vertical spin stays upright around its vertical axis; the back face is culled at both group and feature levels. Completed or canceled turns restore the front silhouette and face.",
+      "vertical-spin": {
+        "duration_ms": 1800,
+        "motion": "A vertical turn that winds the original silhouette into a soft tornado with a broad rounded crown, a tapered base, traveling side waves and three curved wind bands. The vortex retains its width through the middle of the turn, then unwinds into the original shape. The closed-eye face tucks away during the vortex and returns on the front.",
+        "full_vortex_interval": [
+          0.28,
+          0.72
+        ],
+        "original_shape_restored_at": 0.92
+      },
+      "spin_eyes": "Jump & Spin and Vertical spin smoothly close their eyes into the approved rounded arches, keep them closed through the main action, and reopen during the final settle. This is local to each avatar, including Random, and preserves the selected expression, mouth and five-second deadline. Interruptions blend the eye closure rather than snapping.",
+      "enter-up": {
+        "duration_ms": 2000,
+        "motion": "A low faceless droplet flows upward while its pool steadily empties. The final silhouette begins forming at the top during the rise, then a soft formation front travels down through the middle and lower body. The shrinking liquid neck feeds the unfinished lower region without holding a skinny upright state. The closed-eye face fades in while the lower body is still filling. The last liquid joins the bottom, followed by a gentle settle and the eyes opening.",
+        "drop_size_svg": [
+          208,
+          34
+        ],
+        "drop_bottom_svg": 390,
+        "body_growth_interval": [
+          0.04,
+          0.74
+        ],
+        "face_reveal_interval": [
+          0.46,
+          0.6
+        ],
+        "eyes_open_interval": [
+          0.8,
+          0.95
+        ],
+        "autoplay": false,
+        "random": true,
+        "liquid_rise_interval": [
+          0.04,
+          0.3
+        ],
+        "reference_direction": "Upward: broad pool below, narrow neck in the middle, rounded droplet above; opposite to the downward drip reference.",
+        "top_down_formation_interval": [
+          0.14,
+          0.73
+        ],
+        "pool_drain_interval": [
+          0.06,
+          0.72
+        ],
+        "swirl_turns": 1.3,
+        "swirl_speed_adjustment": "35% slower liquid swirl; body fill and eye-opening timing preserved."
+      }
+    },
+    "names": {
+      "starfish": "Otto",
+      "circle": "Pip",
+      "blob": "Blob",
+      "squircle": "Squircle",
+      "mochi": "Mochi",
+      "rounded-diamond": "Gemma",
+      "teardrop": "Dewey",
+      "bean": "Bean",
+      "cloud": "Nimbus",
+      "four-petal-flower": "Clover",
+      "soft-hexagon": "Hugo",
+      "ring": "Orbit",
+      "rounded-triangle": "Tilda",
+      "beveled-rectangle": "Brio",
+      "tall-hexagon": "Felix",
+      "rounded-polygon": "Koda",
+      "capsule": "Milo",
+      "wide-rounded-rectangle": "Margo",
+      "stamp": "Penny",
+      "asymmetric-triangle": "Ziggy",
+      "sun": "Sol"
+    },
+    "automatic_blink_timing_ms": {
+      "interval": [
+        2200,
+        3200
+      ],
+      "first_blink": 1200,
+      "after_expression_selection": 1800,
+      "duration": 190
+    },
+    "facial_random": {
+      "position": "Automatic on initial activation; no facial Random button.",
+      "choices": [
+        "look",
+        "happy",
+        "curious",
+        "focused",
+        "thinking",
+        "wink",
+        "aha",
+        "listening",
+        "reassure"
+      ],
+      "behavior": "Starts independent shuffled cycles of Look and all eight expressions on page load. Each avatar completes a face, rests for 350\u20131000 ms, and selects another without immediately repeating. Named facial actions stop cycling until reload and smoothly synchronize every avatar. Body motions and body Random remain independent.",
+      "reset_ms": 5000,
+      "return_transition_ms": 260,
+      "look_duration_ms": 5600,
+      "autoplay": true,
+      "reduced_motion": "Varied static faces on activation, without automatic cycling. Named expressions still synchronize all avatars and reset at five seconds.",
+      "cancellation": "Hiding or leaving the tab suspends automatic facial playback. Returning restarts varied faces only if no named facial action has been selected. Manual facial mode persists until reload."
+    },
+    "texture_control": {
+      "options": [
+        "flat",
+        "felt",
+        "satin",
+        "glassy"
+      ],
+      "default": "flat",
+      "placement": "Segmented radio control below Size in the bottom action rows.",
+      "keyboard": "Arrow keys, Home and End select a texture and move focus.",
+      "felt": "Body-only procedural SVG noise and short curved fibers, a subtle matte lighting gradient and softly irregular edges. Colors and faces retain their identities. Each SVG has stable unique material definitions.",
+      "animation": "All material overlays use the live even-odd body clip. Contour rims reference the same animated path, including Enter up, the tornado, Look and all body movements. Ring openings remain transparent. Switching texture does not reset playback, size, or theme.",
+      "small_sizes": "Fiber opacity is reduced below 96px and again below 64px.",
+      "assets": "Self-contained SVG filters, patterns and gradients; no external images, libraries, or network required at runtime.",
+      "satin": "Soft studio shading, a broad matte highlight and a softly shaded contour rim.",
+      "glassy": "Mostly transparent bubble with a 5.5% body tint. Contour-following color fades inward through softly diffused rims. No white reflection ellipses or bright white contour line. The page background remains visible through the center. No opaque backing.",
+      "glassy_face": "Eyes, mouth (fill and stroke), and eyebrows use each avatar's own primary body color whenever Glassy is selected, in both light and dark mode. This follows every animated facial shape and switches immediately with the material or theme."
+    }
+  },
+  "gallery_theme_switch": {
+    "position": "Right end of the full-width top tab underline",
+    "default": "light",
+    "light_background": "#f7f7f7",
+    "dark_background": "#1c1c1c",
+    "control": "Two icon segments: sun for Light mode, moon for Dark mode, with radio selection and keyboard navigation.",
+    "spacing": "12px above and below the icon segments; the active tab underline stays aligned with the full-width header rule."
+  },
+  "gallery_control_palette": "Neutral gray control backgrounds, borders, labels, selection accents, focus outlines, and hover states in both light and dark themes.",
+  "app_name": "Avatar Studio",
+  "react_app": {
+    "entry": "src/main.jsx",
+    "controller": "src/avatar/controller.js",
+    "expressions": "src/avatar/expressions.js",
+    "generate": "npm run generate",
+    "build": "npm run build",
+    "documentation": "docs/SVG_AVATAR_ANIMATION.md",
+    "package": "outputs/avatar-studio-react.zip"
+  }
+}

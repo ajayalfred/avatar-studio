@@ -1,0 +1,24 @@
+{
+  "file": "avatar-rotations/06-satin-360.webm",
+  "source_card": 6,
+  "label": "06 \u00b7 Satin companion",
+  "fps": 24,
+  "frames": 96,
+  "duration": 4,
+  "width": 768,
+  "height": 768,
+  "axis": "world Z",
+  "direction": "negative Z; front moves right to left",
+  "angle_degrees_start": 0,
+  "angle_degrees_step": -3.75,
+  "transparent_canvas": true,
+  "attachments": [
+    "Omnigent | five rounded points",
+    "Original black oval eye 1",
+    "Original black oval eye 2",
+    "Original upward smile",
+    "Rounded smile endpoint",
+    "Rounded smile endpoint.001"
+  ],
+  "elapsed_seconds": 274.2
+}

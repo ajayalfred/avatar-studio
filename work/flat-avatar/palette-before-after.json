@@ -1,0 +1,86 @@
+{
+  "starfish": {
+    "before": "#e44c9b",
+    "after": "#ED50A2"
+  },
+  "circle": {
+    "before": "#ABCC55",
+    "after": "#B1D357"
+  },
+  "blob": {
+    "before": "#CE4F8E",
+    "after": "#D75394"
+  },
+  "squircle": {
+    "before": "#6957A2",
+    "after": "#6F5CAA"
+  },
+  "mochi": {
+    "before": "#D1C454",
+    "after": "#D8CB56"
+  },
+  "rounded-diamond": {
+    "before": "#6DB657",
+    "after": "#71BD5A"
+  },
+  "teardrop": {
+    "before": "#6AC1DB",
+    "after": "#6EC8E3"
+  },
+  "bean": {
+    "before": "#EBAE43",
+    "after": "#F3B445"
+  },
+  "cloud": {
+    "before": "#6DBFBA",
+    "after": "#71C6C1"
+  },
+  "four-petal-flower": {
+    "before": "#905DA1",
+    "after": "#9762A9"
+  },
+  "tall-rounded-rectangle": {
+    "before": "#905DA1",
+    "after": "#9762A9"
+  },
+  "soft-hexagon": {
+    "before": "#D1C454",
+    "after": "#D8CB56"
+  },
+  "ring": {
+    "before": "#CE4F8E",
+    "after": "#D75394"
+  },
+  "rounded-triangle": {
+    "before": "#6AC1DB",
+    "after": "#6EC8E3"
+  },
+  "beveled-rectangle": {
+    "before": "#CB5550",
+    "after": "#D45954"
+  },
+  "tall-hexagon": {
+    "before": "#476EB1",
+    "after": "#4B74B9"
+  },
+  "rounded-polygon": {
+    "before": "#66C2DA",
+    "after": "#69C9E2"
+  },
+  "capsule": {
+    "before": "#E0D04C",
+    "after": "#E7D74D"
+  },
+  "wide-rounded-rectangle": {
+    "before": "#C35E9E",
+    "after": "#CB62A5"
+  },
+  "upright-rectangle": {
+    "before": "#6AA3D5",
+    "after": "#6EA9DD"
+  },
+  "asymmetric-triangle": {
+    "before": "#6DBFBA",
+    "after": "#71C6C1"
+  }
+}
