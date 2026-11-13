@@ -268,7 +268,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
         for (let i=0;i<=36;i++) {
           const a=i*Math.PI/36+(cap===1 ? 0 : Math.PI);
           const x=eyeX+14*Math.cos(a);
-          const y=6.469+(cap*14+14*Math.sin(a))*blinkScale;
+          const y=6.469+(cap*11+14*Math.sin(a))*blinkScale;
           perimeter.push(projectPoint(x,y,eyeLookDegrees/faceLookDegrees));
         }
       }

@@ -202,7 +202,7 @@ for(const button of expressionButtons.filter(b=>b.dataset.flatExpression!=='defa
  }
  if(name==='wink'){
   for(const avatar of avatars){
-   assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-56)<.05,'Wink preserves the other full-size open eye');
+   assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-50)<.05,'Wink preserves the other full-size open eye');
    assert(bounds(avatar.parts['eye-right'].attrs.d).height<30,'Wink closes only the right eye into a soft arch');
   }
  }
@@ -225,7 +225,7 @@ for(const button of expressionButtons.filter(b=>b.dataset.flatExpression!=='defa
  if(name==='wink' && !reduced){
   step(now+700);
   avatars.forEach((avatar,i)=>{
-   for(const side of ['left','right'])assert(Math.abs(bounds(avatar.parts['eye-'+side].attrs.d).height-56)<.05,'the wink gently reopens without repeating');
+   for(const side of ['left','right'])assert(Math.abs(bounds(avatar.parts['eye-'+side].attrs.d).height-50)<.05,'the wink gently reopens without repeating');
    assert.equal(avatar.parts.body.attrs.d,resting[i].body.d,'Wink leaves every body silhouette still');
   });
   exportExpression('wink-reopened');
@@ -240,7 +240,7 @@ for(const button of expressionButtons.filter(b=>b.dataset.flatExpression!=='defa
    step(start+260+4400*.16);
    avatars.forEach((avatar,i)=>{
     assert(bounds(avatar.parts['eye-left'].attrs.d).x<bounds(initial[i]['eye-left'].d).x-2,'Listening directs an attentive gaze toward one side');
-    assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-56)<.05,'Listening preserves the full-size open eye while moving');
+    assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-50)<.05,'Listening preserves the full-size open eye while moving');
    });
   } else {
    let dipY=0;
@@ -521,7 +521,7 @@ for(const [progress,label] of [[0,'drop'],[.03,'gathering'],[.18,'drawing-top'],
    assert.equal(avatar.parts.body.attrs.d,resting[i].body.d,'entry restores each exact original shape');
    // The automatic blink remains active after waking, so measure the opening
    // before the next blink rather than requiring permanently open eyes.
-   if(progress===.96)assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-56)<.05,'the eyes open to their full original size');
+   if(progress===.96)assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-50)<.05,'the eyes open to their full original size');
   }
  });
  exportExpression(`body-enter-up-${label}`);
@@ -631,7 +631,7 @@ if(!reduced){
  click('jump-spin');const spinStart=now;step(now+600);
  avatars.forEach(avatar=>assert(bounds(avatar.parts['eye-left'].attrs.d).height<40,'spin temporarily closes an existing expression eyes'));
  step(spinStart+1200);
- avatars.forEach(avatar=>assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-56)<.05,'the original full-size eyes reopen when spinning finishes'));
+ avatars.forEach(avatar=>assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-50)<.05,'the original full-size eyes reopen when spinning finishes'));
  assert.equal(expressionButtons.find(button=>button.dataset.flatExpression==='focused').attrs['aria-pressed'],'true','spin eye closure preserves the selected expression');
  renderAt(focusedStart+5260);assertRest();
  now+=600;click('vertical-spin');step(now+800);

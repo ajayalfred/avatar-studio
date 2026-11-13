@@ -68,10 +68,11 @@
     return {contours:[contours[0] ? resample(contours[0]) : collapse(),contours[1] ? resample(contours[1]) : collapse()],color,opacity,blinkable};
   }
   function capsule(x,y) {
+    const radius=14, halfStem=11; // 28 wide, 50 tall; keep circular caps.
     const points=[];
     for(const cap of [1,-1])for(let i=0;i<=36;i++){
       const a=i*Math.PI/36+(cap===1?0:Math.PI);
-      points.push([x+14*Math.cos(a),y+cap*14+14*Math.sin(a)]);
+      points.push([x+radius*Math.cos(a),y+cap*halfStem+radius*Math.sin(a)]);
     }
     return points;
   }

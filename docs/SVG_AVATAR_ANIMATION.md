@@ -62,7 +62,7 @@ Orbit's oval cutout is 140 × 36 SVG units, centered at `(0,-75)`. Its top stays
 
 All SVG IDs must be unique across avatars. Prefix filters, gradients, patterns, clips, titles, and geometry references with the shape/instance identity. If multiple studios are embedded on one page, namespace by instance as well.
 
-Neutral eyes are 28 × 56 SVG-unit capsules, centered at `(-28.618,6.469)` and `(31.382,6.469)`, with radius-14 caps and a 32-unit inner gap. The smile is the approved rounded U-like contour, with its 10-unit Y offset and a 5-unit rounded stroke. Neutral ink is `#19151d`.
+Neutral eyes are 28 × 50 SVG-unit capsules, centered at `(-28.618,6.469)` and `(31.382,6.469)`, with radius-14 caps and a 32-unit inner gap. The smile is the approved rounded U-like contour, with its 10-unit Y offset and a 5-unit rounded stroke. Neutral ink is `#19151d`. The 50-unit eye height retains radius-14 caps and uses a 22-unit straight stem, centered at the same Y position. Keep the neutral SVG eyes, expression capsule generator, and Look eye sampler consistent when changing this shared geometry.
 
 Scale the complete face by 1.1 around `(1.382,24.3845)`. Compensate the eye clipping path by the inverse face scale, keeping it aligned with the body. Do not scale just the eyes or inadvertently enlarge the body mask.
 

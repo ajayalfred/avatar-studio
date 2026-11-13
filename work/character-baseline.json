@@ -87,7 +87,7 @@
       "random",
       "look"
     ],
-    "eyes": "Plain black capsule eyes, enlarged to 28 by 56 SVG units, with rounded ends and a 32-unit inner gap. Turn 25 degrees left/right; blink independently.",
+    "eyes": "Plain black capsule eyes, enlarged to 28 by 50 SVG units, with rounded ends and a 32-unit inner gap. Turn 25 degrees left/right; blink independently.",
     "look_angle_degrees": 30,
     "eye_centers": [
       [
@@ -101,7 +101,7 @@
     ],
     "eye_dimensions": [
       28,
-      56
+      50
     ],
     "mouth_offset_y": 10,
     "mouth": "Black U-shaped smile with rounded ends, thickened by 1 display pixel at the original 80-pixel canvas size. During Look, smoothly varies between a small rounded oh and a thoughtful smile.",
@@ -263,7 +263,7 @@
     "expression_selection": "Each emotion returns to the original neutral face after 5000 ms, with a 260 ms return transition. Clicking an emotion starts a fresh five-second timer. Jump, Bounce, Look, tab switching and hiding do not extend the deadline. No Reset button.",
     "expression_style": "Restrained, monochrome positive and attentive faces for a serious developer tool: gentle happiness, softened curiosity, attentive focus, and an upward thinking glance.",
     "happy_eyes": "The vertical pills smoothly bend into plump upward arches with rounded ends, matching the supplied happy-eye reference. Contour alignment preserves a clean bend during the transition.",
-    "open_expression_eyes": "Curious, Focused, Thinking, Aha and Listening preserve the original 28-by-56 capsule eye dimensions. Wink preserves its open eye. Reassure keeps its eyes closed through all three nods and reopens on reset.",
+    "open_expression_eyes": "Curious, Focused, Thinking, Aha and Listening preserve the original 28-by-50 capsule eye dimensions. Wink preserves its open eye. Reassure keeps its eyes closed through all three nods and reopens on reset.",
     "expression_facial_motion": {
       "curious": "Reference-approved full-size capsule eyes, one raised right eyebrow, and a small O mouth. An upward glance to the right, followed by a smaller glance left; 4400 ms single pass.",
       "focused": "Full-size eyes lower to read short lines left to right with brief word pauses, returning left and dropping down for each new line. A pair of softly arched, gently inward-sloping brows conveys calm concentration; 4400 ms single pass.",
@@ -285,7 +285,7 @@
     ],
     "default_face_bounds_display_px": [
       23.232,
-      24.243384
+      23.451384
     ],
     "face_scaling": "The eyes, mouth, and expression brows scale together around the center of the default face. The body and canvas retain their existing size; the eye clipping mask retains its original body alignment.",
     "avatar_size_options_px": [
