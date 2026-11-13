@@ -3,7 +3,7 @@
 Read `docs/SVG_AVATAR_ANIMATION.md` before changing this app. It records exact approved geometry, orbital motion, expression deadlines, automatic/manual playback, materials, rejected experiments, and verification lessons.
 
 - Preserve the latest intended UX. Defaults are Flat 2D, light theme, Flat material, 96px size, and independent automatic facial cycling. A named face stops cycling until reload. Body motions and videos never autoplay.
-- Keep all 21 named avatars, historical image ordering, and the three completed rotations. Preserve media pixels and transparency.
+- Keep all 25 named avatars, historical image ordering, and the three completed rotations. Preserve media pixels and transparency.
 - Glassy uses primary-colored facial details in both themes, with softly diffused colored edges and a clear center. No white reflection ellipses, white faces, or Glossy option.
 - React owns UI state. The animation controller owns live SVG attributes and must clean up every listener, timer, and RAF on unmount, including StrictMode.
 - Do not edit generated files by hand. Geometry/material sources remain in `work/flat-avatar/`; use the generation command documented in README. Keep the standalone HTML usable.

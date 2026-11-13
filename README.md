@@ -1,8 +1,8 @@
-![Omnitar Studio’s 21 colorful avatars](docs/images/avatar-studio.png)
+![Omnitar Studio avatar collection](docs/images/avatar-studio.png)
 
 # Omnitar Studio
 
-A local React app for 21 animated SVG avatars, four procedural materials, and the historical image/rotation gallery. No backend, API key, image service, or external media host is required.
+A local React app for 25 animated SVG avatars, four procedural materials, and the historical image/rotation gallery. No backend, API key, image service, or external media host is required.
 
 ## Run
 
@@ -53,7 +53,7 @@ React manages the UI, while one scoped controller updates SVG attributes without
 
 Edit the canonical sources, then run `npm run generate`. Do not hand-edit `catalog.generated.json`, `src/avatar/avatar.css`, `work/flat-avatar/avatar.html`, or the generated legacy JS adapters. The source SVGs remain mounted when theme, size, material, or facial selection changes.
 
-The SVG catalog is detailed and currently contributes about 1 MB of minified JavaScript (roughly 256 KB compressed for the initial complete app). Vite may report its chunk-size advisory. The historical PNG/WebM files remain separate and use lazy image loading / video `preload="none"`.
+The SVG catalog is detailed and currently contributes about 1.3 MB of minified JavaScript (roughly 290 KB compressed for the initial complete app). Vite may report its chunk-size advisory. The historical PNG/WebM files remain separate and use lazy image loading / video `preload="none"`.
 
 ## Design knowledge and future-agent handoff
 

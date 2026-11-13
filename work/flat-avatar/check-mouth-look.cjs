@@ -16,7 +16,7 @@ const avatars=[...markup.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].map(([source])=>{
  }
  return {source,dataset:{flatAvatar:name,points:source.match(/data-points="([^"]+)"/)[1],holes:source.match(/data-holes="([^"]+)"/)?.[1]},parts,querySelector:s=>parts[s.match(/data-part="([^"]+)"/)[1]]};
 });
-assert.deepEqual(avatars.map(a=>a.dataset.flatAvatar),["starfish","circle","blob","squircle","mochi","rounded-diamond","teardrop","bean","cloud","four-petal-flower","soft-hexagon","ring","rounded-triangle","beveled-rectangle","tall-hexagon","rounded-polygon","capsule","wide-rounded-rectangle","stamp","asymmetric-triangle","sun"]);
+assert.deepEqual(avatars.map(a=>a.dataset.flatAvatar),["starfish","circle","blob","squircle","mochi","rounded-diamond","teardrop","bean","cloud","four-petal-flower","soft-hexagon","ring","rounded-triangle","beveled-rectangle","tall-hexagon","rounded-polygon","capsule","soft-ticket","stamp","asymmetric-triangle","sun","butterfly","speech-bubble","fan","wavy-cushion"]);
 const actionNames=[...markup.matchAll(/data-flat-action="([^"]+)"/g)].map(match=>match[1]);
 assert.deepEqual(actionNames,['enter-up','jump','bounce','lean','hop-return','shuffle','celebrate','jump-spin','vertical-spin','random','look'],'Random is last in the body controls, with Look in the separate facial row');
 assert(!markup.includes('data-flat-action="slide"'),'Slide in is removed');

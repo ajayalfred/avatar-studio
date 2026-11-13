@@ -43,12 +43,16 @@ The avatar grid has up to seven columns and 40px gaps. It reflows with viewport 
 | tall-hexagon | Felix | `#4B74B9` |
 | rounded-polygon | Koda | `#69C9E2` |
 | capsule | Milo | `#E7D74D` |
-| wide-rounded-rectangle | Margo | `#CB62A5` |
+| soft-ticket | Margo | `#CB62A5` |
 | stamp | Penny | `#6EA9DD` |
 | asymmetric-triangle | Ziggy | `#71C6C1` |
 | sun | Sol | `#F3B445` |
+| butterfly | Bibi | `#AA79D6` |
+| speech-bubble | Echo | `#62C7B6` |
+| fan | Faye | `#EE9273` |
+| wavy-cushion | Puff | `#879CD9` |
 
-There are exactly 21 shapes. Rumi and Tapered triangle were deleted. Preserve Blob, Bean, Mochi, and Squircle as names. Otto has five rounded arms, slight asymmetry, and a 0.95 vertical geometry scale. Do not replace it with a generic symmetric five-point star. Stamp notches and Sun rays are sparse and generously rounded.
+There are 25 shapes. Margo is a soft ticket with one shallow scoop per side. Bibi (butterfly), Echo (speech bubble), Faye (fan), and Puff (wavy cushion) are added for review; keep them until the user decides which to retain. These silhouettes inherit the standard face, materials, and animation engine without accessories or extra facial anatomy. Rumi and Tapered triangle were deleted. Preserve Blob, Bean, Mochi, and Squircle as names. Otto has five rounded arms, slight asymmetry, and a 0.95 vertical geometry scale. Do not replace it with a generic symmetric five-point star. Stamp notches and Sun rays are sparse and generously rounded.
 
 ## Geometry and face construction
 
@@ -162,7 +166,7 @@ Separate body pose, base emotion, local automatic face, Look orbit, blink, spin 
 
 When interrupted, capture the displayed pose and blend into the new pose over the handoff interval. For rotations, use the nearest equivalent angle instead of unwinding full revolutions. Preserve local morph amount/phase and face visibility during transitions out of Enter up or a tornado. Switching Random again must not teleport or snap a face.
 
-Compute pure samples from normalized time. Do not increment positions every frame: that creates frame-rate dependence and makes interruption testing unreliable. One controller RAF can render the cast; independent per-avatar state does not require 21 timers/RAF loops.
+Compute pure samples from normalized time. Do not increment positions every frame: that creates frame-rate dependence and makes interruption testing unreliable. One controller RAF can render the cast; independent per-avatar state does not require 25 timers/RAF loops.
 
 For React, keep the controller on stable SVG nodes. Memoize static avatar markup so UI re-renders do not replace live paths. Use an effect for creation/activation and a complete cleanup for RAF, timeouts, visibility listeners, media-query listeners, and any bound controls. Never evaluate the old standalone script against `document` on every React render. Never embed the entire legacy app in an iframe and call that a migration.
 
@@ -186,7 +190,7 @@ Static image renderers do not support every browser CSS feature. The bundled Sha
 1. Identify whether the request changes geometry, expression sampling, body timing, material, controls, or playback policy. Change the smallest corresponding source.
 2. Preserve the approved character while changing one requested variable. A stronger emotion does not require changing the silhouette or eye dimensions.
 3. Exercise exact start, anticipation/peak/hold, interruption, completion, and return-to-rest states. For loops, inspect more than one cycle.
-4. Check all 21 shapes, especially Ring's hole, Otto's concavities, Stamp's notches, and tall/narrow shapes.
+4. Check all 25 shapes, especially Ring's hole, Otto's concavities, Stamp's notches, and tall/narrow shapes.
 5. Check 36px and 128/160px where detail or clipping changes; check both themes for transparent materials.
 6. Verify real outcomes: full-size eyes, unchanged ground, exact final contour, no NaN/Infinity, no stale deadlines, no unwanted autoplay, and correct independent/shared handoffs.
 7. A monotonic fake clock is essential. Capture an action's start once; `step(now + 130); step(now + 260)` accidentally advances 390ms when `step` mutates `now`.

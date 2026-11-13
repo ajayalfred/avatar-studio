@@ -65,10 +65,14 @@
       "tall-hexagon",
       "rounded-polygon",
       "capsule",
-      "wide-rounded-rectangle",
+      "soft-ticket",
       "stamp",
       "asymmetric-triangle",
-      "sun"
+      "sun",
+      "butterfly",
+      "speech-bubble",
+      "fan",
+      "wavy-cushion"
     ],
     "actions": [
       "enter-up",
@@ -102,7 +106,7 @@
     "mouth_offset_y": 10,
     "mouth": "Black U-shaped smile with rounded ends, thickened by 1 display pixel at the original 80-pixel canvas size. During Look, smoothly varies between a small rounded oh and a thoughtful smile.",
     "look_sphere_radius": 175,
-    "look_motion": "Observes four targets with deliberate pauses: up-right, across to up-left, down-left, then down-right before returning to rest. Uses the existing 8-degree body, 25-degree eye, and 22-degree mouth rotation settings with smaller weighted targets. Keeps each body shape fixed. All 21 avatars act together.",
+    "look_motion": "Observes four targets with deliberate pauses: up-right, across to up-left, down-left, then down-right before returning to rest. Uses the existing 8-degree body, 25-degree eye, and 22-degree mouth rotation settings with smaller weighted targets. Keeps each body shape fixed. All 25 avatars act together.",
     "body_look_angle_degrees": 8,
     "eye_look_angle_degrees": 25,
     "mouth_look_angle_degrees": 22,
@@ -137,7 +141,7 @@
       96
     ],
     "mouth_stroke_width_svg": 5,
-    "layout": "21 unique shapes in a centered responsive grid with up to seven columns and 40px gaps. Avatar canvas size is selectable, defaulting to 96px; cells retain an 80px minimum width for labels. Controls follow the grid and remain reachable by page scrolling on short screens.",
+    "layout": "25 unique shapes in a centered responsive grid with up to seven columns and 40px gaps. Avatar canvas size is selectable, defaulting to 96px; cells retain an 80px minimum width for labels. Controls follow the grid and remain reachable by page scrolling on short screens.",
     "shape_controls": false,
     "shared_actions": true,
     "bounce_autoplay": false,
@@ -159,10 +163,14 @@
       "tall-hexagon": "#4B74B9",
       "rounded-polygon": "#69C9E2",
       "capsule": "#E7D74D",
-      "wide-rounded-rectangle": "#CB62A5",
+      "soft-ticket": "#CB62A5",
       "asymmetric-triangle": "#71C6C1",
       "stamp": "#6EA9DD",
-      "sun": "#F3B445"
+      "sun": "#F3B445",
+      "butterfly": "#AA79D6",
+      "speech-bubble": "#62C7B6",
+      "fan": "#EE9273",
+      "wavy-cushion": "#879CD9"
     },
     "widened_shapes": [
       "beveled-rectangle",
@@ -340,7 +348,7 @@
       },
       "random": {
         "position": "Last button in body motions",
-        "behavior": "Each click deals a shuffled selection of all nine current body gestures across the 21 avatars, including Enter up, Jump & Spin and Vertical spin. Each avatar has independent motion, eye closure and temporary celebration face. Repeated clicks reshuffle with continuous transitions.",
+        "behavior": "Each click deals a shuffled selection of all nine current body gestures across the 25 avatars, including Enter up, Jump & Spin and Vertical spin. Each avatar has independent motion, eye closure and temporary celebration face. Repeated clicks reshuffle with continuous transitions.",
         "autoplay": false
       },
       "jump-spin": {
@@ -416,10 +424,14 @@
       "tall-hexagon": "Felix",
       "rounded-polygon": "Koda",
       "capsule": "Milo",
-      "wide-rounded-rectangle": "Margo",
+      "soft-ticket": "Margo",
       "stamp": "Penny",
       "asymmetric-triangle": "Ziggy",
-      "sun": "Sol"
+      "sun": "Sol",
+      "butterfly": "Bibi",
+      "speech-bubble": "Echo",
+      "fan": "Faye",
+      "wavy-cushion": "Puff"
     },
     "automatic_blink_timing_ms": {
       "interval": [
@@ -468,6 +480,16 @@
       "satin": "Soft studio shading, a broad matte highlight and a softly shaded contour rim.",
       "glassy": "Mostly transparent bubble with a 5.5% body tint. Contour-following color fades inward through softly diffused rims. No white reflection ellipses or bright white contour line. The page background remains visible through the center. No opaque backing.",
       "glassy_face": "Eyes, mouth (fill and stroke), and eyebrows use each avatar's own primary body color whenever Glassy is selected, in both light and dark mode. This follows every animated facial shape and switches immediately with the material or theme."
+    },
+    "shape_review": {
+      "margo": "Soft ticket replaces the wide rectangle; one shallow scoop on each side, with rounded corners and the original pink.",
+      "candidates": [
+        "butterfly",
+        "speech-bubble",
+        "fan",
+        "wavy-cushion"
+      ],
+      "status": "Added for user review; retain until the user decides which to keep."
     }
   },
   "gallery_theme_switch": {

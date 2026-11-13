@@ -17,7 +17,7 @@ test('React renders the current studio, accessible controls and all historical m
     const html = renderToString(createElement(App));
     assert(html.includes('<h1 class="app-title">Omnitar Studio</h1>'));
     assert(html.includes('id="tab-flat" role="tab" aria-controls="panel-flat" aria-selected="true"'));
-    assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 21);
+    assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);
     assert.equal([...html.matchAll(/<video\b/g)].length, 3);
     assert.equal([...html.matchAll(/<img\b/g)].length, 16);
     assert(!html.includes('<iframe'), 'the app renders React components and live SVGs');
@@ -51,7 +51,7 @@ test('all copied images and rotations preserve the original media bytes', () => 
 });
 
 test('generated cast, primary-color Glassy faces and current choices are complete', () => {
-  assert.equal(catalog.avatars.length, 21);
+  assert.equal(catalog.avatars.length, 25);
   assert.deepEqual(catalog.sizes, [36, 48, 64, 80, 96, 112, 128, 144, 160]);
   assert.deepEqual(catalog.textures, ['flat', 'felt', 'satin', 'glassy']);
   assert.deepEqual(catalog.motions.map(motion => motion.id), ['enter-up', 'jump', 'bounce', 'lean', 'hop-return', 'shuffle', 'celebrate', 'jump-spin', 'vertical-spin', 'random']);
