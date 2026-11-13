@@ -17,7 +17,7 @@ export function FlatStudio({ active }) {
   const root = useRef(null);
   const controller = useRef(null);
   const [expression, setExpression] = useState(null);
-  const [size, setSize] = useState(128);
+  const [size, setSize] = useState(96);
   const [texture, setTexture] = useState('flat');
 
   useEffect(() => {

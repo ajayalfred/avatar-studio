@@ -41,7 +41,7 @@ function selected(size){
   assert.equal(button.tabIndex,active?0:-1,'the current size is the single keyboard tab stop');
  });
 }
-selected(128);
+selected(96);
 function selectedTheme(name){
  assert.equal(root.dataset.theme,name);
  themes.forEach(button=>{
@@ -63,7 +63,7 @@ function key(index,key,expected){
 }
 key(0,'ArrowLeft',160);key(8,'ArrowRight',36);key(3,'ArrowDown',96);key(3,'ArrowUp',64);key(4,'Home',36);key(4,'End',160);
 themes[1].click();selected(160);sizes[0].click();assert.equal(root.dataset.theme,'dark','resizing preserves the theme');
-assert.equal(load().demo.style.values['--avatar-size'],'128px','each page load starts at 128px');
+assert.equal(load().demo.style.values['--avatar-size'],'96px','each page load starts at 96px');
 function selectedTexture(name){
  assert.equal(demo.dataset.texture,name);
  textures.forEach(button=>{
@@ -79,4 +79,4 @@ textures[3].events.keydown({key:'Home',preventDefault(){}});selectedTexture('fla
 textures[1].click();sizes[0].click();selectedTexture('felt');assert.equal(demo.style.values['--felt-detail'],'.55','small avatars use softer fiber detail');
 sizes[6].click();assert.equal(demo.style.values['--felt-detail'],'1','128px avatars show full fiber detail');
 themes[0].click();selectedTexture('felt');assert.equal(load().demo.dataset.texture,'flat','each page load starts with Flat');
-console.log('Passed: theme, size and all four material segments, keyboard selection, independent controls, size-aware fibers and default 128px Flat on load.');
+console.log('Passed: theme, size and all four material segments, keyboard selection, independent controls, size-aware fibers and default 96px Flat on load.');

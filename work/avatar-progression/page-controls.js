@@ -40,7 +40,7 @@
     });
   }
   wireSegments(sizes,button=>selectSize(Number(button.dataset.avatarSize)));
-  selectSize(128);
+  selectSize(96);
 
   const textures=Array.from(document.querySelectorAll('[data-avatar-texture]'));
   function selectTexture(texture) {

@@ -133,11 +133,11 @@
     "eye_cap_radius": 14,
     "eye_color": "#19151d",
     "canvas_size_px": [
-      128,
-      128
+      96,
+      96
     ],
     "mouth_stroke_width_svg": 5,
-    "layout": "21 unique shapes in a centered responsive grid with up to seven columns and 40px gaps. Avatar canvas size is selectable, defaulting to 128px; cells retain an 80px minimum width for labels. Controls follow the grid and remain reachable by page scrolling on short screens.",
+    "layout": "21 unique shapes in a centered responsive grid with up to seven columns and 40px gaps. Avatar canvas size is selectable, defaulting to 96px; cells retain an 80px minimum width for labels. Controls follow the grid and remain reachable by page scrolling on short screens.",
     "shape_controls": false,
     "shared_actions": true,
     "bounce_autoplay": false,
@@ -291,8 +291,8 @@
       144,
       160
     ],
-    "avatar_size_default_px": 128,
-    "avatar_size_control": "Segmented radio control in the bottom action row; supports arrow keys, Home and End. Size resets to 128px on each page load.",
+    "avatar_size_default_px": 96,
+    "avatar_size_control": "Segmented radio control in the bottom action row; supports arrow keys, Home and End. Size resets to 96px on each page load.",
     "look_duration_ms": 5600,
     "look_mouth": "A small oh when noticing something high, a thoughtful smile while scanning across, another subtle oh for a low detail, then a relaxed smile and return to neutral.",
     "look_face": "Look smoothly opens the eyes and relaxes expression brows so it can observe even when triggered during Happy or another emotion. It returns fully to rest when the sequence finishes.",

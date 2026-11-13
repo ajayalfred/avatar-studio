@@ -26,7 +26,9 @@ test('React renders the current studio, accessible controls and all historical m
     for (const group of ['Avatar size in pixels', 'Avatar texture', 'Color theme']) {
       assert(html.includes(`role="radiogroup" aria-label="${group}"`));
     }
-    assert(html.includes('data-avatar-size="128"'));
+    const defaultSize = html.match(/<button\b[^>]*data-avatar-size="96"[^>]*>/)?.[0];
+    assert(defaultSize?.includes('aria-checked="true"'), '96px is selected on page load');
+    assert(html.includes('--avatar-size:96px'), 'the initial avatar canvas is 96px');
     assert(html.includes('data-texture="flat"'));
     const expressionNames = [...html.matchAll(/data-flat-expression="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(expressionNames, ['happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure']);

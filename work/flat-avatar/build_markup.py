@@ -287,7 +287,7 @@ def build_markup():
                         for expression in EXPRESSIONS)
             + '\n  </div>\n  <div class="flat-size-row">\n'
             + '    <span>Size</span><div class="size-segments segmented-control" role="radiogroup" aria-label="Avatar size in pixels">\n'
-            + '\n'.join(f'      <button type="button" role="radio" data-avatar-size="{size}" aria-label="{size} pixels" aria-checked="{str(size == 128).lower()}" tabindex="{0 if size == 128 else -1}">{size}</button>'
+            + '\n'.join(f'      <button type="button" role="radio" data-avatar-size="{size}" aria-label="{size} pixels" aria-checked="{str(size == 96).lower()}" tabindex="{0 if size == 96 else -1}">{size}</button>'
                         for size in [36, 48, 64, 80, 96, 112, 128, 144, 160])
             + '\n    </div>\n  </div>\n  <div class="flat-texture-row">\n'
             + '    <span>Texture</span><div class="texture-segments segmented-control" role="radiogroup" aria-label="Avatar texture">\n'

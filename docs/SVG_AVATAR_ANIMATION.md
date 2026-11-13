@@ -8,7 +8,7 @@ This guide records the approved Avatar Studio system and the reasoning behind it
 - The React app lives in `src/`. Its animation controller owns SVG attributes; React owns UI state and lifecycle.
 - Canonical animation code is `src/avatar/controller.js` and `src/avatar/expressions.js`. `scripts/generate_assets.py` emits legacy adapters from those exact modules so the standalone export and old regression harness do not become a competing implementation. Run `npm run generate` after editing canonical sources.
 - `work/flat-avatar/build_markup.py`, `star-points.json`, and `preview.svg` define the geometry and procedural materials. The original `preview.svg` is a neutral source, not an output preview. Never overwrite it with a generated frame.
-- `work/character-baseline.json` records detailed approved values. The current size default is **128px**, and the grid is responsive with **up to seven columns**. Prefer current source and this guide if a historical description conflicts.
+- `work/character-baseline.json` records detailed approved values. The current size default is **96px**, and the grid is responsive with **up to seven columns**. Prefer current source and this guide if a historical description conflicts.
 - `outputs/avatar-progression.html` is the preserved standalone gallery. Never print the entire file: it embeds roughly 41 MB of historical media.
 - `public/media/` contains the published finished media; preserve their order and pixels. Original local copies also live under `outputs/avatar-progression/` and `outputs/avatar-rotations/`. Exports can be regenerated without those local output folders.
 
@@ -18,7 +18,7 @@ Avatar Studio is a restrained, friendly character system for a serious developer
 
 Three tabs remain available: Images, 360° rotation, and Flat 2D. Flat 2D opens by default. Historical Images contains 16 cards; Rotations contains only completed cards 1, 5, and 6. Videos play only after clicking Play and pause on tab exit or hiding. Do not resume the canceled Blender rotations.
 
-Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 128px avatars, Flat material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 36, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
+Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 96px avatars, Flat material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 36, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
 
 The avatar grid has up to seven columns and 40px gaps. It reflows with viewport width and selected size, centers the complete group, and retains a minimum 80px label cell. Avatar size is the complete SVG canvas, not the exact colored silhouette. Keep controls below the grid and accessible on short/narrow screens.
 

@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The default is Flat 2D, 128px, light mode, Flat material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
+Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Flat material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
 
 ## Build and verify
 
@@ -76,7 +76,7 @@ Historical Blender rendering and verification scripts are retained under `work/`
 
 ## Manual acceptance check
 
-1. Open the app: confirm 128px avatars begin varied face cycles, with no jumping or video autoplay.
+1. Open the app: confirm 96px avatars begin varied face cycles, with no jumping or video autoplay.
 2. Resize the window and select small/large sizes: confirm the centered grid reflows with 40px gaps and controls remain reachable.
 3. Select Glassy in both themes: verify primary-colored facial details, transparent centers, soft colored rims, and no white reflection arcs. Orbit's hole stays clear.
 4. Select Happy, Focused, Reassure, or Look: all avatars synchronize smoothly. Expressions reset after five seconds; Look finishes its observing sequence. Automatic faces remain off until reload.
