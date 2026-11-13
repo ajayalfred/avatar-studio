@@ -1,6 +1,6 @@
 # SVG avatar animation: design and engineering handoff
 
-This guide records the approved Avatar Studio system and the reasoning behind it. Read it before changing shapes, faces, motion, materials, or playback. It documents the current design; historical experiments are not a backlog.
+This guide records the approved Omnitar Studio system and the reasoning behind it. Read it before changing shapes, faces, motion, materials, or playback. It documents the current design; historical experiments are not a backlog.
 
 ## Start here
 
@@ -14,7 +14,7 @@ This guide records the approved Avatar Studio system and the reasoning behind it
 
 ## Product contract
 
-Avatar Studio is a restrained, friendly character system for a serious developer tool. Its appeal comes from clear silhouettes, simple faces, pauses, anticipation, and continuity. Avoid exaggerated anger, sadness, cartoon props, decorative emojis, or extra facial anatomy.
+Omnitar Studio is a restrained, friendly character system for a serious developer tool. Its appeal comes from clear silhouettes, simple faces, pauses, anticipation, and continuity. Avoid exaggerated anger, sadness, cartoon props, decorative emojis, or extra facial anatomy.
 
 Three tabs remain available: Images, 360° rotation, and Flat 2D. Flat 2D opens by default. Historical Images contains 16 cards; Rotations contains only completed cards 1, 5, and 6. Videos play only after clicking Play and pause on tab exit or hiding. Do not resume the canceled Blender rotations.
 

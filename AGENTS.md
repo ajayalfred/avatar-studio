@@ -1,4 +1,4 @@
-# Avatar Studio agent instructions
+# Omnitar Studio agent instructions
 
 Read `docs/SVG_AVATAR_ANIMATION.md` before changing this app. It records exact approved geometry, orbital motion, expression deadlines, automatic/manual playback, materials, rejected experiments, and verification lessons.
 

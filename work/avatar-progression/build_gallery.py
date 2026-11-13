@@ -56,7 +56,7 @@ document = '''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Avatar Studio</title>
+  <title>Omnitar Studio</title>
   <style>
 '''+ (ROOT / 'src/styles.css').read_text() + '\n' + flat_styles +'''
   </style>
@@ -68,7 +68,7 @@ document = '''<!doctype html>
       <button type="button" id="tab-rotations" role="tab" aria-selected="false" aria-controls="panel-rotations" tabindex="-1">360° rotation</button>
       <button type="button" id="tab-flat" role="tab" aria-selected="true" aria-controls="panel-flat" tabindex="0">Flat 2D</button>
     </div>
-    <h1 class="app-title">Avatar Studio</h1>
+    <h1 class="app-title">Omnitar Studio</h1>
     <div class="theme-segments segmented-control" role="radiogroup" aria-label="Color theme">
       <button type="button" data-theme-choice="light" role="radio" aria-label="Light mode" aria-checked="true" tabindex="0" title="Light mode">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>

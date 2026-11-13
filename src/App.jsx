@@ -30,7 +30,7 @@ export default function App() {
     <>
       <div className="tabs-row">
         <div role="tablist" aria-label="Avatar views">{tabs.map((item, index) => <button key={item.id} type="button" ref={element => { tabButtons.current[index] = element; }} id={`tab-${item.id}`} role="tab" aria-controls={`panel-${item.id}`} aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => tabKey(event, index)}>{item.label}</button>)}</div>
-        <h1 className="app-title">Avatar Studio</h1>
+        <h1 className="app-title">Omnitar Studio</h1>
         <SegmentedControl label="Color theme" value={theme} onChange={setTheme} className="theme-segments" options={['light', 'dark'].map(value => ({ value, label: `${value === 'light' ? 'Light' : 'Dark'} mode`, content: <ThemeIcon dark={value === 'dark'} /> }))} />
       </div>
       <main>

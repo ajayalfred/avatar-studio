@@ -15,7 +15,7 @@ test('React renders the current studio, accessible controls and all historical m
     writeFileSync(file, bundle.outputFiles[0].text);
     const { default: App } = await import(file.href);
     const html = renderToString(createElement(App));
-    assert(html.includes('<h1 class="app-title">Avatar Studio</h1>'));
+    assert(html.includes('<h1 class="app-title">Omnitar Studio</h1>'));
     assert(html.includes('id="tab-flat" role="tab" aria-controls="panel-flat" aria-selected="true"'));
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 21);
     assert.equal([...html.matchAll(/<video\b/g)].length, 3);

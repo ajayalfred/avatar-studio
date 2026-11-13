@@ -1,6 +1,6 @@
-![Avatar Studio’s 21 colorful avatars](docs/images/avatar-studio.png)
+![Omnitar Studio’s 21 colorful avatars](docs/images/avatar-studio.png)
 
-# Avatar Studio
+# Omnitar Studio
 
 A local React app for 21 animated SVG avatars, four procedural materials, and the historical image/rotation gallery. No backend, API key, image service, or external media host is required.
 
