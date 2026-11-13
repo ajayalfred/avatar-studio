@@ -83,7 +83,8 @@ def wavy_cushion():
         x, y = math.cos(angle), math.sin(angle)
         radius = (abs(x)**3.4 + abs(y)**3.4)**(-1/3.4)
         radius *= 1 - .045*math.cos(4*angle) + .012*math.sin(3*angle+.4)
-        points.append([146*radius*x, 122*radius*y])
+        waist = 1 - .10*x**8
+        points.append([146*radius*x*waist, 122*radius*y])
     return points
 
 
