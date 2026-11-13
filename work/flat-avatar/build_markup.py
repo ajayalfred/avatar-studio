@@ -232,31 +232,59 @@ def curve(points):
     return result + 'Z'
 
 
-def felt_material(name, seed):
-    """Stable, self-contained fibers and a lightweight filter for the body only."""
+def felt_material(name, seed, color):
+    """Flat, evenly colored short fleece; never shade the contour or filter the face."""
     prefix = f'flat-{name}-felt'
+    # Mix toward white instead of multiplying the pigment by grain: multiplication
+    # darkens/clips the bright channels and makes the material look more saturated.
+    felt_color = '#' + ''.join(f'{round(int(color[i:i+2], 16)*.86+255*.14):02x}'
+                              for i in (1, 3, 5))
     rng = random.Random(seed)
-    fibers = []
-    for index in range(100):
-        x, y = rng.uniform(0, 64), rng.uniform(0, 64)
-        angle, length = rng.uniform(0, math.tau), rng.uniform(2, 7)
+    fibers, fringe = [], []
+    tile = 80
+    for index in range(480):
+        x, y = rng.uniform(0, tile), rng.uniform(0, tile)
+        angle = rng.gauss(1.05, .5) if index % 6 else rng.uniform(0, math.tau)
+        length = rng.uniform(2.5, 6.5)
         dx, dy = math.cos(angle)*length, math.sin(angle)*length
-        bend = rng.uniform(-1, 1)
-        color, opacity = ('#ffffff', '.24') if index % 3 else ('#211823', '.13')
-        fibers.append(f'<path d="M{x:.2f},{y:.2f} q{dx/2+bend:.2f},{dy/2-bend:.2f} {dx:.2f},{dy:.2f}" '
-                      f'stroke="{color}" stroke-opacity="{opacity}" stroke-width="{rng.uniform(.45,.9):.2f}"/>')
+        bend = rng.uniform(-.8, .8)
+        nx, ny = -math.sin(angle)*bend, math.cos(angle)*bend
+        c1, c2 = (dx*.3+nx, dy*.3+ny), (dx*.72-nx*.5, dy*.72-ny*.5)
+        ink, opacity = ('#ffffff', rng.uniform(.10, .20)) if index % 3 else ('#24152b', rng.uniform(.06, .11))
+        width, edge_width = rng.uniform(.5, 1.05), rng.uniform(.55, 1.1)
+        edge_opacity = rng.uniform(.58, .88)
+        # Wrap only strands that cross a tile edge, avoiding visible seams or
+        # rendering nine full copies of the dense pile pattern.
+        xs, ys = [x, x+c1[0], x+c2[0], x+dx], [y, y+c1[1], y+c2[1], y+dy]
+        shifts_x = [0] + ([tile] if min(xs) < 0 else []) + ([-tile] if max(xs) > tile else [])
+        shifts_y = [0] + ([tile] if min(ys) < 0 else []) + ([-tile] if max(ys) > tile else [])
+        for sx in shifts_x:
+            for sy in shifts_y:
+                d = (f'M{x+sx:.2f},{y+sy:.2f} c{c1[0]:.2f},{c1[1]:.2f} '
+                     f'{c2[0]:.2f},{c2[1]:.2f} {dx:.2f},{dy:.2f}')
+                fibers.append(f'<path d="{d}" stroke="{ink}" stroke-opacity="{opacity:.2f}" stroke-width="{width:.2f}"/>')
+                fringe.append(f'<path d="{d}" stroke="{felt_color}" stroke-opacity="{edge_opacity:.2f}" stroke-width="{edge_width:.2f}"/>')
     definitions = f'''<filter id="{prefix}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-215" y="-215" width="430" height="440" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".33 .7" numOctaves="2" seed="{seed}" stitchTiles="stitch" result="nap"/>
+      <feComponentTransfer in="SourceGraphic" result="felt-base"><feFuncR type="linear" slope=".86" intercept=".14"/><feFuncG type="linear" slope=".86" intercept=".14"/><feFuncB type="linear" slope=".86" intercept=".14"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency=".52 .62" numOctaves="3" seed="{seed}" stitchTiles="stitch" result="nap"/>
       <feColorMatrix in="nap" type="saturate" values="0" result="gray-nap"/>
-      <feComponentTransfer in="gray-nap" result="nap-tone"><feFuncR type="linear" slope=".5" intercept=".72"/><feFuncG type="linear" slope=".5" intercept=".72"/><feFuncB type="linear" slope=".5" intercept=".72"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
-      <feComposite in="SourceGraphic" in2="nap-tone" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="felt-color"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="{seed+31}" stitchTiles="stitch" result="edge-nap"/>
-      <feDisplacementMap in="felt-color" in2="edge-nap" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+      <feComponentTransfer in="gray-nap" result="nap-tone"><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+      <feComposite in="felt-base" in2="nap-tone" operator="arithmetic" k1="0" k2="1" k3=".10" k4="-.05" result="felt-grain"/>
+      <feComposite in="felt-grain" in2="SourceGraphic" operator="in" result="felt-color"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".20 .30" numOctaves="2" seed="{seed+31}" stitchTiles="stitch" result="edge-nap"/>
+      <feDisplacementMap in="felt-color" in2="edge-nap" scale=".7" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <pattern id="{prefix}-fibers" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round">{''.join(fibers)}</g></pattern>
-    <radialGradient id="{prefix}-light" gradientUnits="userSpaceOnUse" cx="-48" cy="-90" r="300"><stop stop-color="#ffffff" stop-opacity=".17"/><stop offset=".48" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#231427" stop-opacity=".17"/></radialGradient>'''
-    surface = (f'<g class="material-surface felt-surface" clip-path="url(#flat-{name}-vortex-clip)" aria-hidden="true" pointer-events="none">'
-               f'<rect x="-215" y="-215" width="430" height="440" fill="url(#{prefix}-light)"/>'
+    <filter id="{prefix}-soft-pile" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+    <pattern id="{prefix}-fibers" width="{tile}" height="{tile}" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round">{''.join(fibers)}</g></pattern>
+    <pattern id="{prefix}-pile" width="{tile}" height="{tile}" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round">{''.join(fringe)}</g></pattern>
+    <mask id="{prefix}-fringe-mask" maskUnits="userSpaceOnUse" x="-215" y="-215" width="430" height="440" mask-type="luminance">
+      <use href="#flat-{name}-vortex-clip-shape" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" fill-rule="evenodd"/>
+      <use href="#flat-{name}-vortex-clip-shape" fill="#000000" fill-rule="evenodd"/>
+    </mask>'''
+    surface = (f'<g class="material-surface felt-fringe" mask="url(#{prefix}-fringe-mask)" aria-hidden="true" pointer-events="none">'
+               f'<use href="#flat-{name}-vortex-clip-shape" fill="none" stroke="{felt_color}" stroke-width="5" opacity=".30" filter="url(#{prefix}-soft-pile)"/>'
+               f'<rect x="-215" y="-215" width="430" height="440" fill="url(#{prefix}-pile)"/></g>'
+               f'<g class="material-surface felt-surface" clip-path="url(#flat-{name}-vortex-clip)" aria-hidden="true" pointer-events="none">'
                f'<rect class="felt-fibers" x="-215" y="-215" width="430" height="440" fill="url(#{prefix}-fibers)"/></g>')
     return definitions, surface
 
@@ -280,11 +308,11 @@ def polished_materials(name, color):
         return (f'<g class="material-surface {material}-surface" clip-path="url(#flat-{name}-vortex-clip)" '
                 f'aria-hidden="true" pointer-events="none">{contents}</g>')
     satin = surface('satin', rectangle('satin') + rim('satin-rim', 17, f'filter="url(#{p}-soft)"'))
-    glassy = surface('glassy', rectangle('glass')
+    ghostly = surface('ghostly', rectangle('glass')
                      + rim('glass-rim', 44, f'opacity=".68" filter="url(#{p}-glass-soft)"')
                      + rim('glass-rim', 20, f'opacity=".48" filter="url(#{p}-glass-near)"')
                      + rim('glass-rim', 5, f'opacity=".7" filter="url(#{p}-soft)"'))
-    return definitions, satin + glassy
+    return definitions, satin + ghostly
 
 
 def build_markup():
@@ -299,7 +327,7 @@ def build_markup():
             svg = svg.replace('<svg ', f'<svg data-holes="{json.dumps(holes, separators=(",", ":"))}" ', 1)
         svg = svg.replace('Omnigent flat starfish avatar', f'{label}, Omnigent avatar')
         svg = svg.replace('</defs>', f'<clipPath id="flat-{name}-vortex-clip" clipPathUnits="userSpaceOnUse"><path id="flat-{name}-vortex-clip-shape" data-part="vortex-clip-shape" d="" fill-rule="evenodd" clip-rule="evenodd"/></clipPath></defs>')
-        material_defs, material_surface = felt_material(name, index+7)
+        material_defs, material_surface = felt_material(name, index+7, color)
         polished_defs, polished_surface = polished_materials(name, color)
         material_defs += polished_defs
         material_surface += polished_surface
@@ -402,7 +430,7 @@ def build_markup():
             + '\n    </div>\n  </div>\n  <div class="flat-texture-row">\n'
             + '    <span>Texture</span><div class="texture-segments segmented-control" role="radiogroup" aria-label="Avatar texture">\n'
             + '\n'.join(f'      <button type="button" role="radio" data-avatar-texture="{texture}" aria-label="{texture.title()} texture" aria-checked="{str(texture == "flat").lower()}" tabindex="{0 if texture == "flat" else -1}">{texture.title()}</button>'
-                        for texture in ['flat', 'felt', 'satin', 'glassy'])
+                        for texture in ['flat', 'felt', 'satin', 'ghostly'])
             + '\n    </div>\n  </div>\n  </div>\n</div>\n')
 
 

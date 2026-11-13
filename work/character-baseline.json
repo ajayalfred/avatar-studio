@@ -321,17 +321,17 @@
       },
       "shared_behavior": "Click-only. Regular buttons apply the same motion to all avatars; Random assigns gestures independently. Each shape keeps its own ground and movement state. Interruptions blend continuously. Hiding or leaving the tab cancels gestures and random tasks. Reduced motion suppresses body gestures; facial-expression deadlines remain independent.",
       "hop-return": {
-        "duration_ms": 2500,
-        "motion": "Two separate backward hops with individual landing compressions: first to 76% size and then to the same 54% distant size. One forward hop returns to the default size with a cushioned landing.",
-        "distant_scale": 0.54,
-        "distant_ground_lift_svg": 44,
-        "intermediate_scale": 0.76,
-        "backward_hops": 2,
+        "duration_ms": 3000,
+        "motion": "Three short backward hops with individual landing compressions, to 92%, 84%, and 76% size, followed by a fourth hop forward to default with a cushioned landing. Flight arcs add 22, 22, 22, and 36 SVG units above the gently receding ground.",
+        "distant_scale": 0.76,
+        "distant_ground_lift_svg": 21,
+        "intermediate_scales": [0.92, 0.84],
+        "backward_hops": 3,
         "return_hops": 1
       },
       "shuffle": {
-        "duration_ms": 1550,
-        "motion": "Two low sideways steps, with brief ground contact between them, then glides home."
+        "duration_ms": 2400,
+        "motion": "Three low sideways hops to offsets 34, 68, and 102 SVG units, followed by a fourth hop home. Lift is 10, 8, 8, and 12 SVG units, with brief ground contact between hops and a cushioned final landing."
       },
       "random": {
         "position": "Last button in body motions",
@@ -456,18 +456,18 @@
         "flat",
         "felt",
         "satin",
-        "glassy"
+        "ghostly"
       ],
       "default": "flat",
       "placement": "Segmented radio control below Size in the bottom action rows.",
       "keyboard": "Arrow keys, Home and End select a texture and move focus.",
-      "felt": "Body-only procedural SVG noise and short curved fibers, a subtle matte lighting gradient and softly irregular edges. Colors and faces retain their identities. Each SVG has stable unique material definitions.",
-      "animation": "All material overlays use the live even-odd body clip. Contour rims reference the same animated path, including Enter up, the tornado, Look and all body movements. Ring openings remain transparent. Switching texture does not reset playback, size, or theme.",
+      "felt": "Flat, evenly colored matte short-pile fleece. Use 480 seeded microfibers per 80-unit tile, 2.5–6.5 units long and low-contrast light/dark nap. Mix the primary color with 14% white (channel * .86 + .14 in normalized sRGB), then add neutral grayscale fractal grain (.10 * noise - .05) rather than multiplying/darkening the pigment. Felt should be brighter and slightly less saturated. Mask with SourceGraphic alpha before 0.7-unit body displacement. No directional lighting, radial shading, dark edge strokes or embossed/beveled padding. The earlier long bright strands and shaggy fringe were also rejected. Wrapped strands avoid tile seams. Matching lightened-color microfuzz and a soft undercoat extend at most 4 units outside the live silhouette through a luminance fringe mask. Preserve even-odd holes and crisp unfiltered faces. Stable unique definitions prevent shimmer.",
+      "animation": "Material overlays use the live even-odd body clip; Felt's small outer fringe uses an expanded live-contour mask that subtracts the body. Contour rims and masks reference the same animated path, including Enter up, the tornado, Look and all body movements. Ring openings remain transparent. Switching texture does not reset playback, size, or theme.",
       "small_sizes": "Fiber opacity is reduced below 96px and again below 64px.",
       "assets": "Self-contained SVG filters, patterns and gradients; no external images, libraries, or network required at runtime.",
       "satin": "Soft studio shading, a broad matte highlight and a softly shaded contour rim.",
-      "glassy": "Mostly transparent bubble with a 5.5% body tint. Contour-following color fades inward through softly diffused rims. No white reflection ellipses or bright white contour line. The page background remains visible through the center. No opaque backing.",
-      "glassy_face": "Eyes, mouth (fill and stroke), and eyebrows use each avatar's own primary body color whenever Glassy is selected, in both light and dark mode. This follows every animated facial shape and switches immediately with the material or theme."
+      "ghostly": "Mostly transparent bubble with a 5.5% body tint. Contour-following color fades inward through softly diffused rims. No white reflection ellipses or bright white contour line. The page background remains visible through the center. No opaque backing.",
+      "ghostly_face": "Eyes, mouth (fill and stroke), and eyebrows use each avatar's own primary body color whenever Ghostly is selected, in both light and dark mode. This follows every animated facial shape and switches immediately with the material or theme."
     },
     "shape_review": {
       "margo": "Soft ticket replaces the wide rectangle; one shallow scoop on each side, with rounded corners and the original pink.",

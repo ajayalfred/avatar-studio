@@ -64,7 +64,7 @@ The SVG catalog is detailed and currently contributes about 1.3 MB of minified J
 
 Read [the complete animation guide](docs/SVG_AVATAR_ANIMATION.md) and [AGENTS.md](AGENTS.md) before making changes. The guide records exact coordinates, timing, projection math, contour matching, ground anchoring, interruption rules, materials, rejected experiments, and lessons learned.
 
-The approved finishes are Flat, Felt, Satin, and Glassy. Glassy retains a clear center and diffused colored edges, with primary-colored eyes, mouth, and eyebrows in both light and dark mode. Glossy, white Glassy faces, and white reflection ellipses were removed by request.
+The approved finishes are Flat, Felt, Satin, and Ghostly. Ghostly retains a clear center and diffused colored edges, with primary-colored eyes, mouth, and eyebrows in both light and dark mode. Glossy, white Ghostly faces, and white reflection ellipses were removed by request.
 
 ## Production integration
 
@@ -89,7 +89,7 @@ Historical Blender rendering and verification scripts are retained under `work/`
 
 1. Open the app: confirm 96px avatars begin varied face cycles, with no jumping or video autoplay.
 2. Resize the window and select small/large sizes: confirm the centered grid reflows with 80px gaps and controls remain reachable.
-3. Select Glassy in both themes: verify primary-colored facial details, transparent centers, soft colored rims, and no white reflection arcs. Orbit's hole stays clear.
+3. Select Ghostly in both themes: verify primary-colored facial details, transparent centers, soft colored rims, and no white reflection arcs. Orbit's hole stays clear.
 4. Select Happy, Focused, Reassure, or Look: all avatars synchronize smoothly. Expressions reset after five seconds; Look finishes its observing sequence. Automatic faces remain off until reload.
 5. Try Jump, Bounce, Enter up, and Vertical spin; interrupt them with another motion. Check smooth handoff, grounded landings, eye closure, and exact restoration.
 6. Visit Rotations, click Play, then change tabs: playback pauses. Return to Flat: automatic faces resume only if still in automatic mode.

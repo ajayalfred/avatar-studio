@@ -22,16 +22,16 @@
 #flat-avatar-demo .task-gear { fill: var(--avatar-color); stroke: var(--page-bg); stroke-width: 3; stroke-linejoin: round; }
 #flat-avatar-demo .material-surface { display: none; }
 #flat-avatar-demo[data-texture="felt"] [data-part="body"] { filter: var(--felt-filter); }
-#flat-avatar-demo[data-texture="felt"] .felt-surface { display: inline; }
-#flat-avatar-demo[data-texture="satin"] .satin-surface, #flat-avatar-demo[data-texture="glassy"] .glassy-surface { display: inline; }
-#flat-avatar-demo[data-texture="glassy"] [data-part="body"] { opacity: .055; }
-#flat-avatar-demo[data-texture="glassy"] [data-part="eye-left"],
-#flat-avatar-demo[data-texture="glassy"] [data-part="eye-right"],
-#flat-avatar-demo[data-texture="glassy"] [data-part="smile"],
-#flat-avatar-demo[data-texture="glassy"] [data-part="brow-left"],
-#flat-avatar-demo[data-texture="glassy"] [data-part="brow-right"] { fill: var(--avatar-color); }
-#flat-avatar-demo[data-texture="glassy"] [data-part="smile"] { stroke: var(--avatar-color); }
-#flat-avatar-demo .felt-fibers { opacity: var(--felt-detail, 1); }
+#flat-avatar-demo[data-texture="felt"] .felt-surface, #flat-avatar-demo[data-texture="felt"] .felt-fringe { display: inline; }
+#flat-avatar-demo[data-texture="satin"] .satin-surface, #flat-avatar-demo[data-texture="ghostly"] .ghostly-surface { display: inline; }
+#flat-avatar-demo[data-texture="ghostly"] [data-part="body"] { opacity: .055; }
+#flat-avatar-demo[data-texture="ghostly"] [data-part="eye-left"],
+#flat-avatar-demo[data-texture="ghostly"] [data-part="eye-right"],
+#flat-avatar-demo[data-texture="ghostly"] [data-part="smile"],
+#flat-avatar-demo[data-texture="ghostly"] [data-part="brow-left"],
+#flat-avatar-demo[data-texture="ghostly"] [data-part="brow-right"] { fill: var(--avatar-color); }
+#flat-avatar-demo[data-texture="ghostly"] [data-part="smile"] { stroke: var(--avatar-color); }
+#flat-avatar-demo .felt-fibers, #flat-avatar-demo .felt-fringe { opacity: var(--felt-detail, 1); }
 #flat-avatar-demo .flat-label { text-align: center; color: var(--muted-text); font-size: 11px; }
 #flat-avatar-demo .flat-stage { transform: rotate(var(--huddle-tilt, 0deg)); transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
 #flat-avatar-demo .flat-label { transition: opacity 180ms; }

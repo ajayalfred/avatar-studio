@@ -149,7 +149,7 @@ Tasks remain absent from automatic face bags. Body Random includes all four task
 
 All open eyes retain the shared 28-by-50-unit capsules. Express activity through gaze, brows, mouth, body timing, and the prop. Task body transforms compose with the existing grounded body renderer; preserve every cast silhouette, material, blink, and layout identity. Starting a task clears the selected named face and its deadline while retaining whether the session was automatic or manual. Suspend local automatic faces during the task. On stop, resume independent cycles only if automatic mode was already enabled. Named face controls still switch the session to manual mode until reload.
 
-Props are initially hidden SVG groups outside the character transform. Give every controller-owned group/path a per-avatar unique ID, including props, so local frame exporters can address them. Groups are decorative `aria-hidden` with pointer events disabled; buttons carry the accessible state. The document and gear use primary avatar colors with theme-aware surfaces. The blueprint stays blue (`#2866c4`, pale blue border/grid, white drawing, no completion check) in both themes. The gear has a large transparent center hole and eight broad rounded teeth, without the old wrench/nut assembly. The code snippet uses a fixed dark `#222631` panel and `#596276` border in both themes, with light lavender/mint/blue code strokes, mint chevrons, and an `#edf2fa` cursor. Glassy face colors remain independent.
+Props are initially hidden SVG groups outside the character transform. Give every controller-owned group/path a per-avatar unique ID, including props, so local frame exporters can address them. Groups are decorative `aria-hidden` with pointer events disabled; buttons carry the accessible state. The document and gear use primary avatar colors with theme-aware surfaces. The blueprint stays blue (`#2866c4`, pale blue border/grid, white drawing, no completion check) in both themes. The gear has a large transparent center hole and eight broad rounded teeth, without the old wrench/nut assembly. The code snippet uses a fixed dark `#222631` panel and `#596276` border in both themes, with light lavender/mint/blue code strokes, mint chevrons, and an `#edf2fa` cursor. Ghostly face colors remain independent.
 
 Reading's source page is 84 by 100 SVG units with a softly folded 24-unit upper-right corner, primary-color fold edges and a subtle translucent tint in both themes. It has static lines at Y 28, 49, and 70. It renders at 1.85 scale (155 by 185 units) at `(262,220)`. Planning's 104-by-104-unit blueprint uses 1.75 scale at `(262,222)`. The 112-by-104-unit code editor uses 1.65 scale at `(262,228)`. These panels are about 40% larger than the previous versions and always upright; remove the former 6-degree slant and page float. Allow their modest right-side SVG overflow (up to X≈447); at 48px it adds about 6px within the existing cell/row space. Do not shrink the artwork to accommodate overflow. Document activities shift the avatar 8 units left. All task accessories were moved 24 SVG units left to partially hide more of the right eye; preserve this intentional overlap. Only the avatar follows the downward scan: task face frames carry `taskPitch = pitch * 1.5`, blended through handoffs and projected with the body's existing 8/30 turn ratio. Preserve full-size eye contours. Do not apply the pitch to the document group.
 
@@ -167,8 +167,8 @@ Body actions are click-only. Shared buttons play the same motion on all avatars.
 | Jump | 1200ms; grounded crouch, push-off, 52-unit parabolic flight, cushioned landing, settle. Crouch Y scale 0.88; landing 0.84. |
 | Bounce | 1400ms, four small hops of 38, 15, 8, and 4 units. Immediate springy start; no Jump-style first-hop anticipation. |
 | Lean in | 1800ms; grows to 1.16×, moves forward with a six-degree tilt, pauses, eases home. |
-| Hop back & return | 2500ms; two distinct backward hops to 0.76× then 0.54×, each with landing compression; one forward hop to default. |
-| Shuffle | 1550ms; two low sideways steps with ground contact, then home. |
+| Hop back & return | 3000ms; three short backward hops to 0.92×, 0.84×, then 0.76×, followed by a fourth hop forward to default. Each has landing compression. Depth lift is 7, 14, then 21 units; flight arcs add 22, 22, 22, and 36 units. |
+| Shuffle | 2400ms; three low sideways hops to offsets 34, 68, and 102 units, followed by a fourth hop home. Lift is 10, 8, 8, and 12 units, with ground contact and a cushioned final landing. |
 | Jump & Spin | Uses **the same Jump sampler** and 1200ms trajectory. Turn only near the apex, approximately 34–66% of the action. |
 | Vertical spin | 1800ms; shape winds into a broad-topped, tapered tornado and unwinds to its own exact silhouette. |
 
@@ -214,16 +214,16 @@ Plain SVG artwork alone does not include these JavaScript-driven morphs or playb
 
 ## Procedural materials
 
-Current options: **Flat, Felt, Satin, Glassy**. Glossy was deleted. Default is Flat.
+Current options: **Flat, Felt, Satin, Ghostly**. Glossy was deleted. Default is Flat.
 
 - **Flat:** original solid colors.
-- **Felt:** deterministic fine curved fibers in a tiled SVG pattern, grayscale fractal noise multiplied into the body, small displacement for nap, and restrained matte shading. Filter only the body; keep eyes/mouth/brows crisp. Use stable seeds so fibers do not shimmer. Reduce fiber opacity below 96px and again below 64px.
+- **Felt:** flat, evenly colored, matte short-pile fleece. The green puppet reference informed the fine nap; the later padded shading and dark bevel-like edges were rejected, as were the earlier long bright fibers and shaggy edge. Use 480 seeded microfibers per 80-unit tile, just 2.5–6.5 SVG units long, with subdued light/dark contrast. Mix the primary color with 14% white (`channel * .86 + .14` in normalized sRGB), making Felt brighter and a little less saturated. Fine grayscale fractal noise adds a small neutral grain (`.10 * noise - .05`) instead of multiplying/darkening the pigment. Mask the result with SourceGraphic alpha before the 0.7-unit body displacement so holes and transparency remain intact. No directional lighting, radial shading, dark contour strokes or embossed depth. Wrap strands across tile boundaries to avoid seams. A dense fine fringe uses the same lightened color and extends at most 4 units outside the live silhouette, over a softly blurred matching undercoat. Its luminance mask subtracts the original body from a stroked expansion, preserving Orbit's hole. Filter only the body and undercoat; keep eyes/mouth/brows crisp. Use stable seeds so fibers do not shimmer. Reduce fiber/fringe opacity below 96px and again below 64px.
 - **Satin:** broad soft studio shading and a gently blurred contoured rim. Keep the primary color visible.
-- **Glassy:** a mostly transparent bubble with 5.5% body opacity, primary-colored edges diffused inward using broad, blurred contour strokes and a subtle radial tint. The center reveals the page background. No opaque white backing.
+- **Ghostly:** a mostly transparent bubble with 5.5% body opacity, primary-colored edges diffused inward using broad, blurred contour strokes and a subtle radial tint. The center reveals the page background. No opaque white backing.
 
-Glassy's eyes, mouth (both fill and stroke), and eyebrows use the avatar's **own primary color in both themes**. Bright white faces were rejected as creepy; do not restore them. Hard white elliptical reflections and bright white rim lines were also rejected. Only the soft colored fade remains.
+Ghostly's eyes, mouth (both fill and stroke), and eyebrows use the avatar's **own primary color in both themes**. Bright white faces were rejected as creepy; do not restore them. Hard white elliptical reflections and bright white rim lines were also rejected. Only the soft colored fade remains.
 
-All material surfaces clip to the **live body contour**. Referenced contour strokes follow morphs automatically. Preserve even-odd holes. Hide inactive layers with `display:none` so unused filters do not render. Switching materials must not restart animations or expression deadlines.
+Material surfaces clip to the **live body contour**; Felt's outer fringe uses the small expanded contour mask described above. Referenced contour strokes and masks follow morphs automatically. Preserve even-odd holes. Hide inactive layers with `display:none` so unused filters do not render. Switching materials must not restart animations or expression deadlines.
 
 Static image renderers do not support every browser CSS feature. The bundled Sharp/librsvg renderer required explicit grouped selectors instead of `:is(...)`, and resolved per-avatar CSS variables for previews. Diagnose renderer support before changing correct browser geometry. ImageMagick's internal SVG renderer can mishandle inherited group fill and complex filters; prefer Sharp for material checks. Keep helper previews distinct from canonical SVG sources.
 
@@ -251,7 +251,7 @@ The legacy Node harness covers Look, blink, every emotion and deadline, all body
 - Anticipation, grounded squeeze, and eased landing make Jump feel intentional. Bounce works best as its original coherent small-hop sequence.
 - Top-down material formation made Enter up feel alive; a prolonged skinny intermediate shape did not.
 - Keep eye closure and task state local to the moving avatar so body Random can mix gestures and tasks with independent facial playback.
-- Transparent material makes page contrast part of character design. Use the primary color for Glassy faces, not white.
+- Transparent material makes page contrast part of character design. Use the primary color for Ghostly faces, not white.
 - Crisp artificial highlight ellipses read as distracting circular lines. Diffused contour color produced the approved bubble appearance.
 - Respect explicit cancellations and deleted controls. History explains decisions; it does not authorize restoring abandoned features.
 

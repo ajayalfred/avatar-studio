@@ -61,10 +61,10 @@ test('all copied images and rotations preserve the original media bytes', () => 
   }
 });
 
-test('generated cast, primary-color Glassy faces and current choices are complete', () => {
+test('generated cast, primary-color Ghostly faces and current choices are complete', () => {
   assert.equal(catalog.avatars.length, 25);
   assert.deepEqual(catalog.sizes, [40, 48, 64, 80, 96, 112, 128, 144, 160]);
-  assert.deepEqual(catalog.textures, ['flat', 'felt', 'satin', 'glassy']);
+  assert.deepEqual(catalog.textures, ['flat', 'felt', 'satin', 'ghostly']);
   assert.deepEqual(catalog.activities, [{id:'building',label:'Planning'}, {id:'reading',label:'Reading'}, {id:'coding',label:'Writing code'}, {id:'tools',label:'Using tools'}]);
   assert.deepEqual(catalog.motions.map(motion => motion.id), ['enter-up', 'jump', 'bounce', 'lean', 'hop-return', 'shuffle', 'jump-spin', 'vertical-spin', 'random']);
   for (const avatar of catalog.avatars) {

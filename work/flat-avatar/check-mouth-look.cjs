@@ -425,8 +425,8 @@ function movementGeometry(avatar){
 }
 for(const [kind,duration,poses] of [
  ['lean',1800,[[.40,'forward']]],
- ['hop-return',2500,[[.21,'first-backward-flight',43],[.30,'first-landing',22],[.35,'first-cushion',22],[.48,'second-backward-flight',65],[.57,'second-landing',44],[.62,'second-cushion',44],[.68,'back-away',44],[.785,'return-flight',80],[.94,'landing',0]]],
- ['shuffle',1550,[[.22,'first-step',10],[.48,'second-step',8],[.67,'two-steps',0]]]
+ ['hop-return',3000,[[.16,'first-backward-flight',25.5],[.23,'first-landing',7],[.265,'first-cushion',7],[.37,'second-backward-flight',32.5],[.44,'second-landing',14],[.475,'second-cushion',14],[.58,'third-backward-flight',39.5],[.65,'third-landing',21],[.685,'third-cushion',21],[.72,'back-away',21],[.82,'return-flight',46.5],[.955,'landing',0]]],
+ ['shuffle',2400,[[.16,'first-step',10],[.24,'first-contact',0],[.36,'second-step',8],[.44,'two-steps',0],[.56,'third-step',8],[.68,'three-steps',0],[.83,'return-step',12],[.94,'return-contact',0],[.97,'return-cushion',0]]]
 ]){
  now+=600;const start=now;click(kind);step(start);
  for(const [progress,label,lift=0] of poses){
@@ -438,10 +438,15 @@ for(const [kind,duration,poses] of [
    assert(Math.abs(pose.lift-expectedLift)<.001,`${kind}/${label}/${avatar.dataset.flatAvatar}: expected lift ${expectedLift}, got ${pose.lift}`);
    if(reduced){assert.equal(pose.x,200);assert.equal(pose.angle,0);assert.equal(pose.sx,1);assert.equal(pose.sy,1);}
    else if(kind==='lean')assert(pose.sx>1.15 && pose.sy>1.15 && pose.angle>5,'lean moves visibly closer with a stronger tilt');
-   else if(kind==='hop-return' && label==='first-landing')assert(pose.sx>.7 && pose.sx<.8,'the first hop recedes to an intermediate size');
-   else if(kind==='hop-return' && ['first-cushion','second-cushion'].includes(label))assert(pose.sy<pose.sx,'both backward hops have their own landing compression');
-   else if(kind==='hop-return' && label==='back-away')assert(pose.sx<.60 && pose.sy<.60,'the backward hop shrinks to almost half size deep in the distance');
+   else if(kind==='hop-return' && label==='first-landing')assert(Math.abs(pose.sx-.92)<.001,'the first short hop recedes only to 92% size');
+   else if(kind==='hop-return' && label==='second-landing')assert(Math.abs(pose.sx-.84)<.001,'the second short hop recedes to 84% size');
+   else if(kind==='hop-return' && ['first-cushion','second-cushion','third-cushion'].includes(label))assert(pose.sy<pose.sx,'all three backward hops have their own landing compression');
+   else if(kind==='hop-return' && label==='back-away')assert(Math.abs(pose.sx-.74)<.001 && Math.abs(pose.sy-.80)<.001,'three short backward hops prepare the return at roughly 76% size');
    else if(kind==='shuffle' && label==='two-steps')assert(pose.x>260,'two small side steps travel farther than one');
+   else if(kind==='shuffle' && label==='third-step')assert(pose.x>268,'the third sideways hop continues outward');
+   else if(kind==='shuffle' && label==='three-steps')assert(Math.abs(pose.x-302)<.001,'three sideways hops finish before the return begins');
+   else if(kind==='shuffle' && label==='return-step')assert(pose.x>200 && pose.x<302,'the fourth hop brings the avatar home through the air');
+   else if(kind==='shuffle' && label==='return-cushion')assert(pose.sy<pose.sx,'the return hop finishes with a grounded landing compression');
   });
   exportExpression(`body-${kind}-${label}`);
  }
@@ -453,6 +458,7 @@ for(const [kind,duration,poses] of [
 }
 now+=600;click('enter-up');const entryStart=now;
 const entryPools=avatars.map(()=>[]);
+const entryOpenEyes=avatars.map(()=>false);
 const entryVertices=d=>[...d.split('Z')[0].matchAll(/[MC]([^MCZ]+)/g)].map(match=>match[1].match(/-?\d+(?:\.\d+)?/g).map(Number).slice(-2));
 for(const [progress,label] of [[0,'drop'],[.03,'gathering'],[.18,'drawing-top'],[.30,'upper-shape'],[.44,'drawing-middle'],[.58,'drawing-lower'],[.68,'finishing'],[.80,'closed-eyes'],[.87,'waking'],[.96,'awake'],[1,'rest']]){
  renderAt(entryStart+2000*progress);
@@ -510,13 +516,14 @@ for(const [progress,label] of [[0,'drop'],[.03,'gathering'],[.18,'drawing-top'],
   }
   if(progress>=.96){
    assert.equal(avatar.parts.body.attrs.d,resting[i].body.d,'entry restores each exact original shape');
-   // The automatic blink remains active after waking, so measure the opening
-   // before the next blink rather than requiring permanently open eyes.
-   if(progress===.96)assert(Math.abs(bounds(avatar.parts['eye-left'].attrs.d).height-50)<.05,'the eyes open to their full original size');
+   // Independent blinks may overlap either waking sample. Every avatar must
+   // still reveal its full-size eyes across the two final frames.
+   entryOpenEyes[i] ||= ['left','right'].every(side=>Math.abs(bounds(avatar.parts['eye-'+side].attrs.d).height-50)<.05);
   }
  });
  exportExpression(`body-enter-up-${label}`);
 }
+if(!reduced)assert(entryOpenEyes.every(Boolean),'every avatar opens both eyes to their full original size after waking');
 if(!reduced){
  now+=600;click('enter-up');renderAt(now+700);
  const bodies=bodyPaths(),faces=avatars.map(a=>a.parts.face.attrs.opacity);
@@ -689,7 +696,7 @@ if(reduced){
 win.flatAvatar.deactivate();
 console.log(`Passed (${reduced?'reduced motion':'normal'}): ${avatars.length} shapes, grounded Jump and four-hop Bounce, shared actions, no autoplay, Look/blink and visibility resets.`);
 console.log('Passed: eight expressions including Wink, Aha, Listening and closed-eye Reassure nods, full-size facial orbits, reading, automatic five-second reset, renewed timers, reduced motion, Look handoff, blinking, Jump compatibility and hidden/inactive expiry.');
-console.log('Passed: all remaining gestures, two backward hops and one return hop, ground contact, return to rest, interruption continuity, reduced motion and visibility cancellation.');
+console.log('Passed: all remaining gestures, three outward hops plus one return for Shuffle and Hop back, shorter backward hops, ground contact, return to rest, interruption continuity, reduced motion and visibility cancellation.');
 console.log('Passed: independent Random gestures and faces, mixed interruption, individual completion, unchanged emotion deadlines and independently completing task cycles.');
 console.log('Passed: temporary tornado morph with clipped wind bands and full silhouette restoration, Jump & Spin matching Jump, exact final orientation and interruption continuity.');
 console.log('Passed: smooth local eye closure for every spin, reopening to full-size selected eyes, continuous random handoff and explicit back-face feature masking.');
