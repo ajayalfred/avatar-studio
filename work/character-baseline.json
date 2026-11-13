@@ -70,7 +70,7 @@
       "asymmetric-triangle",
       "sun",
       "butterfly",
-      "speech-bubble",
+      "three-arm-octopus",
       "fan",
       "wavy-cushion"
     ],
@@ -168,7 +168,7 @@
       "stamp": "#6EA9DD",
       "sun": "#F3B445",
       "butterfly": "#AA79D6",
-      "speech-bubble": "#62C7B6",
+      "three-arm-octopus": "#62C7B6",
       "fan": "#EE9273",
       "wavy-cushion": "#879CD9"
     },
@@ -429,7 +429,7 @@
       "asymmetric-triangle": "Ziggy",
       "sun": "Sol",
       "butterfly": "Bibi",
-      "speech-bubble": "Echo",
+      "three-arm-octopus": "Echo",
       "fan": "Faye",
       "wavy-cushion": "Puff"
     },
@@ -485,11 +485,13 @@
       "margo": "Soft ticket replaces the wide rectangle; one shallow scoop on each side, with rounded corners and the original pink.",
       "candidates": [
         "butterfly",
-        "speech-bubble",
+        "three-arm-octopus",
         "fan",
         "wavy-cushion"
       ],
-      "status": "Added for user review; retain until the user decides which to keep."
+      "status": "Added for user review; retain until the user decides which to keep.",
+      "echo": "Rounded octopus-like dome with exactly three short soft arms below; no speech-bubble tail. Retains Echo\u2019s teal color and the standard face.",
+      "puff": "Smooth, continuous cushion contour with broad shallow waves and slight asymmetry; no abrupt small edge bumps."
     }
   },
   "gallery_theme_switch": {

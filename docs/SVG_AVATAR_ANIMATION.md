@@ -48,11 +48,11 @@ The avatar grid has up to seven columns and 40px gaps. It reflows with viewport 
 | asymmetric-triangle | Ziggy | `#71C6C1` |
 | sun | Sol | `#F3B445` |
 | butterfly | Bibi | `#AA79D6` |
-| speech-bubble | Echo | `#62C7B6` |
+| three-arm-octopus | Echo | `#62C7B6` |
 | fan | Faye | `#EE9273` |
 | wavy-cushion | Puff | `#879CD9` |
 
-There are 25 shapes. Margo is a soft ticket with one shallow scoop per side. Bibi (butterfly), Echo (speech bubble), Faye (fan), and Puff (wavy cushion) are added for review; keep them until the user decides which to retain. These silhouettes inherit the standard face, materials, and animation engine without accessories or extra facial anatomy. Rumi and Tapered triangle were deleted. Preserve Blob, Bean, Mochi, and Squircle as names. Otto has five rounded arms, slight asymmetry, and a 0.95 vertical geometry scale. Do not replace it with a generic symmetric five-point star. Stamp notches and Sun rays are sparse and generously rounded.
+There are 25 shapes. Margo is a soft ticket with one shallow scoop per side. Bibi (butterfly), Echo (three-arm octopus), Faye (fan), and Puff (wavy cushion) are added for review; keep them until the user decides which to retain. Echo has a rounded head and exactly three soft lower arms; do not restore the speech-bubble tail. Puff uses broad shallow waves with a smooth continuous contour rather than small uneven edge bumps. These silhouettes inherit the standard face, materials, and animation engine without accessories or extra facial anatomy. Rumi and Tapered triangle were deleted. Preserve Blob, Bean, Mochi, and Squircle as names. Otto has five rounded arms, slight asymmetry, and a 0.95 vertical geometry scale. Do not replace it with a generic symmetric five-point star. Stamp notches and Sun rays are sparse and generously rounded.
 
 ## Geometry and face construction
 
