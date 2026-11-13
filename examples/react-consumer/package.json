@@ -1,0 +1,8 @@
+{
+  "name": "omnitar-consumer-example",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build" },
+  "dependencies": { "@omnitar/react": "file:../../outputs/omnitar-react-0.1.0.tgz", "react": "^19.2.5", "react-dom": "^19.2.5" },
+  "devDependencies": { "vite": "^6.4.2", "typescript": "^5.8.3", "@types/react": "^19.1.10" }
+}

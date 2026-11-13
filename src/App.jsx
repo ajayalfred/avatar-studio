@@ -38,7 +38,7 @@ export default function App() {
           {catalog.images.map(image => <figure key={image.file}><img src={`${import.meta.env.BASE_URL}media/${image.file}`} alt={image.label} width="1536" height="1536" loading="lazy" /><figcaption>{image.label}</figcaption></figure>)}
         </section>
         <section id="panel-rotations" role="tabpanel" aria-labelledby="tab-rotations" hidden={tab !== 'rotations'}><RotationGallery active={tab === 'rotations'} /></section>
-        <section id="panel-flat" role="tabpanel" aria-labelledby="tab-flat" hidden={tab !== 'flat'}><FlatStudio active={tab === 'flat'} /></section>
+        <section id="panel-flat" role="tabpanel" aria-labelledby="tab-flat" hidden={tab !== 'flat'}><FlatStudio active={tab === 'flat'} theme={theme} /></section>
       </main>
     </>
   );

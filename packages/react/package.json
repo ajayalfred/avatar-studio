@@ -1,0 +1,19 @@
+{
+  "name": "@omnitar/react",
+  "version": "0.1.0",
+  "description": "Animated SVG companions for React, extracted from Omnitar Studio",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./styles.css": "./dist/styles.css",
+    "./avatars/*": { "types": "./dist/avatars/*.d.ts", "import": "./dist/avatars/*.js" }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": ["**/*.css"],
+  "peerDependencies": { "react": "^19.0.0" },
+  "scripts": { "build": "node scripts/build.mjs" },
+  "engines": { "node": ">=22" }
+}

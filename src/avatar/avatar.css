@@ -1,4 +1,4 @@
-/* Generated from work/flat-avatar/avatar.css. */
+/* Generated Studio layout/controls only. */
 #panel-flat { flex: 1; display: flex; min-width: 0; }
 #flat-avatar-demo { --avatar-size: 96px; flex: 1; min-width: 0; padding: 24px 0 12px; display: flex; flex-direction: column; background: transparent; }
 #flat-avatar-demo .flat-avatar-viewport { display: flex; flex: 1; min-width: 0; overflow-x: auto; }
@@ -6,33 +6,6 @@
 #flat-avatar-demo .flat-avatar { width: max(80px, var(--avatar-size)); }
 #flat-avatar-demo .flat-stage { width: var(--avatar-size); height: var(--avatar-size); margin: 0 auto 4px; background: transparent; }
 #flat-avatar-demo svg { display: block; width: 100%; height: auto; overflow: visible; }
-#flat-avatar-demo .reading-sheet { fill: var(--page-bg); stroke: var(--avatar-color); stroke-width: 5; }
-#flat-avatar-demo .reading-fold { fill: var(--avatar-color); fill-opacity: .14; stroke: var(--avatar-color); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-#flat-avatar-demo .reading-ink { fill: none; stroke: var(--text-color); stroke-opacity: .24; stroke-width: 5; stroke-linecap: round; }
-#flat-avatar-demo .blueprint-sheet { fill: #2866c4; stroke: #80b5ff; stroke-width: 3; }
-#flat-avatar-demo .blueprint-grid { fill: none; stroke: #c6deff; stroke-width: 1.5; opacity: .18; }
-#flat-avatar-demo .blueprint-heading { fill: none; stroke: #cee6ff; stroke-width: 3; stroke-linecap: round; opacity: .8; }
-#flat-avatar-demo .blueprint-ink { fill: none; stroke: #f1f7ff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-#flat-avatar-demo .blueprint-stage-2 { stroke-width: 2.5; stroke: #c7e2ff; }
-#flat-avatar-demo .code-sheet { fill: #222631; stroke: #596276; stroke-width: 4; }
-#flat-avatar-demo .code-ink { fill: none; stroke: #c5d2e5; stroke-width: 5; stroke-linecap: round; }
-#flat-avatar-demo [data-part="code-line-0"] { stroke: #c4b5fd; }
-#flat-avatar-demo [data-part="code-line-1"] { stroke: #8edbc4; }
-#flat-avatar-demo .code-accent { fill: none; stroke: #8edbc4; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-#flat-avatar-demo .code-cursor { fill: none; stroke: #edf2fa; stroke-width: 5; stroke-linecap: round; }
-#flat-avatar-demo .task-gear { fill: var(--avatar-color); stroke: var(--page-bg); stroke-width: 3; stroke-linejoin: round; }
-#flat-avatar-demo .material-surface { display: none; }
-#flat-avatar-demo[data-texture="felt"] [data-part="body"] { filter: var(--felt-filter); }
-#flat-avatar-demo[data-texture="felt"] .felt-surface, #flat-avatar-demo[data-texture="felt"] .felt-fringe { display: inline; }
-#flat-avatar-demo[data-texture="satin"] .satin-surface, #flat-avatar-demo[data-texture="ghostly"] .ghostly-surface { display: inline; }
-#flat-avatar-demo[data-texture="ghostly"] [data-part="body"] { opacity: .055; }
-#flat-avatar-demo[data-texture="ghostly"] [data-part="eye-left"],
-#flat-avatar-demo[data-texture="ghostly"] [data-part="eye-right"],
-#flat-avatar-demo[data-texture="ghostly"] [data-part="smile"],
-#flat-avatar-demo[data-texture="ghostly"] [data-part="brow-left"],
-#flat-avatar-demo[data-texture="ghostly"] [data-part="brow-right"] { fill: var(--avatar-color); }
-#flat-avatar-demo[data-texture="ghostly"] [data-part="smile"] { stroke: var(--avatar-color); }
-#flat-avatar-demo .felt-fibers, #flat-avatar-demo .felt-fringe { opacity: var(--felt-detail, 1); }
 #flat-avatar-demo .flat-label { text-align: center; color: var(--muted-text); font-size: 11px; }
 #flat-avatar-demo .flat-stage { transform: rotate(var(--huddle-tilt, 0deg)); transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
 #flat-avatar-demo .flat-label { transition: opacity 180ms; }

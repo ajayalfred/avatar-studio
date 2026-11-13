@@ -2,9 +2,35 @@
 (() => {
 const createFlatExpressions=window.createFlatExpressions;
 
+// Glyph targets are immutable geometry, not playback state. Reuse their costly
+// contour alignment across the cast while keeping every controller independent.
+const expressionGeometry = new Map();
+function sharedExpressions(input) {
+  const key = JSON.stringify(input);
+  if (!expressionGeometry.has(key)) {
+    const freeze = value => {
+      if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+        Object.values(value).forEach(freeze);
+        Object.freeze(value);
+      }
+      return value;
+    };
+    if (expressionGeometry.size >= 8) expressionGeometry.delete(expressionGeometry.keys().next().value);
+    expressionGeometry.set(key, freeze(createFlatExpressions(input)));
+  }
+  return expressionGeometry.get(key);
+}
+
 // React owns controls; this controller owns only live SVG attributes.
-function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=()=>{},onActivityChange=()=>{}}={}) {
+function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=()=>{},onActivityChange=()=>{},onMotionComplete=()=>{},environment,nextInitialFace,nextRandomChoice}={}) {
   if (!demo) return;
+  const window=environment?.window || globalThis.window;
+  const document=environment?.document || globalThis.document;
+  const performance=environment?.performance || globalThis.performance;
+  const requestAnimationFrame=environment?.requestAnimationFrame || globalThis.requestAnimationFrame;
+  const cancelAnimationFrame=environment?.cancelAnimationFrame || globalThis.cancelAnimationFrame;
+  const setTimeout=environment?.setTimeout || globalThis.setTimeout;
+  const clearTimeout=environment?.clearTimeout || globalThis.clearTimeout;
   const avatars=Array.from(demo.querySelectorAll('[data-flat-avatar]'),svg=>({
     points:JSON.parse(svg.dataset.points),
     holes:JSON.parse(svg.dataset.holes || '[]'),
@@ -50,7 +76,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
     return center+(Number(value)-center)*mouthOScale;
   });
   const orbitRadius=175, orbitCenterX=1.382;
-  const expressions=createFlatExpressions({mouthSmile,mouthOffsetX,mouthOffsetY,mouthO});
+  const expressions=sharedExpressions({mouthSmile,mouthOffsetX,mouthOffsetY,mouthO});
   let selectedExpression='default', currentFace=expressions.presets.default, faceTransition=null;
   let expressionDeadline=null, expressionTimer=null;
   let automaticFaces=true;
@@ -755,6 +781,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
     return {x:values[0],rotation:values[1],xScale:values[2],yScale:values[3],height,edgeWeight:values[5],centerWeight:values[6]};
   }
   function tick(now) {
+    const completed=[];
     frame=0;
     if (!active || document.hidden) return;
     const dt=lastTime ? Math.min(50,now-lastTime) : 0;
@@ -796,6 +823,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
         if (t===1) {
           pose.rotation=((pose.rotation%360)+360)%360;
           pose.yaw=((pose.yaw%360)+360)%360;
+          if(action.kind!=='handoff')completed.push(action.kind);
           avatar.action=null; phase=0; avatar.spinEyes=0;
         }
       }
@@ -840,10 +868,12 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
       updateLook(t);
       if (t===1) {
         lookStart=null; lookYaw=0; lookPitch=0; mouthRoundness=0;lookFaceWeight=0;
+        onExpressionChange(selectedExpression==='default' ? null : selectedExpression);
         emotionStart=now; emotionFromYaw=0; emotionFromPitch=0;
       }
     } else updateEmotion(now);
     renderAvatars();
+    [...new Set(completed)].forEach(onMotionComplete);
     if (!reduceMotion.matches || avatars.some(avatar=>avatar.action || avatar.blinkStart!==null) || lookStart!==null || faceTransition) wake();
   }
   function scheduleBlinks(now,delay=1200,jitter=1800) {
@@ -916,7 +946,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
     avatars.forEach(avatar=>{
       if(avatar.randomTask?.ending===null)return;
       if(!bag.length)bag=shuffledFaces(facialChoices);
-      const name=bag.pop();
+      const name=nextInitialFace ? nextInitialFace(facialChoices) : bag.pop();
       avatar.faceBag=shuffledFaces(facialChoices.filter(choice=>choice!==name));
       beginAutomaticFace(avatar,name,now,avatar.faceFrame || sharedFaceFrame());
     });
@@ -991,7 +1021,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
           [bag[i],bag[j]]=[bag[j],bag[i]];
         }
       }
-      const choice=bag.pop();
+      const choice=nextRandomChoice ? nextRandomChoice(choices) : bag.pop();
       if(activityNames.includes(choice)) {
         const previous=sampleAvatarActivity(avatar,now);
         avatar.outgoingTask=previous && previous.name!==choice ? {sample:previous,start:now} : null;
@@ -1018,6 +1048,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
       lookFromEmotionYaw=emotionYaw;lookFromEmotionPitch=emotionPitch;
       lookFromEmotionResolution=emotionResolution;
       lookStart=now;
+      onExpressionChange('look');
     }
     else if (kind==='random') randomMovements(now);
     else if ((kind==='jump' || kind==='bounce' || movements[kind]) && !reduceMotion.matches)
@@ -1047,6 +1078,25 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
     play,
     express,
     setActivity,
+    ensureActivity(name) {
+      if ((activity?.ending===null ? activity.name : null)!==name)setActivity(name);
+    },
+    setExpression(name) {
+      if(destroyed)return;
+      if(name==='look'){play('look');return;}
+      if(name!=='auto' && name!=='neutral'){express(name);return;}
+      if(name==='auto' && automaticFaces)return;
+      const now=performance.now();
+      stopActivity(now,false);
+      avatars.forEach(avatar=>stopRandomTask(avatar,now,false));
+      automaticFaces=name==='auto';
+      selectExpression('default',now);
+      if(automaticFaces)startAutomaticFaces(now);
+    },
+    getState() {
+      return {expression:lookStart!==null ? 'look' : selectedExpression==='default' ? null : selectedExpression,
+        activity:activity?.ending===null ? activity.name : null,automaticFaces};
+    },
     activate() {
       if (destroyed || active) return;
       active=true; const now=performance.now(); scheduleBlinks(now);

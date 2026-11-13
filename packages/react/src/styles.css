@@ -1,0 +1,32 @@
+/* Generated from work/flat-avatar/avatar.css. */
+.omnitar { display: inline-block; flex-shrink: 0; vertical-align: middle; line-height: 0; --page-bg: #f7f7f7; --text-color: #252525; }
+.omnitar[data-theme="dark"] { --page-bg: #1c1c1c; --text-color: #eeeeee; }
+.omnitar-artwork { display: block; width: 100%; height: 100%; }
+.omnitar svg { display: block; width: 100%; height: auto; overflow: visible; }
+.omnitar .reading-sheet { fill: var(--page-bg); stroke: var(--avatar-color); stroke-width: 5; }
+.omnitar .reading-fold { fill: var(--avatar-color); fill-opacity: .14; stroke: var(--avatar-color); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.omnitar .reading-ink { fill: none; stroke: var(--text-color); stroke-opacity: .24; stroke-width: 5; stroke-linecap: round; }
+.omnitar .blueprint-sheet { fill: #2866c4; stroke: #80b5ff; stroke-width: 3; }
+.omnitar .blueprint-grid { fill: none; stroke: #c6deff; stroke-width: 1.5; opacity: .18; }
+.omnitar .blueprint-heading { fill: none; stroke: #cee6ff; stroke-width: 3; stroke-linecap: round; opacity: .8; }
+.omnitar .blueprint-ink { fill: none; stroke: #f1f7ff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.omnitar .blueprint-stage-2 { stroke-width: 2.5; stroke: #c7e2ff; }
+.omnitar .code-sheet { fill: #222631; stroke: #596276; stroke-width: 4; }
+.omnitar .code-ink { fill: none; stroke: #c5d2e5; stroke-width: 5; stroke-linecap: round; }
+.omnitar [data-part="code-line-0"] { stroke: #c4b5fd; }
+.omnitar [data-part="code-line-1"] { stroke: #8edbc4; }
+.omnitar .code-accent { fill: none; stroke: #8edbc4; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.omnitar .code-cursor { fill: none; stroke: #edf2fa; stroke-width: 5; stroke-linecap: round; }
+.omnitar .task-gear { fill: var(--avatar-color); stroke: var(--page-bg); stroke-width: 3; stroke-linejoin: round; }
+.omnitar .material-surface { display: none; }
+.omnitar[data-texture="felt"] [data-part="body"] { filter: var(--felt-filter); }
+.omnitar[data-texture="felt"] .felt-surface, .omnitar[data-texture="felt"] .felt-fringe { display: inline; }
+.omnitar[data-texture="satin"] .satin-surface, .omnitar[data-texture="ghostly"] .ghostly-surface { display: inline; }
+.omnitar[data-texture="ghostly"] [data-part="body"] { opacity: .055; }
+.omnitar[data-texture="ghostly"] [data-part="eye-left"],
+.omnitar[data-texture="ghostly"] [data-part="eye-right"],
+.omnitar[data-texture="ghostly"] [data-part="smile"],
+.omnitar[data-texture="ghostly"] [data-part="brow-left"],
+.omnitar[data-texture="ghostly"] [data-part="brow-right"] { fill: var(--avatar-color); }
+.omnitar[data-texture="ghostly"] [data-part="smile"] { stroke: var(--avatar-color); }
+.omnitar .felt-fibers, .omnitar .felt-fringe { opacity: var(--felt-detail, 1); }

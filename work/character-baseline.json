@@ -534,8 +534,8 @@
   "app_name": "Avatar Studio",
   "react_app": {
     "entry": "src/main.jsx",
-    "controller": "src/avatar/controller.js",
-    "expressions": "src/avatar/expressions.js",
+    "controller": "packages/react/src/runtime/controller.js",
+    "expressions": "packages/react/src/runtime/expressions.js",
     "generate": "npm run generate",
     "build": "npm run build",
     "documentation": "docs/SVG_AVATAR_ANIMATION.md",

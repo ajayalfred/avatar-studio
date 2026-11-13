@@ -2,9 +2,71 @@
 
 # Omnitar Studio
 
-A local React app for 25 animated SVG avatars, four procedural materials, and the historical image/rotation gallery. No backend, API key, image service, or external media host is required.
+Reusable animated SVG avatars for React, plus Omnitar Studio to explore all 25 characters, four procedural materials, facial expressions, body motions, and task activities. No backend, API key, image service, or external media host is required.
 
-## Run
+## Install the avatars in another app
+
+**Starting from this GitHub link? Start here.** The reusable package is `@omnitar/react` in `packages/react`. The repository root is the Studio app. Build the workspace package from a clone, then install its generated archive in your own app.
+
+Build requirements: **Node.js 22+, npm, and Python 3**. The consuming app needs **React 19** and a bundler that supports ESM and CSS imports. Python and this repository's build tools are needed only to produce the archive.
+
+**1. Clone, build, and verify the package:**
+
+```sh
+git clone https://github.com/ajayalfred/avatar-studio.git
+cd avatar-studio
+npm ci
+npm run pack:library
+npm run check:package
+git rev-parse HEAD
+```
+
+This creates `outputs/omnitar-react-0.1.0.tgz`. Record the printed commit SHA with your integration so upgrades can be reproduced. To use a specific revision, check it out before building. Generated archives and `dist/` are intentionally excluded from Git; build them after cloning. Directly installing the repository's Git URL targets the Studio root rather than the avatar package.
+
+**2. Install the archive in your target app:**
+
+Run these commands from the target app's root. This example assumes the cloned `avatar-studio` folder is beside that app; adjust the copy source if it is elsewhere.
+
+```sh
+mkdir -p vendor
+cp ../avatar-studio/outputs/omnitar-react-0.1.0.tgz vendor/
+npm install ./vendor/omnitar-react-0.1.0.tgz
+```
+
+Keep the archive in the target app's source control together with its updated package manifest and lockfile. That lets another developer or CI run `npm ci` without your local clone. The installed package includes its own TypeScript declarations and integration README. It does not require the Studio, historical images, Python, or an image service at runtime.
+
+**3. Use a character:**
+
+```tsx
+'use client';
+
+import { useRef } from 'react';
+import { Omnitar, type OmnitarHandle } from '@omnitar/react';
+import { otto } from '@omnitar/react/avatars/otto';
+import '@omnitar/react/styles.css';
+
+export function AssistantAvatar() {
+  const avatar = useRef<OmnitarHandle>(null);
+  return <>
+    <Omnitar ref={avatar} avatar={otto} size={48} material="felt"
+      activity="reading" aria-label="Your development companion" />
+    <button onClick={() => avatar.current?.play('jump')}>Jump</button>
+    <button onClick={() => avatar.current?.express('happy')}>Happy</button>
+  </>;
+}
+```
+
+Import the CSS once in your app's supported global CSS import location. With Next.js App Router, use a client component for the interactive avatar and put the CSS import in `app/layout.tsx`. Each character has an individual import, so an Otto-only consumer does not bundle the other 24 avatars or gallery media.
+
+See the [complete API](packages/react/README.md), [agent integration checklist](docs/INSTALL_FROM_GITHUB.md), and [runnable React example](examples/react-consumer/README.md). Material choices are `flat`, `felt`, `satin`, and `ghostly`. Omit `activity` for independent facial cycling, or set `expression="neutral"` for a calm resting face. Body motions play only when commanded.
+
+### Give another agent this repository
+
+You can send this prompt along with the GitHub URL:
+
+> Integrate Omnitar avatars from https://github.com/ajayalfred/avatar-studio into this app. Start with the root README's installation steps and docs/INSTALL_FROM_GITHUB.md. Read AGENTS.md and packages/react/README.md. Build and verify the workspace package, copy its .tgz into this app's vendor folder, install it, and use the public Omnitar component with individual character imports. Preserve this app's existing layout, styles, and React version; check React 19 compatibility first. Include the package CSS once, verify the integration using this app's checks, and record the source commit SHA.
+
+## Run the Studio locally
 
 Requires Node.js 22+ and npm. The generated SVG catalog is included.
 
@@ -39,11 +101,13 @@ npm run check:animations
 | Location | Responsibility |
 | --- | --- |
 | `src/App.jsx` | Accessible tabs, theme, historical Images, and section visibility |
-| `src/components/FlatStudio.jsx` | Stable SVG cards, React controls, controller lifecycle |
+| `src/components/FlatStudio.jsx` | Stable SVG cards, React controls, package integration and Huddle lifecycle |
 | `src/components/SegmentedControl.jsx` | Reusable keyboard-accessible radio segments |
 | `src/components/RotationGallery.jsx` | Click-to-play videos and cancellation of pending playback |
-| `src/avatar/controller.js` | Canonical animation engine; pure time sampling and SVG updates |
-| `src/avatar/expressions.js` | Canonical facial geometry, morph targets, resolutions, and orbital tracks |
+| `packages/react/src/runtime/` | Canonical animation engine, expressions, shared scheduling, and group commands |
+| `packages/react/src/Omnitar.jsx` | Reusable instance rendering, scoped props, SSR IDs, lifecycle, and refs |
+| `src/avatar/controller.js` | Compatibility re-export of the package engine |
+| `packages/react/src/avatars/` | Generated individually importable character definitions |
 | `src/avatar/huddle.js` | Responsive group layout, overlap, smooth toggling, and resize/animation cleanup |
 | `src/styles.css` | Shared page/header/theme styling for React and standalone output |
 | `work/flat-avatar/avatar.css` | Canonical avatar/material/control styling |
@@ -54,11 +118,11 @@ npm run check:animations
 | `public/media/` | Original PNG/WebM media, preserved byte-for-byte |
 | `src/avatar/catalog.generated.json` | Generated trusted SVG templates and gallery/control metadata |
 
-React manages the UI, while one scoped controller updates SVG attributes without React re-rendering at frame rate. There is no iframe or embedded legacy page. The only HTML injection is the locally generated, trusted SVG template for each avatar; do not pass user-provided markup through that path.
+React manages the UI; each package instance owns its live SVG attributes while one shared scheduler per document drives animation without React re-rendering at frame rate. There is no iframe or embedded legacy page. The only HTML injection is the locally generated, trusted SVG template for each avatar; do not pass user-provided markup through that path.
 
 Edit the canonical sources, then run `npm run generate`. Do not hand-edit `catalog.generated.json`, `src/avatar/avatar.css`, `work/flat-avatar/avatar.html`, or the generated legacy JS adapters. The source SVGs remain mounted when theme, size, material, or facial selection changes.
 
-The SVG catalog is detailed and currently contributes about 1.3 MB of minified JavaScript (roughly 290 KB compressed for the initial complete app). Vite may report its chunk-size advisory. The historical PNG/WebM files remain separate and use lazy image loading / video `preload="none"`.
+The detailed SVG catalog includes the entire cast and procedural fleece, so the complete Studio bundle is larger than a single-avatar consumer bundle. Vite may report its chunk-size advisory. The historical PNG/WebM files remain separate and use lazy image loading / video `preload="none"`.
 
 ## Design knowledge and future-agent handoff
 
@@ -68,9 +132,26 @@ The approved finishes are Flat, Felt, Satin, and Ghostly. Ghostly retains a clea
 
 ## Production integration
 
-For an interactive React product, the recommended delivery is a small component library containing the inline SVG templates, shared controller/expression engine, and material CSS. The component API should select avatar, size, activity, expression, motion, texture, and theme. This is the recommended integration format; the current source ZIP packages the Studio app, not an extracted component library.
+The extracted **`@omnitar/react`** workspace is the reusable package. Omnitar Studio now consumes its `Omnitar` and `OmnitarGroup` components. The root app keeps controls, Huddle, and historical media; the library ships only the SVG components, animation runtime, individually importable avatars, CSS, and TypeScript declarations. React 19 is the only runtime peer dependency.
 
-A plain SVG file exports the vector artwork but does not carry the controller-driven morphs, blinking, activity sequencing, or interruption behavior. An SVG containing scripts is not a reliable `<img>` asset because image embedding disables its scripts. Use static SVGs for stills; use the component and animation runtime for the full interactive avatars. When extracting the library, namespace SVG IDs per mounted instance, support many copies of the same avatar, retain visibility/reduced-motion handling, and exclude the Studio controls and historical gallery media.
+```sh
+npm run pack:library
+npm run check:package
+# In another React 19 project:
+npm install /path/to/omnitar-react-0.1.0.tgz
+```
+
+The archive is written to `outputs/omnitar-react-0.1.0.tgz`. See [the package API and integration guide](packages/react/README.md) and [the runnable consumer example](examples/react-consumer/README.md). Registry publishing is not part of these commands.
+
+```jsx
+import { Omnitar } from '@omnitar/react';
+import { otto } from '@omnitar/react/avatars/otto';
+import '@omnitar/react/styles.css';
+
+<Omnitar avatar={otto} size={48} activity="reading" material="felt" />
+```
+
+`npm run check:package` installs the actual archive into an isolated offline fixture, checks public TypeScript declarations and CSS inclusion, and verifies that an Otto-only bundle excludes every other character and the historical gallery. Node/DOM lifecycle tests cover independent duplicates, live prop changes, group commands, mounting, cleanup, SSR hydration, visibility, and reduced motion. No browser runner is used.
 
 ## Standalone export and source package
 
@@ -81,7 +162,7 @@ npm run package
 
 The first command writes `outputs/avatar-progression.html`, preserving the original offline gallery workflow. It uses the same engine and geometry as React. The second builds the app and writes `outputs/avatar-studio-react.zip` with source, local media, tests, and the handoff guide. The ZIP excludes `node_modules`, transient previews, and historical Blender work. In an unpacked source package, `public/media` supplies the media for future builds and standalone exports.
 
-Git includes the React sources, animation and geometry generators, tests, documentation, and all 19 finished gallery media files in `public/media`. Generated exports, dependency folders, preview frames, and scratch copies are ignored. A fresh clone can regenerate the standalone HTML from `public/media` using the command above.
+Git includes the React sources, animation and geometry generators, tests, documentation, and all 19 finished gallery media files in `public/media`. Generated exports, library build output, dependency folders, preview frames, and scratch copies are ignored. A fresh clone can regenerate the standalone HTML from `public/media` using the command above.
 
 Historical Blender rendering and verification scripts are retained under `work/` for reference, alongside their small JSON configuration files. They are separate from the React app and may require Blender, optional image libraries, and the original local reference paths. The React app and its builds do not require those tools or references. Backup snapshots of superseded SVG implementations are not published.
 

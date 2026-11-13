@@ -8,8 +8,8 @@ OUTPUTS = ROOT / 'outputs'
 OUTPUTS.mkdir(exist_ok=True)
 archive = OUTPUTS / 'avatar-studio-react.zip'
 paths = []
-for directory in ['src', 'public', 'scripts', 'tests', 'docs']:
-    paths += [path for path in (ROOT / directory).rglob('*') if path.is_file() and '__pycache__' not in path.parts]
+for directory in ['src', 'public', 'scripts', 'tests', 'docs', 'packages', 'examples']:
+    paths += [path for path in (ROOT / directory).rglob('*') if path.is_file() and not {'__pycache__', 'dist', 'node_modules'}.intersection(path.parts)]
 paths += [ROOT / name for name in ['AGENTS.md', 'README.md', 'package.json', 'package-lock.json', '.npmrc', '.gitignore', 'index.html', 'vite.config.js']]
 paths += [ROOT / 'work/character-baseline.json']
 paths += [ROOT / 'work/flat-avatar' / name for name in ['build_markup.py', 'preview.svg', 'star-points.json', 'avatar.css', 'avatar.html', 'avatar.js', 'expressions.js', 'huddle.js', 'check-mouth-look.cjs', 'check-auto-faces.cjs']]

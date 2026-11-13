@@ -31,3 +31,6 @@ work/**
 !work/flat-avatar/avatar.css
 !work/flat-avatar/avatar.html
 !work/flat-avatar/preview.svg
+
+packages/*/dist/
+*.tgz
