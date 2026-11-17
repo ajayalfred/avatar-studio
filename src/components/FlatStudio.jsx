@@ -22,7 +22,7 @@ export function FlatStudio({ active, theme }) {
   const [expression, setExpression] = useState(null);
   const [activity, setActivity] = useState(null);
   const [size, setSize] = useState(96);
-  const [texture, setTexture] = useState('flat');
+  const [texture, setTexture] = useState('satin');
 
   useEffect(() => {
     const huddle = createHuddleLayout(root.current);

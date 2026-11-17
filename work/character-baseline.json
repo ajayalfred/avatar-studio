@@ -458,7 +458,7 @@
         "satin",
         "ghostly"
       ],
-      "default": "flat",
+      "default": "satin",
       "placement": "Segmented radio control below Size in the bottom action rows.",
       "keyboard": "Arrow keys, Home and End select a texture and move focus.",
       "felt": "Flat, evenly colored matte short-pile fleece. Use 480 seeded microfibers per 80-unit tile, 2.5–6.5 units long and low-contrast light/dark nap. Mix the primary color with 14% white (channel * .86 + .14 in normalized sRGB), then add neutral grayscale fractal grain (.10 * noise - .05) rather than multiplying/darkening the pigment. Felt should be brighter and slightly less saturated. Mask with SourceGraphic alpha before 0.7-unit body displacement. No directional lighting, radial shading, dark edge strokes or embossed/beveled padding. The earlier long bright strands and shaggy fringe were also rejected. Wrapped strands avoid tile seams. Matching lightened-color microfuzz and a soft undercoat extend at most 4 units outside the live silhouette through a luminance fringe mask. Preserve even-odd holes and crisp unfiltered faces. Stable unique definitions prevent shimmer.",

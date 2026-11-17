@@ -403,7 +403,7 @@ def build_markup():
         svg = svg.replace('</svg>', page + blueprint + editor + tool + '</svg>')
         avatars.append(f'    <div class="flat-avatar" data-avatar-color="{color}"><div class="flat-stage">{svg}</div>'
                        f'<div class="flat-label">{label}</div></div>')
-    return ('<div id="flat-avatar-demo" data-texture="flat">\n  <div class="flat-avatar-viewport"><div class="flat-avatars">\n'
+    return ('<div id="flat-avatar-demo" data-texture="satin">\n  <div class="flat-avatar-viewport"><div class="flat-avatars">\n'
             + '\n'.join(avatars)
             + '\n  </div></div>\n  <div class="flat-action-rows">\n'
             + '  <div class="flat-controls" role="group" aria-label="Avatar arrangement">\n'
@@ -429,7 +429,7 @@ def build_markup():
                         for size in [40, 48, 64, 80, 96, 112, 128, 144, 160])
             + '\n    </div>\n  </div>\n  <div class="flat-texture-row">\n'
             + '    <span>Texture</span><div class="texture-segments segmented-control" role="radiogroup" aria-label="Avatar texture">\n'
-            + '\n'.join(f'      <button type="button" role="radio" data-avatar-texture="{texture}" aria-label="{texture.title()} texture" aria-checked="{str(texture == "flat").lower()}" tabindex="{0 if texture == "flat" else -1}">{texture.title()}</button>'
+            + '\n'.join(f'      <button type="button" role="radio" data-avatar-texture="{texture}" aria-label="{texture.title()} texture" aria-checked="{str(texture == "satin").lower()}" tabindex="{0 if texture == "satin" else -1}">{texture.title()}</button>'
                         for texture in ['flat', 'felt', 'satin', 'ghostly'])
             + '\n    </div>\n  </div>\n  </div>\n</div>\n')
 

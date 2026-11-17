@@ -18,7 +18,7 @@ Omnitar Studio is a restrained, friendly character system for a serious develope
 
 Three tabs remain available: Images, 360° rotation, and Flat 2D. Flat 2D opens by default. Historical Images contains 16 cards; Rotations contains only completed cards 1, 5, and 6. Videos play only after clicking Play and pause on tab exit or hiding. Do not resume the canceled Blender rotations.
 
-Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 96px avatars, Flat material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 40, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
+Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 96px avatars, Satin material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 40, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
 
 The avatar grid has up to seven columns and 80px gaps. It reflows with viewport width and selected size, centers the complete group, and retains a minimum 80px label cell. Avatar size is the complete SVG canvas, not the exact colored silhouette. Keep controls below the grid and accessible on short/narrow screens.
 
@@ -216,7 +216,7 @@ Plain SVG artwork alone does not include these JavaScript-driven morphs or playb
 
 ## Procedural materials
 
-Current options: **Flat, Felt, Satin, Ghostly**. Glossy was deleted. Default is Flat.
+Current options: **Flat, Felt, Satin, Ghostly**. Glossy was deleted. The Studio default is Satin.
 
 - **Flat:** original solid colors.
 - **Felt:** flat, evenly colored, matte short-pile fleece. The green puppet reference informed the fine nap; the later padded shading and dark bevel-like edges were rejected, as were the earlier long bright fibers and shaggy edge. Use 480 seeded microfibers per 80-unit tile, just 2.5–6.5 SVG units long, with subdued light/dark contrast. Mix the primary color with 14% white (`channel * .86 + .14` in normalized sRGB), making Felt brighter and a little less saturated. Fine grayscale fractal noise adds a small neutral grain (`.10 * noise - .05`) instead of multiplying/darkening the pigment. Mask the result with SourceGraphic alpha before the 0.7-unit body displacement so holes and transparency remain intact. No directional lighting, radial shading, dark contour strokes or embossed depth. Wrap strands across tile boundaries to avoid seams. A dense fine fringe uses the same lightened color and extends at most 4 units outside the live silhouette, over a softly blurred matching undercoat. Its luminance mask subtracts the original body from a stroked expansion, preserving Orbit's hole. Filter only the body and undercoat; keep eyes/mouth/brows crisp. Use stable seeds so fibers do not shimmer. Reduce fiber/fringe opacity below 96px and again below 64px.

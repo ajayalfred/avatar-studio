@@ -30,7 +30,9 @@ test('React renders the current studio, accessible controls and all historical m
     const defaultSize = html.match(/<button\b[^>]*data-avatar-size="96"[^>]*>/)?.[0];
     assert(defaultSize?.includes('aria-checked="true"'), '96px is selected on page load');
     assert(html.includes('--avatar-size:96px'), 'the initial avatar canvas is 96px');
-    assert(html.includes('data-texture="flat"'));
+    assert(html.includes('data-texture="satin"'));
+    const defaultTexture = html.match(/<button\b[^>]*data-avatar-texture="satin"[^>]*>/)?.[0];
+    assert(defaultTexture?.includes('aria-checked="true"'), 'Satin is selected on page load');
     assert(/<button\b[^>]*data-avatar-huddle[^>]*aria-pressed="false"[^>]*>Huddle<\/button>/.test(html), 'Huddle starts off');
     assert(html.includes('role="group" aria-label="Task activities for all avatars"'));
     const bodyRow = html.indexOf('aria-label="Movement actions for all avatars"');

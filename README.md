@@ -75,7 +75,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Flat material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
+Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Satin material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
 
 Huddle toggles a centered, narrow, vertically scrolling chat-style list with one left-aligned avatar/group per row, 12px of space above and below, and gray dividers. The studio stays full-width and its controls remain centered. It automatically selects 48px on entry; size controls remain usable, and leaving Huddle keeps the selected size. The list starts 24px below the tab underline and fills the available height above the controls. The 25-avatar cast forms 10 single-avatar rows, three pairs, and three trios, mixed through the list, with at most three avatars per group. Every trio uses the same pyramid: one large avatar at 112% scale centered behind two equally sized smaller avatars at 72% scale, at the lower left and right. The front pair overlaps and partly covers the back avatar. A color-aware shuffle favors coordinated companions and distinct colors where bodies overlap, preserving each avatar's original color. Switching it off returns everyone to the original responsive grid. Faces and motions keep working; each new huddle shuffles the companions. Huddle starts off on page load and has its own row above body motions; controls remain below the scroll area.
 
