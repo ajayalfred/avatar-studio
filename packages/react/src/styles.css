@@ -5,6 +5,8 @@
 .omnitar svg { display: block; width: 100%; height: auto; overflow: visible; }
 .omnitar .reading-sheet { fill: var(--page-bg); stroke: var(--avatar-color); stroke-width: 5; }
 .omnitar .ground-shadow { opacity: var(--ground-shadow-opacity, .25); }
+.omnitar .costume-santa-hat { display: none; }
+.omnitar[data-costume="santa-hat"] .costume-santa-hat { display: inline; }
 .omnitar .reading-fold { fill: var(--avatar-color); fill-opacity: .14; stroke: var(--avatar-color); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .omnitar .reading-ink { fill: none; stroke: var(--text-color); stroke-opacity: .24; stroke-width: 5; stroke-linecap: round; }
 .omnitar .blueprint-sheet { fill: #2866c4; stroke: #80b5ff; stroke-width: 3; }

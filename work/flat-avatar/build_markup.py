@@ -7,6 +7,7 @@ import re
 
 FOLDER = Path(__file__).resolve().parent
 EXPRESSIONS = ['happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure']
+COSTUMES = [('santa-hat', 'Santa hat')]
 FACE_SCALE = 1.1
 FACE_CENTER = (1.382, 24.3845)
 FACE_PARTS = ['brow-left', 'brow-right', 'tear-left', 'tear-right', 'sweat', 'tongue',
@@ -315,6 +316,40 @@ def polished_materials(name, color):
     return definitions, satin + ghostly
 
 
+def santa_hat(points, name):
+    """A fitted crown accessory, independent of the body material and face."""
+    top, bottom = min(p[1] for p in points), max(p[1] for p in points)
+    body_width = max(p[0] for p in points) - min(p[0] for p in points)
+    crown = [p for p in points if p[1] <= top + (bottom - top) * .14]
+    left, right = min(p[0] for p in crown), max(p[0] for p in crown)
+    width = max(body_width * .38, min(body_width * .78, right - left + 16))
+    crown_depth = min(80, (bottom - top) * .28) if name == 'starfish' else min(24, (bottom - top) * .10)
+    x, y, scale = (left + right) / 2, top + crown_depth, width / 180
+    gradient = f'flat-{name}-santa-red'
+    definitions = (f'<linearGradient id="{gradient}" x1="0" y1="0" x2="1" y2=".6">'
+                   '<stop stop-color="#ee5c6e"/><stop offset="1" stop-color="#c92d45"/></linearGradient>')
+    # Otto wears the brim near its brows; the taller cap covers its pointed head.
+    cap_open, cap_close = (('<g transform="translate(0 3.9) scale(1 1.65)">', '</g>')
+                           if name == 'starfish' else ('', ''))
+    pom_lift = ' transform="translate(0 -22.1)"' if name == 'starfish' else ''
+    hat = (f'<g id="flat-{name}-santa-hat" data-part="santa-hat" class="costume-santa-hat" '
+           f'aria-hidden="true" pointer-events="none" opacity="1" '
+           f'transform="translate({x:.3f} {y:.3f}) scale({scale:.3f})">'
+           f'{cap_open}'
+           f'<path d="M-82 -6 C-77 -49 -49 -97 -12 -108 C22 -118 51 -98 62 -67 '
+           f'C70 -42 81 -34 96 -40 C98 -22 87 -10 70 -15 C51 -19 44 -35 39 -48 '
+           f'C55 -27 70 -13 82 -6Z" fill="url(#{gradient})"/>'
+           '<path d="M-8 -97 C20 -100 42 -78 49 -55" fill="none" stroke="#ab233b" stroke-width="4" stroke-linecap="round" opacity=".24"/>'
+           f'{cap_close}'
+           '<path d="M-82 -12 C-36 -19 37 -19 82 -11 Q94 -10 93 3 L92 12 Q91 22 80 20 '
+           'C31 12 -31 12 -80 20 Q-94 23 -94 10 L-95 1 Q-96 -10 -82 -12Z" fill="#fff8f1" stroke="#e5dcd6" stroke-width="2"/>'
+           '<path d="M95 -59 C101 -62 108 -57 109 -52 C117 -50 119 -42 115 -36 '
+           'C118 -28 110 -22 104 -23 C99 -17 90 -20 87 -25 C78 -25 75 -34 79 -40 '
+           f'C75 -47 82 -55 88 -54 C89 -58 91 -60 95 -59Z" fill="#fff8f1" stroke="#e5dcd6" stroke-width="2"{pom_lift}/>'
+           '</g>')
+    return definitions, hat
+
+
 def build_markup():
     source = (FOLDER / 'preview.svg').read_text().strip()
     avatars = []
@@ -380,6 +415,10 @@ def build_markup():
         svg, found = re.subn(r'(<path id="flat-' + name + r'-smile"[^>]+/>)',
                              lambda match: match[1] + '\n' + extra_paths, svg)
         assert found == 1
+        hat_defs, hat = santa_hat(points, name)
+        svg = svg.replace('</defs>', hat_defs + '</defs>')
+        # Paint the hat above the material and face, inside the moving character.
+        svg = svg.replace('  </g>\n</svg>', hat + '  </g>\n</svg>')
         page = (f'<g id="flat-{name}-reading-page" data-part="reading-page" class="reading-page" display="none" opacity="0" '
                 'aria-hidden="true" pointer-events="none" transform="translate(286 248)">'
                 '<path class="reading-sheet" d="M12 0 H58 Q60 0 62 2 L82 22 Q84 24 84 27 V88 Q84 100 72 100 H12 Q0 100 0 88 V12 Q0 0 12 0Z"/>'
@@ -446,6 +485,9 @@ def build_markup():
             + '    <button type="button" data-flat-action="look">Look</button>\n'
             + '\n'.join(f'    <button type="button" data-flat-expression="{expression}" aria-pressed="false">{expression.title()}</button>'
                         for expression in EXPRESSIONS)
+            + '\n  </div></div>\n  <div class="flat-costume-action-scroll"><div class="flat-costume-actions" role="group" aria-label="Costumes for all avatars">\n'
+            + '    <span>Costumes</span>\n'
+            + '\n'.join(f'    <button type="button" data-flat-costume="{key}" aria-pressed="false">{label}</button>' for key, label in COSTUMES)
             + '\n  </div></div>\n  <div class="flat-size-row">\n'
             + '    <span>Size</span><div class="size-segments segmented-control" role="radiogroup" aria-label="Avatar size in pixels">\n'
             + '\n'.join(f'      <button type="button" role="radio" data-avatar-size="{size}" aria-label="{size} pixels" aria-checked="{str(size == 96).lower()}" tabindex="{0 if size == 96 else -1}">{size}</button>'

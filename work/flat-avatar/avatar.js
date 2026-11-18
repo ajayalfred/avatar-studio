@@ -33,12 +33,14 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
   const setTimeout=environment?.setTimeout || globalThis.setTimeout;
   const clearTimeout=environment?.clearTimeout || globalThis.clearTimeout;
   const avatars=Array.from(demo.querySelectorAll('[data-flat-avatar]'),svg=>({
+    shape:svg.dataset.flatAvatar,
     points:JSON.parse(svg.dataset.points),
     holes:JSON.parse(svg.dataset.holes || '[]'),
     body:svg.querySelector('[data-part="body"]'),
     character:svg.querySelector('[data-part="character"]'),
     elevation:svg.querySelector('[data-part="elevation"]'),
     shadow:svg.querySelector('[data-part="ground-shadow"]'),
+    santaHat:svg.querySelector('[data-part="santa-hat"]'),
     face:svg.querySelector('[data-part="face"]'),
     vortexClip:svg.querySelector('[data-part="vortex-clip-shape"]'),
     wind:svg.querySelector('[data-part="vortex-wind"]'),
@@ -95,6 +97,15 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
   function listen(target,type,handler) {
     target.addEventListener(type,handler);
     removers.push(()=>target.removeEventListener?.(type,handler));
+  }
+  if(bindControls) {
+    const costumeButtons=Array.from(demo.querySelectorAll('[data-flat-costume]'));
+    costumeButtons.forEach(button=>listen(button,'click',()=>{
+      const name=button.dataset.flatCostume;
+      if(demo.dataset.costume===name)delete demo.dataset.costume;
+      else demo.dataset.costume=name;
+      costumeButtons.forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.flatCostume===demo.dataset.costume)));
+    }));
   }
   let active=false, frame=0, lookStart=null;
   let lastTime=null;
@@ -259,6 +270,7 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
       return [p.x,p.y];
     });
     const projected=projectContour(outline);
+    renderSantaHat(avatar,projected);
     const d=[projected,...openings.map(projectContour)].map(path).join('');
     body.setAttribute('d',d);
     eyeClip.setAttribute('d',d);
@@ -285,6 +297,18 @@ function createFlatAvatarController(demo,{bindControls=false,onExpressionChange=
       const center=vortexFlow(y,phase),width=vortexWidth(u)*.78,baseline=y+avatar.vortexOffset;
       band.setAttribute('d',`M${center-width},${baseline+3} C${center-width*.4},${baseline+22} ${center+width*.5},${baseline+18} ${center+width},${baseline-7}`);
     });
+  }
+  function renderSantaHat(avatar,outline) {
+    if(!avatar.santaHat)return;
+    const top=Math.min(...outline.map(p=>p[1])),bottom=Math.max(...outline.map(p=>p[1]));
+    const bodyWidth=Math.max(...outline.map(p=>p[0]))-Math.min(...outline.map(p=>p[0]));
+    const crown=outline.filter(p=>p[1]<=top+(bottom-top)*.14);
+    const left=Math.min(...crown.map(p=>p[0])),right=Math.max(...crown.map(p=>p[0]));
+    const width=Math.max(bodyWidth*.38,Math.min(bodyWidth*.78,right-left+16));
+    const crownDepth=avatar.shape==='starfish' ? Math.min(80,(bottom-top)*.28) : Math.min(24,(bottom-top)*.10);
+    const x=(left+right)/2,y=top+crownDepth,scale=width/180;
+    avatar.santaHat.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${scale.toFixed(3)})`);
+    avatar.santaHat.setAttribute('opacity',String(avatar.movementPose?.arrivalFace ?? 1));
   }
   function renderGroundShadow(avatar,outline,poolFloor) {
     if(!avatar.shadow)return;

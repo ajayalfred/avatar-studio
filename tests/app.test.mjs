@@ -35,6 +35,8 @@ test('React renders the current studio, accessible controls and all historical m
     assert(defaultTexture?.includes('aria-checked="true"'), 'Satin is selected on page load');
     assert(/<button\b[^>]*data-avatar-huddle[^>]*aria-pressed="false"[^>]*>Huddle<\/button>/.test(html), 'Huddle starts off');
     assert(html.includes('role="group" aria-label="Task activities for all avatars"'));
+    assert(html.includes('role="group" aria-label="Costumes for all avatars"'));
+    assert(/<button\b[^>]*data-flat-costume="santa-hat"[^>]*aria-pressed="false"[^>]*>Santa hat<\/button>/.test(html), 'the first costume starts off');
     const bodyRow = html.indexOf('aria-label="Movement actions for all avatars"');
     const faceRow = html.indexOf('aria-label="Facial actions for all avatars"');
     const taskRow = html.indexOf('aria-label="Task activities for all avatars"');
@@ -67,6 +69,7 @@ test('generated cast, primary-color Ghostly faces and current choices are comple
   assert.equal(catalog.avatars.length, 25);
   assert.deepEqual(catalog.sizes, [40, 48, 64, 80, 96, 112, 128, 144, 160]);
   assert.deepEqual(catalog.textures, ['flat', 'felt', 'satin', 'ghostly']);
+  assert.deepEqual(catalog.costumes, [{ id: 'santa-hat', label: 'Santa hat' }]);
   assert.deepEqual(catalog.activities, [{id:'building',label:'Planning'}, {id:'reading',label:'Reading'}, {id:'coding',label:'Writing code'}, {id:'tools',label:'Using tools'}]);
   assert.deepEqual(catalog.motions.map(motion => motion.id), ['enter-up', 'jump', 'bounce', 'lean', 'hop-return', 'shuffle', 'jump-spin', 'vertical-spin', 'random']);
   for (const avatar of catalog.avatars) {

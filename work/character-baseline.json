@@ -314,6 +314,13 @@
       "spikes": 8,
       "style": "Eight broad rays with generously rounded tips and valleys, matching the soft avatar collection."
     },
+    "costumes": {
+      "default": null,
+      "choices": ["santa-hat"],
+      "row": "Own centered horizontal row after facial actions and before Size",
+      "starfish_fit": "Otto alone uses a 65% taller red cap and a lower brim just above the brows, covering its pointed head. Brim origin is contour top plus min(80 SVG units, 28% of live contour height); preserve fitted width. Lift the round pom-pom to the taller cap without stretching it; preserve all other hats.",
+      "santa_hat": "A fitted red Santa cap with a warm-white curved brim and pom-pom. Attach to each live projected crown inside the character transform, preserving original body geometry and faces. Follow floating, gestures, tasks and Huddle; fade in with liquid arrival. Fixed festive colors across themes/materials. Off-by-default toggle; preserve selection across other controls and tab/visibility changes without restarting playback. Reserve top overflow room. Public React costume prop is santa-hat or null."
+    },
     "idle_bounce_and_shadow": {
       "surface_y_svg": 360,
       "resting_clearance_svg": 64,

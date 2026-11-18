@@ -12,6 +12,7 @@ export type Theme = 'light' | 'dark';
 export type Expression = 'look' | 'happy' | 'curious' | 'focused' | 'thinking' | 'wink' | 'aha' | 'listening' | 'reassure';
 export type ExpressionMode = Expression | 'auto' | 'neutral';
 export type Activity = 'planning' | 'reading' | 'coding' | 'tools';
+export type Costume = 'santa-hat';
 export type Motion = 'enter-up' | 'jump' | 'bounce' | 'lean' | 'hop-return' | 'shuffle' | 'jump-spin' | 'vertical-spin' | 'random';
 export interface OmnitarHandle {
   play(motion: Motion): void;
@@ -31,6 +32,7 @@ export interface OmnitarProps extends PlaybackCallbacks {
   theme?: Theme;
   expression?: ExpressionMode;
   activity?: Activity | null;
+  costume?: Costume | null;
   active?: boolean;
   className?: string;
   style?: CSSProperties;

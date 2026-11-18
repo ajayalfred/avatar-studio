@@ -4,6 +4,7 @@ import { createElement as h, createRef, act, StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
+import { readFileSync } from 'node:fs';
 import { Omnitar, OmnitarGroup } from '@omnitar/react';
 import { otto } from '@omnitar/react/avatars/otto';
 import { orbit } from '@omnitar/react/avatars/orbit';
@@ -94,6 +95,37 @@ test('idempotent props preserve tasks; face deadlines, replay, auto resume and c
     await env.render(tree({ expression: 'auto' })); await env.step(9400);
     const automatic = face(env.container); await env.step(12000); assert.notEqual(face(env.container), automatic);
     await act(() => ref.current.play('jump')); await env.step(13200); assert.deepEqual(completed, ['jump']);
+  } finally { await env.cleanup(); }
+});
+
+test('costume props toggle visible hats per instance without remounting or interrupting playback', async () => {
+  const env = host();
+  const style = env.document.createElement('style');
+  style.textContent = readFileSync('packages/react/src/styles.css', 'utf8');
+  env.document.head.append(style);
+  const tree = (costume = null, size = 96) => h('div', null,
+    h(Omnitar, { avatar: otto, costume, size, activity: 'reading' }),
+    h(Omnitar, { avatar: otto, expression: 'neutral' }));
+  try {
+    await env.render(tree()); await env.step(400);
+    const avatars = [...env.container.querySelectorAll('.omnitar')];
+    const svg = avatars[0].querySelector('svg'), hat = part(avatars[0], 'santa-hat');
+    assert.equal(hat.closest('[data-part="character"]'), part(avatars[0], 'character'), 'the hat inherits every body transform');
+    assert.equal(env.window.getComputedStyle(hat).display, 'none');
+    const faceBefore = face(avatars[0]), bodyBefore = part(avatars[0], 'character').getAttribute('transform');
+    await env.render(tree('santa-hat', 40));
+    assert.equal(env.window.getComputedStyle(hat).display, 'inline');
+    assert.equal(env.window.getComputedStyle(part(avatars[1], 'santa-hat')).display, 'none', 'costumes remain scoped to each avatar');
+    assert.equal(avatars[0].querySelector('svg'), svg);
+    assert.equal(face(avatars[0]), faceBefore);
+    assert.equal(part(avatars[0], 'character').getAttribute('transform'), bodyBefore);
+    assert.equal(part(avatars[0], 'reading-page').getAttribute('display'), 'inline', 'toggling a costume preserves the active task');
+    await env.step(1000); await env.hide(true); await env.hide(false); await env.step(1400);
+    assert.equal(env.window.getComputedStyle(hat).display, 'inline', 'hats persist across visibility changes');
+    await env.render(tree(null, 160));
+    assert.equal(env.window.getComputedStyle(hat).display, 'none');
+    assert.equal(avatars[0].querySelector('svg'), svg);
+    assert.equal(env.frames.size, 1, 'costumes reuse the document scheduler');
   } finally { await env.cleanup(); }
 });
 
@@ -190,6 +222,11 @@ test('Studio controls use package sessions without remounting artwork or changin
     const avatars = [...env.container.querySelectorAll('.omnitar')], original = avatars[0].querySelector('svg');
     assert.equal(avatars.length, 25);
     const click = async selector => act(() => env.container.querySelector(selector).click());
+    const costumeButton = env.container.querySelector('[data-flat-costume="santa-hat"]');
+    assert.equal(costumeButton.getAttribute('aria-pressed'), 'false');
+    await click('[data-flat-costume="santa-hat"]');
+    assert.equal(costumeButton.getAttribute('aria-pressed'), 'true');
+    assert(avatars.every(node => node.dataset.costume === 'santa-hat'));
     await click('[data-flat-activity="building"]'); await env.step(900);
     assert.equal(env.container.querySelector('[data-flat-activity="building"]').getAttribute('aria-pressed'), 'true');
     assert(avatars.every(node => part(node,'building-prop').getAttribute('display') === 'inline'));
@@ -201,10 +238,15 @@ test('Studio controls use package sessions without remounting artwork or changin
     await env.render(h(FlatStudio, { active: true, theme: 'dark' }));
     assert.equal(avatars[0].querySelector('svg'), original);
     assert(avatars.every(node => node.dataset.theme === 'dark' && node.dataset.texture === 'felt' && node.style.width === '48px'));
+    assert(avatars.every(node => node.dataset.costume === 'santa-hat'), 'costumes persist through expression, task, size and material changes');
     await env.render(h(FlatStudio, { active: false, theme: 'dark' })); assert.equal(env.frames.size,0);
     await env.render(h(FlatStudio, { active: true, theme: 'dark' }));
     await env.step(6500); assert.equal(env.container.querySelector('[data-flat-expression="happy"]').getAttribute('aria-pressed'), 'false');
     await click('[data-avatar-huddle]'); assert.equal(env.container.querySelector('[data-avatar-huddle]').getAttribute('aria-pressed'), 'true');
     assert.equal(env.container.querySelector('[data-avatar-size="48"]').getAttribute('aria-checked'), 'true');
+    assert(avatars.every(node => node.dataset.costume === 'santa-hat'), 'Huddle preserves the costume');
+    await click('[data-flat-costume="santa-hat"]');
+    assert.equal(costumeButton.getAttribute('aria-pressed'), 'false');
+    assert(avatars.every(node => !node.dataset.costume));
   } finally { await env.cleanup(); unlinkSync(output); }
 });

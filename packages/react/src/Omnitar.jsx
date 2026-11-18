@@ -8,7 +8,7 @@ const Artwork = memo(function Artwork({ markup }) {
   return <span className="omnitar-artwork" dangerouslySetInnerHTML={{ __html: markup }} />;
 });
 export const Omnitar = forwardRef(function Omnitar({
-  avatar, size = 96, material = 'flat', theme = 'light', expression = 'auto', activity = null,
+  avatar, size = 96, material = 'flat', theme = 'light', expression = 'auto', activity = null, costume = null,
   active = true, className = '', style, decorative = false, 'aria-label': label,
   onExpressionChange, onActivityChange, onMotionComplete,
 }, ref) {
@@ -42,7 +42,7 @@ export const Omnitar = forwardRef(function Omnitar({
   useEffect(() => { if (requests.current.expression !== expression) { requests.current.expression = expression; instance.current?.setExpression(expression); } }, [expression, avatar.svg, group]);
   useEffect(() => { if (requests.current.activity !== activity) { requests.current.activity = activity; instance.current?.setActivity(activity); } }, [activity, avatar.svg, group]);
   useEffect(() => { instance.current?.setActive(active); }, [active, avatar.svg, group]);
-  return <span ref={root} className={`omnitar ${className}`.trim()} data-texture={material} data-theme={theme}
+  return <span ref={root} className={`omnitar ${className}`.trim()} data-texture={material} data-theme={theme} data-costume={costume || undefined}
     role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : label || `${avatar.name} avatar`} aria-hidden={decorative || undefined}
     style={{ width: size, height: size, '--felt-detail': size < 64 ? '.55' : size < 96 ? '.8' : '1', ...style }}>
     <Artwork markup={markup} />

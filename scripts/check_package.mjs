@@ -13,14 +13,17 @@ try {
   writeFileSync(join(fixture, 'package.json'), JSON.stringify({ name: 'isolated-omnitar-consumer', private: true, type: 'module', dependencies: { '@omnitar/react': `file:${archive}`, react: `file:${root}/node_modules/react` } }));
   execFileSync('npm', ['install', '--offline', '--no-audit', '--no-fund', '--cache', join(fixture, '.npm-cache')], { cwd: fixture, stdio: 'pipe', timeout: 30000 });
   const source = `import { createElement } from 'react';
-import { Omnitar, type OmnitarHandle, type Activity } from '@omnitar/react';
+import { Omnitar, type OmnitarHandle, type Activity, type Costume } from '@omnitar/react';
 import { otto } from '@omnitar/react/avatars/otto';
 import '@omnitar/react/styles.css';
 const activity: Activity = 'planning';
-export const avatar = createElement(Omnitar, { avatar: otto, activity, material: 'felt', size: 48 });
+const costume: Costume = 'santa-hat';
+export const avatar = createElement(Omnitar, { avatar: otto, activity, costume, material: 'felt', size: 48 });
 export function command(handle: OmnitarHandle) { handle.play('jump'); handle.express('happy'); }
 // @ts-expect-error Internal legacy task names are not in the public API.
 const invalid: Activity = 'building';
+// @ts-expect-error Unrecognized costumes are not in the public API.
+const invalidCostume: Costume = 'unknown';
 `;
   writeFileSync(join(fixture, 'entry.tsx'), source);
   writeFileSync(join(fixture, 'tsconfig.json'), JSON.stringify({ compilerOptions: { strict: true, noEmit: true, module: 'NodeNext', moduleResolution: 'NodeNext', target: 'ES2020', jsx: 'react-jsx', baseUrl: fixture, paths: { react: [`${root}/node_modules/@types/react/index.d.ts`], 'react/*': [`${root}/node_modules/@types/react/*`] }, types: [] }, include: ['entry.tsx'] }));
