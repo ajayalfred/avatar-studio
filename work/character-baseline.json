@@ -314,6 +314,19 @@
       "spikes": 8,
       "style": "Eight broad rays with generously rounded tips and valleys, matching the soft avatar collection."
     },
+    "idle_bounce_and_shadow": {
+      "surface_y_svg": 360,
+      "resting_clearance_svg": 64,
+      "idle_lift_svg": [0, 20],
+      "period_ms": 3000,
+      "ease_in_ms": 1200,
+      "behavior": "Independent per-instance slow idle bob; no squash or named gesture autoplay. Normalize each silhouette and its upright task props with an outer elevation group, preserving dimensions and local motion geometry. Keep the floor fixed across all 25 shapes, including during liquid entrance formation. Project the live transformed silhouette to center and size a fully diffused radial ground shadow; distance spreads and fades it, lateral travel moves it, and squash/spins/morphs change its footprint. Reuse the shared RAF; suspend/reset on hide or tab exit and keep a static floating pose with reduced motion.",
+      "shadow_opacity_light": 0.25,
+      "shadow_opacity_dark": 0.5,
+      "shadow_diffusion_svg": [8, 5],
+      "shadow_horizontal_radius": "64% of the live silhouette width plus 56% of its clearance from the surface",
+      "shadow_depth_radius": "10% of the live silhouette width plus 22% of clearance; slightly forward-facing to spread toward the viewer"
+    },
     "body_gestures": {
       "lean": {
         "duration_ms": 1800,

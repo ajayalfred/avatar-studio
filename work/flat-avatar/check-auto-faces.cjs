@@ -8,7 +8,7 @@ function scene(reduced=false){
  const node=()=>({attrs:{},events:{},getAttribute(k){return this.attrs[k]??null;},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,cb){this.events[k]=cb;},removeEventListener(k,cb){if(this.events[k]===cb)delete this.events[k];}});
  const avatars=[...markup.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].map(([source])=>{
   const parts={};
-  for(const match of source.matchAll(/<(?:path|g)\b[^>]*\bdata-part="([^"]+)"[^>]*>/g)){
+  for(const match of source.matchAll(/<(?:path|g|ellipse)\b[^>]*\bdata-part="([^"]+)"[^>]*>/g)){
    const part=node();
    for(const attr of match[0].matchAll(/([\w-]+)="([^"]*)"/g))part.attrs[attr[1]]=attr[2];
    parts[match[1]]=part;

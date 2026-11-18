@@ -332,6 +332,29 @@ def build_markup():
         material_defs += polished_defs
         material_surface += polished_surface
         svg = svg.replace('</defs>', material_defs + '</defs>')
+        shadow_id = f'flat-{name}-ground-shadow-gradient'
+        shadow_filter = f'flat-{name}-ground-shadow-diffusion'
+        shadow_defs = (f'<radialGradient id="{shadow_id}">'
+                       '<stop offset="0" stop-color="#000" stop-opacity="1"/>'
+                       '<stop offset=".3" stop-color="#000" stop-opacity=".48"/>'
+                       '<stop offset=".68" stop-color="#000" stop-opacity=".1"/>'
+                       '<stop offset=".9" stop-color="#000" stop-opacity=".02"/>'
+                       '<stop offset="1" stop-color="#000" stop-opacity="0"/>'
+                       '</radialGradient>'
+                       f'<filter id="{shadow_filter}" x="-35%" y="-120%" width="170%" height="340%" '
+                       'color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8 5"/></filter>')
+        svg = svg.replace('</defs>', shadow_defs + '</defs>')
+        width = max(p[0] for p in points) - min(p[0] for p in points)
+        shadow_x = 200 + (max(p[0] for p in points) + min(p[0] for p in points)) / 2
+        surface_y, clearance = 360, 64
+        elevation_y = surface_y - clearance - 205 - max(p[1] for p in points)
+        shadow_opacity = (1 + clearance / 75) ** -1.35
+        shadow = (f'<g class="ground-shadow" aria-hidden="true" pointer-events="none">'
+                  f'<ellipse id="flat-{name}-ground-shadow" data-part="ground-shadow" cx="{shadow_x:.3f}" cy="{surface_y}" '
+                  f'rx="{max(12, width * .64) + clearance * .56:.3f}" ry="{max(10, width * .10) + clearance * .22:.3f}" '
+                  f'opacity="{shadow_opacity:.3f}" fill="url(#{shadow_id})" filter="url(#{shadow_filter})"/></g>')
+        elevation = f'<g id="flat-{name}-elevation" data-part="elevation" transform="translate(0 {elevation_y})">'
+        svg = svg.replace(f'<g id="flat-{name}-character"', shadow + elevation + f'<g id="flat-{name}-character"')
         wind = (f'<g id="flat-{name}-vortex-wind" data-part="vortex-wind" opacity="0" '
                 f'clip-path="url(#flat-{name}-vortex-clip)" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">'
                 + ''.join(f'<path id="flat-{name}-vortex-band-{i}" data-part="vortex-band-{i}" d="" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>' for i in range(3)) + '</g>')
@@ -400,7 +423,7 @@ def build_markup():
                 f'<path class="task-gear" fill-rule="evenodd" d="{gear_path} '
                 'M67 50 A17 17 0 1 1 33 50 A17 17 0 1 1 67 50Z"/>'
                 '</g></g>')
-        svg = svg.replace('</svg>', page + blueprint + editor + tool + '</svg>')
+        svg = svg.replace('</svg>', page + blueprint + editor + tool + '</g></svg>')
         avatars.append(f'    <div class="flat-avatar" data-avatar-color="{color}"><div class="flat-stage">{svg}</div>'
                        f'<div class="flat-label">{label}</div></div>')
     return ('<div id="flat-avatar-demo" data-texture="satin">\n  <div class="flat-avatar-viewport"><div class="flat-avatars">\n'

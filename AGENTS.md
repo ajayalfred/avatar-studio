@@ -4,7 +4,7 @@ For integration into another app, start with the root README and `docs/INSTALL_F
 
 Read `docs/SVG_AVATAR_ANIMATION.md` before changing this app. It records exact approved geometry, orbital motion, expression deadlines, automatic/manual playback, materials, rejected experiments, and verification lessons.
 
-- Preserve the latest intended UX. Defaults are Flat 2D, light theme, Satin material, 96px size, and independent automatic facial cycling. A named face stops cycling until reload. Body motions and videos never autoplay.
+- Preserve the latest intended UX. Defaults are Flat 2D, light theme, Satin material, 96px size, and independent automatic facial cycling. A named face stops cycling until reload. Named body gestures and videos never autoplay. Each avatar gently floats up and down on an independent phase of a 3-second idle cycle above a fixed invisible surface, with a diffused shadow that responds to its live height, position, and silhouette. All 400-unit canvases share the same floor at Y=360 and resting clearance of 64 units; normalize silhouettes without resizing them. Reduced motion keeps the floating pose and shadow static.
 - Blinking is independently timed per avatar, including after named facial selections and visibility/tab resume. Keep both eyes together within one avatar; never share a blink clock across the cast.
 - Keep all 25 named avatars, historical image ordering, and the three completed rotations. Preserve media pixels and transparency.
 - Ghostly uses primary-colored facial details in both themes, with softly diffused colored edges and a clear center. No white reflection ellipses, white faces, or Glossy option.

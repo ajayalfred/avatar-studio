@@ -3,6 +3,7 @@ import { createFlatExpressions } from './expressions.js';
 // Glyph targets are immutable geometry, not playback state. Reuse their costly
 // contour alignment across the cast while keeping every controller independent.
 const expressionGeometry = new Map();
+let idleSerial = 0;
 function sharedExpressions(input) {
   const key = JSON.stringify(input);
   if (!expressionGeometry.has(key)) {
@@ -34,6 +35,8 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     holes:JSON.parse(svg.dataset.holes || '[]'),
     body:svg.querySelector('[data-part="body"]'),
     character:svg.querySelector('[data-part="character"]'),
+    elevation:svg.querySelector('[data-part="elevation"]'),
+    shadow:svg.querySelector('[data-part="ground-shadow"]'),
     face:svg.querySelector('[data-part="face"]'),
     vortexClip:svg.querySelector('[data-part="vortex-clip-shape"]'),
     wind:svg.querySelector('[data-part="vortex-wind"]'),
@@ -58,6 +61,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     avatar.topY=Math.min(...avatar.points.map(p=>p[1]));
   });
   avatars.forEach(avatar=>Object.assign(avatar,{action:null,movementPose:null,spinEyes:0,faceVisibility:1,
+    idleElapsed:0,idlePhase:(++idleSerial*.61803398875%1)*Math.PI*2,idlePeriod:3000,
     blinkStart:null,nextBlink:Infinity,blinkScale:1}));
   avatars.forEach(avatar=>{avatar.face.setAttribute('opacity','1');avatar.face.setAttribute('display','inline');});
   const mouth=avatars[0].mouth;
@@ -91,7 +95,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     removers.push(()=>target.removeEventListener?.(type,handler));
   }
   let active=false, frame=0, lookStart=null;
-  let phase=0, lastTime=0;
+  let lastTime=null;
   let lookYaw=0, lookPitch=0, lookFromYaw=0, lookFromPitch=0;
   let mouthRoundness=0, lookFromMouth=0;
   let lookFaceWeight=0, lookFromFaceWeight=0;
@@ -248,13 +252,18 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       const scale=Math.max(0,1-morph-entry*(1-holeForm));
       return hole.map(p=>p.map((value,j)=>center[j]+(value-center[j])*scale));
     }) : holes;
-    const d=[outline,...openings].map(contour=>path(contour.map(([x,y])=>{
+    const projectContour=contour=>contour.map(([x,y])=>{
       const p=projectPoint(x,y,bodyLookDegrees/faceLookDegrees*(1-entry),lookYaw,lookPitch+(pose.taskPitch || 0));
       return [p.x,p.y];
-    }))).join('');
+    });
+    const projected=projectContour(outline);
+    const d=[projected,...openings.map(projectContour)].map(path).join('');
     body.setAttribute('d',d);
     eyeClip.setAttribute('d',d);
     vortexClip.setAttribute('d',d);
+    // Keep the liquid entrance's changing pool baseline on the same surface.
+    const poolFloor=entry ? Math.max(0,Math.max(...outline.map(p=>p[1]))-avatar.groundY) : 0;
+    renderGroundShadow(avatar,projected,poolFloor);
     const flowWeight=entry*Math.sin(Math.PI*Math.max(0,Math.min(1,(entryProgress-.04)/.70)))**2;
     wind.setAttribute('opacity',String(.42*morph*morph+.38*flowWeight));
     bands.forEach((band,i)=>{
@@ -274,6 +283,28 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       const center=vortexFlow(y,phase),width=vortexWidth(u)*.78,baseline=y+avatar.vortexOffset;
       band.setAttribute('d',`M${center-width},${baseline+3} C${center-width*.4},${baseline+22} ${center+width*.5},${baseline+18} ${center+width},${baseline-7}`);
     });
+  }
+  function renderGroundShadow(avatar,outline,poolFloor) {
+    if(!avatar.shadow)return;
+    const {x=200,y=205,xScale=1,yScale=1,angle=0}=avatar.bodyTransform || {};
+    const sine=Math.sin(angle),cosine=Math.cos(angle);
+    let left=Infinity,right=-Infinity,bottom=-Infinity;
+    for(const [px,py] of outline) {
+      const sx=x+px*xScale*cosine-py*yScale*sine;
+      left=Math.min(left,sx);right=Math.max(right,sx);
+      bottom=Math.max(bottom,y+px*xScale*sine+py*yScale*cosine);
+    }
+    const floor=360,clearance=64;
+    const elevation=floor-clearance-205-avatar.groundY-poolFloor;
+    avatar.elevation?.setAttribute('transform',`translate(0 ${elevation})`);
+    const distance=Math.max(0,floor-bottom-elevation);
+    const width=right-left;
+    // A broad overhead light: more separation spreads and softens the penumbra.
+    const values={cx:(left+right)/2,cy:floor,
+      rx:Math.max(12,width*.64)+distance*.56,
+      ry:Math.max(10,width*.10)+distance*.22,
+      opacity:1/Math.pow(1+distance/75,1.35)};
+    for(const [key,value] of Object.entries(values))avatar.shadow.setAttribute(key,value.toFixed(3));
   }
   // The face leads the turn; the body follows with a smaller angle on the same sphere.
   function projectPoint(x,y,turnScale=1,yaw=lookYaw,pitch=lookPitch) {
@@ -782,8 +813,8 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
     const completed=[];
     frame=0;
     if (!active || document.hidden) return;
-    const dt=lastTime ? Math.min(50,now-lastTime) : 0;
-    lastTime=now; phase+=dt;
+    const dt=lastTime===null ? 0 : Math.min(50,now-lastTime);
+    lastTime=now;
     expireExpression(now);
     advanceExpression(now);
     if (activity && activity.ending!==null && now-activity.ending>=320) activity=null;
@@ -796,7 +827,10 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       if (avatar.outgoingTask && now-avatar.outgoingTask.start>=320)avatar.outgoingTask=null;
       const task=sampleAvatarActivity(avatar,now);
       const {character,face,groundY,points,action}=avatar;
-      let pose={x:0,rotation:0,yaw:0,vortex:0,vortexPhase:0,entry:0,entryProgress:0,risePhase:0,arrivalFace:1,edgeWeight:0,centerWeight:0,centerGroundWeight:0,xScale:1,yScale:1,height:reduceMotion.matches ? 0 : -Math.sin(phase/1050)*1.5};
+      if(!action && !reduceMotion.matches)avatar.idleElapsed+=dt;
+      const idleHeight=10*(1-Math.cos(avatar.idleElapsed/avatar.idlePeriod*Math.PI*2+avatar.idlePhase))
+        *ease(Math.min(1,avatar.idleElapsed/1200));
+      let pose={x:0,rotation:0,yaw:0,vortex:0,vortexPhase:0,entry:0,entryProgress:0,risePhase:0,arrivalFace:1,edgeWeight:0,centerWeight:0,centerGroundWeight:0,xScale:1,yScale:1,height:reduceMotion.matches ? 0 : idleHeight};
       avatar.spinEyes=0;
       if (action) {
         const t=Math.min(1,(now-action.start)/action.duration);
@@ -822,7 +856,7 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
           pose.rotation=((pose.rotation%360)+360)%360;
           pose.yaw=((pose.yaw%360)+360)%360;
           if(action.kind!=='handoff')completed.push(action.kind);
-          avatar.action=null; phase=0; avatar.spinEyes=0;
+          avatar.action=null; avatar.spinEyes=0;
         }
       }
       avatar.movementPose={...pose};
@@ -844,7 +878,8 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
       const wallOffset=-200-left;
       const tilt=rotation ? ` rotate(${rotation})` : '';
       const centerOffset=groundY*(1-yScale)*centerGroundWeight;
-      character.setAttribute('transform',`translate(${200+x+edgeWeight*wallOffset} ${205-height+(groundY-bottom)*(1-centerWeight)+centerOffset*centerWeight})${tilt} scale(${xScale} ${yScale})`);
+      avatar.bodyTransform={x:200+x+edgeWeight*wallOffset,y:205-height+(groundY-bottom)*(1-centerWeight)+centerOffset*centerWeight,xScale,yScale,angle};
+      character.setAttribute('transform',`translate(${avatar.bodyTransform.x} ${avatar.bodyTransform.y})${tilt} scale(${xScale} ${yScale})`);
       const faceOpacity=ease(Math.max(0,Math.min(1,(facing-.02)/.18)))*(1-vortex)*pose.arrivalFace;
       avatar.faceVisibility=faceOpacity;
       face.setAttribute('opacity',String(faceOpacity));
@@ -995,7 +1030,9 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   }
   if(bindControls)demo.querySelectorAll('[data-flat-activity]').forEach(button=>listen(button,'click',()=>setActivity(button.dataset.flatActivity)));
   function startMovement(avatar,kind,now) {
-    const from=(avatar.action || avatar.randomTask || activity || avatar.outgoingTask) && avatar.movementPose ? {...avatar.movementPose} : null;
+    const from=(kind!=='enter-up' || avatar.action || avatar.randomTask || activity || avatar.outgoingTask)
+      && avatar.movementPose ? {...avatar.movementPose} : null;
+    avatar.idleElapsed=0;
     avatar.action={kind,start:now,duration:kind==='handoff' ? 120 : movements[kind]?.duration || (kind==='jump' ? 1200 : 1400),
       from,fromSpinEyes:avatar.spinEyes};
   }
@@ -1056,10 +1093,11 @@ export function createFlatAvatarController(demo,{bindControls=false,onExpression
   if(bindControls)demo.querySelectorAll('[data-flat-action]').forEach(button=>listen(button,'click',()=>play(button.dataset.flatAction)));
   function resetTransient() {
     if (faceTransition) { currentFace=expressions.presets[selectedExpression]; faceTransition=null; }
-    lookStart=null; lastTime=0;outgoingActivity=null;
+    lookStart=null; lastTime=null;outgoingActivity=null;
     avatars.forEach(avatar=>{
       const {character,face}=avatar;
       avatar.action=null; avatar.movementPose=null; avatar.spinEyes=0; avatar.faceVisibility=1;
+      avatar.idleElapsed=0;avatar.bodyTransform=null;
       avatar.facial=null;
       avatar.randomTask=null;avatar.outgoingTask=null;avatar.activityBodyFrom=null;
       avatar.blinkStart=null;avatar.blinkScale=1;avatar.nextBlink=Infinity;

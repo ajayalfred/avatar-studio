@@ -88,6 +88,8 @@ The provider adds no layout element. It shares commands, varied initial face bag
 
 All instances in a document share one browser RAF and visibility/reduced-motion subscriptions, including instances outside a group. Teardown releases them when the last instance unmounts. Respecting reduced motion and page visibility is built in. Hidden/disabled avatars follow Studio's cancellation/restart behavior rather than freezing midway through every motion.
 
+Avatars gently float up and down independently above a fixed invisible floor, with equal resting clearance across silhouettes. A soft transparent ground shadow responds to the live body position, height, and contour through gestures and tasks. Idle travel is 4.8px at 96px size over a 3-second cycle, with independent phases; reduced motion shows a static floating pose and shadow. Task props share the avatar's elevation while their panels remain upright.
+
 ## Server rendering and styling
 
 Importing the package does not access `window` or `document`. SVG IDs use React `useId` for stable hydration and independent duplicate characters. When rendering multiple independent React roots, supply distinct matching `identifierPrefix` values to server and client roots. Include the CSS once. It contains only `.omnitar`-scoped avatar/material rules; it never writes to `html`, `body`, or global controls.

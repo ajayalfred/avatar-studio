@@ -683,7 +683,7 @@ if(reduced){
  avatars.forEach(avatar=>{
   const pose=movementGeometry(avatar);
   assert.equal(pose.x,200);assert.equal(pose.sx,1);assert.equal(pose.sy,1);assert.equal(pose.angle,0);
-  assert(Math.abs(pose.lift)<=1.5,'each random gesture independently returns to its idle position');
+  assert(pose.lift>=0 && pose.lift<=20,'each random gesture independently returns to its gentle above-ground idle float');
  });
  now+=600;click('random');step(now+400);doc.hidden=true;doc.handlers.visibilitychange();
  avatars.forEach((avatar,i)=>{

@@ -67,7 +67,7 @@ def generate():
     material_css = css[start:end].replace('#flat-avatar-demo', '.omnitar')
     (PACKAGE / 'styles.css').write_text('/* Generated from work/flat-avatar/avatar.css. */\n'
         + '.omnitar { display: inline-block; flex-shrink: 0; vertical-align: middle; line-height: 0; --page-bg: #f7f7f7; --text-color: #252525; }\n'
-        + '.omnitar[data-theme="dark"] { --page-bg: #1c1c1c; --text-color: #eeeeee; }\n'
+        + '.omnitar[data-theme="dark"] { --page-bg: #1c1c1c; --text-color: #eeeeee; --ground-shadow-opacity: .5; }\n'
         + '.omnitar-artwork { display: block; width: 100%; height: 100%; }\n'
         + '.omnitar svg { display: block; width: 100%; height: auto; overflow: visible; }\n'
         + material_css)

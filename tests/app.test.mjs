@@ -72,7 +72,9 @@ test('generated cast, primary-color Ghostly faces and current choices are comple
   for (const avatar of catalog.avatars) {
     assert(avatar.svg.includes(`--avatar-color: ${avatar.color}`));
     assert(avatar.svg.includes('clip-rule="evenodd"'));
-    assert(!avatar.svg.includes('<ellipse'), 'rejected white reflection ellipses stay removed');
+    const ellipses = [...avatar.svg.matchAll(/<ellipse\b[^>]*>/g)].map(match => match[0]);
+    assert.equal(ellipses.length, 1, 'only the soft ground shadow uses an ellipse');
+    assert(ellipses[0].includes('data-part="ground-shadow"'), 'rejected white reflection ellipses stay removed');
     assert(/data-part="reading-page"[^>]*display="none"/.test(avatar.svg), 'task props are hidden until requested');
     assert(!avatar.svg.includes('reading-highlight'), 'the reading page keeps only static neutral lines');
     for (const part of ['building-prop', 'coding-prop', 'tools-prop']) assert(new RegExp(`data-part="${part}"[^>]*display="none"`).test(avatar.svg), 'each task artifact starts hidden');
