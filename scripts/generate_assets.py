@@ -41,6 +41,7 @@ def generate():
                        + [dict(id=key, label=key.title()) for key in module['EXPRESSIONS']],
         'activities': [dict(id=key, label=baseline['task_activities']['labels'][key]) for key in baseline['task_activities']['choices']],
         'costumes': [dict(id=key, label=label) for key, label in module['COSTUMES']],
+        'eyeStyles': [dict(id=key, label=label) for key, label in module['EYE_STYLES']],
         'sizes': baseline['avatar_size_options_px'],
         'textures': baseline['texture_control']['options'],
         'images': images,

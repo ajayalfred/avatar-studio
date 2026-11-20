@@ -32,4 +32,12 @@
 .omnitar[data-texture="ghostly"] [data-part="brow-left"],
 .omnitar[data-texture="ghostly"] [data-part="brow-right"] { fill: var(--avatar-color); }
 .omnitar[data-texture="ghostly"] [data-part="smile"] { stroke: var(--avatar-color); }
+.omnitar[data-eyes="light"] [data-part="eye-left"],
+.omnitar[data-eyes="light"] [data-part="eye-right"] { fill: #fff; transform-box: fill-box; transform-origin: center; transform: scale(1.3); }
+.omnitar[data-eyes="light"] [data-part="brow-left"],
+.omnitar[data-eyes="light"] [data-part="brow-right"],
+.omnitar[data-eyes="light"] [data-part="smile"],
+.omnitar[data-eyes="light"] [data-part="tongue"],
+.omnitar[data-eyes="light"] [data-part="tongue-mark"],
+.omnitar[data-eyes="light"] [data-part="teeth"] { display: none; }
 .omnitar .felt-fibers, .omnitar .felt-fringe { opacity: var(--felt-detail, 1); }

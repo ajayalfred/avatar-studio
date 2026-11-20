@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { build } from 'esbuild';
+import { JSDOM } from 'jsdom';
 
 const catalog = JSON.parse(readFileSync(new URL('../src/avatar/catalog.generated.json', import.meta.url)));
 
@@ -24,7 +25,7 @@ test('React renders the current studio, accessible controls and all historical m
     assert(!html.includes('<iframe'), 'the app renders React components and live SVGs');
     assert(!html.includes('data:image/'), 'historical assets are local files, not embedded in JavaScript');
     assert(!/<video\b[^>]*autoplay/i.test(html), 'rotations stay click-to-play');
-    for (const group of ['Avatar size in pixels', 'Avatar texture', 'Color theme']) {
+    for (const group of ['Avatar size in pixels', 'Avatar texture', 'Color theme', 'Eyes']) {
       assert(html.includes(`role="radiogroup" aria-label="${group}"`));
     }
     const defaultSize = html.match(/<button\b[^>]*data-avatar-size="96"[^>]*>/)?.[0];
@@ -37,6 +38,8 @@ test('React renders the current studio, accessible controls and all historical m
     assert(html.includes('role="group" aria-label="Task activities for all avatars"'));
     assert(html.includes('role="group" aria-label="Costumes for all avatars"'));
     assert(/<button\b[^>]*data-flat-costume="santa-hat"[^>]*aria-pressed="false"[^>]*>Santa hat<\/button>/.test(html), 'the first costume starts off');
+    const defaultEyes = html.match(/<button\b[^>]*data-avatar-eyes="dark"[^>]*>/)?.[0];
+    assert(defaultEyes?.includes('aria-checked="true"'), 'Dark eyes are selected on page load');
     const bodyRow = html.indexOf('aria-label="Movement actions for all avatars"');
     const faceRow = html.indexOf('aria-label="Facial actions for all avatars"');
     const taskRow = html.indexOf('aria-label="Task activities for all avatars"');
@@ -70,6 +73,7 @@ test('generated cast, primary-color Ghostly faces and current choices are comple
   assert.deepEqual(catalog.sizes, [40, 48, 64, 80, 96, 112, 128, 144, 160]);
   assert.deepEqual(catalog.textures, ['flat', 'felt', 'satin', 'ghostly']);
   assert.deepEqual(catalog.costumes, [{ id: 'santa-hat', label: 'Santa hat' }]);
+  assert.deepEqual(catalog.eyeStyles, [{ id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }]);
   assert.deepEqual(catalog.activities, [{id:'building',label:'Planning'}, {id:'reading',label:'Reading'}, {id:'coding',label:'Writing code'}, {id:'tools',label:'Using tools'}]);
   assert.deepEqual(catalog.motions.map(motion => motion.id), ['enter-up', 'jump', 'bounce', 'lean', 'hop-return', 'shuffle', 'jump-spin', 'vertical-spin', 'random']);
   for (const avatar of catalog.avatars) {
@@ -82,4 +86,32 @@ test('generated cast, primary-color Ghostly faces and current choices are comple
     assert(!avatar.svg.includes('reading-highlight'), 'the reading page keeps only static neutral lines');
     for (const part of ['building-prop', 'coding-prop', 'tools-prop']) assert(new RegExp(`data-part="${part}"[^>]*display="none"`).test(avatar.svg), 'each task artifact starts hidden');
   }
+});
+
+test('standalone Eyes segments support keyboard selection without modifying artwork or other controls', () => {
+  const dom = new JSDOM(readFileSync('work/flat-avatar/avatar.html', 'utf8'), { runScripts: 'outside-only' });
+  try {
+    const { document, KeyboardEvent } = dom.window;
+    dom.window.eval(readFileSync('work/avatar-progression/page-controls.js', 'utf8'));
+    const demo = document.getElementById('flat-avatar-demo');
+    const dark = document.querySelector('[data-avatar-eyes="dark"]');
+    const light = document.querySelector('[data-avatar-eyes="light"]');
+    const costumes = document.querySelector('[aria-label="Costumes for all avatars"]');
+    assert.equal(dark.closest('.flat-appearance-actions'), costumes.parentElement, 'Eyes and Costumes share one action row');
+    assert.equal(demo.dataset.eyes, 'dark');
+    const artwork = demo.querySelector('.flat-avatars').innerHTML;
+    const material = demo.dataset.texture;
+    dark.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    assert.equal(demo.dataset.eyes, 'light');
+    assert.equal(document.activeElement, light);
+    assert.equal(light.getAttribute('aria-checked'), 'true');
+    assert.equal(dark.tabIndex, -1);
+    assert.equal(demo.querySelector('.flat-avatars').innerHTML, artwork);
+    assert.equal(demo.dataset.texture, material);
+    light.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    assert.equal(demo.dataset.eyes, 'dark');
+    assert.equal(dark.getAttribute('aria-checked'), 'true');
+    light.click(); assert.equal(demo.dataset.eyes, 'light');
+    dark.click(); assert.equal(demo.dataset.eyes, 'dark');
+  } finally { dom.window.close(); }
 });

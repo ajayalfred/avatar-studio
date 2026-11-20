@@ -317,9 +317,15 @@
     "costumes": {
       "default": null,
       "choices": ["santa-hat"],
-      "row": "Own centered horizontal row after facial actions and before Size",
+      "row": "Centered horizontal row shared with Eyes, after facial actions and before Size",
       "starfish_fit": "Otto alone uses a 65% taller red cap and a lower brim just above the brows, covering its pointed head. Brim origin is contour top plus min(80 SVG units, 28% of live contour height); preserve fitted width. Lift the round pom-pom to the taller cap without stretching it; preserve all other hats.",
       "santa_hat": "A fitted red Santa cap with a warm-white curved brim and pom-pom. Attach to each live projected crown inside the character transform, preserving original body geometry and faces. Follow floating, gestures, tasks and Huddle; fade in with liquid arrival. Fixed festive colors across themes/materials. Off-by-default toggle; preserve selection across other controls and tab/visibility changes without restarting playback. Reserve top overflow room. Public React costume prop is santa-hat or null."
+    },
+    "eyes": {
+      "default": "dark",
+      "choices": ["dark", "light"],
+      "row": "Eyes label with Dark/Light segments inline beside Costumes; centered and horizontally scrollable",
+      "behavior": "Dark preserves the complete original face. Light makes eyes white at 1.3x scale around each eye’s live center and hides eyebrows, the mouth, tongue, tongue mark and teeth in both themes and every material, including Ghostly. Scoped public eyes prop; preserve all body/face geometry and motion, timers, blinks, tasks, costumes and selection across other controls and tab/visibility changes."
     },
     "idle_bounce_and_shadow": {
       "surface_y_svg": 360,

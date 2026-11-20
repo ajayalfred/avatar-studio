@@ -8,6 +8,7 @@ import re
 FOLDER = Path(__file__).resolve().parent
 EXPRESSIONS = ['happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure']
 COSTUMES = [('santa-hat', 'Santa hat')]
+EYE_STYLES = [('dark', 'Dark'), ('light', 'Light')]
 FACE_SCALE = 1.1
 FACE_CENTER = (1.382, 24.3845)
 FACE_PARTS = ['brow-left', 'brow-right', 'tear-left', 'tear-right', 'sweat', 'tongue',
@@ -485,10 +486,12 @@ def build_markup():
             + '    <button type="button" data-flat-action="look">Look</button>\n'
             + '\n'.join(f'    <button type="button" data-flat-expression="{expression}" aria-pressed="false">{expression.title()}</button>'
                         for expression in EXPRESSIONS)
-            + '\n  </div></div>\n  <div class="flat-costume-action-scroll"><div class="flat-costume-actions" role="group" aria-label="Costumes for all avatars">\n'
+            + '\n  </div></div>\n  <div class="flat-costume-action-scroll"><div class="flat-appearance-actions"><div class="flat-costume-actions" role="group" aria-label="Costumes for all avatars">\n'
             + '    <span>Costumes</span>\n'
             + '\n'.join(f'    <button type="button" data-flat-costume="{key}" aria-pressed="false">{label}</button>' for key, label in COSTUMES)
-            + '\n  </div></div>\n  <div class="flat-size-row">\n'
+            + '\n  </div><div class="flat-eye-controls"><span>Eyes</span><div class="segmented-control" role="radiogroup" aria-label="Eyes">\n'
+            + '\n'.join(f'    <button type="button" role="radio" data-avatar-eyes="{key}" aria-label="{label}" aria-checked="{str(key == "dark").lower()}" tabindex="{0 if key == "dark" else -1}">{label}</button>' for key, label in EYE_STYLES)
+            + '\n  </div></div></div></div>\n  <div class="flat-size-row">\n'
             + '    <span>Size</span><div class="size-segments segmented-control" role="radiogroup" aria-label="Avatar size in pixels">\n'
             + '\n'.join(f'      <button type="button" role="radio" data-avatar-size="{size}" aria-label="{size} pixels" aria-checked="{str(size == 96).lower()}" tabindex="{0 if size == 96 else -1}">{size}</button>'
                         for size in [40, 48, 64, 80, 96, 112, 128, 144, 160])

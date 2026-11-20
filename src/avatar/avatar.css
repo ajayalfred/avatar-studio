@@ -23,7 +23,9 @@ html[data-theme="dark"] #flat-avatar-demo { --ground-shadow-opacity: .5; }
 #flat-avatar-demo .flat-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 #flat-avatar-demo .flat-body-action-scroll, #flat-avatar-demo .flat-face-action-scroll, #flat-avatar-demo .flat-costume-action-scroll { min-width: 0; width: 100%; overflow-x: auto; padding: 4px; }
 #flat-avatar-demo .flat-body-actions, #flat-avatar-demo .flat-face-actions, #flat-avatar-demo .flat-costume-actions { display: flex; flex-wrap: nowrap; width: max-content; margin: 0 auto; gap: 6px; }
-#flat-avatar-demo .flat-costume-actions { align-items: center; gap: 10px; color: var(--muted-text); }
+#flat-avatar-demo .flat-appearance-actions { display: flex; flex-wrap: nowrap; align-items: center; width: max-content; margin: 0 auto; gap: 24px; }
+#flat-avatar-demo .flat-costume-actions, #flat-avatar-demo .flat-eye-controls { display: flex; flex: none; align-items: center; gap: 10px; color: var(--muted-text); }
+#flat-avatar-demo .flat-eye-controls > * { flex: none; white-space: nowrap; }
 #flat-avatar-demo .flat-costume-actions > * { flex: none; white-space: nowrap; }
 #flat-avatar-demo .flat-body-actions > button { flex: none; white-space: nowrap; }
 #flat-avatar-demo .flat-inline-controls { display: flex; flex: none; flex-wrap: nowrap; gap: 6px; }
@@ -34,5 +36,5 @@ html[data-theme="dark"] #flat-avatar-demo { --ground-shadow-opacity: .5; }
 #flat-avatar-demo button:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
 #flat-avatar-demo .flat-size-row, #flat-avatar-demo .flat-texture-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; color: var(--muted-text); }
 #flat-avatar-demo .size-segments, #flat-avatar-demo .texture-segments { max-width: 100%; overflow-x: auto; }
-#flat-avatar-demo .size-segments button, #flat-avatar-demo .texture-segments button { min-width: 32px; padding: 6px; border: 0; border-radius: 4px; }
-#flat-avatar-demo .size-segments button[aria-checked="true"], #flat-avatar-demo .texture-segments button[aria-checked="true"] { background: var(--selected-bg); color: var(--selected-text); }
+#flat-avatar-demo .segmented-control > button { min-width: 32px; padding: 6px; border: 0; border-radius: 4px; }
+#flat-avatar-demo .segmented-control > button[aria-checked="true"] { background: var(--selected-bg); color: var(--selected-text); }

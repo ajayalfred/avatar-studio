@@ -54,6 +54,18 @@
   wireSegments(textures,button=>selectTexture(button.dataset.avatarTexture));
   selectTexture('flat');
 
+  const eyes=Array.from(document.querySelectorAll('[data-avatar-eyes]'));
+  function selectEyes(value) {
+    demo.dataset.eyes=value;
+    eyes.forEach(button=>{
+      const selected=button.dataset.avatarEyes===value;
+      button.setAttribute('aria-checked',String(selected));
+      button.tabIndex=selected ? 0 : -1;
+    });
+  }
+  wireSegments(eyes,button=>selectEyes(button.dataset.avatarEyes));
+  selectEyes('dark');
+
   const huddleButton=demo.querySelector?.('[data-avatar-huddle]');
   if (huddleButton && typeof window.createHuddleLayout==='function') {
     const huddle=window.createHuddleLayout(demo);

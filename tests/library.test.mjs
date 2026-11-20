@@ -129,6 +129,47 @@ test('costume props toggle visible hats per instance without remounting or inter
   } finally { await env.cleanup(); }
 });
 
+test('Light eyes stay white without eyebrows or a mouth across materials and themes, while preserving live SVGs', async () => {
+  const env = host();
+  const style = env.document.createElement('style');
+  style.textContent = readFileSync('packages/react/src/styles.css', 'utf8');
+  env.document.head.append(style);
+  const features = ['eye-left', 'eye-right'];
+  const hiddenParts = ['brow-left', 'brow-right', 'smile', 'tongue', 'tongue-mark', 'teeth'];
+  const appearance = node => [...features, ...hiddenParts].map(name => {
+    const css = env.window.getComputedStyle(part(node, name));
+    return [css.fill, css.display];
+  });
+  const tree = (eyes, material, theme) => h('div', null,
+    h(Omnitar, { avatar: otto, eyes, material, theme, activity: 'reading', costume: 'santa-hat' }),
+    h(Omnitar, { avatar: orbit, expression: 'curious' }));
+  try {
+    let time = 400;
+    for (const theme of ['light', 'dark']) for (const material of ['flat', 'felt', 'satin', 'ghostly']) {
+      await env.render(tree(undefined, material, theme)); await env.step(time);
+      const [avatar, companion] = env.container.querySelectorAll('.omnitar');
+      assert.equal(avatar.dataset.eyes, 'dark', 'Dark is the default');
+      const svg = avatar.querySelector('svg'), markup = svg.outerHTML;
+      const original = appearance(avatar), other = appearance(companion);
+      const timers = env.timers.size;
+      await env.render(tree('light', material, theme));
+      assert.equal(avatar.querySelector('svg'), svg);
+      assert.equal(svg.outerHTML, markup, 'changing Eyes preserves every geometry, pose, prop and shadow attribute');
+      features.forEach(name => assert.equal(env.window.getComputedStyle(part(avatar, name)).fill, '#fff', `${material}/${theme}/${name}`));
+      hiddenParts.forEach(name => assert.equal(env.window.getComputedStyle(part(avatar, name)).display, 'none'));
+      assert.deepEqual(appearance(companion), other, 'the appearance remains scoped to its instance');
+      assert.equal(env.timers.size, timers, 'style changes add no timers');
+      time += 600; await env.step(time);
+      assert.equal(part(avatar, 'reading-page').getAttribute('display'), 'inline', 'the selected task continues');
+      hiddenParts.forEach(name => assert.equal(env.window.getComputedStyle(part(avatar, name)).display, 'none', 'live facial rendering cannot restore brows or the mouth'));
+      await env.render(tree('dark', material, theme));
+      assert.deepEqual(appearance(avatar), original, 'Dark restores the full original face, including Ghostly colors');
+      assert.equal(avatar.querySelector('svg'), svg);
+    }
+    assert.equal(env.frames.size, 1, 'Eyes uses the existing scheduler');
+  } finally { await env.cleanup(); }
+});
+
 test('groups deal varied faces and Random choices, synchronize commands, and accept new members', async () => {
   const env = host(), ref = createRef(), changes = [];
   const tree = count => h(OmnitarGroup, { ref, onActivityChange: value => changes.push(value) },
@@ -222,6 +263,14 @@ test('Studio controls use package sessions without remounting artwork or changin
     const avatars = [...env.container.querySelectorAll('.omnitar')], original = avatars[0].querySelector('svg');
     assert.equal(avatars.length, 25);
     const click = async selector => act(() => env.container.querySelector(selector).click());
+    const darkEyes = env.container.querySelector('[data-avatar-eyes="dark"]');
+    const lightEyes = env.container.querySelector('[data-avatar-eyes="light"]');
+    assert.equal(darkEyes.getAttribute('aria-checked'), 'true');
+    await act(() => darkEyes.dispatchEvent(new env.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
+    assert.equal(env.document.activeElement, lightEyes, 'the Eyes segments support arrow-key selection');
+    assert.equal(lightEyes.getAttribute('aria-checked'), 'true');
+    assert.equal(lightEyes.tabIndex, 0); assert.equal(darkEyes.tabIndex, -1);
+    assert(avatars.every(node => node.dataset.eyes === 'light'));
     const costumeButton = env.container.querySelector('[data-flat-costume="santa-hat"]');
     assert.equal(costumeButton.getAttribute('aria-pressed'), 'false');
     await click('[data-flat-costume="santa-hat"]');
@@ -245,6 +294,10 @@ test('Studio controls use package sessions without remounting artwork or changin
     await click('[data-avatar-huddle]'); assert.equal(env.container.querySelector('[data-avatar-huddle]').getAttribute('aria-pressed'), 'true');
     assert.equal(env.container.querySelector('[data-avatar-size="48"]').getAttribute('aria-checked'), 'true');
     assert(avatars.every(node => node.dataset.costume === 'santa-hat'), 'Huddle preserves the costume');
+    assert(avatars.every(node => node.dataset.eyes === 'light'), 'Eyes persists through all other Studio controls and tab changes');
+    await click('[data-avatar-eyes="dark"]');
+    assert(avatars.every(node => node.dataset.eyes === 'dark'));
+    assert.equal(avatars[0].querySelector('svg'), original);
     await click('[data-flat-costume="santa-hat"]');
     assert.equal(costumeButton.getAttribute('aria-pressed'), 'false');
     assert(avatars.every(node => !node.dataset.costume));

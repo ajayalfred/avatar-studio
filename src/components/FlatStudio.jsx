@@ -5,10 +5,10 @@ import { createHuddleLayout } from '../avatar/huddle.js';
 import { SegmentedControl } from './SegmentedControl.jsx';
 
 // The package owns each stable SVG and its animation lifecycle; Studio owns cards and layout.
-const AvatarCard = memo(function AvatarCard({ avatar, size, texture, theme, costume }) {
+const AvatarCard = memo(function AvatarCard({ avatar, size, texture, theme, costume, eyes }) {
   return (
     <div className="flat-avatar" data-avatar-color={avatar.color}>
-      <div className="flat-stage"><Omnitar avatar={avatar} size={size} material={texture} theme={theme} costume={costume} /></div>
+      <div className="flat-stage"><Omnitar avatar={avatar} size={size} material={texture} theme={theme} costume={costume} eyes={eyes} /></div>
       <div className="flat-label">{avatar.name}</div>
     </div>
   );
@@ -24,6 +24,7 @@ export function FlatStudio({ active, theme }) {
   const [size, setSize] = useState(96);
   const [texture, setTexture] = useState('satin');
   const [costume, setCostume] = useState(null);
+  const [eyes, setEyes] = useState('dark');
 
   useEffect(() => {
     const huddle = createHuddleLayout(root.current);
@@ -46,10 +47,11 @@ export function FlatStudio({ active, theme }) {
       ref={root}
       data-texture={texture}
       data-costume={costume || undefined}
+      data-eyes={eyes}
       style={{ '--avatar-size': `${size}px`, '--felt-detail': size < 64 ? '.55' : size < 96 ? '.8' : '1' }}
     >
       <div className="flat-avatar-viewport" role={huddled ? 'region' : undefined} aria-label={huddled ? 'Huddle chat list' : undefined} tabIndex={huddled ? 0 : undefined}>
-        <div className="flat-avatars">{catalog.avatars.map(avatar => <AvatarCard key={avatar.id} avatar={avatar} size={size} texture={texture} theme={theme} costume={costume} />)}</div>
+        <div className="flat-avatars">{catalog.avatars.map(avatar => <AvatarCard key={avatar.id} avatar={avatar} size={size} texture={texture} theme={theme} costume={costume} eyes={eyes} />)}</div>
       </div>
       <div className="flat-action-rows">
         <div className="flat-controls" role="group" aria-label="Avatar arrangement">
@@ -73,11 +75,17 @@ export function FlatStudio({ active, theme }) {
         </div>
         </div>
         <div className="flat-costume-action-scroll">
-          <div className="flat-costume-actions" role="group" aria-label="Costumes for all avatars">
-            <span>Costumes</span>
-            {catalog.costumes.map(item => (
-              <button type="button" key={item.id} data-flat-costume={item.id} aria-pressed={costume === item.id} onClick={() => setCostume(costume === item.id ? null : item.id)}>{item.label}</button>
-            ))}
+          <div className="flat-appearance-actions">
+            <div className="flat-costume-actions" role="group" aria-label="Costumes for all avatars">
+              <span>Costumes</span>
+              {catalog.costumes.map(item => (
+                <button type="button" key={item.id} data-flat-costume={item.id} aria-pressed={costume === item.id} onClick={() => setCostume(costume === item.id ? null : item.id)}>{item.label}</button>
+              ))}
+            </div>
+            <div className="flat-eye-controls">
+              <span>Eyes</span>
+              <SegmentedControl label="Eyes" value={eyes} onChange={setEyes} dataAttribute="data-avatar-eyes" options={catalog.eyeStyles.map(item => ({ value: item.id, label: item.label, content: item.label }))} />
+            </div>
           </div>
         </div>
         <div className="flat-size-row">
