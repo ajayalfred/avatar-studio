@@ -3,7 +3,7 @@ import { motion, useTransform, type MotionStyle, type MotionValue } from 'framer
 import { Omnitar } from '@omnitar/react';
 import { dewey as deweyAvatar } from '@omnitar/react/avatars/dewey';
 import '@omnitar/react/styles.css';
-import { HL_COLORS, HL_STROKE, Solid, useQuietOmnitar } from '../../hairline';
+import { HL_COLORS, HL_STROKE, Solid, useAvatarScale, useQuietOmnitar } from '../../hairline';
 import { useScenePlayback } from '../../hairline/playback';
 import {
   CART,
@@ -91,8 +91,6 @@ export function useCartLift(t: MotionValue<number>) {
 }
 
 const [GX, GY] = SC.P(CART_STATION, LANE_Y, 0);
-/** Omnitar canvas units (its viewBox is 400) per scene unit at Dewey's size. */
-const CANVAS = 400 / DEWEY_SIZE;
 // Omnitar draws its own soft ground shadow inside its canvas. Keep Dewey's on the floor while he hops.
 const SHADOW_RULE =
   '[data-reading-dewey] .ground-shadow{transform:translateY(var(--reading-hop,0px)) scale(var(--reading-hop-scale,1));transform-origin:200px 360px}';
@@ -106,12 +104,14 @@ export function Walker({ pose, face }: { pose: MotionValue<DeweyPose>; face: 'ha
   const at = useTransform(pose, (p) => SC.offset(p.x - CART_STATION, 0, p.z));
   const x = useTransform(at, (v) => v[0]), y = useTransform(at, (v) => v[1]);
   const scaleX = useTransform(pose, (p) => p.sx), scaleY = useTransform(pose, (p) => p.sy);
+  const s = DEWEY_SIZE * useAvatarScale();
+  /** Omnitar canvas units (its viewBox is 400) per scene unit at Dewey's drawn size. */
+  const canvas = 400 / s;
   const shadow = {
-    '--reading-hop': useTransform(pose, (p) => `${((-SC.offset(0, 0, p.z)[1] / p.sy) * CANVAS).toFixed(2)}px`),
+    '--reading-hop': useTransform(pose, (p) => `${((-SC.offset(0, 0, p.z)[1] / p.sy) * canvas).toFixed(2)}px`),
     '--reading-hop-scale': useTransform(pose, (p) => 1 / (1 + p.z / 16)),
     '--ground-shadow-opacity': useTransform(pose, (p) => 0.25 / (1 + p.z / 10)),
   } as unknown as MotionStyle;
-  const s = DEWEY_SIZE;
   const box = useQuietOmnitar<SVGForeignObjectElement>();
   const playing = useScenePlayback();
   return (
@@ -123,7 +123,7 @@ export function Walker({ pose, face }: { pose: MotionValue<DeweyPose>; face: 'ha
             data-reading-dewey=""
             style={{ width: s, height: s, scaleX, scaleY, transformOrigin: '50% 86%', ...shadow }}
           >
-            <Omnitar avatar={deweyAvatar} size={s} theme="light" material="flat" expression={face} active={playing} decorative />
+            <Omnitar avatar={deweyAvatar} size={s} theme="light" material="satin" expression={face} active={playing} decorative />
           </motion.div>
         </foreignObject>
       </motion.g>

@@ -6,6 +6,7 @@
  */
 import {
   avatarHeight,
+  AVATAR_SIZE,
   corners,
   cylinder,
   frustum,
@@ -19,6 +20,7 @@ import {
   rrect,
   run,
   scene,
+  sceneScale,
   seg,
   transformedPrism,
   viewDir,
@@ -30,9 +32,9 @@ import {
   type Vec3,
 } from '../../hairline/geometry';
 
-export const S = 2.6;
-export const DEWEY_SIZE = 44;
-export const OTTO_SIZE = 44;
+export const S = sceneScale(2.6);
+export const DEWEY_SIZE = AVATAR_SIZE;
+export const OTTO_SIZE = AVATAR_SIZE;
 /** Height of Dewey's tip above his feet, in world z (the teardrop's point sits 2% below the canvas top). */
 export const DEWEY_TIP = avatarHeight(DEWEY_SIZE, S) * (0.84 / 0.86);
 

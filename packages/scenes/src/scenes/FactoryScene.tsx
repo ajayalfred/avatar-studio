@@ -6,6 +6,7 @@ import { pip } from '@omnitar/react/avatars/pip';
 import { mochi } from '@omnitar/react/avatars/mochi';
 import { bean } from '@omnitar/react/avatars/bean';
 import {
+  AVATAR_SIZE,
   AvatarInScene,
   Cylinder,
   RoundedBox,
@@ -18,7 +19,6 @@ import {
 } from '../hairline';
 import {
   AVATAR_AT,
-  AVATAR_SIZE,
   BELT_OUT,
   COLLAR_H,
   DISPATCH,

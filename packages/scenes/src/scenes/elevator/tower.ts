@@ -11,12 +11,14 @@
  */
 import {
   avatarHeight,
+  AVATAR_SIZE,
   corners,
   cylinder,
   hull,
   open,
   poly,
   scene,
+  sceneScale,
   seg,
   type Bounds,
   type SolidPaths,
@@ -25,8 +27,8 @@ import {
 } from '../../hairline';
 import { KODA, LEVEL, T } from './timeline';
 
-export const S = 1.66;
-export const AVATAR = 37;
+export const S = sceneScale(1.66);
+export const AVATAR = AVATAR_SIZE;
 const CENTER: Vec2 = [200, 142];
 
 export const PLINTH: Bounds = { x0: 0, y0: -32, x1: 66, y1: 48, z0: -3.6, z1: 0 };
@@ -48,11 +50,11 @@ const post = (cx: number, cy: number, w: number, z0: number, z1: number): Bounds
 });
 
 // The car, relative to its platform top; its open back faces the floors across a 5-unit landing gap.
-export const CH = 24;
+export const CH = 35;
 export const PLATFORM: Bounds = { x0: 14, y0: -27, x1: 48, y1: -3, z0: -T, z1: 0 };
 export const STILE_BACK = post(FX, YB, 2.8, 0, CH);
 export const STILE_FRONT = post(FX, YF, 2.8, 0, CH);
-export const MID_BAR: Bounds = { x0: FX - 1, x1: FX + 1, y0: YF + 1.4, y1: YB - 1.4, z0: 11, z1: 13 };
+export const MID_BAR: Bounds = { x0: FX - 1, x1: FX + 1, y0: YF + 1.4, y1: YB - 1.4, z0: CH / 2 - 1, z1: CH / 2 + 1 };
 export const TOP_BAR: Bounds = { x0: FX - 1.8, x1: FX + 1.8, y0: YF - 1.8, y1: YB + 1.8, z0: CH, z1: CH + 3 };
 
 // The shaft: two rails just behind the frame, a head beam over them, and the sheave on top.

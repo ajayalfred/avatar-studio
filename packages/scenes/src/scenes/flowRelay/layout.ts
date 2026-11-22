@@ -6,10 +6,10 @@
  * node, on the +y side (away from the viewer) and a little downstream, so the
  * token passes in front of it without covering its face.
  */
-import { avatarHeight, corners, scene, zForScreenPx, type Bounds, type Vec3 } from '../../hairline';
+import { AVATAR_SIZE, avatarHeight, corners, scene, sceneScale, zForScreenPx, type Bounds, type Vec3 } from '../../hairline';
 
-export const S = 2.65;
-export const AVATAR = 46;
+export const S = sceneScale(2.65);
+export const AVATAR = AVATAR_SIZE;
 
 /** Node centres on the x axis (y = 0): first step top-right, last bottom-left. */
 export const NODE_X = [-56, 0, 56] as const;

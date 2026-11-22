@@ -1,4 +1,4 @@
-import { avatarHeight, corners, scene, type Bounds, type Rect, type Vec3 } from '../../hairline';
+import { AVATAR_SIZE, avatarHeight, corners, scene, sceneScale, type Bounds, type Rect, type Vec3 } from '../../hairline';
 
 /*
  * World plan of the sealed factory. +x runs top-right → bottom-left on screen
@@ -6,8 +6,7 @@ import { avatarHeight, corners, scene, type Bounds, type Rect, type Vec3 } from 
  * viewer (the long front wall), z is up. Paint order at az 135 is ascending x − y.
  */
 
-export const S = 2.1;
-export const AVATAR_SIZE = 40;
+export const S = sceneScale(2.1);
 
 export const ROOF_Z = 38;
 export const HALL: Bounds = { x0: -40, y0: -24, x1: 40, y1: 24, z0: 0, z1: ROOF_Z };
@@ -59,12 +58,15 @@ export const BELT_OUT: Bounds = { x0: END_X + 0.5, y0: -7, x1: 90, y1: 7, z0: 0,
 /** The same belt running back into the building, seen only through the open doorway; its near end tucks under the outer belt. */
 export const BELT_INNER: Bounds = { x0: 16, y0: -7, x1: END_X + 4, y1: 7, z0: 0, z1: 5 };
 /** Where finished avatars leave: the output belt runs into it and its near walls hide them. */
-export const DISPATCH: Bounds = { x0: 80, y0: -12, x1: 97, y1: 12, z0: 0, z1: 27 };
+export const DISPATCH: Bounds = { x0: 80, y0: -12, x1: 97, y1: 12, z0: 0, z1: 30 };
 export const DISPATCH_R = 5;
 
-export const DOOR = { u0: -12, u1: 12, top: 28.2 };
+/** Tall enough for an avatar riding the belt, with the housing still under the roof line. */
+export const DOOR = { u0: -14, u1: 14, top: 34.2 };
 /** The roll-up door stays up: its bottom edge, world z. */
-export const DOOR_OPEN = 27;
+export const DOOR_OPEN = 33;
+/** The drum housing over the door. */
+export const HOUSING_H = 3.4;
 export const FLYWHEEL = { cx: -16, cz: 18, R: 10 };
 export const GAUGE = { cx: 3, cz: 22, R: 6.2 };
 export const PIPE = { y: WALL_Y - 1.7, z: 31, R: 1.6, x0: -30, x1: 30, riserX: 3 };

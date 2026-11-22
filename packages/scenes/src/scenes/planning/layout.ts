@@ -6,13 +6,13 @@
  * the viewer. At az 135 that is x = (u + w) / √2, y = (u − w) / √2, and paint
  * order (x − y) is simply w.
  */
-import { circleRing, prism, scene, zForScreenPx, type Vec2, type Vec3 } from '../../hairline/geometry';
+import { AVATAR_SIZE, circleRing, prism, scene, sceneScale, zForScreenPx, type Vec2, type Vec3 } from '../../hairline/geometry';
 
 export const LOOP_MS = 10000;
 /** Reduced motion freezes on the finished plan: tokens in a line, the plan lit. */
 export const REDUCED_FRAME = 0.6;
-const S = 3;
-export const AVATAR = 56;
+const S = sceneScale(3);
+export const AVATAR = AVATAR_SIZE;
 
 const uw = (u: number, w: number): Vec2 => [(u + w) / Math.SQRT2, (u - w) / Math.SQRT2];
 

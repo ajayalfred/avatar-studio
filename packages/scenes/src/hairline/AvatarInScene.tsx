@@ -1,14 +1,17 @@
-import { forwardRef, memo, useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
+import { createContext, forwardRef, memo, useContext, useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
 import { motion } from 'framer-motion';
 import { Omnitar, type OmnitarHandle, type OmnitarProps } from '@omnitar/react';
 import '@omnitar/react/styles.css';
 import { skipUnchangedAttributeWrites } from './dom';
-import { r2, type Scene, type Vec3 } from './geometry';
+import { AVATAR_SIZE, r2, type Scene, type Vec3 } from './geometry';
 import { useScenePlayback } from './playback';
 import { useScene, type NumberValue } from './SceneContext';
 
-/** Default avatar size in viewBox units. */
-export const AVATAR_SIZE = 44;
+/** The size every avatar below is drawn at, in viewBox units. Scenes are composed at AVATAR_SIZE. */
+export const SceneAvatarSizeContext = createContext(AVATAR_SIZE);
+
+/** How much larger than composed the avatars below are drawn; avatars grow and shrink about their feet. */
+export const useAvatarScale = (): number => useContext(SceneAvatarSizeContext) / AVATAR_SIZE;
 
 export interface AvatarInSceneProps extends OmnitarProps {
   /** World point under the avatar's feet. */
@@ -54,7 +57,7 @@ const sameAvatarProps = (a: AvatarInSceneProps, b: AvatarInSceneProps): boolean 
  */
 export const AvatarInScene = memo(
   forwardRef<OmnitarHandle, AvatarInSceneProps>(function AvatarInScene(
-    { at, x, y, opacity, scene, size = AVATAR_SIZE, theme = 'light', material = 'flat', decorative, active, ...omnitar },
+    { at, x, y, opacity, scene, size = AVATAR_SIZE, theme = 'light', material = 'satin', decorative, active, ...omnitar },
     ref,
   ) {
     const sc = useScene(scene);
@@ -62,13 +65,14 @@ export const AvatarInScene = memo(
     const box = useQuietOmnitar<SVGForeignObjectElement>();
     const style = useMemo(() => ({ x, y, opacity }), [x, y, opacity]);
     const [gx, gy] = sc.P(at[0], at[1], at[2]);
+    const s = size * useAvatarScale();
     return (
       <g transform={`translate(${r2(gx)} ${r2(gy)})`}>
         <motion.g style={style}>
-          <foreignObject ref={box} x={-size / 2} y={-0.86 * size} width={size} height={size} overflow="visible" style={{ overflow: 'visible' }}>
+          <foreignObject ref={box} x={-s / 2} y={-0.86 * s} width={s} height={s} overflow="visible" style={{ overflow: 'visible' }}>
             <Omnitar
               ref={ref}
-              size={size}
+              size={s}
               theme={theme}
               material={material}
               active={active ?? playing}

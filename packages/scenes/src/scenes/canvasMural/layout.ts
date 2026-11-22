@@ -10,10 +10,10 @@
  * w runs toward the viewer. At az 135, x = (u + w) / √2, y = (u − w) / √2,
  * and paint order (x − y) is simply w.
  */
-import { avatarHeight, corners, rrect, scene, zForScreenPx, type Vec2, type Vec3 } from '../../hairline';
+import { AVATAR_SIZE, avatarHeight, corners, rrect, scene, sceneScale, zForScreenPx, type Vec2, type Vec3 } from '../../hairline';
 
-export const S = 3.5;
-export const AVATAR = 52;
+export const S = sceneScale(3.5);
+export const AVATAR = AVATAR_SIZE;
 
 const uw = (u: number, w: number): Vec2 => [(u + w) / Math.SQRT2, (u - w) / Math.SQRT2];
 

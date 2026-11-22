@@ -8,11 +8,11 @@
  */
 import { easeIn, easeInOut } from 'framer-motion';
 import type { ExpressionMode } from '@omnitar/react';
-import { avatarHeight, clamp, corners, lerp, scene, windowAt, type Vec3 } from '../../hairline';
+import { AVATAR_SIZE, avatarHeight, clamp, corners, lerp, scene, sceneScale, windowAt, type Vec3 } from '../../hairline';
 
 export const LOOP_MS = 11600;
-export const S = 3.6;
-export const PENNY_SIZE = 52;
+export const S = sceneScale(3.6);
+export const PENNY_SIZE = AVATAR_SIZE;
 
 export const DESK = { x0: -38, x1: 30, y0: -4, y1: 20, z0: 4, z1: 6.5, r: 8, inset: 4 };
 const TOP = DESK.z1;

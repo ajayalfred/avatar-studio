@@ -12,7 +12,7 @@
  * mast and lying across the screen. Its low end rests on the head of branch
  * A (down-left, Hugo's cup) or branch B (down-right, Faye's cup).
  */
-import { avatarHeight, circ, scene, type Vec3 } from '../../hairline';
+import { AVATAR_SIZE, avatarHeight, circ, scene, sceneScale, type Vec3 } from '../../hairline';
 
 const SQ = Math.SQRT1_2;
 /** World [x, y] for a point `a` along û (screen-left) and `b` along v̂ (toward the viewer). */
@@ -136,7 +136,7 @@ export const POSTS = {
 } satisfies Record<string, PostSpec>;
 
 // ── Cast: Hugo beside cup A, Faye beside cup B ─────────────────────────────
-export const AV = 50;
+export const AV = AVATAR_SIZE;
 const CAST_DA = 17;
 const CAST_DB = -10;
 const castAt = (cup: [number, number], side: 1 | -1): Vec3 => {
@@ -150,7 +150,7 @@ export const FAYE_AT = castAt(CUP_B, -1);
 export const HOP_MAX = 7;
 
 // ── Camera ─────────────────────────────────────────────────────────────────
-export const SCALE = 2.3;
+export const SCALE = sceneScale(2.3);
 
 const ringPoints = (cx: number, cy: number, R: number, z: number): Vec3[] =>
   circ(R, 24).map((q): Vec3 => [cx + q.u, cy + q.v, z]);

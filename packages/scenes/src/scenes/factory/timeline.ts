@@ -11,7 +11,7 @@ import { AVATAR_AT, BELT_IN, BELT_OUT, DOT_X, END_X, HOPPER, SC, SILO } from './
  * Every machine runs on a period that divides LOOP; nothing ever speeds up.
  */
 
-export const T_MS = 1800;
+export const T_MS = 2400;
 export const LOOP_MS = 4 * T_MS;
 const LOOP_S = LOOP_MS / 1000;
 /** One blob interval, in progress units. */
@@ -35,8 +35,8 @@ export const beltTop = (s: number): [number, number] => [lerp(AX, BX, s) - BELT_
 
 /** Screen units per world unit along the incline. */
 export const SPW_IN = screenPerWorld([beltTop(0)[0], 0, beltTop(0)[1]], [beltTop(1)[0], 0, beltTop(1)[1]]);
-/** Blob speed along its path, world units per second (≈ 19 units apart). */
-export const V_IN = snapSpeed(19 / (T_MS / 1000), SPW_IN);
+/** Blob speed along its path, world units per second (≈ 25 units apart). */
+export const V_IN = snapSpeed(10.5, SPW_IN);
 export const BLOB_SPACING = (V_IN * T_MS) / 1000;
 
 // The blob's path: up the belt from just outside the silo's slot, over the
@@ -86,8 +86,8 @@ export const inTravel = (p: number) => p * LOOP_S * V_IN;
 
 // ---------------------------------------------------------------- the output
 export const SPW_OUT = screenPerWorld([BELT_OUT.x0 + 1, 0, BELT_OUT.z1], [BELT_OUT.x1 - 2, 0, BELT_OUT.z1]);
-/** Avatar speed, world units per second (≈ 24 units apart). */
-export const V_OUT = snapSpeed(24 / (T_MS / 1000), SPW_OUT);
+/** Avatar speed, world units per second (≈ 34 units apart, clear of each other at the shared avatar size). */
+export const V_OUT = snapSpeed(14.2, SPW_OUT);
 /** Hidden inside the dispatch box from here on. */
 export const AVATAR_HIDE_X = 90;
 /** Colour k's avatar reaches the door plane 3T after its blob started down into the hopper. */

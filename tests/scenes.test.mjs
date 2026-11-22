@@ -63,7 +63,7 @@ test('the gallery lists every kept scene in its section order, and each one has 
   assert.deepEqual(SCENE_SECTIONS.map(section => section.title), ['Playground', 'Empty states']);
   assert.deepEqual(SCENE_SECTIONS.flatMap(section => section.tiles.map(tile => tile.label)), [
     '02', '03', '04', '05', '07', '08', '09',
-    'AUTOMATIONS · B', 'WORKFLOWS · A', 'WORKFLOWS · B', 'INBOX · A', 'CANVAS · A', 'CANVAS · B',
+    'AUTOMATIONS · B', 'WORKFLOWS · A', 'WORKFLOWS · B', 'INBOX · A', 'CANVAS · A',
   ]);
   const listed = SCENE_SECTIONS.flatMap(section => section.tiles.map(tile => tile.scene)).sort();
   assert.deepEqual(listed, [...sceneNames].sort(), 'every scene file is on the gallery, and nothing else');
@@ -106,12 +106,12 @@ for (const name of sceneNames) {
   });
 }
 
-test('the gallery mounts all thirteen tiles with their scenes', async () => {
+test('the gallery mounts all twelve tiles with their scenes', async () => {
   const view = await mount(h(modules.index.ScenesGallery));
   try {
     assert.deepEqual(view.errors, []);
     const tiles = [...view.container.querySelectorAll('[data-scene-tile]')];
-    assert.equal(tiles.length, 13);
+    assert.equal(tiles.length, 12);
     for (const tile of tiles) assert(tile.querySelector('svg[data-hairline-scene]'), `${tile.dataset.sceneTile} tile renders its scene`);
   } finally { await view.unmount(); }
 });

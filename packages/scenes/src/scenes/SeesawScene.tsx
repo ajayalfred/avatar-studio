@@ -12,7 +12,9 @@ import {
   Solid,
   WorldLine,
   avatarHeight,
+  AVATAR_SIZE,
   scene,
+  sceneScale,
   useAnimatedSolid,
   useSceneClock,
   type Vec3,
@@ -48,9 +50,9 @@ import {
   tilt,
 } from './seesaw/timeline';
 
-const S = 1.75;
-const RIDER_SIZE = 40;
-const MOCHI_SIZE = 36;
+const S = sceneScale(1.75);
+const RIDER_SIZE = AVATAR_SIZE;
+const MOCHI_SIZE = AVATAR_SIZE;
 
 const headOver = ([x, y, z]: Vec3, size: number): Vec3 => [x, y, z + avatarHeight(size, S)];
 

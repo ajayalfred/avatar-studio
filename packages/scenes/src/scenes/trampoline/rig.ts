@@ -6,6 +6,7 @@
  */
 import {
   avatarHeight,
+  AVATAR_SIZE,
   circ,
   circleRing,
   cylinder,
@@ -15,6 +16,7 @@ import {
   ringAt,
   run,
   scene,
+  sceneScale,
   seg,
   type Ring,
   type Scene,
@@ -49,8 +51,8 @@ const EDGE_STEPS = 72;
 const ARC_HALF = (20 * Math.PI) / 180;
 
 /** Avatar size in viewBox units. */
-export const AV = 50;
-export const SCALE = 2;
+export const AV = AVATAR_SIZE;
+export const SCALE = sceneScale(2);
 
 /** Fitted to the rim, the leg feet, and every head at the top of the big bounce. */
 export const SC = scene(135, SCALE, [

@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import catalog from './avatar/catalog.generated.json';
 import { SegmentedControl } from './components/SegmentedControl.jsx';
 import { FlatStudio } from './components/FlatStudio.jsx';
 import { RotationGallery } from './components/RotationGallery.jsx';
 import { GlowingOrbStudio } from './components/GlowingOrbStudio.jsx';
-
-const ScenesGallery = lazy(() => import('@omnitar/scenes').then(module => ({ default: module.ScenesGallery })));
+import { ScenesStudio } from './components/ScenesStudio.jsx';
 
 const tabs = [
   { id: 'images', label: 'Images' },
@@ -45,7 +44,7 @@ export default function App() {
         <section id="panel-rotations" role="tabpanel" aria-labelledby="tab-rotations" hidden={tab !== 'rotations'}><RotationGallery active={tab === 'rotations'} /></section>
         <section id="panel-flat" role="tabpanel" aria-labelledby="tab-flat" hidden={tab !== 'flat'}><FlatStudio active={tab === 'flat'} theme={theme} /></section>
         <section id="panel-orbs" role="tabpanel" aria-labelledby="tab-orbs" hidden={tab !== 'orbs'}><GlowingOrbStudio active={tab === 'orbs'} /></section>
-        <section id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden={tab !== 'scenes'}>{tab === 'scenes' && <Suspense fallback={null}><ScenesGallery /></Suspense>}</section>
+        <section id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden={tab !== 'scenes'}><ScenesStudio active={tab === 'scenes'} /></section>
       </main>
     </>
   );

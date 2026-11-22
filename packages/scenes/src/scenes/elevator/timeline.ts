@@ -24,7 +24,7 @@ import { EASE_LIFT, clamp, lerp } from '../../hairline';
 export const LOOP_MS = 12000;
 
 /** Floor-to-floor height, plate thickness, and the top of each floor (the car's platform top when parked). */
-export const FH = 32;
+export const FH = 38;
 export const T = 2.4;
 export const LEVEL = [0, 1, 2, 3].map((f) => T + f * FH);
 

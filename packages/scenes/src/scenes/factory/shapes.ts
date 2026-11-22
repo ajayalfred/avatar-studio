@@ -29,6 +29,7 @@ import {
   FLYWHEEL,
   GAUGE,
   HOPPER,
+  HOUSING_H,
   LID_OPEN,
   LID_R,
   LID_T,
@@ -188,7 +189,7 @@ export const PATHS = {
   flywheelRim: poly(wallArc(FRONT, FLYWHEEL.cx, FLYWHEEL.cz, FLYWHEEL.R - 1.8, 0, 360, 4.05, 48).slice(0, 48)),
   flywheelHub: wallDisc(FRONT, FLYWHEEL.cx, FLYWHEEL.cz, 2.4, 4, 5.2, 0.6),
   panel: wallBox(FRONT, PANEL.x0, PANEL.z0, PANEL.x1, PANEL.z1, 2, 0, 1.4),
-  housing: wallBox(END, DOOR.u0 - 1.6, DOOR.top, DOOR.u1 + 1.6, DOOR.top + 4.8, 2, 0, 3),
+  housing: wallBox(END, DOOR.u0 - 1.6, DOOR.top, DOOR.u1 + 1.6, DOOR.top + HOUSING_H, 2, 0, 3),
   jambs: [DOOR.u0 - 0.6, DOOR.u1 + 0.6].map((u) => seg(wallPt(END, u, 0, 0.05), wallPt(END, u, DOOR.top, 0.05))).join(''),
   cloud: cloud(),
   /** Propped open on its hinge. */

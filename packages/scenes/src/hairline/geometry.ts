@@ -294,6 +294,13 @@ export const corners = ({ x0, y0, x1, y1, z0, z1 }: Bounds): Vec3[] => [
 /** World height (z units) that spans `px` viewBox units on screen at scale S. */
 export const zForScreenPx = (px: number, S: number, k: number = DEFAULT_K): number => px / (S * Math.sqrt(1 - k * k));
 
+/** Library-wide multiplier on every scene's camera scale: below 1 draws the line art smaller in its tile. */
+export const LINE_ART_SCALE = 0.85;
+/** A scene's camera scale S, given the value it was composed at. */
+export const sceneScale = (S: number): number => S * LINE_ART_SCALE;
+/** Every avatar in every scene is composed at this size, in viewBox units; hosts can resize them live with `avatarSize` on the gallery. */
+export const AVATAR_SIZE = 48;
+
 /** World height of an avatar of `size` viewBox units standing on the ground (it rises 0.86 × size above its feet). */
 export const avatarHeight = (size: number, S: number, k: number = DEFAULT_K): number => zForScreenPx(0.86 * size, S, k);
 

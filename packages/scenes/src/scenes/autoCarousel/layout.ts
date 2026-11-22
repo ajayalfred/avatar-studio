@@ -6,11 +6,11 @@
  * the fixed hand points there along the ground's isometric axis, so it reads
  * as lying flat, and the lamp stands just outside it.
  */
-import { avatarHeight, circ, groundEllipse, r2, rotation, scene, type Vec3 } from '../../hairline';
+import { AVATAR_SIZE, avatarHeight, circ, groundEllipse, r2, rotation, scene, sceneScale, type Vec3 } from '../../hairline';
 
-const S = 2.2;
+const S = sceneScale(2.2);
 /** Avatar size in viewBox units. */
-export const AV = 44;
+export const AV = AVATAR_SIZE;
 
 export const PLATTER = { cx: 0, cy: 0, R: 68, z0: 0, z1: 6 };
 export const PLATTER_CREASE = 3.5;

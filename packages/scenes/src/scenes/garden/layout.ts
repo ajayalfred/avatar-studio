@@ -6,14 +6,14 @@
  * the side that faces the viewer. Times are milliseconds into the loop.
  */
 import { easeIn, easeInOut, easeOut, type Easing } from 'framer-motion';
-import { EASE_LIFT, avatarHeight, clamp, corners, lerp, scene, type Vec3 } from '../../hairline';
+import { EASE_LIFT, AVATAR_SIZE, avatarHeight, clamp, corners, lerp, scene, sceneScale, type Vec3 } from '../../hairline';
 
 export const LOOP_MS = 11000;
 /** The composed still: Clover pouring on the middle bed, Sol beside the first. */
 export const REDUCED_FRAME = 0.44;
-export const S = 2.8;
-export const CLOVER_SIZE = 48;
-export const SOL_SIZE = 40;
+export const S = sceneScale(2.8);
+export const CLOVER_SIZE = AVATAR_SIZE;
+export const SOL_SIZE = AVATAR_SIZE;
 
 export const BED_XS = [-42, 0, 42];
 export const BED = { half: 15, y0: 0, y1: 30, h: 10, r: 6, wall: 2.5, soil: 8 };

@@ -51,7 +51,7 @@ import {
 
 type MV = MotionValue<number>;
 const FILL_EASE = { transition: 'fill 260ms cubic-bezier(0.5, 0, 0.1, 1)' };
-const BLOB_R = 4.8;
+const BLOB_R = 6;
 const TAU = Math.PI * 2;
 
 /** A unique, url()-safe id for a clipPath. */

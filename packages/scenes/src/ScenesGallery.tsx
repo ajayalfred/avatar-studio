@@ -1,10 +1,11 @@
 import { Component, lazy, Suspense, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import { SceneAvatarSizeContext } from './hairline/AvatarInScene';
+import { AVATAR_SIZE } from './hairline/geometry';
 import { ScenePlayback } from './hairline/playback';
 import { sceneToken } from './tokens';
 
 // Lazy so a scene module that fails to load (e.g. a missing export mid-edit) only empties its own tile.
 const AutoCarouselScene = lazy(() => import('./scenes/AutoCarouselScene').then((m) => ({ default: m.AutoCarouselScene })));
-const CanvasBlocksScene = lazy(() => import('./scenes/CanvasBlocksScene').then((m) => ({ default: m.CanvasBlocksScene })));
 const CanvasMuralScene = lazy(() => import('./scenes/CanvasMuralScene').then((m) => ({ default: m.CanvasMuralScene })));
 const ElevatorScene = lazy(() => import('./scenes/ElevatorScene').then((m) => ({ default: m.ElevatorScene })));
 const FactoryScene = lazy(() => import('./scenes/FactoryScene').then((m) => ({ default: m.FactoryScene })));
@@ -62,7 +63,6 @@ export const SCENE_SECTIONS: SceneSectionDefinition[] = [
       { label: 'WORKFLOWS · B', scene: 'FlowBranch', Scene: FlowBranchScene },
       { label: 'INBOX · A', scene: 'InboxDelivery', Scene: InboxDeliveryScene },
       { label: 'CANVAS · A', scene: 'CanvasMural', Scene: CanvasMuralScene },
-      { label: 'CANVAS · B', scene: 'CanvasBlocks', Scene: CanvasBlocksScene },
     ],
   },
 ];
@@ -105,20 +105,45 @@ function Tile({ label, scene, Scene }: SceneTileDefinition) {
   );
 }
 
-/** Every scene in the library: a 3-column grid of 10:7 tiles per section. */
-export function ScenesGallery() {
+export type ScenesGalleryLayout = 'grid' | 'thread';
+
+export interface ScenesGalleryProps {
+  /** `grid` (default): three 10:7 tiles per row. `thread`: one tile per row in a centred column. */
+  layout?: ScenesGalleryLayout;
+  /** Every avatar in every scene, in viewBox units. Defaults to AVATAR_SIZE, the size the scenes are composed at. */
+  avatarSize?: number;
+}
+
+/** Every scene in the library, per section: a 3-column grid of 10:7 tiles, or a single-column thread. */
+export function ScenesGallery({ layout = 'grid', avatarSize = AVATAR_SIZE }: ScenesGalleryProps) {
+  const thread = layout === 'thread';
   return (
-    <div data-scenes-gallery="" style={{ display: 'flex', flexDirection: 'column', gap: 32, paddingTop: 12, paddingBottom: 32 }}>
-      {SCENE_SECTIONS.map((section) => (
-        <section key={section.title} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <h2 style={LABEL_STYLE}>{section.title.toUpperCase()}</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 6 }}>
-            {section.tiles.map((tile) => (
-              <Tile key={tile.label} {...tile} />
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
+    <SceneAvatarSizeContext.Provider value={avatarSize}>
+      <div
+        data-scenes-gallery=""
+        data-layout={layout}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 32,
+          width: '100%',
+          maxWidth: thread ? 880 : 1920,
+          marginInline: 'auto',
+          paddingTop: 12,
+          paddingBottom: 32,
+        }}
+      >
+        {SCENE_SECTIONS.map((section) => (
+          <section key={section.title} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <h2 style={LABEL_STYLE}>{section.title.toUpperCase()}</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: thread ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: 6 }}>
+              {section.tiles.map((tile) => (
+                <Tile key={tile.label} {...tile} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </SceneAvatarSizeContext.Provider>
   );
 }
