@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@omnitar/react": "file:packages/react",
+    "@omnitar/scenes": "file:packages/scenes",
+    "framer-motion": "^12.38.0",
     "react": "19.2.5",
     "react-dom": "19.2.5"
   },
@@ -34,6 +36,7 @@
     "node": ">=22"
   },
   "workspaces": [
-    "packages/react"
+    "packages/react",
+    "packages/scenes"
   ]
 }

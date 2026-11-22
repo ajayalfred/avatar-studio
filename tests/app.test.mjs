@@ -22,6 +22,10 @@ test('React renders the current studio, accessible controls and all historical m
     assert(html.includes('>Glowing orb agent</button>'));
     assert(html.includes('id="panel-orbs" role="tabpanel" aria-labelledby="tab-orbs" hidden=""'));
     assert.equal([...html.matchAll(/data-orb-agent="/g)].length, 11, 'the orb study has a hero, four variants and six state previews');
+    assert(html.includes('id="tab-scenes" role="tab" aria-controls="panel-scenes" aria-selected="false"'), 'the scene library has its own header tab');
+    assert(html.includes('>Scenes</button>'));
+    assert(html.includes('id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden=""'));
+    assert(!html.includes('data-scenes-gallery'), 'scenes load only when their tab opens');
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);
     assert.deepEqual([...html.matchAll(/data-avatar-color="([^"]+)"/g)].map(match => match[1]), catalog.avatars.map(avatar => avatar.color), 'Huddle receives every avatar’s original primary color');
     assert.equal([...html.matchAll(/<video\b/g)].length, 3);

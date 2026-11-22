@@ -79,6 +79,8 @@ Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Sa
 
 The **Glowing orb agent** header tab has four luminous variations—Azure, Mint, Lilac, and Ember—with soft halos and expressive dark eyes. Choose a glow and a state, or leave Auto selected to cycle through Idle, Listening, Thinking, Done, Needs you, and Paused. The six small previews loop independently. Playback freezes on tab/visibility exit; reduced motion shows static poses. This study belongs to Studio and is separate from the reusable avatar package and historical standalone gallery.
 
+The **Scenes** header tab shows the Hairline motion library: isometric line-art loops starring Omnitar avatars, in a 3-column grid of 10:7 tiles. **Playground** has seven scenes (Factory, Seesaw, Trampoline, Reading, Garden, Elevator, Planning) and **Empty states** has six (Automations, Workflows ×2, Inbox, Canvas ×2). Scenes load only when the tab opens, pause while scrolled out of view or when the page is hidden, and pin to a rest frame under reduced motion. They live in the `@omnitar/scenes` workspace (`packages/scenes`); its `docs/` holds the motion-language spec, reviewer rubric and polish brief. For frame-by-frame review, open `/?view=scene-review&scene=Factory&frames=12&at=0.5` on the dev server.
+
 Each avatar gently floats up and down on an independent phase of a 3-second idle cycle above a shared invisible floor. All silhouettes have the same resting clearance, with a wide, soft diffused shadow below. The shadow follows sideways movement and the live silhouette, spreading and fading as the avatar rises and tightening as it comes down. Gestures, spins, tasks, materials, and Huddle retain their existing behavior. Reduced motion keeps the floating pose and shadow static.
 
 The Costumes row starts with Santa hat. Toggle it to give the whole cast fitted red caps with white brims and pom-poms, or click again to remove them. Hats follow the avatars through floating, gestures, tasks, and Huddle while facial playback continues. Costumes start off and stay selected across size, material, theme, and tab changes.
@@ -113,6 +115,10 @@ npm run check:animations
 | `src/components/SegmentedControl.jsx` | Reusable keyboard-accessible radio segments |
 | `src/components/RotationGallery.jsx` | Click-to-play videos and cancellation of pending playback |
 | `src/components/GlowingOrbStudio.jsx`, `src/orb/` | Orb variant/state controls, SVG lighting, pure motion samples, and gallery lifecycle |
+| `packages/scenes/src/hairline/` | Scene kernel: isometric camera, rounded solids, one clock, playback pausing, avatars in scenes, motion tokens |
+| `packages/scenes/src/scenes/` | The 13 scenes, each a `<Name>Scene.tsx` plus its helper folder |
+| `packages/scenes/src/ScenesGallery.tsx`, `src/review/` | Scenes tab grid and the frozen-frame review page (`?view=scene-review`) |
+| `packages/scenes/docs/` | Motion-language spec, best practices, reviewer rubric, polish brief and open items |
 | `packages/react/src/runtime/` | Canonical animation engine, expressions, shared scheduling, and group commands |
 | `packages/react/src/Omnitar.jsx` | Reusable instance rendering, scoped props, SSR IDs, lifecycle, and refs |
 | `src/avatar/controller.js` | Compatibility re-export of the package engine |
