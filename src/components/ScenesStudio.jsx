@@ -13,7 +13,7 @@ const layouts = [
 ];
 
 export function ScenesStudio({ active }) {
-  const [layout, setLayout] = useState('grid');
+  const [layout, setLayout] = useState('thread');
   if (!active) return null;
   return (
     <>

@@ -51,7 +51,7 @@ import {
 
 type MV = MotionValue<number>;
 const FILL_EASE = { transition: 'fill 260ms cubic-bezier(0.5, 0, 0.1, 1)' };
-const BLOB_R = 6;
+const BLOB_R = 6.8;
 const TAU = Math.PI * 2;
 
 /** A unique, url()-safe id for a clipPath. */
@@ -247,9 +247,19 @@ function blobPath(k: number, g: number, p: number, sinking: boolean): string {
   return d + 'Z';
 }
 
-function StreamBlob({ k, g, color, progress, sinking }: { k: number; g: number; color: string; progress: MV; sinking: boolean }) {
+function StreamBlob({ k, g, color, progress, sinking, material }: { k: number; g: number; color: string; progress: MV; sinking: boolean; material: string }) {
   const d = useTransform(progress, (p) => blobPath(k, g, p, sinking));
-  return <motion.path d={d} fill={color} stroke="none" />;
+  const clip = useClipId();
+  return (
+    <g data-factory-blob="">
+      <clipPath id={clip}><motion.path d={d} /></clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <motion.path d={d} fill={color} stroke="none" />
+        <motion.path d={d} fill={`url(#${material}-satin)`} stroke="none" />
+        <motion.path d={d} fill="none" stroke={`url(#${material}-rim)`} strokeWidth={BLOB_R * S * 0.12} filter={`url(#${material}-soft)`} />
+      </g>
+    </g>
+  );
 }
 
 /**
@@ -260,14 +270,30 @@ function StreamBlob({ k, g, color, progress, sinking }: { k: number; g: number; 
  */
 export function BlobStream({ progress, colors }: { progress: MV; colors: string[] }) {
   const lip = useClipId();
+  const material = useClipId();
   const blobs = (sinking: boolean) =>
     colors.flatMap((color, k) =>
       Array.from({ length: BLOB_GENERATIONS }, (_, g) => (
-        <StreamBlob key={`${k}-${g}`} k={k} g={g} color={color} progress={progress} sinking={sinking} />
+        <StreamBlob key={`${k}-${g}`} k={k} g={g} color={color} progress={progress} sinking={sinking} material={material} />
       )),
     );
   return (
     <>
+      <defs>
+        <radialGradient id={`${material}-satin`} cx="27%" cy="16%" r="105%">
+          <stop stopColor="#fff" stopOpacity={0.42} />
+          <stop offset=".48" stopColor="#fff" stopOpacity={0.07} />
+          <stop offset="1" stopColor="#1c1530" stopOpacity={0.24} />
+        </radialGradient>
+        <linearGradient id={`${material}-rim`} x1="0" y1="0" x2=".75" y2="1">
+          <stop stopColor="#fff" stopOpacity={0.45} />
+          <stop offset=".5" stopColor="#fff" stopOpacity={0} />
+          <stop offset="1" stopColor="#24152d" stopOpacity={0.26} />
+        </linearGradient>
+        <filter id={`${material}-soft`} x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation={0.18} />
+        </filter>
+      </defs>
       {blobs(false)}
       <clipPath id={lip}>
         <path d={PATHS.blobClip} />
@@ -278,15 +304,13 @@ export function BlobStream({ progress, colors }: { progress: MV; colors: string[
 }
 
 /**
- * The open doorway: jambs, and through the opening only, the left jamb's
- * receding edge and the belt running back into the building; then the
- * rolled-up door's bottom bar and its drum housing. Nothing else inside is drawn.
+ * Through the opening only: the left jamb's receding edge and the belt
+ * running back into the building.
  */
-export function OutputDoor({ highlight, travel, screenPerWorld }: { highlight: MV; travel: MV; screenPerWorld: number }) {
+export function OutputDoor({ travel, screenPerWorld }: { travel: MV; screenPerWorld: number }) {
   const id = useClipId();
   return (
     <>
-      <Line d={PATHS.jambs} />
       <clipPath id={id}>
         <path d={OPENING} />
       </clipPath>
@@ -295,6 +319,15 @@ export function OutputDoor({ highlight, travel, screenPerWorld }: { highlight: M
         <RoundedBox {...BELT_INNER} r={3} b={1} />
         <BeltDashes d={PATHS.beltInnerDash} screenPerWorld={screenPerWorld} travel={travel} />
       </g>
+    </>
+  );
+}
+
+/** The frame is painted before the avatars; their depth-aware clips preserve its foreground edges. */
+export function OutputDoorFrame({ highlight }: { highlight: MV }) {
+  return (
+    <>
+      <Line d={PATHS.jambs} />
       <Solid paths={PATHS.doorStrip} highlight={highlight} />
       <Solid paths={PATHS.housing} highlight={highlight} />
     </>

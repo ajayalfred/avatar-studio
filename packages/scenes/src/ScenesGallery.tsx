@@ -127,7 +127,7 @@ export function ScenesGallery({ layout = 'grid', avatarSize = AVATAR_SIZE }: Sce
           flexDirection: 'column',
           gap: 32,
           width: '100%',
-          maxWidth: thread ? 880 : 1920,
+          maxWidth: thread ? 1200 : 1920,
           marginInline: 'auto',
           paddingTop: 12,
           paddingBottom: 32,

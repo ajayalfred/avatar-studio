@@ -28,6 +28,8 @@ import {
   END_X,
   FLYWHEEL,
   GAUGE,
+  HALL,
+  HALL_R,
   HOPPER,
   HOUSING_H,
   LID_OPEN,
@@ -60,9 +62,6 @@ export const FRONT = onFrontWall(WALL_Y);
 export const END = onEndWall(END_X);
 /** The silo's +x face, where the incline leaves it. */
 export const SILO_FACE = onEndWall(SILO.x1);
-
-/** Covers the whole viewBox and beyond. */
-const FULL = 'M-400 -400H800V800H-400Z';
 
 export const wallPt = (T: RigidTransform, u: number, v: number, w: number): Vec2 => {
   const [x, y, z] = T.point([u, v, w]);
@@ -145,6 +144,8 @@ function cloud(): string {
 export const HINGE: [number, number, number] = [HOPPER.cx, HOPPER.cy + LID_R - 0.4, HOPPER.z1 + 0.7];
 
 const beltIn = slopedBelt();
+const hall = roundedBox(SC, HALL, { r: HALL_R, b: 1.6 });
+const hallFootprint = rrect(HALL.x0, HALL.y0, HALL.x1, HALL.y1, HALL_R, autoSteps(HALL_R));
 const hopperBody = frustum(SC, { cx: HOPPER.cx, cy: HOPPER.cy, R0: HOPPER.R0, R1: HOPPER.R1, z0: 38, z1: HOPPER.z1 });
 const mouthRing = circleRing(HOPPER.cx, HOPPER.cy, HOPPER.mouth, 48);
 const OUT_DASH_X0 = BELT_OUT.x0 + 1, OUT_DASH_X1 = BELT_OUT.x1 - 2;
@@ -164,6 +165,7 @@ function lipClip(): string {
 }
 
 export const PATHS = {
+  hall,
   beltIn: beltIn.paths,
   beltInDash: beltIn.dash,
   beltInDashLen: beltIn.dashLen,
@@ -204,19 +206,27 @@ export const PATHS = {
   siloSlot: poly(rrect(SLOT.u0, SLOT.v0, SLOT.u1, SLOT.v1, 2, 4).map((q) => wallPt(SILO_FACE, q.u, q.v, 0.05))),
 };
 
-/** The open doorway, for the belt and jamb seen inside. */
-export const OPENING = doorClip(DOOR_OPEN, 0);
+/** Fixed opening in the end wall, shared by the interior belt and output avatar clip. */
+export const OPENING = poly([
+  SC.P(END_X, DOOR.u0, 0),
+  SC.P(END_X, DOOR.u1, 0),
+  SC.P(END_X, DOOR.u1, DOOR_OPEN),
+  SC.P(END_X, DOOR.u0, DOOR_OPEN),
+]);
 
-/**
- * Where the avatar may show: the open part of the doorway (below the panel),
- * swept out toward the viewer as far as the avatar has come. Once it is clear
- * of the wall nothing hides it.
- */
-export function doorClip(b: number, xa: number): string {
-  if (xa >= END_X + 10) return FULL;
-  if (b < 0.2) return '';
-  const pts: Vec2[] = [];
-  for (const x of [END_X, END_X + Math.max(0, Math.min(20, xa + 8 - END_X))])
-    for (const u of [DOOR.u0, DOOR.u1]) for (const z of [0, b]) pts.push(SC.P(x, u, z));
-  return poly(hull(pts));
+/** Only the factory volume nearer than the avatar can hide it. The wall clears continuously as it exits. */
+export function outputWallOccluder(xa: number): string {
+  const depth = SC.depth(xa, 0);
+  const near: Vec2[] = [];
+  for (let i = 0; i < hallFootprint.length; i++) {
+    const a = hallFootprint[i], b = hallFootprint[(i + 1) % hallFootprint.length];
+    const da = SC.depth(a.u, a.v) - depth, db = SC.depth(b.u, b.v) - depth;
+    if (da >= 0) near.push([a.u, a.v]);
+    if ((da >= 0) !== (db >= 0)) {
+      const t = da / (da - db);
+      near.push([a.u + (b.u - a.u) * t, a.v + (b.v - a.v) * t]);
+    }
+  }
+  if (near.length < 3) return '';
+  return poly(hull(near.flatMap(([x, y]) => [SC.P(x, y, HALL.z0), SC.P(x, y, HALL.z1)])));
 }

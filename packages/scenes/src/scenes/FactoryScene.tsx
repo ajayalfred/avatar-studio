@@ -1,10 +1,5 @@
 import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from 'framer-motion';
-import type { AvatarDefinition } from '@omnitar/react';
-import { otto } from '@omnitar/react/avatars/otto';
-import { pip } from '@omnitar/react/avatars/pip';
-import { mochi } from '@omnitar/react/avatars/mochi';
-import { bean } from '@omnitar/react/avatars/bean';
 import {
   AVATAR_SIZE,
   AvatarInScene,
@@ -23,9 +18,6 @@ import {
   COLLAR_H,
   DISPATCH,
   DISPATCH_R,
-  DOOR_OPEN,
-  HALL,
-  HALL_R,
   PIPE,
   ROOF_Z,
   SC,
@@ -34,7 +26,8 @@ import {
   TEETH,
   TOOTH_Z,
 } from './factory/layout';
-import { PATHS, doorClip } from './factory/shapes';
+import { OPENING, PATHS, outputWallOccluder } from './factory/shapes';
+import { FACTORY_CAST as CAST } from './factory/cast';
 import {
   HI_FADE,
   HI_WINDOWS,
@@ -56,6 +49,7 @@ import {
   HopperLid,
   Line,
   OutputDoor,
+  OutputDoorFrame,
   Pistons,
   Puffs,
   useClipId,
@@ -66,19 +60,18 @@ import {
  * friends they become ride the incline into the hopper one every T, and the
  * finished friends ride out of the door at the same cadence, first in first
  * out. The change is never shown, and the machinery keeps one slow, constant
- * tempo. One clock, LOOP = 4T (beats in ./factory/timeline).
+ * tempo. One clock, LOOP = 6T (beats in ./factory/timeline).
  */
 
-const CAST: AvatarDefinition[] = [otto, pip, mochi, bean];
 const COLORS = CAST.map((a) => a.color);
-/** Reduced motion freezes here: blobs whole on the incline (one swelling in), Otto happy mid-belt, Pip peeking out of the door. */
+/** Reduced motion freezes on a still of whole input blobs and finished avatars on their belts. */
 const REST_FRAME = 0.75;
 
 /** Colour k's finished avatar: revealed through the doorway, riding at one speed, hidden by the dispatch box. */
 function StreamAvatar({ k, progress }: { k: number; progress: MotionValue<number> }) {
   const xa = useTransform(progress, (p) => avatarX(k, p));
   const { x, y } = useScreenOffset(SC, useTransform(xa, (v) => v - AVATAR_AT[0]));
-  const clip = useTransform(xa, (v) => doorClip(DOOR_OPEN, v));
+  const occluder = useTransform(xa, outputWallOccluder);
   const id = useClipId();
   const [face, setFace] = useState(() => avatarFace(xa.get()));
   const shown = useRef(face);
@@ -88,10 +81,12 @@ function StreamAvatar({ k, progress }: { k: number; progress: MotionValue<number
   });
   return (
     <>
-      <clipPath id={id}>
-        <motion.path d={clip} />
-      </clipPath>
-      <g clipPath={`url(#${id})`}>
+      <mask id={id} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x={-400} y={-400} width={1200} height={1200} style={{ maskType: 'luminance' }}>
+        <rect x={-400} y={-400} width={1200} height={1200} fill="#fff" />
+        <motion.path d={occluder} fill="#000" />
+        <path d={OPENING} fill="#fff" />
+      </mask>
+      <g mask={`url(#${id})`}>
         <AvatarInScene avatar={CAST[k]} at={AVATAR_AT} x={x} y={y} size={AVATAR_SIZE} expression={face} />
       </g>
     </>
@@ -116,7 +111,7 @@ export function FactoryScene() {
       <Line d={PATHS.siloSlot} />
       <Cylinder cx={-62} cy={0} R={1.5} z0={0} z1={29} b={0.4} />
 
-      <RoundedBox {...HALL} r={HALL_R} b={1.6} />
+      <Solid paths={PATHS.hall} />
 
       <Solid paths={PATHS.beltIn} />
       <BeltDashes d={PATHS.beltInDash} screenPerWorld={SPW_IN} travel={inBelt} />
@@ -127,9 +122,10 @@ export function FactoryScene() {
       <Flywheel progress={progress} highlight={hiFlywheel} />
       <ControlPanel progress={progress} />
 
-      <OutputDoor highlight={hiDoor} travel={outBelt} screenPerWorld={SPW_OUT} />
+      <OutputDoor travel={outBelt} screenPerWorld={SPW_OUT} />
       <RoundedBox {...BELT_OUT} r={3} b={1} />
       <BeltDashes d={PATHS.beltOutDash} screenPerWorld={SPW_OUT} travel={outBelt} />
+      <OutputDoorFrame highlight={hiDoor} />
       {CAST.map((a, k) => (
         <StreamAvatar key={a.id} k={k} progress={progress} />
       ))}

@@ -54,11 +54,11 @@ export const SLOT = { u0: -8, u1: 8, v0: 12, v1: 31 };
 
 /** Incline into the hopper: roller centres [x, z], belt half-thickness r, width y0..y1. The foot roller is inside the silo. */
 export const BELT_IN = { a: [-86, 6] as [number, number], b: [-40, 54] as [number, number], r: 2.5, y0: -5, y1: 5 };
-export const BELT_OUT: Bounds = { x0: END_X + 0.5, y0: -7, x1: 90, y1: 7, z0: 0, z1: 5 };
+export const BELT_OUT: Bounds = { x0: END_X + 0.5, y0: -7, x1: 110, y1: 7, z0: 0, z1: 5 };
 /** The same belt running back into the building, seen only through the open doorway; its near end tucks under the outer belt. */
 export const BELT_INNER: Bounds = { x0: 16, y0: -7, x1: END_X + 4, y1: 7, z0: 0, z1: 5 };
 /** Where finished avatars leave: the output belt runs into it and its near walls hide them. */
-export const DISPATCH: Bounds = { x0: 80, y0: -12, x1: 97, y1: 12, z0: 0, z1: 30 };
+export const DISPATCH: Bounds = { x0: BELT_OUT.x1 - 10, y0: -12, x1: BELT_OUT.x1 + 7, y1: 12, z0: 0, z1: 30 };
 export const DISPATCH_R = 5;
 
 /** Tall enough for an avatar riding the belt, with the housing still under the roof line. */
@@ -95,5 +95,5 @@ export const SC = scene(135, S, [
   [BEACON.cx, BEACON.cy, 64],
   ...corners(BELT_OUT),
   ...corners(DISPATCH),
-  [72, 0, BELT_OUT.z1 + avatarHeight(AVATAR_SIZE, S)],
+  [DISPATCH.x0 - 8, 0, BELT_OUT.z1 + avatarHeight(AVATAR_SIZE, S)],
 ]);
