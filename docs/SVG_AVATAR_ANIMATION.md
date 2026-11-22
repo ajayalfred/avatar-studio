@@ -16,11 +16,19 @@ This guide records the approved Omnitar Studio system and the reasoning behind i
 
 Omnitar Studio is a restrained, friendly character system for a serious developer tool. Its appeal comes from clear silhouettes, simple faces, pauses, anticipation, and continuity. Avoid exaggerated anger, sadness, decorative emojis, or extra facial anatomy. The four approved task activities introduce a temporary blue blueprint, a page, an editor, and a processing gear; task props should be simple, purposeful, and legible at 48px.
 
-Three tabs remain available: Images, 360° rotation, and Flat 2D. Flat 2D opens by default. Historical Images contains 16 cards; Rotations contains only completed cards 1, 5, and 6. Videos play only after clicking Play and pause on tab exit or hiding. Do not resume the canceled Blender rotations.
+Four Studio tabs are available: Images, 360° rotation, Flat 2D, and Glowing orb agent. Flat 2D opens by default. Historical Images contains 16 cards; Rotations contains only completed cards 1, 5, and 6. Videos play only after clicking Play and pause on tab exit or hiding. Do not resume the canceled Blender rotations.
 
 Page defaults: light `#f7f7f7`, dark `#1c1c1c`, 96px avatars, Satin material. The centered header title uses regular weight. Controls use neutral gray, transparent backgrounds, visible keyboard focus, and accessible tab/radio semantics. Size choices are 40, 48, 64, 80, 96, 112, 128, 144, and 160px. Defaults reset on reload.
 
 The avatar grid has up to seven columns and 80px gaps. It reflows with viewport width and selected size, centers the complete group, and retains a minimum 80px label cell. Avatar size is the complete SVG canvas, not the exact colored silhouette. Keep controls below the grid and accessible on short/narrow screens.
+
+### Glowing orb agent study
+
+The separate Glowing orb agent tab presents four luminous variants: Azure (blue), Mint (sea glass), Lilac (lavender), and Ember (warm peach). Each has a bright radial core, a softly diffused colored halo, dark oval eyes, sparse floating dust, and no mouth or eyebrows. Show a large selected preview, keyboard-accessible variant and state controls using the shared `SegmentedControl`, and six smaller previews that loop independently. Theme changes recolor the page while the luminous cores keep their colors. Keep the four-item header usable on narrow screens with a scrolling tab strip.
+
+Auto cycles all six states: Idle (7.8s figure-eight with gaze following travel), Listening (6s close hover and glow pulse), Thinking (7.2s small circle, upward gaze, exactly three orbiting motes), Done (5.6s dip, flying loop, sparks and happy eyes), Needs you (6.4s sway, wider eyes, expanding rings), and Paused (7s lower, dimmer breathing pose with closed eyes). Direct state selections loop. Blend selected-state handoffs over 520ms and automatic handoffs over 600ms; preserve the current SVG and pose when changing variant. Each orb owns its blink deadline, with paired eyes and independently staggered blinks. One gallery RAF advances the clock and paints SVG attributes; React owns selected variant/state. Freeze active time on hidden document/tab exit; retain selections on return. Reduced motion shows representative static states with no RAF. Teardown/StrictMode remove the RAF and visibility/media listeners. Verify with local Node/JSDOM tests and Sharp SVG renders, without browser checks.
+
+This Studio study lives in `src/orb/` and `src/components/GlowingOrbStudio.jsx`. It is outside the `@omnitar/react` package and historical standalone export; it does not change Flat 2D geometry, materials or playback.
 
 ### Idle bounce and ground surface
 

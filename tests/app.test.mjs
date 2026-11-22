@@ -18,6 +18,10 @@ test('React renders the current studio, accessible controls and all historical m
     const html = renderToString(createElement(App));
     assert(html.includes('<h1 class="app-title">Omnitar Studio</h1>'));
     assert(html.includes('id="tab-flat" role="tab" aria-controls="panel-flat" aria-selected="true"'));
+    assert(html.includes('id="tab-orbs" role="tab" aria-controls="panel-orbs" aria-selected="false"'), 'the orb study has its own header tab');
+    assert(html.includes('>Glowing orb agent</button>'));
+    assert(html.includes('id="panel-orbs" role="tabpanel" aria-labelledby="tab-orbs" hidden=""'));
+    assert.equal([...html.matchAll(/data-orb-agent="/g)].length, 11, 'the orb study has a hero, four variants and six state previews');
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);
     assert.deepEqual([...html.matchAll(/data-avatar-color="([^"]+)"/g)].map(match => match[1]), catalog.avatars.map(avatar => avatar.color), 'Huddle receives every avatar’s original primary color');
     assert.equal([...html.matchAll(/<video\b/g)].length, 3);

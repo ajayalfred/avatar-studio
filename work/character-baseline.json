@@ -44,6 +44,16 @@
     "pending_work": "Stopped at user request; do not resume unless asked.",
     "autoplay": false
   },
+  "glowing_orb_tab": {
+    "label": "Glowing orb agent",
+    "default_variant": "azure",
+    "variants": ["azure", "mint", "lilac", "ember"],
+    "default_state": "auto",
+    "states": ["idle", "listening", "thinking", "done", "needs-you", "paused"],
+    "appearance": "Bright radial cores, diffused colored halos, dark oval eyes, no mouths/brows, subtle floating dust. Thinking has three orbiting motes, Done has a flying loop and sparks, Needs you emits pulse rings, Paused dims and closes its eyes.",
+    "lifecycle": "One gallery RAF and independent blink clocks. Preserve SVGs on variant/state changes; freeze active time on tab/visibility exit; no RAF in reduced motion; clean up every listener and frame on unmount/StrictMode.",
+    "scope": "Studio study only; separate from the Flat 2D cast, reusable package and historical standalone export."
+  },
   "flat_tab": {
     "implemented": true,
     "format": "inline SVG and JavaScript",

@@ -77,6 +77,8 @@ npm run dev
 
 Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Satin material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
 
+The **Glowing orb agent** header tab has four luminous variations—Azure, Mint, Lilac, and Ember—with soft halos and expressive dark eyes. Choose a glow and a state, or leave Auto selected to cycle through Idle, Listening, Thinking, Done, Needs you, and Paused. The six small previews loop independently. Playback freezes on tab/visibility exit; reduced motion shows static poses. This study belongs to Studio and is separate from the reusable avatar package and historical standalone gallery.
+
 Each avatar gently floats up and down on an independent phase of a 3-second idle cycle above a shared invisible floor. All silhouettes have the same resting clearance, with a wide, soft diffused shadow below. The shadow follows sideways movement and the live silhouette, spreading and fading as the avatar rises and tightening as it comes down. Gestures, spins, tasks, materials, and Huddle retain their existing behavior. Reduced motion keeps the floating pose and shadow static.
 
 The Costumes row starts with Santa hat. Toggle it to give the whole cast fitted red caps with white brims and pom-poms, or click again to remove them. Hats follow the avatars through floating, gestures, tasks, and Huddle while facial playback continues. Costumes start off and stay selected across size, material, theme, and tab changes.
@@ -110,6 +112,7 @@ npm run check:animations
 | `src/components/FlatStudio.jsx` | Stable SVG cards, React controls, package integration and Huddle lifecycle |
 | `src/components/SegmentedControl.jsx` | Reusable keyboard-accessible radio segments |
 | `src/components/RotationGallery.jsx` | Click-to-play videos and cancellation of pending playback |
+| `src/components/GlowingOrbStudio.jsx`, `src/orb/` | Orb variant/state controls, SVG lighting, pure motion samples, and gallery lifecycle |
 | `packages/react/src/runtime/` | Canonical animation engine, expressions, shared scheduling, and group commands |
 | `packages/react/src/Omnitar.jsx` | Reusable instance rendering, scoped props, SSR IDs, lifecycle, and refs |
 | `src/avatar/controller.js` | Compatibility re-export of the package engine |
