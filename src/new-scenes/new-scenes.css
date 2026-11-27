@@ -203,8 +203,7 @@ html[data-theme="dark"] .new-scenes-gallery {
   gap: 8px;
 }
 
-.new-scenes-heading,
-.new-scenes-tile-label {
+.new-scenes-heading {
   margin: 0;
   font: 400 10px/14px ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--muted-text, #666);
@@ -224,9 +223,23 @@ html[data-theme="dark"] .new-scenes-gallery {
 
 /* Keep selected square sizes when additional studies wrap onto another row. */
 .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--new-scene-size)), var(--new-scene-size)));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
-  width: calc(var(--new-scene-size) * 2 + 6px);
+  width: calc(var(--new-scene-size) * 4 + 18px);
+}
+
+@media (max-width: 960px) {
+  .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(var(--new-scene-size) * 2 + 6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: var(--new-scene-size);
+  }
 }
 
 .new-scenes-view {
@@ -247,11 +260,6 @@ html[data-theme="dark"] .new-scenes-gallery {
   border: 1px solid color-mix(in srgb, var(--line-color, #dedede) 55%, transparent);
   border-radius: 12px;
   background: var(--ink-scene-surface);
-}
-
-.new-scenes-tile-label {
-  text-align: center;
-  font-size: 9px;
 }
 
 .ink-illustration {

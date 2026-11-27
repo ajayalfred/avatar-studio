@@ -3,10 +3,10 @@ import { INK_SCENES, INK_SCENE_GROUPS } from './illustrations/index.js';
 import { DEFAULT_STROKES } from './controls.js';
 import './new-scenes.css';
 
-/** Six original ink scenes, numbered from 01 in the registry. */
+/** Original ink scenes, numbered in semantic section order by the registry. */
 export const NEW_SCENES = INK_SCENES.map(({ id, label, title, groupId, features, Illustration }) => ({
   id, label, groupId, features,
-  views: [{ id: 'ink', label: title, caption: 'INK + ACCENT', Illustration }],
+  views: [{ id: 'ink', label: title, Illustration }],
 }));
 
 export const NEW_SCENE_GROUPS = INK_SCENE_GROUPS.map(group => ({
@@ -14,7 +14,7 @@ export const NEW_SCENE_GROUPS = INK_SCENE_GROUPS.map(group => ({
 }));
 
 /** Local illustration studies, independent of the existing @omnitar/scenes library. */
-export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, theme = 'light', strokeWidth = DEFAULT_STROKES[theme], toolbar }) {
+export function NewScenesGallery({ layout = 'grid', tileSize = 240, accent, theme = 'light', strokeWidth = DEFAULT_STROKES[theme], toolbar }) {
   const id = useId();
   const [collapsedGroups, setCollapsedGroups] = useState(() => new Set());
   const [activeGroup, setActiveGroup] = useState(NEW_SCENE_GROUPS[0].id);
@@ -84,12 +84,11 @@ export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, them
                 {group.scenes.map(scene => (
                   <section key={scene.id} className="new-scenes-section" aria-label={scene.label}>
                     <h3 className="new-scenes-heading">{scene.label}</h3>
-                    {scene.views.map(({ id, label, caption, Illustration }) => (
+                    {scene.views.map(({ id, label, Illustration }) => (
                       <div key={id} className="new-scenes-view">
                         <article className="new-scenes-tile" data-new-scene-tile={scene.id} data-scene-view={id} aria-label={`${scene.label} · ${label}`}>
                           <Illustration />
                         </article>
-                        <span className="new-scenes-tile-label" title={label} aria-hidden="true">{caption}</span>
                       </div>
                     ))}
                   </section>

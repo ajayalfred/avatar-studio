@@ -21,7 +21,35 @@ const probes = [
   { scene: 'successful-launch', object: 'rocket-body', point: [211, 203], role: 'accent', rotation: [26, 200, 200] },
   { scene: 'paused-workflow', object: 'pause-card', point: [231, 232], role: 'accent' },
   { scene: 'paused-workflow', object: 'completed-step', point: [111, 157], role: 'surface' },
+  { scene: 'scheduled-tasks', object: 'task-receipt', point: [202, 310], role: 'surface' },
+  { scene: 'smart-sorting', object: 'sorted-card', point: [138, 249], role: 'surface' },
+  { scene: 'connected-apps', object: 'connected-plug', point: [178, 295], role: 'accent' },
+  { scene: 'automated-reports', object: 'printed-report', point: [125, 278], role: 'accent' },
+  { scene: 'robotic-assembly', object: 'assembly-parcel', point: [205, 238], role: 'surface' },
+  { scene: 'robotic-assembly', object: 'left-gripper-jaw', point: [218, 171], role: 'surface' },
+  { scene: 'robotic-assembly', object: 'right-gripper-jaw', point: [263, 169], role: 'surface' },
+  { scene: 'quality-control', object: 'caliper', point: [138, 238], role: 'surface' },
+  { scene: 'quality-control', object: 'measuring-head', point: [238, 236], role: 'accent' },
+  { scene: 'packing-station', object: 'wrapped-parcel', point: [154, 252], role: 'surface' },
+  { scene: 'packing-station', object: 'dispenser-stand', point: [282, 252], role: 'surface' },
+  { scene: 'workflow-decision', object: 'decision-diamond', point: [181, 217], role: 'accent' },
+  { scene: 'approval-queue', object: 'approval-page', point: [132, 305], role: 'surface' },
+  { scene: 'workflow-retry', object: 'retry-current', point: [267, 255], role: 'accent' },
+  { scene: 'product-roadmap', object: 'roadmap-paper', point: [101, 192], role: 'surface' },
+  { scene: 'calendar-schedule', object: 'selected-date', point: [175, 223], role: 'accent', rotation: [-7, 200, 200] },
+  { scene: 'priority-board', object: 'first-priority', point: [145, 190], role: 'accent' },
+  { scene: 'shipment-ready', object: 'shipment-parcel', point: [255, 240], role: 'surface' },
+  { scene: 'milestone-reached', object: 'milestone-flag', point: [330, 120], role: 'accent' },
+  { scene: 'release-ready', object: 'release-card', point: [229, 216], role: 'surface' },
+  { scene: 'document-search', object: 'search-lens', point: [228, 140], role: 'accent' },
+  { scene: 'open-notebook', object: 'notebook-right', point: [288, 245], role: 'accent' },
+  { scene: 'version-history', object: 'current-version', point: [276, 287], role: 'accent' },
+  { scene: 'team-conversation', object: 'conversation-bubble', point: [245, 144], role: 'accent' },
+  { scene: 'notification-bell', object: 'notification-dome', point: [232, 228], role: 'accent' },
+  { scene: 'outgoing-mail', object: 'outgoing-letter', point: [152, 136], role: 'accent', rotation: [-8, 200, 210] },
 ];
+const catalog = JSON.parse(await readFile(path.join(values.input, 'catalog.json'), 'utf8'));
+for (const scene of catalog.scenes) assert(probes.some(probe => probe.scene === scene.id), `${scene.id} needs a real overlap probe`);
 const palettes = {
   light: { ink: '#191919', accent: '#38a1ff', surface: '#f7f7f7', strokeWidth: 2.0 },
   dark: { ink: '#efeeeb', accent: '#bb96ff', surface: '#1c1c1c', strokeWidth: 1.0 },
@@ -68,4 +96,4 @@ for (const [theme, palette] of Object.entries(palettes)) {
     }
   }
 }
-console.log(`Passed ${probes.length * 2} overlap checks across all six scenes, in both themes, with broken-silhouette controls.`);
+console.log(`Passed ${probes.length * 2} overlap checks across ${catalog.scenes.length} scenes, in both themes, with broken-silhouette controls.`);

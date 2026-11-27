@@ -31,7 +31,7 @@ function StrokeControl({ mode, value, onChange }) {
 /** `gallery="library"` is the Scenes tab; `gallery="new"` is New Scenes, the work in progress. */
 export function ScenesStudio({ active, gallery = 'library', theme = 'light' }) {
   const [layout, setLayout] = useState(() => gallery === 'new' ? 'grid' : 'thread');
-  const [tileSize, setTileSize] = useState(320);
+  const [tileSize, setTileSize] = useState(240);
   const [accent, setAccent] = useState(SCENE_ACCENTS[0].value);
   const [strokes, setStrokes] = useState(DEFAULT_STROKES);
   const Gallery = galleries[gallery];

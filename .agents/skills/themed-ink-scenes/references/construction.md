@@ -30,3 +30,16 @@ Use a small shared geometric model when several faces must agree, then apply del
 ## Final pass
 
 Review anatomy and containers alongside object ordering, fill-only accents, theme behavior, and final-size readability. Keep artistic freedom in every choice that survives those checks. Regenerate the SVG and PNG exports from the corrected React geometry rather than patching an export independently.
+
+## Mechanisms must explain their action
+
+The first independent review of the expanded catalog found six drawings with recognizable objects but unclear physical relationships. Check the action as well as the silhouette:
+
+- A gripper visibly contacts opposing faces of its held part. A measuring tool's jaws touch the surfaces being measured. Action dashes cannot replace contact.
+- A connected cable has one traceable route through two fitted connector bodies; inserted pins are concealed. Avoid an unrelated bypass cable beside a floating plug.
+- A roll or dispenser rests on a stable support on the actual table plane. Its free band meets the applied stripe with consistent width and direction. Derive that junction from shared coordinates.
+- Table supports begin at the underside, rather than near it. Keep ground marks away from supports when they would create accidental crosses.
+- Sorting needs visibly different categories on both mixed inputs and separated outputs. Papers meet real slots and attached trays; a detached checked sheet reads as printing rather than sorting.
+- A report chart stays wholly inside the paper face, above a common baseline with a visible surrounding margin. Clipped bars at a curling edge can resemble shredded paper.
+
+These are task-specific checks when depicting those actions, not reasons to add mechanical detail to every scene. Preserve meaningful playful shapes and unusual viewpoints; redraw a misleading relationship rather than replacing the whole illustration with technical drafting.
