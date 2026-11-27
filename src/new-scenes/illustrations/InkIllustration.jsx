@@ -35,7 +35,7 @@ export function InkIllustration({
     >
       {!decorative && <title id={titleId}>{title}</title>}
       {!decorative && description && <desc id={descriptionId}>{description}</desc>}
-      <g stroke="currentColor" strokeWidth="var(--illustration-stroke-width, 2.2)">{children}</g>
+      <g stroke="currentColor" strokeWidth="var(--illustration-stroke-width, 2.0)">{children}</g>
     </svg>
   );
 }
@@ -44,7 +44,7 @@ export const ACCENT = 'var(--illustration-accent, #38a1ff)';
 export const SURFACE = 'var(--illustration-surface, #ffffff)';
 
 /** Preserve relative emphasis while the global stroke weight changes. */
-export const strokeWeight = original => `calc(var(--illustration-stroke-width, 2.2) * ${original / 2.2}px)`;
+export const strokeWeight = original => `calc(var(--illustration-stroke-width, 2.0) * ${original / 2.2}px)`;
 
 /** A whole opaque object, with its own clipped details and a final clean outline. */
 export function InkObject({ name, outline, fill = SURFACE, stroke = 'currentColor', children, ...props }) {

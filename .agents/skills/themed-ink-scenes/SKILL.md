@@ -33,7 +33,7 @@ Preserve the user's brief. Use the references to learn general construction and 
 ## Output contract
 
 - Use `--illustration-ink`, `--illustration-accent`, and `--illustration-surface`. Defaults: `#191919`, `#38a1ff`, and the host surface. Accent is an app input and can differ between themes.
-- Expose `--illustration-stroke-width` and an optional `strokeWidth` prop. Start at 2.2 in light mode and 0.9 in dark mode; allow independent theme adjustments. Scale heavier detail strokes proportionally instead of leaving hardcoded exceptions. Changing width must preserve geometry, opaque fills, and clipping.
+- Expose `--illustration-stroke-width` and an optional `strokeWidth` prop. Start at 2.0 in light mode and 1.0 in dark mode; allow independent theme adjustments. Scale heavier detail strokes proportionally instead of leaving hardcoded exceptions. Changing width must preserve geometry, opaque fills, and clipping.
 - Prefer a `400 400` viewBox for square scenes. Keep useful breathing room; don't force an elongated scene to fill the square vertically.
 - Keep paths and semantic groups editable. Inline SVG/React supports app CSS variables; an SVG loaded through `<img>` does not inherit the surrounding page's tokens. Explain that integration difference when relevant.
 - Use an accessible title/description with per-instance IDs in React. Expose `size`, `ink`, `accent`, `surface`, `strokeWidth`, and `decorative` when integrating. Use [InkIllustration.jsx](assets/InkIllustration.jsx) as the frame; its `InkObject` helper paints a complete opaque silhouette and clips its details.

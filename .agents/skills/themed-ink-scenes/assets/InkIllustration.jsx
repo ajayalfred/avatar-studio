@@ -34,7 +34,7 @@ export function InkIllustration({
       fill="none"
       color="var(--illustration-ink, #191919)"
       stroke="currentColor"
-      strokeWidth="var(--illustration-stroke-width, 2.2)"
+      strokeWidth="var(--illustration-stroke-width, 2.0)"
       strokeLinecap="round"
       strokeLinejoin="round"
       style={palette}

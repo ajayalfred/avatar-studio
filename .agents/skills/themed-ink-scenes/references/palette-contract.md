@@ -17,7 +17,7 @@ All contours, connectors, arrows, checks, trails, and conveyor edges use ink. Su
 
 ## Stroke weight
 
-Use `--illustration-stroke-width` for the base stroke (2.2 at a 400-unit canvas in light mode, 0.9 in dark mode). Allow those values to be adjusted independently. Relative emphasis uses `calc(var(--illustration-stroke-width, 2.2) * RATIOpx)` so a weight change reaches every stroke. Filled silhouettes and the compositing geometry stay fixed. `render-previews.mjs` accepts `--light-stroke-width` and `--dark-stroke-width`; the resolver materializes both the variable and these proportional expressions for local raster output.
+Use `--illustration-stroke-width` for the base stroke (2.0 at a 400-unit canvas in light mode, 1.0 in dark mode). Allow those values to be adjusted independently. Relative emphasis uses `calc(var(--illustration-stroke-width, 2.0) * RATIOpx)` so a weight change reaches every stroke. Filled silhouettes and the compositing geometry stay fixed. `render-previews.mjs` accepts `--light-stroke-width` and `--dark-stroke-width`; the resolver materializes both the variable and these proportional expressions for local raster output.
 
 ## App integration
 

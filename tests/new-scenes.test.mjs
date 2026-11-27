@@ -110,7 +110,7 @@ test('group titles independently collapse and expand centered artwork without di
     await act(() => view.container.querySelector('[data-scenes-layout="thread"]').click());
     await view.render(h(ScenesStudio, { ...props, theme: 'dark' }));
     assert(buttons.every(button => panel(button).hidden), 'controls and theme changes preserve collapsed groups');
-    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '0.9');
+    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '1');
     buttons[0].focus();
     assert.equal(document.activeElement, buttons[0], 'headers are native focusable buttons');
     await act(() => buttons[0].click());
@@ -363,12 +363,12 @@ test('light and dark stroke sliders keep independent values across themes and ta
       Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, String(value));
       await act(() => input.dispatchEvent(new window.Event('input', { bubbles: true })));
     };
-    assert.equal(range('Light stroke').value, '2.2');
-    assert.equal(range('Dark stroke').value, '0.9');
-    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '2.2');
+    assert.equal(range('Light stroke').value, '2');
+    assert.equal(range('Dark stroke').value, '1');
+    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '2');
     await setRange(range('Dark stroke'), 1.1);
     assert.equal(range('Dark stroke').parentElement.querySelector('output').textContent, '1.1');
-    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '2.2', 'editing dark weight leaves light weight intact');
+    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '2', 'editing dark weight leaves light weight intact');
     await view.render(h(ScenesStudio, { ...props, theme: 'dark' }));
     assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '1.1');
     await setRange(range('Light stroke'), 2.8);

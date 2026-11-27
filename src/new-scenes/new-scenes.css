@@ -244,8 +244,8 @@ html[data-theme="dark"] .new-scenes-gallery {
   aspect-ratio: 1;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--line-color, #dedede);
-  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--line-color, #dedede) 55%, transparent);
+  border-radius: 12px;
   background: var(--ink-scene-surface);
 }
 

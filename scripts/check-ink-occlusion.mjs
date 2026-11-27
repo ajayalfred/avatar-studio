@@ -23,8 +23,8 @@ const probes = [
   { scene: 'paused-workflow', object: 'completed-step', point: [111, 157], role: 'surface' },
 ];
 const palettes = {
-  light: { ink: '#191919', accent: '#38a1ff', surface: '#f7f7f7', strokeWidth: 2.2 },
-  dark: { ink: '#efeeeb', accent: '#bb96ff', surface: '#1c1c1c', strokeWidth: 0.9 },
+  light: { ink: '#191919', accent: '#38a1ff', surface: '#f7f7f7', strokeWidth: 2.0 },
+  dark: { ink: '#efeeeb', accent: '#bb96ff', surface: '#1c1c1c', strokeWidth: 1.0 },
 };
 const rgb = hex => hex.slice(1).match(/../g).map(value => parseInt(value, 16));
 const rasterize = async (document, palette) => sharp(Buffer.from(resolveIllustrationSvg(document.documentElement.outerHTML, palette)))
