@@ -1,5 +1,13 @@
 # Omnitar Studio agent instructions
 
+## Delivery
+
+- The user has standing authorization for completed, reviewed work to be committed, merged into `main`, and pushed to `origin/main` through the required hooks. Finish delivery on `main`; pushing only a feature branch does not complete the task. Preserve history and follow repository protections.
+- Vercel production deploys from `main`. After pushing, verify that the production deployment for the delivered commit succeeds and report its URL and commit SHA. Use the existing Git integration; browser checks remain disabled.
+- Background monitoring is stopped. The Monitor and Push Changes session handles delivery when called by the user or main session.
+
+## Project guidance
+
 For integration into another app, start with the root README and `docs/INSTALL_FROM_GITHUB.md`, then read `packages/react/README.md`. Build and pack the workspace from a clone, vendor the archive in the target app, and record the source commit SHA. Use the public package API and scoped CSS; preserve the target app’s layout/styles and check React 19 compatibility before changing dependencies.
 
 Read `docs/SVG_AVATAR_ANIMATION.md` before changing this app. It records exact approved geometry, orbital motion, expression deadlines, automatic/manual playback, materials, rejected experiments, and verification lessons.
