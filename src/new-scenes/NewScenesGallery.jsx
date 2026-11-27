@@ -1,36 +1,104 @@
-import { FactoryIllustration } from './factory/FactoryIllustration.jsx';
-import { FactoryFlatIllustration } from './factory/FactoryFlatIllustration.jsx';
+import { useEffect, useId, useRef, useState } from 'react';
+import { INK_SCENES, INK_SCENE_GROUPS } from './illustrations/index.js';
+import { DEFAULT_STROKES } from './controls.js';
 import './new-scenes.css';
 
-/** Every New Scenes illustration comes as a pair: an isometric view and a flat front view. */
-export const NEW_SCENES = [
-  {
-    id: 'factory',
-    label: '02 · FACTORY',
-    views: [
-      { id: 'isometric', label: 'ISOMETRIC', Illustration: FactoryIllustration },
-      { id: 'flat', label: 'FLAT FRONT', Illustration: FactoryFlatIllustration },
-    ],
-  },
-];
+/** Six original ink scenes, numbered from 01 in the registry. */
+export const NEW_SCENES = INK_SCENES.map(({ id, label, title, groupId, features, Illustration }) => ({
+  id, label, groupId, features,
+  views: [{ id: 'ink', label: title, caption: 'INK + ACCENT', Illustration }],
+}));
+
+export const NEW_SCENE_GROUPS = INK_SCENE_GROUPS.map(group => ({
+  ...group, scenes: NEW_SCENES.filter(scene => scene.groupId === group.id),
+}));
 
 /** Local illustration studies, independent of the existing @omnitar/scenes library. */
-export function NewScenesGallery({ layout = 'grid' }) {
+export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, theme = 'light', strokeWidth = DEFAULT_STROKES[theme], toolbar }) {
+  const id = useId();
+  const [collapsedGroups, setCollapsedGroups] = useState(() => new Set());
+  const [activeGroup, setActiveGroup] = useState(NEW_SCENE_GROUPS[0].id);
+  const [jumpTarget, setJumpTarget] = useState(null);
+  const sections = useRef({});
+  const scroller = useRef(null);
+  function toggleGroup(groupId) {
+    setCollapsedGroups(previous => {
+      const next = new Set(previous);
+      if (next.has(groupId)) next.delete(groupId);
+      else next.add(groupId);
+      return next;
+    });
+  }
+  function jumpToGroup(groupId) {
+    setCollapsedGroups(previous => {
+      if (!previous.has(groupId)) return previous;
+      const next = new Set(previous);
+      next.delete(groupId);
+      return next;
+    });
+    setActiveGroup(groupId);
+    setJumpTarget(groupId);
+  }
+  useEffect(() => {
+    if (!jumpTarget) return;
+    const section = sections.current[jumpTarget];
+    const viewport = scroller.current;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (section && viewport) {
+      const top = viewport.scrollTop + section.getBoundingClientRect().top - viewport.getBoundingClientRect().top - 12;
+      viewport.scrollTo?.({ top: Math.max(0, top), behavior: reducedMotion ? 'instant' : 'smooth' });
+    }
+    section?.querySelector('.new-scenes-group-toggle')?.focus({ preventScroll: true });
+    setJumpTarget(null);
+  }, [jumpTarget]);
+  const style = { '--new-scene-size': `${tileSize}px`, '--illustration-stroke-width': strokeWidth };
+  if (accent != null) style['--ink-scene-accent'] = accent;
   return (
-    <div className="new-scenes-gallery" data-new-scenes-gallery="" data-layout={layout}>
-      {NEW_SCENES.map(scene => (
-        <section key={scene.id} className="new-scenes-section" aria-label={`${scene.label} views`}>
-          <h2 className="new-scenes-heading">{scene.label}</h2>
-          <div className="new-scenes-grid">
-            {scene.views.map(({ id, label, Illustration }) => (
-              <article key={id} className="new-scenes-tile" data-new-scene-tile={scene.id} data-scene-view={id}>
-                <span className="new-scenes-tile-label" aria-hidden="true">{label}</span>
-                <Illustration />
-              </article>
+    <div className="new-scenes-workspace">
+      <aside className="new-scenes-rail">
+        <nav aria-label="Illustration sections">
+          <p className="new-scenes-rail-heading">Sections</p>
+          <ul>
+            {NEW_SCENE_GROUPS.map(group => (
+              <li key={group.id}>
+                <button type="button" aria-controls={`${id}-${group.id}-section`} aria-current={activeGroup === group.id ? 'location' : undefined} onClick={() => jumpToGroup(group.id)}>{group.title.toUpperCase()}</button>
+              </li>
             ))}
-          </div>
-        </section>
-      ))}
+          </ul>
+        </nav>
+      </aside>
+      <div className="new-scenes-main">
+        {toolbar}
+        <div ref={scroller} className="new-scenes-gallery" data-new-scenes-gallery="" data-layout={layout} data-theme={theme} style={style}>
+          {NEW_SCENE_GROUPS.map(group => (
+            <section key={group.id} ref={node => { sections.current[group.id] = node; }} id={`${id}-${group.id}-section`} className="new-scenes-group" data-scene-group={group.id} aria-labelledby={`${id}-${group.id}`}>
+              <header className="new-scenes-group-heading">
+                <h2>
+                  <button id={`${id}-${group.id}`} className="new-scenes-group-toggle" type="button" aria-expanded={!collapsedGroups.has(group.id)} aria-controls={`${id}-${group.id}-content`} onClick={() => toggleGroup(group.id)}>
+                    <span>{group.title}</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+                  </button>
+                </h2>
+              </header>
+              <div id={`${id}-${group.id}-content`} className="new-scenes-grid" hidden={collapsedGroups.has(group.id)}>
+                {group.scenes.map(scene => (
+                  <section key={scene.id} className="new-scenes-section" aria-label={scene.label}>
+                    <h3 className="new-scenes-heading">{scene.label}</h3>
+                    {scene.views.map(({ id, label, caption, Illustration }) => (
+                      <div key={id} className="new-scenes-view">
+                        <article className="new-scenes-tile" data-new-scene-tile={scene.id} data-scene-view={id} aria-label={`${scene.label} · ${label}`}>
+                          <Illustration />
+                        </article>
+                        <span className="new-scenes-tile-label" title={label} aria-hidden="true">{caption}</span>
+                      </div>
+                    ))}
+                  </section>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

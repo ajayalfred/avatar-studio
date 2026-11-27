@@ -28,6 +28,23 @@ export default function App() {
   const [tab, setRouteTab] = useState(routeTab);
   const [theme, setTheme] = useState('light');
   const tabButtons = useRef([]);
+  const headerRef = useRef(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    const root = document.documentElement;
+    const previous = root.style.getPropertyValue('--studio-header-height');
+    const measure = () => root.style.setProperty('--studio-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    measure();
+    const observer = typeof window.ResizeObserver === 'function' ? new window.ResizeObserver(measure) : null;
+    observer?.observe(header);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+      if (previous) root.style.setProperty('--studio-header-height', previous);
+      else root.style.removeProperty('--studio-header-height');
+    };
+  }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => {
     const sync = () => setRouteTab(routeTab());
@@ -51,7 +68,7 @@ export default function App() {
   }
   return (
     <>
-      <div className="tabs-row">
+      <div ref={headerRef} className={`tabs-row${tab === 'new-scenes' ? ' tabs-row--sticky' : ''}`}>
         <div role="tablist" aria-label="Avatar views">{tabs.map((item, index) => <button key={item.id} type="button" ref={element => { tabButtons.current[index] = element; }} id={`tab-${item.id}`} role="tab" aria-controls={`panel-${item.id}`} aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => tabKey(event, index)}>{item.label}</button>)}</div>
         <h1 className="app-title">Omnitar Studio</h1>
         <SegmentedControl label="Color theme" value={theme} onChange={setTheme} className="theme-segments" options={['light', 'dark'].map(value => ({ value, label: `${value === 'light' ? 'Light' : 'Dark'} mode`, content: <ThemeIcon dark={value === 'dark'} /> }))} />
@@ -64,7 +81,7 @@ export default function App() {
         <section id="panel-flat" role="tabpanel" aria-labelledby="tab-flat" hidden={tab !== 'flat'}><FlatStudio active={tab === 'flat'} theme={theme} /></section>
         <section id="panel-orbs" role="tabpanel" aria-labelledby="tab-orbs" hidden={tab !== 'orbs'}><GlowingOrbStudio active={tab === 'orbs'} /></section>
         <section id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden={tab !== 'scenes'}><ScenesStudio active={tab === 'scenes'} /></section>
-        <section id="panel-new-scenes" role="tabpanel" aria-labelledby="tab-new-scenes" hidden={tab !== 'new-scenes'}><ScenesStudio active={tab === 'new-scenes'} gallery="new" /></section>
+        <section id="panel-new-scenes" role="tabpanel" aria-labelledby="tab-new-scenes" hidden={tab !== 'new-scenes'}><ScenesStudio active={tab === 'new-scenes'} gallery="new" theme={theme} /></section>
       </main>
     </>
   );

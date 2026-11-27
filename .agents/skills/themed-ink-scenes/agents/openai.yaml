@@ -1,0 +1,4 @@
+interface:
+  display_name: "Themeable Ink Scenes"
+  short_description: "Draw editable two-color scenes with theme-driven accents"
+  default_prompt: "Use $themed-ink-scenes to turn my scene description into an original editable SVG, a React component, and light/dark PNG previews."

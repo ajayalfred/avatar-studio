@@ -1,0 +1,71 @@
+// Raster checks at actual foreground surfaces, including a deliberately broken control.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+import { parseArgs } from 'node:util';
+import path from 'node:path';
+import { JSDOM } from 'jsdom';
+import { resolveIllustrationSvg } from '../.agents/skills/themed-ink-scenes/scripts/resolve-svg.mjs';
+
+const { values } = parseArgs({ options: {
+  input: { type: 'string', default: 'outputs/new-scenes' }, 'sharp-module': { type: 'string' },
+} });
+const sharp = createRequire(import.meta.url)(values['sharp-module'] || 'sharp');
+const probes = [
+  { scene: 'idea-factory', object: 'parcel', point: [305, 259], role: 'surface' },
+  { scene: 'idea-factory', object: 'parcel', point: [333, 254], role: 'surface' },
+  { scene: 'team-planning', object: 'pointing-arm', point: [150, 169], role: 'surface' },
+  { scene: 'empty-inbox', object: 'tray-front', point: [200, 291], role: 'surface' },
+  { scene: 'empty-inbox', object: 'tray-side', point: [294, 276], role: 'accent' },
+  { scene: 'document-library', object: 'folder-front', point: [270, 280], role: 'accent' },
+  { scene: 'successful-launch', object: 'rocket-body', point: [211, 203], role: 'accent', rotation: [26, 200, 200] },
+  { scene: 'paused-workflow', object: 'pause-card', point: [231, 232], role: 'accent' },
+  { scene: 'paused-workflow', object: 'completed-step', point: [111, 157], role: 'surface' },
+];
+const palettes = {
+  light: { ink: '#191919', accent: '#38a1ff', surface: '#f7f7f7', strokeWidth: 2.2 },
+  dark: { ink: '#efeeeb', accent: '#bb96ff', surface: '#1c1c1c', strokeWidth: 0.9 },
+};
+const rgb = hex => hex.slice(1).match(/../g).map(value => parseInt(value, 16));
+const rasterize = async (document, palette) => sharp(Buffer.from(resolveIllustrationSvg(document.documentElement.outerHTML, palette)))
+  .flatten({ background: palette.surface }).removeAlpha().raw().toBuffer();
+const sample = (buffer, [x, y]) => {
+  const offset = (Math.round(y * 2) * 800 + Math.round(x * 2)) * 3;
+  return [...buffer.subarray(offset, offset + 3)];
+};
+
+for (const [theme, palette] of Object.entries(palettes)) {
+  for (const probe of probes) {
+    const source = await readFile(path.join(values.input, `${probe.scene}.svg`), 'utf8');
+    const dom = new JSDOM(source, { contentType: 'image/svg+xml' });
+    try {
+      const { document } = dom.window;
+      document.documentElement.setAttribute('width', '800');
+      document.documentElement.setAttribute('height', '800');
+      const object = document.querySelector(`[data-occluder="${probe.object}"]`);
+      assert(object, `${probe.scene}: ${probe.object} exists`);
+      const surface = object.querySelector('[data-occlusion-surface]');
+      assert(surface, `${probe.object} has an opaque silhouette`);
+      assert.match(surface.getAttribute('d'), /[zZ]\s*$/, 'the silhouette is explicitly closed');
+      const [x, y] = probe.point;
+      let canvasPoint = probe.point;
+      if (probe.rotation) {
+        const [degrees, cx, cy] = probe.rotation, angle = degrees * Math.PI / 180;
+        canvasPoint = [cx + (x - cx) * Math.cos(angle) - (y - cy) * Math.sin(angle), cy + (x - cx) * Math.sin(angle) + (y - cy) * Math.cos(angle)];
+      }
+      const baseline = sample(await rasterize(document, palette), canvasPoint);
+      assert.deepEqual(baseline, rgb(palette[probe.role]), `${probe.scene} ${theme}: foreground owns the overlap pixel`);
+      const marker = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      marker.setAttribute('d', `M${x - 6} ${y}h12`);
+      marker.setAttribute('stroke-width', '4');
+      marker.setAttribute('stroke', palette[probe.role === 'surface' ? 'accent' : 'ink']);
+      object.parentNode.insertBefore(marker, object);
+      assert.deepEqual(sample(await rasterize(document, palette), canvasPoint), baseline, `${probe.scene} ${theme}: rear line is hidden`);
+      surface.remove();
+      assert.notDeepEqual(sample(await rasterize(document, palette), canvasPoint), baseline, `${probe.scene} ${theme}: removing the silhouette exposes the regression`);
+    } finally {
+      dom.window.close();
+    }
+  }
+}
+console.log(`Passed ${probes.length * 2} overlap checks across all six scenes, in both themes, with broken-silhouette controls.`);

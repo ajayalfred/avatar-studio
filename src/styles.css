@@ -5,6 +5,7 @@
     main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     [hidden] { display: none !important; }
     .tabs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 12px; margin-top: -12px; margin-bottom: 12px; border-bottom: 1px solid var(--line-color); }
+    .tabs-row--sticky { position: sticky; top: 0; z-index: 10; background: var(--page-bg); }
     .app-title { margin: 0; align-self: center; text-align: center; font-size: 14px; font-weight: 400; white-space: nowrap; }
     [role="tablist"] { display: flex; gap: 4px; min-width: 0; overflow-x: auto; }
     button { font: inherit; color: inherit; cursor: pointer; background: transparent; }

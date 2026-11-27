@@ -1,0 +1,75 @@
+---
+name: themed-ink-scenes
+description: "Create original, editable ink-and-accent SVG/React scene illustrations from a scene description or supplied visual references, with theme-controlled colors and PNG previews. Use for expressive line illustrations, onboarding scenes, and illustrated empty states."
+---
+
+# Themed Ink Scenes
+
+Create original scene drawings with a light, human line, selective solid shapes, and exactly two drawing pigments: **ink and accent**. The environment's surface is a separate background/occlusion role. Deliver editable SVG, React, and PNG previews unless the user narrows the output.
+
+**Accent is fill-only. Never use it for outlines, strokes, arrows, checks, trails, or conveyor edges.** Use ink for contours and line details, with surface-colored negative cuts only where needed. An accent selection changes filled areas across the illustration while its contours retain the theme's ink.
+
+## Learn the visual language first
+
+Read [visual-grammar.md](references/visual-grammar.md) before composing. It distinguishes the recognizable drawing decisions from merely making a sparse icon. The guide comes from all 88 user-supplied local references, plus the user's architecture example; see [study.md](references/study.md) for evidence and limits. No model was trained and no complete commercial library was reviewed.
+
+For people or containers, also read [construction.md](references/construction.md). Human joints and proportions must be anatomically coherent; container openings, rims, walls, floors, and contents must describe a believable volume. Artistic freedom applies to viewpoint, composition, line, gesture, and narrative scale within those constraints.
+
+Use the supplied files when present. The user stopped external downloads: do not fetch more references without a new request. Reference files belong in the private study folder, not in the shipped illustration or copied into the skill package.
+
+## Turn a description into a drawing
+
+1. Identify the subject, action, and visual metaphor. Decide what must be understood at the smallest intended size. Infer routine details; ask only when ambiguity would change the scene's meaning.
+2. Choose a composition: object close-up, person doing something, a small group, diagram, or environment. State the dominant subject, supporting props, accent carrier, viewpoint, and intended size in a short brief.
+3. Block silhouettes and overlaps before interior details. Choose an expressive angle for each scene; vary tilt and viewpoint across a batch rather than imposing one camera. Keep that chosen geometry stable across renders, size changes, and themes. For architecture matching the user's example, a shallow front edge around 12° and a steeper return around 26° is one useful preset.
+4. Draw deliberate curves, soft corners, and slight asymmetry. Choose a few solid ink anchors and a meaningful accent mass. Many accent shapes have no ink outline. Remove hidden edges and unnecessary seams. Avoid reducing every subject to perfect rectangular boxes.
+5. Add only details that identify the subject or explain the action. Express a person's intent through posture and hands before adding facial detail. Add context, plants, symbols, or action marks only when they contribute to the scene.
+6. Assign paint roles while drawing. Do not paint everything blue and recolor it later, or bake a white page into faces and clothing. Follow [palette-contract.md](references/palette-contract.md).
+7. Resolve every overlap using [occlusion.md](references/occlusion.md). Paint complete rear objects, including their details, before the next foreground object's opaque silhouette. A visually unpainted face still needs a surface fill when it hides something. Clip interior details to their owning surface. Never let conveyors, shelf edges, connectors, or background marks show through foreground objects.
+8. Audit construction before export. Inspect each person's neck/shoulders and limb connections, and each container's rim, inner walls, floor, and occupied space. An empty container must read as empty. Fix anatomy or the underlying volume rather than adding details to disguise an inconsistency.
+
+Preserve the user's brief. Use the references to learn general construction and color handling; invent the composition and contours rather than tracing or reassembling source assets. A style study is not a license to ship the reference files.
+
+## Output contract
+
+- Use `--illustration-ink`, `--illustration-accent`, and `--illustration-surface`. Defaults: `#191919`, `#38a1ff`, and the host surface. Accent is an app input and can differ between themes.
+- Expose `--illustration-stroke-width` and an optional `strokeWidth` prop. Start at 2.2 in light mode and 0.9 in dark mode; allow independent theme adjustments. Scale heavier detail strokes proportionally instead of leaving hardcoded exceptions. Changing width must preserve geometry, opaque fills, and clipping.
+- Prefer a `400 400` viewBox for square scenes. Keep useful breathing room; don't force an elongated scene to fill the square vertically.
+- Keep paths and semantic groups editable. Inline SVG/React supports app CSS variables; an SVG loaded through `<img>` does not inherit the surrounding page's tokens. Explain that integration difference when relevant.
+- Use an accessible title/description with per-instance IDs in React. Expose `size`, `ink`, `accent`, `surface`, `strokeWidth`, and `decorative` when integrating. Use [InkIllustration.jsx](assets/InkIllustration.jsx) as the frame; its `InkObject` helper paints a complete opaque silhouette and clips its details.
+- Generate the standalone SVG and React from the same geometry. PNG is an export, never a raster image embedded in an otherwise empty SVG.
+- Use [original-inbox.svg](assets/original-inbox.svg) only as a small original example of the paint contract. Do not reuse its composition for unrelated briefs.
+
+[OriginalInbox.jsx](assets/OriginalInbox.jsx) contains the same example geometry in the React frame. Set palette props directly, or omit them to inherit the host's CSS tokens:
+
+```jsx
+<OriginalInbox size={160} accent="var(--app-accent)" surface="var(--page-bg)" />
+```
+
+## Inspect, then finish
+
+Validate the SVG's palette and references:
+
+```sh
+python3 scripts/validate-svg.py path/to/scene.svg
+```
+
+Render in both themes at the smallest requested size and a normal display size:
+
+```sh
+node scripts/render-previews.mjs --input path/to/scene.svg --output path/to/previews --sizes 160,480,720
+```
+
+Run these commands from the skill directory, or prefix the script paths with its location. The Node scripts need an existing Sharp installation. If it is outside Node's normal resolution, pass `--sharp-module /path/to/installed/sharp`. They do not install packages or download images.
+
+Inspect the actual PNGs. Check silhouette readability, clear gestures, contrast, and color hierarchy. Audit every foreground overlap at the smallest size and at an enlarged size in both themes: rear contours stop at the occluder, interior marks stay on their own face, and intended openings remain open. Include a pixel check at an actual overlap for each scene; a source-level palette pass cannot prove occlusion. Change the accent to a second hue to expose hardcoded paint. Preserve repository browser restrictions; local SVG rasterization is sufficient here.
+
+Do not use a fixed path count as a quality score. Simplify repeated texture, unreadable marks, and unneeded seams while retaining the details that carry the story. Report what was generated and checked, and any unresolved visual limitation.
+
+## Organize scenes by product meaning
+
+Give catalog entries stable semantic IDs, the original scene prompt, a thematic group, and feature keywords. Use those meanings when extending a product's feature set; never infer a scene's purpose from its display number. Each group must represent one theme; split combined categories instead of joining them with an ampersand. This project's groups are Automation, Workflows, Planning, Delivery, Content, and Communication. Add a new group when a future feature does not fit. Keep display numbers sequential in group order and preserve the scene IDs when regrouping.
+
+## Reviewing another supplied batch
+
+Use `scripts/analyze-references.mjs --input FOLDER --output FOLDER` to inventory local references and create indexed contact sheets. It records dimensions, hashes, approximate pigment statistics, and explicit visual-review fields. Inspect every sheet before marking files reviewed. Distinguish reference PNG observations from unknown source-vector construction. Do not claim coverage beyond the supplied batch.
