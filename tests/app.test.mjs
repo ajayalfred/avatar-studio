@@ -17,7 +17,10 @@ test('React renders the current studio, accessible controls and all historical m
     const { default: App } = await import(file.href);
     const html = renderToString(createElement(App));
     assert(html.includes('<h1 class="app-title">Omnitar Studio</h1>'));
-    assert(html.includes('id="tab-flat" role="tab" aria-controls="panel-flat" aria-selected="true"'));
+    assert(html.includes('id="tab-new-scenes" role="tab" aria-controls="panel-new-scenes" aria-selected="true"'), 'the app opens on New Scenes');
+    assert(html.includes('id="panel-new-scenes" role="tabpanel" aria-labelledby="tab-new-scenes">'), 'its panel is shown');
+    assert(html.includes('id="tab-flat" role="tab" aria-controls="panel-flat" aria-selected="false"'));
+    assert(html.includes('id="panel-flat" role="tabpanel" aria-labelledby="tab-flat" hidden=""'));
     assert(html.includes('id="tab-orbs" role="tab" aria-controls="panel-orbs" aria-selected="false"'), 'the orb study has its own header tab');
     assert(html.includes('>Glowing orb agent</button>'));
     assert(html.includes('id="panel-orbs" role="tabpanel" aria-labelledby="tab-orbs" hidden=""'));
@@ -25,9 +28,6 @@ test('React renders the current studio, accessible controls and all historical m
     assert(html.includes('id="tab-scenes" role="tab" aria-controls="panel-scenes" aria-selected="false"'), 'the scene library has its own header tab');
     assert(html.includes('>Scenes</button>'));
     assert.deepEqual([...html.matchAll(/role="tab"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]), ['Images', '360° rotation', 'Flat 2D', 'Glowing orb agent', 'Scenes', 'New Scenes'], 'New Scenes sits right of Scenes');
-    assert(html.includes('id="tab-new-scenes" role="tab" aria-controls="panel-new-scenes" aria-selected="false"'), 'scenes in progress have their own header tab');
-    assert(html.includes('id="panel-new-scenes" role="tabpanel" aria-labelledby="tab-new-scenes" hidden=""'));
-    assert(!html.includes('data-new-scenes-gallery'), 'new scenes load only when their tab opens');
     assert(html.includes('id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden=""'));
     assert(!html.includes('data-scenes-gallery'), 'scenes load only when their tab opens');
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);

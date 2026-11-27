@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import * as geometry from '../src/new-scenes/factory/geometry.js';
+import * as flat from '../src/new-scenes/factory/flat.js';
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true });
 globalThis.window = dom.window;
@@ -18,12 +19,13 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const outdir = new URL(`../work/new-scenes-test-${process.pid}/`, import.meta.url);
 after(() => { rmSync(outdir, { recursive: true, force: true }); dom.window.close(); });
 const result = await build({
-  entryPoints: ['src/new-scenes/NewScenesGallery.jsx', 'src/new-scenes/factory/FactoryIllustration.jsx', 'src/components/ScenesStudio.jsx'],
+  entryPoints: ['src/new-scenes/NewScenesGallery.jsx', 'src/new-scenes/factory/FactoryIllustration.jsx', 'src/new-scenes/factory/FactoryFlatIllustration.jsx', 'src/components/ScenesStudio.jsx'],
   outdir: fileURLToPath(outdir), outbase: 'src', bundle: true, splitting: true, format: 'esm',
   platform: 'node', packages: 'external', jsx: 'automatic', loader: { '.css': 'empty' }, metafile: true, logLevel: 'silent',
 });
 const { NewScenesGallery } = await import(new URL('new-scenes/NewScenesGallery.js', outdir));
 const { FactoryIllustration } = await import(new URL('new-scenes/factory/FactoryIllustration.js', outdir));
+const { FactoryFlatIllustration } = await import(new URL('new-scenes/factory/FactoryFlatIllustration.js', outdir));
 const { ScenesStudio } = await import(new URL('components/ScenesStudio.js', outdir));
 
 async function mount(element) {
@@ -54,19 +56,26 @@ test('the ink factory is local SVG, without Hairline, scene-package helpers, or 
   assert(sources.every(file => !/packages\/scenes|hairline|framer-motion/.test(file)), sources.join('\n'));
   const markup = renderToStaticMarkup(h(NewScenesGallery));
   const root = new JSDOM(markup).window.document;
-  assert.equal(root.querySelectorAll('[data-new-scene-tile]').length, 1);
-  assert.equal(root.querySelector('[data-new-scene-tile]').dataset.newSceneTile, 'factory-ink');
+  const tiles = [...root.querySelectorAll('[data-new-scene-tile]')];
+  assert.deepEqual(tiles.map(tile => `${tile.dataset.newSceneTile}:${tile.dataset.sceneView}`), ['factory:isometric', 'factory:flat'], 'each scene is an isometric and flat pair');
   assert.equal(root.querySelector('[data-scenes-gallery], [data-factory-variants], [data-hairline-scene], foreignObject, image, iframe, script, animate'), null);
-  const svg = root.querySelector('svg[data-ink-factory]');
-  assert.equal(svg.getAttribute('role'), 'img');
-  assert.equal(svg.getAttribute('viewBox'), '0 0 1000 700');
-  const parts = [...svg.querySelectorAll('[data-factory-part]')].map(node => node.dataset.factoryPart);
-  assert.deepEqual(parts, ['feed-silo', 'hall', 'intake-conveyor', 'chimneys', 'hopper', 'sawtooth-roof', 'pistons', 'flywheel', 'output-door', 'output-conveyor', 'dispatch', 'steam']);
-  assert.equal(svg.querySelector('text, filter, linearGradient, radialGradient, [stroke-dasharray]'), null, 'no labels, effects, shading, or belt texture');
-  assert(svg.querySelectorAll('path').length < 75, 'small-size study stays sparse');
-  for (const path of svg.querySelectorAll('path')) {
-    assert(path.getAttribute('d')?.length > 5, 'paths are not empty');
-    assert(!/NaN|Infinity|undefined/.test(path.getAttribute('d')), 'path coordinates are finite');
+  const parts = {
+    isometric: ['feed-silo', 'hall', 'intake-conveyor', 'chimneys', 'hopper', 'sawtooth-roof', 'pistons', 'flywheel', 'output-door', 'output-conveyor', 'dispatch', 'steam'],
+    // Pistons stand behind the sawtooth bays, so the front view leaves them out.
+    flat: ['sawtooth-roof', 'chimneys', 'hopper', 'intake-conveyor', 'feed-silo', 'hall', 'flywheel', 'output-door', 'output-conveyor', 'dispatch', 'steam', 'ground'],
+  };
+  for (const tile of tiles) {
+    const svg = tile.querySelector('svg[data-ink-factory]');
+    assert.equal(svg.dataset.sceneView, tile.dataset.sceneView);
+    assert.equal(svg.getAttribute('role'), 'img');
+    assert.equal(svg.getAttribute('viewBox'), '0 0 1000 700');
+    assert.deepEqual([...svg.querySelectorAll('[data-factory-part]')].map(node => node.dataset.factoryPart), parts[tile.dataset.sceneView]);
+    assert.equal(svg.querySelector('text, filter, linearGradient, radialGradient, [stroke-dasharray]'), null, 'no labels, effects, shading, or belt texture');
+    assert(svg.querySelectorAll('path').length < 75, 'small-size study stays sparse');
+    for (const path of svg.querySelectorAll('path')) {
+      assert(path.getAttribute('d')?.length > 5, 'paths are not empty');
+      assert(!/NaN|Infinity|undefined/.test(path.getAttribute('d')), 'path coordinates are finite');
+    }
   }
   assertReferences(root);
 });
@@ -88,10 +97,20 @@ test('factory bounds fit the tile and preserve intake-right / output-left stagin
   assert(wheelWidth * 0.32 > 20, 'the flywheel is still over 20px wide at a 320px tile width');
 });
 
+test('the flat view fits the tile, stands on one ground line, and keeps the same staging', () => {
+  for (const [x, y] of flat.FLAT_POINTS) {
+    assert(Number.isFinite(x) && Number.isFinite(y));
+    assert(x > 60 && x < 940 && y > 40 && y < 650, `flat point ${x},${y} stays inside the padded frame`);
+  }
+  assert(flat.front(-86, 0)[0] > flat.front(105, 0)[0], 'intake is on the right, output on the left');
+  assert(flat.front(0, 0)[1] === flat.GROUND_Y, 'everything stands on the ground line');
+  assert(flat.front(0, 70)[1] < flat.front(0, 38)[1], 'z is up');
+});
+
 test('multiple ink studies have isolated SVG names and clips', () => {
-  const markup = renderToStaticMarkup(h('div', null, h(FactoryIllustration), h(FactoryIllustration)));
+  const markup = renderToStaticMarkup(h('div', null, h(FactoryIllustration), h(FactoryIllustration), h(FactoryFlatIllustration), h(FactoryFlatIllustration)));
   const root = new JSDOM(markup).window.document;
-  assert.equal(root.querySelectorAll('svg[data-ink-factory]').length, 2);
+  assert.equal(root.querySelectorAll('svg[data-ink-factory]').length, 4);
   assertReferences(root);
 });
 

@@ -1,4 +1,4 @@
-import { outline, project, roundSolid, ROOF_BAYS, ring, stroke, wall, wallRing, LID } from './geometry.js';
+import { CLOUD, outline, project, roundSolid, ROOF_BAYS, ring, stroke, wall, wallRing, LID } from './geometry.js';
 
 export function Surface({ d, ...props }) {
   return <path d={d} className="ink-factory__surface" {...props} />;
@@ -82,7 +82,6 @@ export function Flywheel() {
   );
 }
 
-const CLOUD = 'M-14,6C-22,5-23,-5-16,-9C-17,-18-6,-22,0,-16C7,-21,17,-14,15,-7C24,-3,20,9,12,9C7,15-1,12-5,10C-9,13-16,11-14,6Z';
 export function Steam() {
   return (
     <g data-factory-part="steam">

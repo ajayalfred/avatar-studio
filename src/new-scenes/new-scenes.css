@@ -3,6 +3,7 @@
   --ink-scene-surface: var(--page-bg, #f7f7f7);
   display: flex;
   flex-direction: column;
+  gap: 32px;
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
@@ -24,8 +25,7 @@ html[data-theme="dark"] .new-scenes-gallery {
 }
 
 .new-scenes-heading,
-.new-scenes-tile-label,
-.new-scenes-tile-status {
+.new-scenes-tile-label {
   margin: 0;
   font: 400 10px/14px ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--muted-text, #666);
@@ -38,8 +38,9 @@ html[data-theme="dark"] .new-scenes-gallery {
   gap: 6px;
 }
 
+/* Grid view pairs each scene's isometric and flat views side by side. */
 .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .new-scenes-tile {
@@ -55,16 +56,13 @@ html[data-theme="dark"] .new-scenes-gallery {
   background: var(--ink-scene-surface);
 }
 
-.new-scenes-tile-label,
-.new-scenes-tile-status {
+.new-scenes-tile-label {
   position: absolute;
   top: 10px;
+  left: 12px;
   z-index: 1;
   pointer-events: none;
 }
-
-.new-scenes-tile-label { left: 12px; }
-.new-scenes-tile-status { right: 12px; }
 
 .ink-factory {
   display: block;
@@ -88,7 +86,3 @@ html[data-theme="dark"] .new-scenes-gallery {
 .ink-factory__surface { fill: var(--ink-scene-surface, #f7f7f7); }
 .ink-factory__solid { fill: currentColor; }
 .ink-factory__detail { stroke-width: 0.8; }
-
-@media (max-width: 480px) {
-  .new-scenes-tile-status { display: none; }
-}

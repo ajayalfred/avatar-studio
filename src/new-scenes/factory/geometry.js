@@ -39,6 +39,9 @@ export function outline(points, radius = 3, bend = 0.3) {
   }).join('') + 'Z';
 }
 
+/** A steam puff in screen units, centred on the origin; both views place and scale it. */
+export const CLOUD = 'M-14,6C-22,5-23,-5-16,-9C-17,-18-6,-22,0,-16C7,-21,17,-14,15,-7C24,-3,20,9,12,9C7,15-1,12-5,10C-9,13-16,11-14,6Z';
+
 export function box(x0, y0, x1, y1, z0, z1, radius = 5) {
   const a = project(x0, y0, z1), b = project(x1, y0, z1), c = project(x1, y0, z0);
   const d = project(x1, y1, z0), e = project(x0, y1, z0), f = project(x0, y1, z1);

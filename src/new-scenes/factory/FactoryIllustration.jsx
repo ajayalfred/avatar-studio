@@ -4,19 +4,20 @@ import {
 } from './geometry.js';
 import { Box, Chimneys, Flywheel, Hopper, Ink, Pistons, RoofBays, RoundSolid, Steam, Surface } from './FactoryParts.jsx';
 
-/** First still of the locally drawn factory. Avatar artwork and animation are deliberately not rebuilt here. */
+/** Isometric view of the locally drawn factory, paired with FactoryFlatIllustration. Avatars are not rebuilt here. */
 export function FactoryIllustration() {
   const id = `ink-factory-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
     <svg
       className="ink-factory"
       data-ink-factory=""
+      data-scene-view="isometric"
       viewBox={VIEWBOX.join(' ')}
       role="img"
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-description`}
     >
-      <title id={`${id}-title`}>Factory — ink illustration study</title>
+      <title id={`${id}-title`}>Factory — isometric ink study</title>
       <desc id={`${id}-description`}>
         A minimal, lightly hand-drawn factory in a three-quarter view. An inclined conveyor feeds an
         open hopper above a sawtooth roof. Two chimneys, three pistons, and a flywheel suggest processing.
