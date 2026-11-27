@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createElement as h, act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
+import { fileURLToPath } from 'node:url';
 
 const sceneDir = new URL('../packages/scenes/src/scenes/', import.meta.url);
 const sceneFiles = readdirSync(sceneDir).filter(file => file.endsWith('Scene.tsx')).sort();
@@ -26,7 +27,7 @@ const outdir = new URL(`../work/scenes-test-${process.pid}/`, import.meta.url);
 after(() => rmSync(outdir, { recursive: true, force: true }));
 await build({
   entryPoints: ['packages/scenes/src/index.ts', 'packages/scenes/src/scenes/factory/layout.ts', 'packages/scenes/src/scenes/factory/timeline.ts', ...sceneFiles.map(file => `packages/scenes/src/scenes/${file}`)],
-  outdir: outdir.pathname, outbase: 'packages/scenes/src', bundle: true, splitting: true, format: 'esm', platform: 'node',
+  outdir: fileURLToPath(outdir), outbase: 'packages/scenes/src', bundle: true, splitting: true, format: 'esm', platform: 'node',
   packages: 'external', jsx: 'automatic', logLevel: 'silent',
   plugins: [{ name: 'no-css', setup(bundle) {
     bundle.onResolve({ filter: /\.css$/ }, ({ path }) => ({ path, namespace: 'no-css' }));
@@ -113,6 +114,16 @@ test('the gallery mounts all twelve tiles with their scenes', async () => {
     const tiles = [...view.container.querySelectorAll('[data-scene-tile]')];
     assert.equal(tiles.length, 12);
     for (const tile of tiles) assert(tile.querySelector('svg[data-hairline-scene]'), `${tile.dataset.sceneTile} tile renders its scene`);
+  } finally { await view.unmount(); }
+});
+
+test('New Scenes starts empty and shares no tiles with the library', async () => {
+  assert.deepEqual(modules.index.NEW_SCENE_SECTIONS, []);
+  const view = await mount(h(modules.index.NewScenesGallery));
+  try {
+    assert.deepEqual(view.errors, []);
+    assert(view.container.querySelector('[data-new-scenes-gallery]'), 'renders the New Scenes gallery');
+    assert.equal(view.container.querySelector('[data-scenes-gallery], [data-factory-variants], [data-scene-tile], svg'), null, 'no library scenes, review tiles or drawings');
   } finally { await view.unmount(); }
 });
 

@@ -5,11 +5,14 @@ import { sceneToken } from '../tokens';
 type SceneModule = Record<string, unknown>;
 
 const sceneLoaders = import.meta.glob<SceneModule>(['../scenes/*Scene.tsx', '../hairline/__SampleScene.tsx']);
+/** Review-only Factory redesigns (`variants/<slug>/index.tsx`), listed as `Factory-<slug>` until one is chosen. */
+const factoryVariantLoaders = import.meta.glob<SceneModule>('../scenes/factory/variants/*/index.tsx');
 
 /** Scene name → lazy module loader; `../scenes/FactoryScene.tsx` → `Factory`. */
-const scenes: Record<string, () => Promise<SceneModule>> = Object.fromEntries(
-  Object.entries(sceneLoaders).map(([file, load]) => [file.split('/').pop()!.replace(/Scene\.tsx$/, ''), load]),
-);
+const scenes: Record<string, () => Promise<SceneModule>> = Object.fromEntries([
+  ...Object.entries(sceneLoaders).map(([file, load]) => [file.split('/').pop()!.replace(/Scene\.tsx$/, ''), load]),
+  ...Object.entries(factoryVariantLoaders).map(([file, load]) => [`Factory-${file.split('/').at(-2)}`, load]),
+]);
 const sceneNames = Object.keys(scenes).sort();
 
 const SHEET_COLUMNS = 4;
@@ -23,7 +26,7 @@ type LoadState =
   | { status: 'error'; message: string };
 
 function resolveScene(mod: SceneModule, name: string): ComponentType | null {
-  const named = mod[`${name}Scene`];
+  const named = mod[`${name}Scene`] ?? (name.startsWith('Factory-') ? mod.FactoryVariant : undefined);
   if (typeof named === 'function') return named as ComponentType;
   const exported = Object.values(mod).filter((value) => typeof value === 'function');
   return exported.length === 1 ? (exported[0] as ComponentType) : null;

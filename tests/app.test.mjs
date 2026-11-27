@@ -12,7 +12,7 @@ const catalog = JSON.parse(readFileSync(new URL('../src/avatar/catalog.generated
 test('React renders the current studio, accessible controls and all historical media', async () => {
   const file = new URL(`../work/react-ssr-${process.pid}.mjs`, import.meta.url);
   try {
-    const bundle = await build({ entryPoints: ['src/App.jsx'], bundle: true, write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', define: { 'import.meta.env.BASE_URL': JSON.stringify('/') } });
+    const bundle = await build({ entryPoints: ['src/App.jsx'], bundle: true, write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', loader: { '.css': 'empty' }, define: { 'import.meta.env.BASE_URL': JSON.stringify('/') } });
     writeFileSync(file, bundle.outputFiles[0].text);
     const { default: App } = await import(file.href);
     const html = renderToString(createElement(App));
@@ -24,6 +24,10 @@ test('React renders the current studio, accessible controls and all historical m
     assert.equal([...html.matchAll(/data-orb-agent="/g)].length, 11, 'the orb study has a hero, four variants and six state previews');
     assert(html.includes('id="tab-scenes" role="tab" aria-controls="panel-scenes" aria-selected="false"'), 'the scene library has its own header tab');
     assert(html.includes('>Scenes</button>'));
+    assert.deepEqual([...html.matchAll(/role="tab"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]), ['Images', '360° rotation', 'Flat 2D', 'Glowing orb agent', 'Scenes', 'New Scenes'], 'New Scenes sits right of Scenes');
+    assert(html.includes('id="tab-new-scenes" role="tab" aria-controls="panel-new-scenes" aria-selected="false"'), 'scenes in progress have their own header tab');
+    assert(html.includes('id="panel-new-scenes" role="tabpanel" aria-labelledby="tab-new-scenes" hidden=""'));
+    assert(!html.includes('data-new-scenes-gallery'), 'new scenes load only when their tab opens');
     assert(html.includes('id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden=""'));
     assert(!html.includes('data-scenes-gallery'), 'scenes load only when their tab opens');
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);

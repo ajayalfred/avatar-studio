@@ -65,10 +65,10 @@ import {
 
 const COLORS = CAST.map((a) => a.color);
 /** Reduced motion freezes on a still of whole input blobs and finished avatars on their belts. */
-const REST_FRAME = 0.75;
+export const REST_FRAME = 0.75;
 
 /** Colour k's finished avatar: revealed through the doorway, riding at one speed, hidden by the dispatch box. */
-function StreamAvatar({ k, progress }: { k: number; progress: MotionValue<number> }) {
+export function StreamAvatar({ k, progress }: { k: number; progress: MotionValue<number> }) {
   const xa = useTransform(progress, (p) => avatarX(k, p));
   const { x, y } = useScreenOffset(SC, useTransform(xa, (v) => v - AVATAR_AT[0]));
   const occluder = useTransform(xa, outputWallOccluder);

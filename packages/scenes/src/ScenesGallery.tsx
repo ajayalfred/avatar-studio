@@ -18,6 +18,9 @@ const ReadingScene = lazy(() => import('./scenes/ReadingScene').then((m) => ({ d
 const SeesawScene = lazy(() => import('./scenes/SeesawScene').then((m) => ({ default: m.SeesawScene })));
 const TrampolineScene = lazy(() => import('./scenes/TrampolineScene').then((m) => ({ default: m.TrampolineScene })));
 
+/** A Factory redesign under review: `scenes/factory/variants/<slug>/index.tsx` exports `FactoryVariant`. */
+const factoryVariant = (load: () => Promise<{ FactoryVariant: ComponentType }>) => lazy(() => load().then((m) => ({ default: m.FactoryVariant })));
+
 class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
 
@@ -67,6 +70,24 @@ export const SCENE_SECTIONS: SceneSectionDefinition[] = [
   },
 ];
 
+/**
+ * TEMPORARY review section at the top of the Scenes tab: the box 02 redesigns in scenes/factory/variants/.
+ * Delete it with the variants once one is picked. Its tiles are not library tiles (no `data-scene-tile`).
+ */
+const FACTORY_VARIANTS_REVIEW: SceneSectionDefinition = {
+  title: 'Factory variants · temporary review',
+  tiles: [
+    { label: '02 · NOW', scene: 'Factory', Scene: FactoryScene },
+    { label: '02 · A MONOLITH', scene: 'Factory-monolith', Scene: factoryVariant(() => import('./scenes/factory/variants/monolith/index')) },
+    { label: '02 · B WORKS', scene: 'Factory-works', Scene: factoryVariant(() => import('./scenes/factory/variants/works/index')) },
+    { label: '02 · C REFINED', scene: 'Factory-refined', Scene: factoryVariant(() => import('./scenes/factory/variants/refined/index')) },
+    { label: '02 · D STEPPED', scene: 'Factory-stepped', Scene: factoryVariant(() => import('./scenes/factory/variants/stepped/index')) },
+  ],
+};
+
+/** Scenes on the Studio's New Scenes tab, kept apart from the library above. Empty until the first new scene. */
+export const NEW_SCENE_SECTIONS: SceneSectionDefinition[] = [];
+
 const LABEL_STYLE: CSSProperties = {
   margin: 0,
   fontFamily: sceneToken('mono'),
@@ -88,9 +109,9 @@ const TILE_STYLE: CSSProperties = {
   backgroundColor: sceneToken('plate'),
 };
 
-function Tile({ label, scene, Scene }: SceneTileDefinition) {
+function Tile({ label, scene, Scene, review = false }: SceneTileDefinition & { review?: boolean }) {
   return (
-    <div data-scene-tile={scene} style={TILE_STYLE}>
+    <div data-scene-tile={review ? undefined : scene} data-factory-variant-tile={review ? scene : undefined} style={TILE_STYLE}>
       <span style={{ ...LABEL_STYLE, position: 'absolute', left: 8, top: 8, zIndex: 20 }} aria-hidden="true">
         {label}
       </span>
@@ -114,13 +135,19 @@ export interface ScenesGalleryProps {
   avatarSize?: number;
 }
 
-/** Every scene in the library, per section: a 3-column grid of 10:7 tiles, or a single-column thread. */
-export function ScenesGallery({ layout = 'grid', avatarSize = AVATAR_SIZE }: ScenesGalleryProps) {
+function Gallery({
+  sections,
+  review,
+  marker,
+  layout = 'grid',
+  avatarSize = AVATAR_SIZE,
+}: ScenesGalleryProps & { sections: SceneSectionDefinition[]; review?: SceneSectionDefinition; marker: 'data-scenes-gallery' | 'data-new-scenes-gallery' }) {
   const thread = layout === 'thread';
+  const grid = { display: 'grid', gridTemplateColumns: thread ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: 6 };
   return (
     <SceneAvatarSizeContext.Provider value={avatarSize}>
       <div
-        data-scenes-gallery=""
+        {...{ [marker]: '' }}
         data-layout={layout}
         style={{
           display: 'flex',
@@ -133,10 +160,21 @@ export function ScenesGallery({ layout = 'grid', avatarSize = AVATAR_SIZE }: Sce
           paddingBottom: 32,
         }}
       >
-        {SCENE_SECTIONS.map((section) => (
+        {review && (
+          <section data-factory-variants="" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <h2 style={LABEL_STYLE}>{review.title.toUpperCase()}</h2>
+            <div style={grid}>
+              {review.tiles.map((tile) => (
+                <Tile key={tile.label} {...tile} review />
+              ))}
+            </div>
+          </section>
+        )}
+        {!review && sections.length === 0 && <p style={LABEL_STYLE}>NO NEW SCENES YET</p>}
+        {sections.map((section) => (
           <section key={section.title} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <h2 style={LABEL_STYLE}>{section.title.toUpperCase()}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: thread ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: 6 }}>
+            <div style={grid}>
               {section.tiles.map((tile) => (
                 <Tile key={tile.label} {...tile} />
               ))}
@@ -146,4 +184,14 @@ export function ScenesGallery({ layout = 'grid', avatarSize = AVATAR_SIZE }: Sce
       </div>
     </SceneAvatarSizeContext.Provider>
   );
+}
+
+/** Every scene in the library, per section: a 3-column grid of 10:7 tiles, or a single-column thread. */
+export function ScenesGallery(props: ScenesGalleryProps) {
+  return <Gallery {...props} sections={SCENE_SECTIONS} review={FACTORY_VARIANTS_REVIEW} marker="data-scenes-gallery" />;
+}
+
+/** The New Scenes tab (NEW_SCENE_SECTIONS), laid out like the library. */
+export function NewScenesGallery(props: ScenesGalleryProps) {
+  return <Gallery {...props} sections={NEW_SCENE_SECTIONS} marker="data-new-scenes-gallery" />;
 }

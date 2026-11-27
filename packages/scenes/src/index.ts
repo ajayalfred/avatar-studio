@@ -1,4 +1,6 @@
 export {
+  NewScenesGallery,
+  NEW_SCENE_SECTIONS,
   ScenesGallery,
   SCENE_SECTIONS,
   type ScenesGalleryLayout,
