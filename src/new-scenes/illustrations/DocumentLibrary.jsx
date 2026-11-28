@@ -3,7 +3,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 /** A little open archive, with a large loose folder brought to the foreground. */
 export function DocumentLibrary(props) {
   return (
-    <InkIllustration
+    <InkIllustration backdrop
       scene="document-library"
       title="A document library"
       description="An open shelf holds upright files, leaning binders, and stacked papers. An oversized accent folder in front makes the archive easy to recognize."
@@ -38,7 +38,6 @@ export function DocumentLibrary(props) {
         <path d="m254 250 48-7-1 18-42 6Z" fill={SURFACE} stroke="none" />
         <path d="m262 254 29-4" />
       </InkObject>
-      <path d="m63 316 53 7m26 3 48 6m123-10 30-5" />
     </InkIllustration>
   );
 }

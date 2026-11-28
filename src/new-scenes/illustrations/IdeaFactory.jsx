@@ -3,7 +3,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 /** A three-quarter factory: a lightbulb goes in, a finished parcel comes out. */
 export function IdeaFactory(props) {
   return (
-    <InkIllustration
+    <InkIllustration backdrop
       scene="idea-factory"
       title="A factory processing ideas"
       description="A bright idea travels into a small factory. An open hopper, one chimney, and an outgoing checked parcel tell the story of turning ideas into finished work."
@@ -43,7 +43,6 @@ export function IdeaFactory(props) {
         <path d="m298 249 21 5 22-13m-22 13 1 26" />
         <path d="m304 263 5 6 7-11" stroke="currentColor" />
       </InkObject>
-      <path d="m115 309 61 14m44 12 28-16M52 306l26 6" />
     </InkIllustration>
   );
 }

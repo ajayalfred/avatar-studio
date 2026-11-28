@@ -3,7 +3,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 /** Six selected editorial illustrations grounded in scheduled tasks and integration triggers. */
 export function DailyBriefing(props) {
   return (
-    <InkIllustration scene="daily-briefing" title="Your daily briefing, already prepared" description="Morning light rises behind an unattended desk. A generous checked briefing curls in front of the open laptop, ready before the first cup of coffee." {...props}>
+    <InkIllustration backdrop scene="daily-briefing" title="Your daily briefing, already prepared" description="Morning light rises behind an unattended desk. A generous checked briefing curls in front of the open laptop, ready before the first cup of coffee." {...props}>
       <path d="M68 205V82q76-12 151 0v98M68 160h151" />
       <path d="M91 159a53 53 0 0 1 106 0Z" fill={SURFACE} />
       <path d="m143 86-1-16m-40 33-11-12m92 13 12-11M77 278l-4 48m239-41 3 40" />
@@ -22,36 +22,39 @@ export function DailyBriefing(props) {
       <InkObject name="coffee-cup" outline="m329 230 29 1-3 34q-14 14-27-1Z">
         <path d="M329 233q14 8 29 0" />
       </InkObject>
-      <path d="m291 331 30 1M85 341h58" />
     </InkIllustration>
   );
 }
 
 export function MessageTrigger(props) {
   return (
-    <InkIllustration scene="message-trigger" title="A new message sets an agent to work" description="An oversized incoming conversation bubble pulls a cord on a service bell. Below, a task card is being completed: a visual metaphor for a polling automation responding to a new message." {...props}>
-      <path d="M135 169c-25 31 8 54 48 55l35-1m-5-91v42" />
+    <InkIllustration backdrop scene="message-trigger" title="A new message sets an agent to work" description="An oversized incoming conversation bubble pulls a cord on a service bell. Below, a task card is being completed: a visual metaphor for a polling automation responding to a new message." {...props}>
+      <path d="M135 169c-25 31 8 54 48 55l35-1" />
       <InkObject name="trigger-bubble" outline="M68 85q-10 0-11 12l-8 67q-1 12 11 13l24 3-8 25 34-22 55 6q12 1 13-11l8-67q2-12-11-13Z">
         <path d="m78 121 77 9m-80 10 55 6m-58 12 67 7" />
       </InkObject>
-      <path d="M182 232q47 17 116-4m-57-60v-15q0-15-15-15h-13" />
-      <InkObject name="event-bell" outline="M179 223q11-9 13-28c2-35 63-41 70-6q4 20 20 26l3 9q-53 17-106 7Z">
-        <path d="M201 197q10-24 39-18m-33 47q29 1 54-7" />
-        <path d="m224 166-2-12q8-7 16-1l1 13" />
+      <path d="M232 160v13" />
+      <InkObject name="bell-pedestal" outline="M179 225q49 14 108-5l-1 10q-54 17-108 4Z">
+        <path d="M180 229q51 13 106-5" />
+      </InkObject>
+      <InkObject name="event-bell" outline="M185 219c7-6 4-27 17-39 14-15 39-15 54-5 16 11 11 27 24 37l2 7q-47 17-98 7Z">
+        <path d="M201 192q9-17 29-16m-36 43q41 9 76-3" />
+      </InkObject>
+      <InkObject name="bell-button" outline="M222 156q9-4 18-1v6q-9 4-18 1Z">
+        <path d="M223 158q8 2 16-1" />
       </InkObject>
       <path d="m267 147 12-12m-8 29 19-4M158 239l-14 26" />
       <InkObject name="message-task" outline="m140 260 134-12 8 86-134 12Z">
         <path d="m150 270 39-4 6 62-39 4Z" fill={ACCENT} stroke="none" />
         <path d="m158 281 9 8 15-18m11 8 60-5m-92 34 9 8 15-18m10 8 60-5m-89 31 55-5" />
       </InkObject>
-      <path d="m70 307 20 3m200 37 24-5" />
     </InkIllustration>
   );
 }
 
 export function TicketToTask(props) {
   return (
-    <InkIllustration scene="ticket-to-task" title="A new ticket becomes an agent task" description="An issue ticket folds into a paper aircraft and flies toward a session window. The window holds a completed task, linking incoming tickets with agent work." {...props}>
+    <InkIllustration backdrop scene="ticket-to-task" title="A new ticket becomes an agent task" description="An issue ticket folds into a paper aircraft and flies toward a session window. The window holds a completed task, linking incoming tickets with agent work." {...props}>
       <path d="M74 270c16 54 85 54 105 22m-97-4-12 11m27 3-4 15" strokeDasharray="5 8" />
       <InkObject name="ticket-session" outline="m208 70 122 26q10 2 8 12l-29 145q-2 11-13 8l-122-26q-10-2-8-13l29-141q2-13 13-11Z">
         <path d="m196 105 136 29" />
@@ -66,14 +69,14 @@ export function TicketToTask(props) {
       <InkObject name="ticket-plane" outline="m123 228 162-64-64 133-30-51-55 17 12-29Z" fill={ACCENT} stroke="none">
         <path d="m148 234 137-70-94 82m0 0 30 51" />
       </InkObject>
-      <path d="m292 64 8-15m14 23 15-8M88 334h45" />
+      <path d="m292 64 8-15m14 23 15-8" />
     </InkIllustration>
   );
 }
 
 export function AgentDispatch(props) {
   return (
-    <InkIllustration scene="agent-dispatch" title="A scheduler dispatches agent tasks automatically" description="An oversized clock scheduler sends three curved routes to independent worker sessions. One task is complete, one is running, and one is queued; no person needs to conduct the work." {...props}>
+    <InkIllustration backdrop scene="agent-dispatch" title="A scheduler dispatches agent tasks automatically" description="An oversized clock scheduler sends three curved routes to independent worker sessions. One task is complete, one is running, and one is queued; no person needs to conduct the work." {...props}>
       <path d="M164 182Q155 130 209 99m-24 115q43-60 87-40m-103 78q83-13 133 29" />
       <g transform="rotate(-12 222 98)">
         <InkObject name="dispatch-worker-one" outline="M185 62h73v68h-73Z">
@@ -98,14 +101,13 @@ export function AgentDispatch(props) {
         <path d="M130 183v32l24-12m-24-27v5m39 34h-5m-34 39v-5m-39-34h5" />
         <circle cx="130" cy="215" r="4" fill="currentColor" stroke="none" />
       </InkObject>
-      <path d="M72 311q63 11 128-5" />
     </InkIllustration>
   );
 }
 
 export function OvernightRun(props) {
   return (
-    <InkIllustration scene="overnight-run" title="Work continues while you rest" description="A person sleeps with their cheek on a bent forearm beside a working laptop. A crescent moon and the laptop's checked task show unattended overnight execution." {...props}>
+    <InkIllustration backdrop scene="overnight-run" title="Work continues while you rest" description="A person sleeps with their cheek on a bent forearm beside a working laptop. A crescent moon and the laptop's checked task show unattended overnight execution." {...props}>
       <InkObject name="night-window" outline="M235 65h104v131H235Z">
         <path d="M296 84q-26 25 7 42-43 10-44-20-1-20 37-22Z" fill={ACCENT} stroke="none" />
         <path d="m313 149 0 9m-4-5h8m-62-72v7m-4-3h8" />
@@ -133,7 +135,7 @@ export function OvernightRun(props) {
 
 export function RunHistory(props) {
   return (
-    <InkIllustration scene="run-history" title="A clear record of completed runs" description="Two large completed-run sheets sit at gentle opposing angles beside a clock. One complete earlier check remains visible above the dominant current record; there are no extra binding or stand lines." {...props}>
+    <InkIllustration backdrop scene="run-history" title="A clear record of completed runs" description="Two large completed-run sheets sit at gentle opposing angles beside a clock. One complete earlier check remains visible above the dominant current record; there are no extra binding or stand lines." {...props}>
       <InkObject name="earlier-run" outline="M118 111 263 101 276 277 131 287Z">
         <path d="m150 129 10 9 20-22m20 9 37-3" />
       </InkObject>

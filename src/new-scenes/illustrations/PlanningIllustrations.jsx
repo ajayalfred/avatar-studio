@@ -2,7 +2,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 
 export function ProductRoadmap(props) {
   return (
-    <InkIllustration scene="product-roadmap" title="Mapping a product roadmap" description="A folded paper map carries a winding route toward an upright goal flag. Alternating fold directions share their edges, and one broad accent panel gives the plan a clear focus." {...props}>
+    <InkIllustration backdrop scene="product-roadmap" title="Mapping a product roadmap" description="A folded paper map carries a winding route toward an upright goal flag. Alternating fold directions share their edges, and one broad accent panel gives the plan a clear focus." {...props}>
       <InkObject name="roadmap-paper" outline="m77 165 59-22 59 22 59-22 63 22-12 137-59-22-59 22-59-22-63 22Z">
         <path d="m195 165 59-22-8 137-59 22Z" fill={ACCENT} stroke="none" />
         <path d="m136 143-8 137m67-115-8 137m67-159-8 137" />
@@ -12,7 +12,7 @@ export function ProductRoadmap(props) {
       </InkObject>
       <path d="m277 211 4-101m-3 17 37 6-12 12 12 13-37-7Z" fill={SURFACE} />
       <path d="m275 113 3 38 37 7-12-13 12-12Z" fill="currentColor" stroke="none" />
-      <path d="m56 324 54-7m156 5 47 10M93 131l-7-12" />
+      <path d="M93 131l-7-12" />
     </InkIllustration>
   );
 }

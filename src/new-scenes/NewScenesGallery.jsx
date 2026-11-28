@@ -71,7 +71,7 @@ export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, them
         {toolbar}
         <div ref={scroller} className="new-scenes-gallery" data-new-scenes-gallery="" data-layout={layout} data-theme={theme} data-backdrop={backdrop} style={style}>
           {NEW_SCENE_GROUPS.map(group => (
-            <section key={group.id} ref={node => { sections.current[group.id] = node; }} id={`${id}-${group.id}-section`} className="new-scenes-group" data-scene-group={group.id} aria-labelledby={`${id}-${group.id}`}>
+            <section key={group.id} ref={node => { sections.current[group.id] = node; }} id={`${id}-${group.id}-section`} className="new-scenes-group" data-scene-group={group.id} style={group.artworkScale ? { '--illustration-artwork-scale': group.artworkScale } : undefined} aria-labelledby={`${id}-${group.id}`}>
               <header className="new-scenes-group-heading">
                 <h2>
                   <button id={`${id}-${group.id}`} className="new-scenes-group-toggle" type="button" aria-expanded={!collapsedGroups.has(group.id)} aria-controls={`${id}-${group.id}-content`} onClick={() => toggleGroup(group.id)}>

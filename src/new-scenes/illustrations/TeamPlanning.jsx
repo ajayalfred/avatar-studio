@@ -3,7 +3,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 /** Two distinct people connect their gestures through one shared planning board. */
 export function TeamPlanning(props) {
   return (
-    <InkIllustration
+    <InkIllustration backdrop
       scene="team-planning"
       title="A team planning together"
       description="Two teammates arrange a plan on a shared board. One points to the next step while the other brings a note, with a broad accent shirt balancing the diagram."
@@ -44,7 +44,6 @@ export function TeamPlanning(props) {
         <path d="m229 173 15-13 16 20-15 12Z" fill={ACCENT} stroke="none" />
         <path d="m244 188-7-4q-5-4-2-7 2-2 6 1l6 5Z" fill={SURFACE} />
       </g>
-      <path d="M47 334h78m142 1 79-1" />
     </InkIllustration>
   );
 }

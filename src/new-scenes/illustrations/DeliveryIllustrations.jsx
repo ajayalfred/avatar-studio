@@ -21,7 +21,7 @@ export function ShipmentReady(props) {
 
 export function MilestoneReached(props) {
   return (
-    <InkIllustration scene="milestone-reached" title="Reaching a milestone" description="A strong accent flag rises above three ascending stone steps. An ink route climbs the steps toward the summit, making the achieved milestone clear without text." {...props}>
+    <InkIllustration backdrop scene="milestone-reached" title="Reaching a milestone" description="A strong accent flag rises above three ascending stone steps. An ink route climbs the steps toward the summit, making the achieved milestone clear without text." {...props}>
       <InkObject name="low-step" outline="m67 280 49-28 56 13v49l-49 27-56-14Z">
         <path d="m67 280 56 14 49-29m-49 29v47" />
       </InkObject>
@@ -35,7 +35,7 @@ export function MilestoneReached(props) {
       <InkObject name="milestone-flag" outline="M273 77c25-18 48 18 71 0l-2 64c-26 15-46-18-70-2Z" fill={ACCENT} stroke="none">
         <path d="m286 108 10 10 22-23" />
       </InkObject>
-      <path d="m89 275 11-7m67-35 11-6m63-38 10-6M57 347l63 9m166-26 45-17M247 93l-11-7m15-10-5-13" />
+      <path d="m89 275 11-7m67-35 11-6m63-38 10-6M247 93l-11-7m15-10-5-13" />
     </InkIllustration>
   );
 }

@@ -2,7 +2,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 
 export function DocumentSearch(props) {
   return (
-    <InkIllustration scene="document-search" title="Finding the right document" description="A large accent magnifying glass rests over a staggered stack of papers. Its clean inset lens isolates a matching line while its opaque rim hides the page details behind it." {...props}>
+    <InkIllustration backdrop scene="document-search" title="Finding the right document" description="A large accent magnifying glass rests over a staggered stack of papers. Its clean inset lens isolates a matching line while its opaque rim hides the page details behind it." {...props}>
       <InkObject name="search-back-page" outline="m105 104 113-21 32 171-113 21Z">
         <path d="m123 124 76-14m-72 31 63-12m-59 29 76-14" />
       </InkObject>
@@ -15,14 +15,14 @@ export function DocumentSearch(props) {
         <path d="M203 177h45m-45 16h51m-51 17h34" />
         <path d="M201 190h54v9h-54Z" fill="currentColor" stroke="none" />
       </InkObject>
-      <path d="m66 320 65 5m137-215 8-12m16 27 14-3" />
+      <path d="M268 110l8-12m16 27 14-3" />
     </InkIllustration>
   );
 }
 
 export function OpenNotebook(props) {
   return (
-    <InkIllustration scene="open-notebook" title="Knowledge in an open notebook" description="An open notebook has two bowed pages joined at one spine. A broad accent page, a fitted bookmark, and a few large ink lines make the shared knowledge easy to read at small sizes." {...props}>
+    <InkIllustration backdrop scene="open-notebook" title="Knowledge in an open notebook" description="An open notebook has two bowed pages joined at one spine. A broad accent page, a fitted bookmark, and a few large ink lines make the shared knowledge easy to read at small sizes." {...props}>
       <path d="m68 292 116 22q14-12 28-8l108-23 4-15-130 20-128-15Z" fill="currentColor" stroke="none" />
       <InkObject name="notebook-left" outline="M77 115q58-8 115 26l2 152q-55-30-129-20Z">
         <path d="M94 147q39-2 78 18m-80 7q42 1 80 19m-83 7q43 1 82 20m-83 6q35 1 62 13" />
@@ -32,14 +32,14 @@ export function OpenNotebook(props) {
       </InkObject>
       <path d="M192 142 194 293m-4-153q-8-10-7-18" />
       <path d="m228 282 3 47 13-11 12 6-3-48Z" fill={SURFACE} />
-      <path d="m49 315 69 13m175-23 39-11M148 92l-3-13m16 11 5-10" />
+      <path d="M148 92l-3-13m16 11 5-10" />
     </InkIllustration>
   );
 }
 
 export function VersionHistory(props) {
   return (
-    <InkIllustration scene="version-history" title="Keeping a document's version history" description="Two earlier pages sit behind a large current document. An inset returning clock and a small accepted change show how the latest version preserves a clear history." {...props}>
+    <InkIllustration backdrop scene="version-history" title="Keeping a document's version history" description="Two earlier pages sit behind a large current document. An inset returning clock and a small accepted change show how the latest version preserves a clear history." {...props}>
       <InkObject name="version-oldest" outline="m70 134 109-35 49 155-110 35Z">
         <path d="m91 154 63-20m-58 36 52-17" />
       </InkObject>
@@ -53,7 +53,6 @@ export function VersionHistory(props) {
       <InkObject name="history-clock" outline="M282 79c57-4 62 82 5 86-54 4-62-80-5-86Z">
         <path d="M285 99v23l17 9m-42-24-8-7m2 1 1 13m-1-13 14-1" />
       </InkObject>
-      <path d="m65 316 58 10m178 15 31-6" />
     </InkIllustration>
   );
 }

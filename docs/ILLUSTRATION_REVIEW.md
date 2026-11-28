@@ -1,71 +1,71 @@
 # Illustration catalog review
 
-The user-designated **Illustration Review Agent** (independent session `77290926293501`) has approved all **34 current illustrations**. Six user-selected Automation illustrations replace the previous four. Agent Factory now contains unchanged original07 plus seven new software-engineering team scenes. Its former three manufacturing drawings were replaced. All other retained drawings keep their approvals by exact SVG hash. The user kept original candidate cells 01, 02, 03, 04, 06, and 08, now numbered 01–06; Scoped Toolkit and Shared Routine were removed.
+The user-designated Illustration Review Agent, independent session `77290926293501`, reviewed the final **40-scene catalog** in `all-backdrops-v2`. **All 40 pass; no required redraw remains.** The final report lists 17 changed-cell passes and 23 prior approvals carried by exact hash.
 
-## Current Automation review
+## Current catalog and visual rules
 
-- **Initial review:** four retained drawings passed; Daily Briefing needed clearer cup support and Agent Dispatch needed a connected baton grip. See [the independent initial report](illustration-reviews/automation-initial.md).
-- **User refinements:** reduced accent in Daily Briefing and Message Trigger; replaced the human conductor with an unattended scheduler; simplified Run History to two clear records. Ticket to Task and the favorite Overnight Run remain unchanged.
-- **Final review:** the four revised drawings pass in both themes at 160px and 240px, with enlarged 720px inspection. The cup rests on its own saucer/tabletop; the user-requested scheduler replaces the conductor and supersedes its grip finding. Two unchanged Automation passes carry forward by hash. **No required redraw remains.** See [the independent final report](illustration-reviews/automation-final.md).
+Automation contains six illustrations; Agent Factory eight; Workflows only the retained Paused Workflow and Workflow Decision (15/16); Planning and Delivery eight each; Content and Communication four each. Display numbers run 01–40. All six replacement Workflow concepts were deleted at the user's request and have no approval in the current catalog.
 
-The versioned local render evidence is retained under `outputs/new-scenes/automation-candidates-v1/`, `automation-selected-v1/`, and `automation-selected-v2/`. The final manifest identifies the exact SVG hashes. Palette switching was also inspected with a second accent; all outlines remain ink and foreground surfaces are opaque.
+Every square uses its own deterministic organic backdrop, scaled to 118.8% around its center. The accent radial gradient uses 2% opacity at center, 5% at 55%, and 12% at the edge; foreground objects remain opaque. The global Backdrop switch defaults on. Every scene omits decorative ground lines, floor dashes, and freestanding baselines. Genuine object edges, supports, action trails and workflow routes remain.
 
-## Agent Factory review
+New Scenes defaults to 320px grid squares with four desktop columns, 128px column gaps, 20px between artwork and label, and light/dark stroke defaults of 1.8/1.0. Settings retain mounted SVGs and selections across navigation.
 
-The user defined Agent Factory as spinning up agent teams to solve one software-engineering task. Original **07 · Idea Factory** was preserved exactly. The new drawings occupy 08–14; the whole gallery is now numbered 01–34.
+## Review and resolved findings
 
-- The first draft was superseded before a final review when the user removed strict accent restraint and asked for simpler compositions. The local skill restores flexible, meaningful accent fills and now explicitly prioritizes the least complicated composition that clearly communicates the action. No strict pigment-area quota applies; accents remain fill-only.
-- **v2:** five new drawings passed. Test Bench needed its operating arm connected to the stamp; Release Crew had a late ground line crossing the agent bodies. See [the initial independent Agent Factory report](illustration-reviews/agent-factory-initial.md).
-- **v3:** both corrections pass at 160px, 240px, and 720px in light/dark. The arm meets the stem, and the ground sits below the feet and behind the scene. All seven new drawings pass, with five unchanged v2 hashes carried forward. See [the final independent report](illustration-reviews/agent-factory-final.md).
-
-Original 07 retains SHA256 `321d81c85d2ab6849992184c8e5bdbef0a0e460fad01284c8192c1dfc9000ff3`. The other 26 retained drawings also retain exact approved hashes. Versioned Agent Factory evidence is under `outputs/new-scenes/agent-factory-v2/` and `agent-factory-v3/`.
-
-## Earlier retained approvals
-
-The original 28-scene review ran in three rounds: v1 reviewed every cell; v2 corrected Smart Sorting, Connected Apps, and Automated Reports; v3 corrected Robotic Assembly, Quality Control, and Packing Station. The four former Automation drawings were subsequently replaced at the user's request. Twenty-four drawings initially carried forward after the Automation replacement; three former manufacturing scenes were then removed for Agent Factory. The 21 original-round drawings still in the catalog match their approved hashes. Original evidence remains under `outputs/new-scenes/review-v1/`, `review-v2/`, and `review-v3/`.
+- **Agent Factory:** all eight scenes use the original Idea Factory's compact three-quarter building/workbench/platform perspective and invented five-armed starfish agents. Supports and conveyors are physically attached and masked; Test Bench's workpiece sits under the platen; Release Crew preserves the rocket. Factory artwork displays at 115%, with additional approved framing for Parallel Build and Merge Together. See [the action review](illustration-reviews/scene-backdrops-v8.md) and [the final enlarged-backdrop confirmation](illustration-reviews/scene-backdrops-v9.md).
+- **Planning and Delivery:** six new drawings per section join the two user-retained originals. Resolved findings include compass/plan contact, time-block support on the calendar plane, handoff counter legs/handle attachment, pen/signature contact, and Soft Landing's front rope depth and canopy masking. All twelve new drawings pass. See [initial findings](illustration-reviews/planning-delivery-v2.md), [revised findings](illustration-reviews/planning-delivery-v3.md), and [final confirmation](illustration-reviews/planning-delivery-final.md).
+- **Final all-section cleanup:** All 40 pass the final ground consistency, backdrop masking and framing review. See [the independent final report](illustration-reviews/all-scenes-backdrops-final.md). Seventeen drawings had decorative ground strokes removed; the other 23 retain identical SVG hashes from the immediate previous snapshot. Twelve retained illustrations also received the shared backdrop treatment. Foreground geometry before ground cleanup matched approved source SVGs after ID normalization; 24 foreground raster comparisons matched exactly in both themes. The final report confirms every current scene and its hash.
 
 ## Evidence and verification
 
-[`approved.json`](illustration-reviews/approved.json) records every current scene's final SVG hash and approval stage. After canonical export, `node scripts/check-ink-review.mjs` verifies that none changed since review. This verifies evidence consistency; it does not replace visual review.
+Versioned editable SVGs, labeled light/dark PNGs at 160, 240, 320 and 720px, source hashes, and the exact ground-path edit inventory are under `outputs/new-scenes/all-backdrops-v2/`. Earlier immutable versions remain available locally. Browser checks and external downloads were not used.
 
-The completed change also passed 16 app/gallery tests, 80 foreground overlap checks in both themes with deliberately broken controls, and palette/reference validation for all 34 SVGs. No browser checks, external reference downloads, or dependency installation were used. The gallery defaults to 240px squares, four desktop columns with 128px gaps and centered vertical dividers, and labels below the images.
+The current implementation passed **16 gallery/control tests**, **108 foreground overlap checks** in both themes with deliberately broken controls, and **40 SVG palette/reference validations**. The tests cover all 40 distinct blobs, theme/accent changes, global controls, navigation, and retained SVG identity. **Canonical hash verification passes for all 40 exported drawings** (`node scripts/check-ink-review.mjs`).
 
-| Illustration | Approval stage |
+[`approved.json`](illustration-reviews/approved.json) records each scene's approved SVG hash and report; `node scripts/check-ink-review.mjs` checks canonical exports against that evidence. Motion records remain separate and are preserved when the static catalog changes.
+
+| Illustration | Review stage |
 | --- | --- |
-| 01 · DAILY BRIEFING (`daily-briefing`) | automation-v2 |
-| 02 · MESSAGE TRIGGER (`message-trigger`) | automation-v2 |
-| 03 · TICKET TO TASK (`ticket-to-task`) | automation-v1 |
-| 04 · SCHEDULED DISPATCH (`agent-dispatch`) | automation-v2 |
-| 05 · OVERNIGHT RUN (`overnight-run`) | automation-v1 |
-| 06 · RUN HISTORY (`run-history`) | automation-v2 |
-| 07 · IDEA FACTORY (`idea-factory`) | v1 |
-| 08 · TEAM FROM A BRIEF (`team-from-brief`) | agent-factory-v2 |
-| 09 · PARALLEL BUILD (`parallel-build`) | agent-factory-v2 |
-| 10 · BUG HUNT (`bug-hunt`) | agent-factory-v2 |
-| 11 · TEST BENCH (`test-bench`) | agent-factory-v3 |
-| 12 · PATCH REVIEW (`patch-review`) | agent-factory-v2 |
-| 13 · MERGE TOGETHER (`merge-together`) | agent-factory-v2 |
-| 14 · RELEASE CREW (`release-crew`) | agent-factory-v3 |
-| 15 · PAUSED WORKFLOW (`paused-workflow`) | v1 |
-| 16 · WORKFLOW DECISION (`workflow-decision`) | v1 |
-| 17 · APPROVAL QUEUE (`approval-queue`) | v1 |
-| 18 · WORKFLOW RETRY (`workflow-retry`) | v1 |
-| 19 · TEAM PLANNING (`team-planning`) | v1 |
-| 20 · PRODUCT ROADMAP (`product-roadmap`) | v1 |
-| 21 · CALENDAR SCHEDULE (`calendar-schedule`) | v1 |
-| 22 · PRIORITY BOARD (`priority-board`) | v1 |
-| 23 · SUCCESSFUL LAUNCH (`successful-launch`) | v1 |
-| 24 · SHIPMENT READY (`shipment-ready`) | v1 |
-| 25 · MILESTONE REACHED (`milestone-reached`) | v1 |
-| 26 · RELEASE READY (`release-ready`) | v1 |
-| 27 · DOCUMENT LIBRARY (`document-library`) | v1 |
-| 28 · DOCUMENT SEARCH (`document-search`) | v1 |
-| 29 · OPEN NOTEBOOK (`open-notebook`) | v1 |
-| 30 · VERSION HISTORY (`version-history`) | v1 |
-| 31 · EMPTY INBOX (`empty-inbox`) | v1 |
-| 32 · TEAM CONVERSATION (`team-conversation`) | v1 |
-| 33 · NOTIFICATION BELL (`notification-bell`) | v1 |
-| 34 · OUTGOING MAIL (`outgoing-mail`) | v1 |
+| 01 · DAILY BRIEFING (`daily-briefing`) | all-backdrops-v2 |
+| 02 · MESSAGE TRIGGER (`message-trigger`) | all-backdrops-v2 |
+| 03 · TICKET TO TASK (`ticket-to-task`) | all-backdrops-v2 |
+| 04 · SCHEDULED DISPATCH (`agent-dispatch`) | all-backdrops-v2 |
+| 05 · OVERNIGHT RUN (`overnight-run`) | all-backdrops-v2 |
+| 06 · RUN HISTORY (`run-history`) | all-backdrops-v2 |
+| 07 · IDEA FACTORY (`idea-factory`) | all-backdrops-v2 |
+| 08 · TEAM FROM A BRIEF (`team-from-brief`) | all-backdrops-v2 |
+| 09 · PARALLEL BUILD (`parallel-build`) | all-backdrops-v2 |
+| 10 · BUG HUNT (`bug-hunt`) | all-backdrops-v2 |
+| 11 · TEST BENCH (`test-bench`) | all-backdrops-v2 |
+| 12 · PATCH REVIEW (`patch-review`) | all-backdrops-v2 |
+| 13 · MERGE TOGETHER (`merge-together`) | all-backdrops-v2 |
+| 14 · RELEASE CREW (`release-crew`) | all-backdrops-v2 |
+| 15 · PAUSED WORKFLOW (`paused-workflow`) | all-backdrops-v2 |
+| 16 · WORKFLOW DECISION (`workflow-decision`) | all-backdrops-v2 |
+| 17 · TEAM PLANNING (`team-planning`) | all-backdrops-v2 |
+| 18 · PRODUCT ROADMAP (`product-roadmap`) | all-backdrops-v2 |
+| 19 · GOAL COMPASS (`goal-compass`) | all-backdrops-v2 |
+| 20 · SCOPE LENS (`scope-lens`) | all-backdrops-v2 |
+| 21 · TIME BLOCKS (`time-blocks`) | all-backdrops-v2 |
+| 22 · PRIORITY BALANCE (`priority-balance`) | all-backdrops-v2 |
+| 23 · PLAN SHELTER (`plan-shelter`) | all-backdrops-v2 |
+| 24 · ROOM TO GROW (`room-to-grow`) | all-backdrops-v2 |
+| 25 · SUCCESSFUL LAUNCH (`successful-launch`) | all-backdrops-v2 |
+| 26 · MILESTONE REACHED (`milestone-reached`) | all-backdrops-v2 |
+| 27 · FINISH LINE (`finish-line`) | all-backdrops-v2 |
+| 28 · READY HANDOFF (`ready-handoff`) | all-backdrops-v2 |
+| 29 · RELEASE WINDOW (`release-window`) | all-backdrops-v2 |
+| 30 · SIGNED AND SENT (`signed-sent`) | all-backdrops-v2 |
+| 31 · SOFT LANDING (`soft-landing`) | all-backdrops-v2 |
+| 32 · LIVE BEACON (`live-beacon`) | all-backdrops-v2 |
+| 33 · DOCUMENT LIBRARY (`document-library`) | all-backdrops-v2 |
+| 34 · DOCUMENT SEARCH (`document-search`) | all-backdrops-v2 |
+| 35 · OPEN NOTEBOOK (`open-notebook`) | all-backdrops-v2 |
+| 36 · VERSION HISTORY (`version-history`) | all-backdrops-v2 |
+| 37 · EMPTY INBOX (`empty-inbox`) | all-backdrops-v2 |
+| 38 · TEAM CONVERSATION (`team-conversation`) | all-backdrops-v2 |
+| 39 · NOTIFICATION BELL (`notification-bell`) | all-backdrops-v2 |
+| 40 · OUTGOING MAIL (`outgoing-mail`) | all-backdrops-v2 |
 
 ## Daily Briefing motion study
 

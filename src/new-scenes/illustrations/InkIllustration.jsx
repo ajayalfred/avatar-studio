@@ -1,9 +1,10 @@
 import { useId } from 'react';
+import { sceneBackdrop } from './backdrop.js';
 
 /** Inline, editable scene frame. Palette props override inherited host tokens. */
 export function InkIllustration({
   children, title, description, scene, size = 400,
-  ink, accent, surface, strokeWidth, decorative = false, style, ...props
+  ink, accent, surface, strokeWidth, backdrop = false, decorative = false, style, ...props
 }) {
   const instanceId = useId();
   const titleId = `${instanceId}-title`;
@@ -35,7 +36,17 @@ export function InkIllustration({
     >
       {!decorative && <title id={titleId}>{title}</title>}
       {!decorative && description && <desc id={descriptionId}>{description}</desc>}
-      <g stroke="currentColor" strokeWidth="var(--illustration-stroke-width, 2.0)">{children}</g>
+      {backdrop ? <g stroke="currentColor" strokeWidth="var(--illustration-stroke-width, 2.0)">
+        <defs>
+          <radialGradient id={`${instanceId}-backdrop`} data-scene-backdrop-gradient="" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={ACCENT} stopOpacity="0.02" />
+            <stop offset="55%" stopColor={ACCENT} stopOpacity="0.05" />
+            <stop offset="100%" stopColor={ACCENT} stopOpacity="0.12" />
+          </radialGradient>
+        </defs>
+        <path data-scene-backdrop="" d={sceneBackdrop(scene)} transform="translate(200 214) scale(1.188) translate(-200 -214)" fill={`url(#${instanceId}-backdrop)`} stroke="none" />
+        {children}
+      </g> : <g stroke="currentColor" strokeWidth="var(--illustration-stroke-width, 2.0)">{children}</g>}
     </svg>
   );
 }
@@ -47,12 +58,12 @@ export const SURFACE = 'var(--illustration-surface, #ffffff)';
 export const strokeWeight = original => `calc(var(--illustration-stroke-width, 2.0) * ${original / 2.2}px)`;
 
 /** A whole opaque object, with its own clipped details and a final clean outline. */
-export function InkObject({ name, outline, fill = SURFACE, stroke = 'currentColor', children, ...props }) {
+export function InkObject({ name, outline, fill = SURFACE, stroke = 'currentColor', fillRule, children, ...props }) {
   const clipId = `${useId()}-surface`;
   return (
     <g data-occluder={name} {...props}>
-      <defs><clipPath id={clipId}><path d={outline} /></clipPath></defs>
-      <path data-occlusion-surface="" d={outline} fill={fill} stroke="none" />
+      <defs><clipPath id={clipId}><path d={outline} fillRule={fillRule} clipRule={fillRule} /></clipPath></defs>
+      <path data-occlusion-surface="" d={outline} fill={fill} fillRule={fillRule} stroke="none" />
       {children && <g clipPath={`url(#${clipId})`} fill="none">{children}</g>}
       {stroke !== 'none' && <path d={outline} fill="none" stroke={stroke} />}
     </g>

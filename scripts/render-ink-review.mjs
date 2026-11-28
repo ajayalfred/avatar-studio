@@ -32,14 +32,18 @@ for (const group of catalog.groups) {
       const columns = Math.min(4, scenes.length), rowHeight = size + 32, layers = [];
       for (const [index, scene] of scenes.entries()) {
         const source = resolveIllustrationSvg(sources.get(scene.id), palette);
-        const png = await sharp(Buffer.from(source)).resize(size, size).flatten({ background: palette.surface }).png().toBuffer();
+        const scaledSize = Math.round(size * (group.artworkScale ?? 1));
+        const inset = Math.floor((scaledSize - size) / 2);
+        const png = await sharp(Buffer.from(source)).resize(scaledSize, scaledSize)
+          .extract({ left: inset, top: inset, width: size, height: size })
+          .flatten({ background: palette.surface }).png().toBuffer();
         const file = `${scene.id}-${theme}-${size}.png`;
         await writeFile(path.join(values.output, file), png);
         const left = index % columns * size, top = Math.floor(index / columns) * rowHeight;
         layers.push({ input: png, left, top });
         const label = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="32"><text x="${size / 2}" y="15" text-anchor="middle" font-family="monospace" font-size="${size < 200 ? 7 : 9}" fill="${palette.ink}">${xml(scene.label)}</text></svg>`;
         layers.push({ input: Buffer.from(label), left, top: top + size });
-        images.push({ id: scene.id, group: group.id, file, theme, size });
+        images.push({ id: scene.id, group: group.id, file, theme, size, artworkScale: group.artworkScale ?? 1 });
       }
       const file = `${group.id}-${theme}-${size}-sheet.png`;
       await sharp({ create: { width: columns * size, height: Math.ceil(scenes.length / columns) * rowHeight, channels: 4, background: palette.surface } })

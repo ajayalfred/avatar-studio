@@ -10,7 +10,7 @@ const { values } = parseArgs({ options: {
   input: { type: 'string' }, output: { type: 'string' }, sizes: { type: 'string', default: '160,480,720' },
   accent: { type: 'string', default: '#38a1ff' }, 'dark-accent': { type: 'string' },
   'light-surface': { type: 'string', default: '#ffffff' }, 'dark-surface': { type: 'string', default: '#1c1c1c' },
-  'light-stroke-width': { type: 'string', default: '2.0' }, 'dark-stroke-width': { type: 'string', default: '1.0' },
+  'light-stroke-width': { type: 'string', default: '1.8' }, 'dark-stroke-width': { type: 'string', default: '1.0' },
   'sharp-module': { type: 'string' },
 } });
 if (!values.input || !values.output) throw new Error('Provide --input FILE.svg and --output FOLDER.');

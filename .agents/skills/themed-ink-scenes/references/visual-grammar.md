@@ -16,7 +16,7 @@ Useful composition families:
 | Framed environment | R021–R023, R037–R038, R053, R065–R073 | A few window, wall, furniture, or landscape lines suggest the environment; avoid a fully rendered background. |
 | Concept diagram | R005, R009, R024, R039, R059–R060, R076, R085 | Make the metaphor legible through layout and color, rather than adding explanatory text. |
 
-These are alternatives, not ingredients to cram into every scene. Symmetry works for a meeting table; an off-center figure and oversized document work for approval. A baseline is optional, may be partial, and should not cut through figures or objects.
+These are alternatives, not ingredients to cram into every scene. Symmetry works for a meeting table; an off-center figure and oversized document work for approval. Some references use a partial baseline. This project now omits decorative ground lines, baselines and floor dashes beneath every scene; genuine object contours and structural supports remain.
 
 ## Line, mass, and intentional gaps
 
@@ -77,3 +77,7 @@ Working starting points: keep important gaps a few final-display pixels wide; gi
 - Blue-only implementation followed by global color replacement: loses semantic roles.
 - A universal isometric camera, plant, cloud, or action-ray halo applied to every scene.
 - A hard path-count ceiling used as a substitute for inspecting the drawing.
+
+## Agent stand-ins
+
+Canonical Omnitars stay out of scene illustrations; the standalone portrait gallery was removed. Scene agents use invented soft five-armed starfish silhouettes with minimal friendly faces, loosely inspired only by Otto. Preserve the normal scene ink/accent/surface palette. Use the starfish’s own extended arm tips for contact; never add hands, grips, sticks, or limb extensions. Agent Factory compositions center a building, workbench, table, or platform in the compact three-quarter perspective of original Idea Factory, with agents working around it to produce a shared result.

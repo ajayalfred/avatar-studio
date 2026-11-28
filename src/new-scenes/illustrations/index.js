@@ -1,3 +1,5 @@
+import { GoalCompass, ScopeLens, TimeBlocks, PriorityBalance, PlanShelter, RoomToGrow } from './PlanningExpansion.jsx';
+import { FinishLine, ReadyHandoff, ReleaseWindow, SignedSent, SoftLanding, LiveBeacon } from './DeliveryExpansion.jsx';
 import { IdeaFactory } from './IdeaFactory.jsx';
 import { TeamPlanning } from './TeamPlanning.jsx';
 import { EmptyInbox } from './EmptyInbox.jsx';
@@ -6,9 +8,9 @@ import { SuccessfulLaunch } from './SuccessfulLaunch.jsx';
 import { PausedWorkflow } from './PausedWorkflow.jsx';
 import { DailyBriefing, MessageTrigger, TicketToTask, AgentDispatch, OvernightRun, RunHistory } from './AutomationIllustrations.jsx';
 import { TeamFromBrief, ParallelBuild, BugHunt, TestBench, PatchReview, MergeTogether, ReleaseCrew } from './FactoryIllustrations.jsx';
-import { WorkflowDecision, ApprovalQueue, WorkflowRetry } from './WorkflowIllustrations.jsx';
-import { ProductRoadmap, CalendarSchedule, PriorityBoard } from './PlanningIllustrations.jsx';
-import { ShipmentReady, MilestoneReached, ReleaseReady } from './DeliveryIllustrations.jsx';
+import { WorkflowDecision } from './WorkflowIllustrations.jsx';
+import { ProductRoadmap } from './PlanningIllustrations.jsx';
+import { MilestoneReached } from './DeliveryIllustrations.jsx';
 import { DocumentSearch, OpenNotebook, VersionHistory } from './ContentIllustrations.jsx';
 import { TeamConversation, NotificationBell, OutgoingMail } from './CommunicationIllustrations.jsx';
 
@@ -20,7 +22,7 @@ export const INK_SCENE_GROUPS = [
     features: ['automations', 'scheduling', 'integration triggers', 'worker sessions', 'MCP tools'],
   },
   {
-    id: 'factory', title: 'Agent Factory',
+    id: 'factory', title: 'Agent Factory', artworkScale: 1.15,
     description: 'Spin up teams of agents to resolve one software engineering task.',
     features: ['agent teams', 'software engineering', 'implementation', 'testing', 'review', 'integration'],
   },
@@ -64,28 +66,34 @@ const illustrations = [
   { id: 'agent-dispatch', name: 'SCHEDULED DISPATCH', groupId: 'automation', features: ['automations', 'scheduling', 'manager session', 'worker sessions', 'dispatch'], title: 'An unattended clock scheduler routes work to three independent agent sessions: completed, running, and queued', Illustration: AgentDispatch },
   { id: 'overnight-run', name: 'OVERNIGHT RUN', groupId: 'automation', features: ['automations', 'unattended execution', 'nightly tasks'], title: 'A person rests beside a working laptop under a crescent moon while the scheduled agent finishes its checklist', Illustration: OvernightRun },
   { id: 'run-history', name: 'RUN HISTORY', groupId: 'automation', features: ['automations', 'run history', 'completed tasks', 'scheduling'], title: 'Two clearly separated completed-run records beside a clock, with a visible earlier check and one dominant current sheet', Illustration: RunHistory },
-  { id: 'team-from-brief', name: 'TEAM FROM A BRIEF', groupId: 'factory', features: ['agent teams', 'task decomposition', 'software engineering'], title: 'One engineering brief branches to three agent specialists for code, tests, and review; one accent brief unifies the team', Illustration: TeamFromBrief },
-  { id: 'parallel-build', name: 'PARALLEL BUILD', groupId: 'factory', features: ['agent teams', 'parallel implementation', 'coding'], title: 'Two agents support oversized code brackets around one shared accent software module, without secondary screens or panels', Illustration: ParallelBuild },
-  { id: 'bug-hunt', name: 'BUG HUNT', groupId: 'factory', features: ['agent teams', 'debugging', 'investigation'], title: 'An agent-held inspection lens reveals a single software bug while a second specialist looks at the same discovery', Illustration: BugHunt },
-  { id: 'test-bench', name: 'TEST BENCH', groupId: 'factory', features: ['agent teams', 'tests', 'verification'], title: 'Two agents verify one code card with an oversized test stamp and a clear checked imprint', Illustration: TestBench },
-  { id: 'patch-review', name: 'PATCH REVIEW', groupId: 'factory', features: ['agent teams', 'pull requests', 'code review'], title: 'Two agents face one another over a simple two-line code diff and agree through a single large checked review bubble', Illustration: PatchReview },
-  { id: 'merge-together', name: 'MERGE TOGETHER', groupId: 'factory', features: ['agent teams', 'integration', 'branches', 'merging'], title: 'Two agent branches converge into one shared code file, using one clean merge route and no extra puzzle or laptop', Illustration: MergeTogether },
-  { id: 'release-crew', name: 'RELEASE CREW', groupId: 'factory', features: ['agent teams', 'release', 'software fixes', 'deployment'], title: 'Two agents steady one launch-ready rocket carrying code brackets, making a software release their shared result', Illustration: ReleaseCrew },
+  { id: 'team-from-brief', name: 'TEAM FROM A BRIEF', groupId: 'factory', features: ['agent teams', 'task decomposition', 'software engineering'], title: 'Three starfish agents gather around a central three-quarter briefing bench with one upright software brief, using the same physical box perspective as Idea Factory', Illustration: TeamFromBrief },
+  { id: 'parallel-build', name: 'PARALLEL BUILD', groupId: 'factory', features: ['agent teams', 'parallel implementation', 'coding'], title: 'A compact three-quarter two-bay code workshop in the perspective of Idea Factory; two invented starfish agents work in parallel and one finished code module exits on the side conveyor', Illustration: ParallelBuild },
+  { id: 'bug-hunt', name: 'BUG HUNT', groupId: 'factory', features: ['agent teams', 'debugging', 'investigation'], title: 'A compact three-quarter inspection station in the perspective of Idea Factory; two starfish agents inspect one software bug through a mounted oversized lens', Illustration: BugHunt },
+  { id: 'test-bench', name: 'TEST BENCH', groupId: 'factory', features: ['agent teams', 'tests', 'verification'], title: 'A compact three-quarter testing workshop in the perspective of Idea Factory; two starfish agents operate a connected press above one code plate and one checked result', Illustration: TestBench },
+  { id: 'patch-review', name: 'PATCH REVIEW', groupId: 'factory', features: ['agent teams', 'pull requests', 'code review'], title: 'Two starfish agents review one software diff on a central three-quarter workbench in the perspective of Idea Factory; a checked bubble communicates approval', Illustration: PatchReview },
+  { id: 'merge-together', name: 'MERGE TOGETHER', groupId: 'factory', features: ['agent teams', 'integration', 'branches', 'merging'], title: 'A compact three-quarter merge factory in the perspective of Idea Factory; two code inputs enter separate roof slots and one integrated module exits the side conveyor, with two starfish stand-ins contributing', Illustration: MergeTogether },
+  { id: 'release-crew', name: 'RELEASE CREW', groupId: 'factory', features: ['agent teams', 'release', 'software fixes', 'deployment'], title: 'Preserve the original software rocket and place it on a central three-quarter launch platform, with starfish agents working around it in the perspective of Idea Factory', Illustration: ReleaseCrew },
   { id: 'workflow-decision', name: 'WORKFLOW DECISION', groupId: 'workflows', features: ['branching', 'conditions', 'workflows'], title: 'A workflow choosing its next step', Illustration: WorkflowDecision },
-  { id: 'approval-queue', name: 'APPROVAL QUEUE', groupId: 'workflows', features: ['approvals', 'handoffs', 'workflows'], title: 'An approval moving work forward', Illustration: ApprovalQueue },
-  { id: 'workflow-retry', name: 'WORKFLOW RETRY', groupId: 'workflows', features: ['retry', 'recovery', 'workflows'], title: 'A workflow retrying a step', Illustration: WorkflowRetry },
   { id: 'product-roadmap', name: 'PRODUCT ROADMAP', groupId: 'planning', features: ['roadmaps', 'goals', 'planning'], title: 'Mapping a product roadmap', Illustration: ProductRoadmap },
-  { id: 'calendar-schedule', name: 'CALENDAR SCHEDULE', groupId: 'planning', features: ['calendar', 'scheduling', 'planning'], title: 'Making room on the calendar', Illustration: CalendarSchedule },
-  { id: 'priority-board', name: 'PRIORITY BOARD', groupId: 'planning', features: ['priorities', 'tasks', 'planning'], title: 'Putting priorities in order', Illustration: PriorityBoard },
-  { id: 'shipment-ready', name: 'SHIPMENT READY', groupId: 'delivery', features: ['shipping', 'fulfillment', 'delivery'], title: 'A shipment ready to go', Illustration: ShipmentReady },
   { id: 'milestone-reached', name: 'MILESTONE REACHED', groupId: 'delivery', features: ['milestones', 'achievement', 'delivery'], title: 'Reaching a milestone', Illustration: MilestoneReached },
-  { id: 'release-ready', name: 'RELEASE READY', groupId: 'delivery', features: ['releases', 'shipping', 'delivery'], title: 'A release ready to ship', Illustration: ReleaseReady },
   { id: 'document-search', name: 'DOCUMENT SEARCH', groupId: 'content', features: ['search', 'discovery', 'documents'], title: 'Finding the right document', Illustration: DocumentSearch },
   { id: 'open-notebook', name: 'OPEN NOTEBOOK', groupId: 'content', features: ['knowledge', 'notes', 'documentation'], title: 'Knowledge in an open notebook', Illustration: OpenNotebook },
   { id: 'version-history', name: 'VERSION HISTORY', groupId: 'content', features: ['versions', 'history', 'documents'], title: "Keeping a document's version history", Illustration: VersionHistory },
   { id: 'team-conversation', name: 'TEAM CONVERSATION', groupId: 'communication', features: ['team chat', 'conversation', 'collaboration'], title: 'A team conversation', Illustration: TeamConversation },
   { id: 'notification-bell', name: 'NOTIFICATION BELL', groupId: 'communication', features: ['notifications', 'updates', 'messages'], title: 'A useful notification arrives', Illustration: NotificationBell },
   { id: 'outgoing-mail', name: 'OUTGOING MAIL', groupId: 'communication', features: ['email', 'sending', 'messages'], title: 'Sending a clear message', Illustration: OutgoingMail },
+  { id: 'goal-compass', name: 'GOAL COMPASS', groupId: 'planning', features: ['planning', 'goals', 'direction'], title: 'An oversized drafting compass sets a direction on a broad engineering plan toward one goal', Illustration: GoalCompass },
+  { id: 'scope-lens', name: 'SCOPE LENS', groupId: 'planning', features: ['planning', 'scope', 'focus'], title: 'A broad inspection lens isolates one accent room within a larger floor plan', Illustration: ScopeLens },
+  { id: 'time-blocks', name: 'TIME BLOCKS', groupId: 'planning', features: ['planning', 'time allocation', 'focus'], title: 'Three generous solid time blocks occupy separate spaces on an angled planning sheet, with one protected focus block', Illustration: TimeBlocks },
+  { id: 'priority-balance', name: 'PRIORITY BALANCE', groupId: 'planning', features: ['planning', 'priorities', 'tradeoffs'], title: 'A balance weighs one substantial accent priority against a stack of later tasks', Illustration: PriorityBalance },
+  { id: 'plan-shelter', name: 'PLAN SHELTER', groupId: 'planning', features: ['planning', 'risks', 'preparation'], title: 'One generous accent umbrella protects a folded engineering plan from a few raindrops', Illustration: PlanShelter },
+  { id: 'room-to-grow', name: 'ROOM TO GROW', groupId: 'planning', features: ['planning', 'scope expansion', 'design'], title: 'An accordion plan unfolds one new accent panel while a broad pencil rests beside the leading fold', Illustration: RoomToGrow },
+  { id: 'finish-line', name: 'FINISH LINE', groupId: 'delivery', features: ['delivery', 'completion', 'finished work'], title: 'One checked software parcel crosses a broad finish ribbon between two posts', Illustration: FinishLine },
+  { id: 'ready-handoff', name: 'READY HANDOFF', groupId: 'delivery', features: ['delivery', 'handoffs', 'approved result'], title: 'A signed software folio with one checked tag rests on a counter ready for its next owner', Illustration: ReadyHandoff },
+  { id: 'release-window', name: 'RELEASE WINDOW', groupId: 'delivery', features: ['delivery', 'release', 'publishing'], title: 'An approved code sheet leaves through an open casement window with one accent shutter', Illustration: ReleaseWindow },
+  { id: 'signed-sent', name: 'SIGNED AND SENT', groupId: 'delivery', features: ['delivery', 'signoff', 'sending'], title: 'An oversized fountain pen signs a clean completed document above a checked outgoing envelope', Illustration: SignedSent },
+  { id: 'soft-landing', name: 'SOFT LANDING', groupId: 'delivery', features: ['delivery', 'safe rollout', 'arrival'], title: 'A broad accent parachute brings one checked software parcel safely down', Illustration: SoftLanding },
+  { id: 'live-beacon', name: 'LIVE BEACON', groupId: 'delivery', features: ['delivery', 'live release', 'broadcast'], title: 'A signal mast broadcasts from a checked software module to show the release is live', Illustration: LiveBeacon },
 ];
 
 /** Stable semantic IDs; display numbers follow group order. Also supplies SVG exports. */

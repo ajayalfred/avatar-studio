@@ -17,7 +17,7 @@ All contours, connectors, arrows, checks, trails, and conveyor edges use ink. Su
 
 ## Stroke weight
 
-Use `--illustration-stroke-width` for the base stroke (2.0 at a 400-unit canvas in light mode, 1.0 in dark mode). Allow those values to be adjusted independently. Relative emphasis uses `calc(var(--illustration-stroke-width, 2.0) * RATIOpx)` so a weight change reaches every stroke. Filled silhouettes and the compositing geometry stay fixed. `render-previews.mjs` accepts `--light-stroke-width` and `--dark-stroke-width`; the resolver materializes both the variable and these proportional expressions for local raster output.
+Use `--illustration-stroke-width` for the base stroke (1.8 at a 400-unit canvas in light mode, 1.0 in dark mode). Allow those values to be adjusted independently. Relative emphasis uses `calc(var(--illustration-stroke-width, 2.0) * RATIOpx)` so a weight change reaches every stroke. Filled silhouettes and the compositing geometry stay fixed. `render-previews.mjs` accepts `--light-stroke-width` and `--dark-stroke-width`; the resolver materializes both the variable and these proportional expressions for local raster output.
 
 ## App integration
 
@@ -51,3 +51,7 @@ If a standalone SVG contains masks or clips, keep references internal and unique
 Deliver `.svg`, an editable React scene, and PNG previews in light/dark mode. Recolor the accent to a second hue at least once during verification. A successful color change alters only the intended accent geometry, not the ink or substrate. Never alter shape geometry merely to implement theme switching.
 
 `render-previews.mjs` resolves the three variables explicitly before rasterization. Its palette JSON accompanies the PNGs. Match the host surface in exported previews; a white export is not evidence of correct dark-mode occlusion.
+
+## Shared backdrop exception
+
+Every current gallery illustration and every new scene uses one `data-scene-backdrop` blob behind all scene objects. Fill it with its own per-instance `radialGradient` tagged `data-scene-backdrop-gradient`, with accent stop colors at 2% opacity in the center, 5% at the 55% stop, and 12% at the edge. This is the only gradient/transparency exception; keep foreground ink/accent/surface objects opaque. Gradients cannot paint strokes or other objects. Keep each blob silhouette deterministic per scene and scale it to 118.8% about its center. Foreground scene scale stays independent. PNG exports resolve the accent and composite the gradient against the selected theme surface.

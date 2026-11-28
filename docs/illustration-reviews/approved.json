@@ -1,258 +1,327 @@
 {
   "reviewer_session": "77290926293501",
   "status": "approved",
-  "verified_at": "2026-11-28T05:47:31.960921+00:00",
+  "verified_at": "2026-11-28T07:48:05.495148+00:00",
   "scenes": [
     {
       "id": "daily-briefing",
-      "label": "01 \u00b7 DAILY BRIEFING",
+      "label": "01 · DAILY BRIEFING",
       "svg": "daily-briefing.svg",
-      "sha256": "c5ca8a92c5e82b7124adcae32bdd050506302ba1e6039843814a18406948e438",
-      "approved_in": "automation-v2",
-      "review_report": "automation-final.md"
+      "sha256": "81202074d4646e212c491f856897b52f6eb36baa869fd46edba05d65f5df0d4d",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "message-trigger",
-      "label": "02 \u00b7 MESSAGE TRIGGER",
+      "label": "02 · MESSAGE TRIGGER",
       "svg": "message-trigger.svg",
-      "sha256": "fed29eb55c35ceadef0e831683cb31230143793743195991cea4e05e9284901d",
-      "approved_in": "automation-v2",
-      "review_report": "automation-final.md"
+      "sha256": "d1f1d5ada52cc24154a1f0af0ef2b39654b90b460eaadac02c38cc523117e1f6",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "ticket-to-task",
-      "label": "03 \u00b7 TICKET TO TASK",
+      "label": "03 · TICKET TO TASK",
       "svg": "ticket-to-task.svg",
-      "sha256": "fe6190c39f43f5ac298be7c7b764ebb8fa16bd00714e435f74ac44ffb1715401",
-      "approved_in": "automation-v1",
-      "review_report": "automation-final.md"
+      "sha256": "73659f05064c55df89332d149a1f7c79191c2d1dfbbb97346bbae6b9ac2d085b",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "agent-dispatch",
-      "label": "04 \u00b7 SCHEDULED DISPATCH",
+      "label": "04 · SCHEDULED DISPATCH",
       "svg": "agent-dispatch.svg",
-      "sha256": "61cfdecbddaf4e083f0d1e736be7ef5d64495589a84cac81d1b9bd309cb579fe",
-      "approved_in": "automation-v2",
-      "review_report": "automation-final.md"
+      "sha256": "dad44610a80f50b9e28d35ed228f60c6f5e772c63fc46da858fe1d9d7458cb11",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "overnight-run",
-      "label": "05 \u00b7 OVERNIGHT RUN",
+      "label": "05 · OVERNIGHT RUN",
       "svg": "overnight-run.svg",
-      "sha256": "96339ca98f28e8fd3eb28e3a67a52d28ffe107c051e6efeddbe9a455ba5ef136",
-      "approved_in": "automation-v1",
-      "review_report": "automation-final.md"
+      "sha256": "64f27e98f5d9bccbee4460987471a9d71c34e831512cc50204616cb052e8d6f8",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "run-history",
-      "label": "06 \u00b7 RUN HISTORY",
+      "label": "06 · RUN HISTORY",
       "svg": "run-history.svg",
-      "sha256": "37a50251b1b191d05416a87fb10848e0de78617235dd925fecf42ee8d4f6e8ce",
-      "approved_in": "automation-v2",
-      "review_report": "automation-final.md"
+      "sha256": "642c2ccbefd13cf1ef87c11612b6971728542d2670a1a450c98ec713a011f7e7",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "idea-factory",
-      "label": "07 \u00b7 IDEA FACTORY",
+      "label": "07 · IDEA FACTORY",
       "svg": "idea-factory.svg",
-      "sha256": "321d81c85d2ab6849992184c8e5bdbef0a0e460fad01284c8192c1dfc9000ff3",
-      "approved_in": "v1"
+      "sha256": "8945eeae107966de3d1300a4240520022acfb73ee47d12f1fb530b5f7883fd65",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "team-from-brief",
-      "label": "08 \u00b7 TEAM FROM A BRIEF",
+      "label": "08 · TEAM FROM A BRIEF",
       "svg": "team-from-brief.svg",
-      "sha256": "45c9100e7a4a43ac20b9b13f457523838c864c757879fd40001290caa76cf3c6",
-      "approved_in": "agent-factory-v2",
-      "review_report": "agent-factory-final.md"
+      "sha256": "1834f51b1dbc67cc6bbd237a41ec7f37d342100f59c1fdc6cc34be54d83be92e",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "parallel-build",
-      "label": "09 \u00b7 PARALLEL BUILD",
+      "label": "09 · PARALLEL BUILD",
       "svg": "parallel-build.svg",
-      "sha256": "ce8f74f2dcae8165631133374ca40c78896a98220e09156fd27d0045286414c7",
-      "approved_in": "agent-factory-v2",
-      "review_report": "agent-factory-final.md"
+      "sha256": "5313f8310336a68f4641850aa15a7a7f4f45f4a745220748f9af214111946059",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "bug-hunt",
-      "label": "10 \u00b7 BUG HUNT",
+      "label": "10 · BUG HUNT",
       "svg": "bug-hunt.svg",
-      "sha256": "3e4d389dd6689498c3bddde15911f72c127d34accef158eb4daf353631a5d125",
-      "approved_in": "agent-factory-v2",
-      "review_report": "agent-factory-final.md"
+      "sha256": "c41b09006ddb2121f07fc5227a34b9d20f310d38a26195d01a68db3ff429b5a9",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "test-bench",
-      "label": "11 \u00b7 TEST BENCH",
+      "label": "11 · TEST BENCH",
       "svg": "test-bench.svg",
-      "sha256": "7a496939c1e85e4bd37a41c6b8d4fdf08c4b166341b05dcec6f4ebafafa5f8a9",
-      "approved_in": "agent-factory-v3",
-      "review_report": "agent-factory-final.md"
+      "sha256": "105f0a23a293dc74aa3d919bdb854f5cf9727d01e44b85f8223433e92ccf323d",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "patch-review",
-      "label": "12 \u00b7 PATCH REVIEW",
+      "label": "12 · PATCH REVIEW",
       "svg": "patch-review.svg",
-      "sha256": "f5db23b484466de79fdc3ef5babe9c10aacfe28939ce56c87bfeb5964256e077",
-      "approved_in": "agent-factory-v2",
-      "review_report": "agent-factory-final.md"
+      "sha256": "a9b4f8c6b1420c412317e413678a3d308a82a88d052caef16a0af810784b0c56",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "merge-together",
-      "label": "13 \u00b7 MERGE TOGETHER",
+      "label": "13 · MERGE TOGETHER",
       "svg": "merge-together.svg",
-      "sha256": "b63494fbccb2bd0e519e6d2ba13a728b317229d2060d83e4fa418d922c01c730",
-      "approved_in": "agent-factory-v2",
-      "review_report": "agent-factory-final.md"
+      "sha256": "65780326a359a406a57d0b50e458457119cb24a9a8ce976b524cd6f259077f7e",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "release-crew",
-      "label": "14 \u00b7 RELEASE CREW",
+      "label": "14 · RELEASE CREW",
       "svg": "release-crew.svg",
-      "sha256": "3a0796395e4fa2ab8af2e8fa6cf3ecbb8405bf36226d154257db9f0a93eb9d55",
-      "approved_in": "agent-factory-v3",
-      "review_report": "agent-factory-final.md"
+      "sha256": "81f43536c9d0f0c51d66dab61c8a0a14a0941404bac1e2beda11c90e9d6778ca",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "paused-workflow",
-      "label": "15 \u00b7 PAUSED WORKFLOW",
+      "label": "15 · PAUSED WORKFLOW",
       "svg": "paused-workflow.svg",
-      "sha256": "bead24dd645c841f37d9da11ee5caf0e201abf6874402cc9ea603a7e26477c8f",
-      "approved_in": "v1"
+      "sha256": "a5c61badfe0388511fd23d61a65602ead587e226f9b673f2535dce3bdaab3c80",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "workflow-decision",
-      "label": "16 \u00b7 WORKFLOW DECISION",
+      "label": "16 · WORKFLOW DECISION",
       "svg": "workflow-decision.svg",
-      "sha256": "cc2b073953e8072e6dab4f95909d0d565a2fbf4236b335aefa6d2181a8c309b9",
-      "approved_in": "v1"
-    },
-    {
-      "id": "approval-queue",
-      "label": "17 \u00b7 APPROVAL QUEUE",
-      "svg": "approval-queue.svg",
-      "sha256": "f527f817bb7d922d2de5e5e91a40ef4fb458cc185a646b3ad7bb6f3c125115cc",
-      "approved_in": "v1"
-    },
-    {
-      "id": "workflow-retry",
-      "label": "18 \u00b7 WORKFLOW RETRY",
-      "svg": "workflow-retry.svg",
-      "sha256": "129e1e6c980f4c38e588091220726ba41bf679fc432332fc8849f00f86f7b7ae",
-      "approved_in": "v1"
+      "sha256": "953db3d2a20ab9d08620389e8681860961b3f84e3b26966498e0bf9dd17deef3",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "team-planning",
-      "label": "19 \u00b7 TEAM PLANNING",
+      "label": "17 · TEAM PLANNING",
       "svg": "team-planning.svg",
-      "sha256": "f586d489dec5fd577acb9b8cb541e28cdad313e5a5a0b909ff80bd2847af639a",
-      "approved_in": "v1"
+      "sha256": "dc600a21e9aa3a5e2fc6bd06a5b1cdf587a8d76bf10c84c79aab452a254d6992",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "product-roadmap",
-      "label": "20 \u00b7 PRODUCT ROADMAP",
+      "label": "18 · PRODUCT ROADMAP",
       "svg": "product-roadmap.svg",
-      "sha256": "3c8c56502ae7db77ac6a05cab4678ade42b811fbd93e437eeb32856d6c7eb837",
-      "approved_in": "v1"
+      "sha256": "8d5bf6d0c9ffdefe613de9b4d86013bb4bf6d264ca94fc4bca2d0aa0819c707c",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
-      "id": "calendar-schedule",
-      "label": "21 \u00b7 CALENDAR SCHEDULE",
-      "svg": "calendar-schedule.svg",
-      "sha256": "0e561b68319e0c244b06d41fab72b86ee782ba53938140fc30fb0a4cb985ef3e",
-      "approved_in": "v1"
+      "id": "goal-compass",
+      "label": "19 · GOAL COMPASS",
+      "svg": "goal-compass.svg",
+      "sha256": "aa52d8d1bfc50be17f7ba7c0e0b180dbd4b66e406ceb9824202576323b3f17af",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
-      "id": "priority-board",
-      "label": "22 \u00b7 PRIORITY BOARD",
-      "svg": "priority-board.svg",
-      "sha256": "a8cf0d77d34b56a5086e5827ce806ef94edbaa4902f699bc7e0cd48e0ce94111",
-      "approved_in": "v1"
+      "id": "scope-lens",
+      "label": "20 · SCOPE LENS",
+      "svg": "scope-lens.svg",
+      "sha256": "4985566b614ebb5e578090c126b931e13e7a78e3232f209969856ed11da15b83",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "time-blocks",
+      "label": "21 · TIME BLOCKS",
+      "svg": "time-blocks.svg",
+      "sha256": "5d9c33cdf00dc7ace2c1d561766c08237d51e49d76779d5e58ee070c95586d4b",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "priority-balance",
+      "label": "22 · PRIORITY BALANCE",
+      "svg": "priority-balance.svg",
+      "sha256": "1bbcf35d2f681890a8bc8c973ff27a77d2fcfa69be79118bf8011afd5c44c50e",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "plan-shelter",
+      "label": "23 · PLAN SHELTER",
+      "svg": "plan-shelter.svg",
+      "sha256": "6fb69dc2a14121f77d7c5c5dd06b358b8538b8faf727259505fb2cc82a76a801",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "room-to-grow",
+      "label": "24 · ROOM TO GROW",
+      "svg": "room-to-grow.svg",
+      "sha256": "9e2f1dd9a290374c6855b80e4ca42091affa39c74d0802cda11841693ba7cd3a",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "successful-launch",
-      "label": "23 \u00b7 SUCCESSFUL LAUNCH",
+      "label": "25 · SUCCESSFUL LAUNCH",
       "svg": "successful-launch.svg",
-      "sha256": "d6099118ecd1b6035322e0fa240565aee7586dc8e837cb4d52b565bd5e33be05",
-      "approved_in": "v1"
-    },
-    {
-      "id": "shipment-ready",
-      "label": "24 \u00b7 SHIPMENT READY",
-      "svg": "shipment-ready.svg",
-      "sha256": "bd3d151b09f206b2713f0c42df476e159559803a06406f11db1cf3e03d4c1918",
-      "approved_in": "v1"
+      "sha256": "7a05f3eb1f33f41fd9d3c3f6de25e5047e8b989827d4f8b91d42821a516e5915",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "milestone-reached",
-      "label": "25 \u00b7 MILESTONE REACHED",
+      "label": "26 · MILESTONE REACHED",
       "svg": "milestone-reached.svg",
-      "sha256": "e7c69b9b3345fe4b0b0be99d55a37c7b1a8435463c39b182652b5f31dcdab10e",
-      "approved_in": "v1"
+      "sha256": "8fba7e2a6b105095e8325b685bdc8977b0a2db251e3b94a9a3e7dbaa5616a2f2",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
-      "id": "release-ready",
-      "label": "26 \u00b7 RELEASE READY",
-      "svg": "release-ready.svg",
-      "sha256": "cf3c36232342ac4448198ca391085503311cb011ab7c8f7a41177b70fb7dac4a",
-      "approved_in": "v1"
+      "id": "finish-line",
+      "label": "27 · FINISH LINE",
+      "svg": "finish-line.svg",
+      "sha256": "0d5b277b22165fb497b88c36f8f3eda7227e24a8f6f308658b39d5a2e03bc3e6",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "ready-handoff",
+      "label": "28 · READY HANDOFF",
+      "svg": "ready-handoff.svg",
+      "sha256": "bd3942bb3b98bc56efac8b4d55d553759db4e0d32908cf489aafb69d95b13a01",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "release-window",
+      "label": "29 · RELEASE WINDOW",
+      "svg": "release-window.svg",
+      "sha256": "c3f43929d9ecddf25952f3f6a5162e091431b72a8a9d02643816bd403dd9fc2b",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "signed-sent",
+      "label": "30 · SIGNED AND SENT",
+      "svg": "signed-sent.svg",
+      "sha256": "9e919c58de2ec8febbd4029dc519732e1340adc48458e3a914eaabf4099b3193",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "soft-landing",
+      "label": "31 · SOFT LANDING",
+      "svg": "soft-landing.svg",
+      "sha256": "fae7f77845d0f7c3e8ca4dd1d3a312582d0abed6ae37ac7450bcecea3aadb473",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
+    },
+    {
+      "id": "live-beacon",
+      "label": "32 · LIVE BEACON",
+      "svg": "live-beacon.svg",
+      "sha256": "bb693e4c6eeb7e41a4be9f80068d8178927eeff4aadf8ee34c4acc251d6f94b1",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "document-library",
-      "label": "27 \u00b7 DOCUMENT LIBRARY",
+      "label": "33 · DOCUMENT LIBRARY",
       "svg": "document-library.svg",
-      "sha256": "4f4e239ad3681ef82afa48d11b3b062a9fc15159f4dba9fd8f0944c11e21dc8b",
-      "approved_in": "v1"
+      "sha256": "004d246aa7c9e177245aae8e975b3d881985f519a9f3f45f75e825a14f09f539",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "document-search",
-      "label": "28 \u00b7 DOCUMENT SEARCH",
+      "label": "34 · DOCUMENT SEARCH",
       "svg": "document-search.svg",
-      "sha256": "8cb65ba6dc59b692d69742845dcb88146c9b3f7d27d829d9b6822fd3fc3900bd",
-      "approved_in": "v1"
+      "sha256": "921d2b423f23bef8e34e19f8da0be563ac156b850459a8b56629d3558169686b",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "open-notebook",
-      "label": "29 \u00b7 OPEN NOTEBOOK",
+      "label": "35 · OPEN NOTEBOOK",
       "svg": "open-notebook.svg",
-      "sha256": "fdcdcd2f3f03c806741777d2ee1ea3ee6a2163f121b0e582bc989460d32c3cae",
-      "approved_in": "v1"
+      "sha256": "18196a683b4b7b87a1b466e50f25e6ee02bb50732afa1490c1e3e0fdfe69d77d",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "version-history",
-      "label": "30 \u00b7 VERSION HISTORY",
+      "label": "36 · VERSION HISTORY",
       "svg": "version-history.svg",
-      "sha256": "903c7bbef7174d4ec0cf090bfd51f74323bcc8b0afabb054f3e88abfeda4e3b6",
-      "approved_in": "v1"
+      "sha256": "6c32742863a9f8b99a57caefa7f831738bce4964d2a1b46e4bad12480eaa2b5f",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "empty-inbox",
-      "label": "31 \u00b7 EMPTY INBOX",
+      "label": "37 · EMPTY INBOX",
       "svg": "empty-inbox.svg",
-      "sha256": "e0f1f71db974c3e6ee99babe8bcd17118a8f7826d6d5b72e906e743464e702fd",
-      "approved_in": "v1"
+      "sha256": "dab99c6df1f1d5c7db2b9fc813455e9dccc5bbbc98933efaa3a94d693bdb06a1",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "team-conversation",
-      "label": "32 \u00b7 TEAM CONVERSATION",
+      "label": "38 · TEAM CONVERSATION",
       "svg": "team-conversation.svg",
-      "sha256": "96b84ccd3521fcaad7bce888a93a09f7d3039ed36c3901014b3165fe38b64742",
-      "approved_in": "v1"
+      "sha256": "8519dbc64b0f9175e3f9f5012a1dd40bab38ad37fdc29c1400be1a6ccaca239d",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "notification-bell",
-      "label": "33 \u00b7 NOTIFICATION BELL",
+      "label": "39 · NOTIFICATION BELL",
       "svg": "notification-bell.svg",
-      "sha256": "c2c2c7560c3a6fefb2f99422ecddd579f6792bddf842a90640adff1b76bf8902",
-      "approved_in": "v1"
+      "sha256": "d928cc654553e714d4505dd3c21f64cd877d9cf8a9a6449dd48cccb2900d0f61",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     },
     {
       "id": "outgoing-mail",
-      "label": "34 \u00b7 OUTGOING MAIL",
+      "label": "40 · OUTGOING MAIL",
       "svg": "outgoing-mail.svg",
-      "sha256": "6db8751e6a4720b08cb22c203bd4cfa4aeb16f00e6fccd8995338fc7bf7634f9",
-      "approved_in": "v1"
+      "sha256": "416bd92c2d8a2f65492ec0e688021278fbd439392a0f3292107cf4e383e0ba65",
+      "approved_in": "all-backdrops-v2",
+      "review_report": "all-scenes-backdrops-final.md"
     }
   ],
   "motion_studies": [

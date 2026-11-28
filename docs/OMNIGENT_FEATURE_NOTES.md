@@ -14,11 +14,11 @@ Illustration direction (interpretation): a clock or an external event begins wor
 
 ## Workflows
 
-The release notes discuss workflows as work people carry out across sessions and tools, including converting a manual process into an automation. They do not establish a separate named Workflows feature or document its behavior. A node editor, branching engine, approval stages, and retry controls are therefore unverified as product capabilities.
+Revisited the live release notes and Web UI guide on 2026-11-28 after the user rejected the generic paper/rack/chain drafts. The public material describes how people coordinate agent work; it does not document a separate node-based workflow builder. Preserve the user-selected Pause and Decision illustrations as editorial metaphors, without claiming shipped approval/retry engine functionality.
 
-Source: [v0.22.0](https://omnigent.ai/releases/0.22.0).
+The user retained only Paused Workflow and Workflow Decision (15/16). All six replacement workflow concepts were subsequently deleted at the user's request. Preserve the two retained drawings; do not repopulate the section with canceled sessions, branching diagrams, or minimal concept drafts without a new request. The two retained illustrations are editorial metaphors rather than claims about a named visual workflow engine.
 
-Illustration brief: obtain the product-specific definition before depicting a particular workflow mechanism. Existing gallery metaphors are not evidence of shipped functionality.
+Sources: [v0.23.0](https://omnigent.ai/releases/0.23.0), [v0.22.0](https://omnigent.ai/releases/0.22.0), [v0.21.0](https://omnigent.ai/releases/0.21.0), [Web UI](https://omnigent.ai/docs/interact/web-ui).
 
 ## Inbox
 

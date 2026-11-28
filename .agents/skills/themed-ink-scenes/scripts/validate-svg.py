@@ -28,11 +28,15 @@ def validate(file):
     ids = [node.attrib["id"] for node in root.iter() if "id" in node.attrib]
     if len(ids) != len(set(ids)):
         errors.append("SVG IDs must be unique within the document.")
+    parents = {child: parent for parent in root.iter() for child in parent}
+    def backdrop_gradient(node):
+        return node is not None and node.tag.split("}")[-1] == "radialGradient" and "data-scene-backdrop-gradient" in node.attrib
+    gradients = {node.attrib.get("id"): node for node in root.iter() if backdrop_gradient(node)}
     shapes = 0
     uses_current_color = False
     for node in root.iter():
         tag = node.tag.split("}")[-1]
-        if tag in EXCLUDED:
+        if tag in EXCLUDED and not backdrop_gradient(node):
             errors.append(f"Unsupported {tag}: use editable geometry and flat paint roles, or explicitly extend validation for justified compositing.")
         if tag in SHAPES:
             shapes += 1
@@ -55,6 +59,10 @@ def validate(file):
                 uses_current_color = True
                 roles.add("ink")
                 continue
+            if name == "fill" and "data-scene-backdrop" in node.attrib:
+                target = re.fullmatch(r"url\(#([^\)]+)\)", value)
+                if target and target.group(1) in gradients:
+                    continue
             match = PAINT.fullmatch(value)
             if not match:
                 errors.append(f"{tag} {name}={value!r} must use currentColor or an illustration paint variable.")
@@ -64,6 +72,14 @@ def validate(file):
                     errors.append("Accent is fill-only; outlines and strokes must not use the accent role.")
                 if name == "color" and match.group(1) != "ink":
                     errors.append("Bind currentColor to ink, not to an accent or surface role.")
+        if "stop-opacity" in declarations:
+            try:
+                opacity = float(declarations["stop-opacity"])
+                valid = tag == "stop" and backdrop_gradient(parents.get(node)) and 0 <= opacity <= .12
+            except ValueError:
+                valid = False
+            if not valid:
+                errors.append("Only backdrop gradient stops may use opacity, up to 12%.")
         for name in ("opacity", "fill-opacity", "stroke-opacity"):
             if name in declarations and declarations[name] != "1":
                 errors.append(f"{name} adds a tint/transparent paint; use the two pigment roles and explicit unpainted areas.")

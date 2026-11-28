@@ -4,7 +4,7 @@ import { TRAY } from './tray-geometry.js';
 /** Deliberately empty: a broad open tray and a single drifting paper plane. */
 export function EmptyInbox(props) {
   return (
-    <InkIllustration
+    <InkIllustration backdrop
       scene="empty-inbox"
       title="An empty inbox"
       description="A clearly empty open tray has a continuous thick rim, two visible inner walls, and a recessed floor. A paper plane drifts away above it. There are no messages waiting."
@@ -27,7 +27,7 @@ export function EmptyInbox(props) {
       </InkObject>
       <path data-part="continuous-rim" d={TRAY.rim} fill={SURFACE} fillRule="evenodd" />
       <g data-part="quiet-space">
-        <path d="m62 207-9-5m23-8-2-12m-3 141-27-6m234 14 38 8" />
+        <path d="m62 207-9-5m23-8-2-12" />
         <path d="M334 182v12m-6-6h12" stroke="currentColor" />
       </g>
     </InkIllustration>

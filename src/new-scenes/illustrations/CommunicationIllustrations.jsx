@@ -2,7 +2,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 
 export function TeamConversation(props) {
   return (
-    <InkIllustration scene="team-conversation" title="A team conversation" description="Two connected human busts turn toward a shared speech bubble. Their necks sit between gently sloping shoulders, while hair anchors and a broad accent bubble keep the scene clear." {...props}>
+    <InkIllustration backdrop scene="team-conversation" title="A team conversation" description="Two connected human busts turn toward a shared speech bubble. Their necks sit between gently sloping shoulders, while hair anchors and a broad accent bubble keep the scene clear." {...props}>
       <InkObject name="conversation-bubble" outline="M122 68q66-9 136 2 14 1 14 16v58q0 15-16 15h-49l-27 25 4-25h-62q-16 0-16-16V84q0-14 16-16Z" fill={ACCENT} stroke="none">
         <path d="M133 96h109m-109 20h87m-87 20h104" />
       </InkObject>
@@ -29,14 +29,13 @@ export function TeamConversation(props) {
           <path d="m250 240-1 2m4 11 12 1" />
         </InkObject>
       </g>
-      <path d="M42 334h121m45 1h121" />
     </InkIllustration>
   );
 }
 
 export function NotificationBell(props) {
   return (
-    <InkIllustration scene="notification-bell" title="A useful notification arrives" description="A broad accent desk bell rests on a curved base, with a newly arrived notice above it. The dome and base form a grounded object while restrained action marks suggest its ring." {...props}>
+    <InkIllustration backdrop scene="notification-bell" title="A useful notification arrives" description="A broad accent desk bell rests on a curved base, with a newly arrived notice above it. The dome and base form a grounded object while restrained action marks suggest its ring." {...props}>
       <path d="M101 270q93-20 188 0l12 19q-100 30-214 0Z" fill="currentColor" stroke="none" />
       <path d="M112 276q86-13 168 1" stroke={SURFACE} />
       <path d="M178 137h33l-3 19-26 1Z" fill={SURFACE} />
@@ -48,14 +47,14 @@ export function NotificationBell(props) {
         <circle cx="238" cy="96" r="5" fill="currentColor" stroke="none" />
         <path d="m251 99 29 6m-45 13 41 9" />
       </InkObject>
-      <path d="m103 190-16-9m14 35-20-2m207-30 14-12m-7 39 18-3M100 324q93 18 194-1" />
+      <path d="m103 190-16-9m14 35-20-2m207-30 14-12m-7 39 18-3" />
     </InkIllustration>
   );
 }
 
 export function OutgoingMail(props) {
   return (
-    <InkIllustration scene="outgoing-mail" title="Sending a clear message" description="A single accent letter rises from an open envelope. The rear flap, letter, and opaque front pocket are layered in order, with a continuous ink flight path leading away." {...props}>
+    <InkIllustration backdrop scene="outgoing-mail" title="Sending a clear message" description="A single accent letter rises from an open envelope. The rear flap, letter, and opaque front pocket are layered in order, with a continuous ink flight path leading away." {...props}>
       <g transform="rotate(-8 200 210)">
         <InkObject name="envelope-back" outline="M81 204 190 112q10-9 21 1l109 91v109H81Z">
           <path d="m81 204 119 75 120-75" />
@@ -67,7 +66,7 @@ export function OutgoingMail(props) {
           <path d="m81 313 89-54m150 54-89-54" />
         </InkObject>
       </g>
-      <path d="M285 112c28-41 75-15 47 7-21 16-34-15-8-23m-1-14 3 14 15-1M56 304l-15 1m42 29 32 9" />
+      <path d="M285 112c28-41 75-15 47 7-21 16-34-15-8-23m-1-14 3 14 15-1" />
     </InkIllustration>
   );
 }

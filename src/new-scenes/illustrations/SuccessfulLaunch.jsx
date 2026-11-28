@@ -3,7 +3,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject, strokeWeight } from './Ink
 /** An upward diagonal and a curved exhaust give the otherwise static scene momentum. */
 export function SuccessfulLaunch(props) {
   return (
-    <InkIllustration
+    <InkIllustration backdrop
       scene="successful-launch"
       title="A successful launch"
       description="A bright rocket lifts diagonally out of a curling exhaust trail. A checked mission badge and a few small stars mark a successful launch."
@@ -12,7 +12,7 @@ export function SuccessfulLaunch(props) {
       <g data-part="exhaust">
         <path d="M175 259c-8 40-45 35-47 61-1 14 18 19 26 11 11-12-7-23-18-12-16 17-48 10-51-6-2-11 12-17 19-10" />
         <path d="M154 259c-4 24-33 24-44 40m44-6-9 8" stroke="currentColor" />
-        <path d="M70 327q7 12 20 10m73 2 26-4" />
+        <path d="M70 327q7 12 20 10" />
       </g>
       <g data-part="rocket" transform="rotate(26 200 200)">
         <path d="M171 184q-27 17-28 63l32-14Zm57-1q27 17 29 63l-32-13Z" fill="currentColor" stroke="none" />

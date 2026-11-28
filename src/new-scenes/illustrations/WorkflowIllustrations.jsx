@@ -2,7 +2,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.j
 
 export function WorkflowDecision(props) {
   return (
-    <InkIllustration scene="workflow-decision" title="A workflow choosing its next step" description="One incoming step leads into a large accent decision diamond, which branches into two clear destination cards. Ink routes sit behind the opaque workflow steps." {...props}>
+    <InkIllustration backdrop scene="workflow-decision" title="A workflow choosing its next step" description="One incoming step leads into a large accent decision diamond, which branches into two clear destination cards. Ink routes sit behind the opaque workflow steps." {...props}>
       <path d="M197 126v31m0 74v23q0 13-15 13h-69v19m85-45v13q0 13 16 13h75v19" />
       <path d="m190 146 7 10 7-10m-98 130 7 10 7-10m162 0 7 10 7-10" />
       <InkObject name="decision-input" outline="m162 65 70 4-3 59-70-4Z">

@@ -3,7 +3,7 @@ import { ACCENT, SURFACE, InkIllustration, InkObject, strokeWeight } from './Ink
 /** One paused step interrupts a connected route; the final step remains waiting. */
 export function PausedWorkflow(props) {
   return (
-    <InkIllustration
+    <InkIllustration backdrop
       scene="paused-workflow"
       title="A paused workflow"
       description="A completed step connects to a large accent-colored pause card. The route continues to an unfinished step, with a resting hourglass beside it."
@@ -34,7 +34,6 @@ export function PausedWorkflow(props) {
           <path d="m84 270 27 1-13 12Zm1 36 13-14 14 14Z" fill="currentColor" stroke="none" />
         </InkObject>
       </g>
-      <path d="m65 333 62 1m19-35 15 2m26-2 36-1" />
     </InkIllustration>
   );
 }

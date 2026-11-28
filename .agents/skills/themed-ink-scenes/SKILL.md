@@ -23,6 +23,24 @@ Use the least complicated composition that clearly communicates the scene. Estab
 
 Accent may form a meaningful larger mass when it strengthens the composition. Choose its size and placement by visual hierarchy and the story, without a strict small-highlight rule. Accent remains fill-only; outlines, checks, arrows, and connectors remain ink.
 
+## Shared scene backdrop
+
+Every newly created scene includes one distinct, scene-seeded soft blob-shaped backdrop behind all scene objects, unless the user explicitly requests otherwise. All current gallery illustrations, including retained scenes in every section, use this same backdrop treatment. Its fill is a radial gradient of the selected accent: 2% opacity at the center, 5% at the 55% stop, and 12% at the edge. This is an explicit gradient/transparency exception for the backdrop only; foreground artwork stays fully opaque. Keep it fill-only and behind every foreground object. Match theme/accent changes and PNG exports. Keep every backdrop silhouette deterministic per scene and scale it to 118.8% about its center. Foreground scene scale stays independent. Provide the app’s global backdrop switch, default on, without changing the scene geometry or other controls.
+
+Do not add freestanding ground lines, baselines, floor dashes, or perspective strokes beneath scene objects or figures. The blob supplies the shared scene context. Keep genuine object contours, table edges, legs, shelf supports, and meaningful workflow connections; those describe the subject itself rather than a decorative floor.
+
+## Workflow illustration language
+
+The current Workflows section contains only retained Paused Workflow and Workflow Decision (15/16); do not restore deleted replacements without a new request. For future requested drawings, use those two as inspiration for clear flow, generous shapes, directional ink connections, and a meaningful accent stage. Vary the visual idea and composition substantially across a batch. A handoff, a gate, a dependency lock, a feedback circle, joined contributions, or a route selector can explain workflow execution without repeating the same diamond tree. Show an agent making a choice or executing work when it clarifies the action; give its existing arm a believable contact with the relevant object. Keep one dominant relationship and only the necessary supporting steps. Do not make every variation a miniature agent inside a window, a repeated branching chart, or a detailed product-session scene. Routes belong behind opaque nodes and props; arrowheads must meet the actual route endpoints. These are editorial workflow concepts chosen by the user, not claims about an unverified visual programming feature.
+
+## Agent stand-ins
+
+Do not use canonical Omnitars in scene illustrations or add a standalone Omnitars gallery. When an agent stand-in helps tell the story, use a soft five-armed starfish silhouette with a friendly minimal face, loosely inspired only by the starfish Omnitar Otto. Do not use the other Omnitar shapes as references. Invent the contours; do not reuse canonical geometry, names, or original identity colors. Use the normal scene ink/accent/surface palette. Their five arms already perform the action: never attach extra hands, grips, sticks, or limb extensions. Position an existing arm tip against its prop and resolve the overlap cleanly.
+
+## Agent Factory composition
+
+Every Agent Factory scene uses the compact three-quarter box perspective established by original Idea Factory (cell 07): a shallow front edge, steeper receding edge, and upright verticals. Center a simple factory, building, table, platform, or workbench around which starfish stand-ins work together and produce an understandable result. Choose the physical setting to suit the action; avoid floating diagram-only compositions. Derive walls and supports from one projection, attach legs to actual undersides, and hide rear conveyors behind solid walls except at real door openings. Preserve the original Idea Factory building/props and Release Crew rocket geometry. Omit decorative ground strokes or perspective dashes beneath every Agent Factory scene; real supports and object edges establish the perspective.
+
 ## Turn a description into a drawing
 
 1. Identify the subject, action, and visual metaphor. Decide what must be understood at the smallest intended size. Infer routine details; ask only when ambiguity would change the scene's meaning.
@@ -39,7 +57,7 @@ Preserve the user's brief. Use the references to learn general construction and 
 ## Output contract
 
 - Use `--illustration-ink`, `--illustration-accent`, and `--illustration-surface`. Defaults: `#191919`, `#38a1ff`, and the host surface. Accent is an app input and can differ between themes.
-- Expose `--illustration-stroke-width` and an optional `strokeWidth` prop. Start at 2.0 in light mode and 1.0 in dark mode; allow independent theme adjustments. Scale heavier detail strokes proportionally instead of leaving hardcoded exceptions. Changing width must preserve geometry, opaque fills, and clipping.
+- Expose `--illustration-stroke-width` and an optional `strokeWidth` prop. Start at 1.8 in light mode and 1.0 in dark mode; allow independent theme adjustments. Scale heavier detail strokes proportionally instead of leaving hardcoded exceptions. Changing width must preserve geometry, opaque fills, and clipping.
 - Prefer a `400 400` viewBox for square scenes. Keep useful breathing room; don't force an elongated scene to fill the square vertically.
 - Keep paths and semantic groups editable. Inline SVG/React supports app CSS variables; an SVG loaded through `<img>` does not inherit the surrounding page's tokens. Explain that integration difference when relevant.
 - Use an accessible title/description with per-instance IDs in React. Expose `size`, `ink`, `accent`, `surface`, `strokeWidth`, and `decorative` when integrating. Use [InkIllustration.jsx](assets/InkIllustration.jsx) as the frame; its `InkObject` helper paints a complete opaque silhouette and clips its details.
