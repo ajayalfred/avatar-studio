@@ -5,7 +5,7 @@ import { DocumentLibrary } from './DocumentLibrary.jsx';
 import { SuccessfulLaunch } from './SuccessfulLaunch.jsx';
 import { PausedWorkflow } from './PausedWorkflow.jsx';
 import { DailyBriefing, MessageTrigger, TicketToTask, AgentDispatch, OvernightRun, RunHistory } from './AutomationIllustrations.jsx';
-import { RoboticAssembly, QualityControl, PackingStation } from './FactoryIllustrations.jsx';
+import { TeamFromBrief, ParallelBuild, BugHunt, TestBench, PatchReview, MergeTogether, ReleaseCrew } from './FactoryIllustrations.jsx';
 import { WorkflowDecision, ApprovalQueue, WorkflowRetry } from './WorkflowIllustrations.jsx';
 import { ProductRoadmap, CalendarSchedule, PriorityBoard } from './PlanningIllustrations.jsx';
 import { ShipmentReady, MilestoneReached, ReleaseReady } from './DeliveryIllustrations.jsx';
@@ -20,9 +20,9 @@ export const INK_SCENE_GROUPS = [
     features: ['automations', 'scheduling', 'integration triggers', 'worker sessions', 'MCP tools'],
   },
   {
-    id: 'factory', title: 'Factory',
-    description: 'Make, inspect, and pack finished work.',
-    features: ['manufacturing', 'production', 'quality control', 'packing'],
+    id: 'factory', title: 'Agent Factory',
+    description: 'Spin up teams of agents to resolve one software engineering task.',
+    features: ['agent teams', 'software engineering', 'implementation', 'testing', 'review', 'integration'],
   },
   {
     id: 'workflows', title: 'Workflows',
@@ -64,9 +64,13 @@ const illustrations = [
   { id: 'agent-dispatch', name: 'SCHEDULED DISPATCH', groupId: 'automation', features: ['automations', 'scheduling', 'manager session', 'worker sessions', 'dispatch'], title: 'An unattended clock scheduler routes work to three independent agent sessions: completed, running, and queued', Illustration: AgentDispatch },
   { id: 'overnight-run', name: 'OVERNIGHT RUN', groupId: 'automation', features: ['automations', 'unattended execution', 'nightly tasks'], title: 'A person rests beside a working laptop under a crescent moon while the scheduled agent finishes its checklist', Illustration: OvernightRun },
   { id: 'run-history', name: 'RUN HISTORY', groupId: 'automation', features: ['automations', 'run history', 'completed tasks', 'scheduling'], title: 'Two clearly separated completed-run records beside a clock, with a visible earlier check and one dominant current sheet', Illustration: RunHistory },
-  { id: 'robotic-assembly', name: 'ROBOTIC ASSEMBLY', groupId: 'factory', features: ['assembly', 'manufacturing', 'robotics'], title: 'A robotic assembly line', Illustration: RoboticAssembly },
-  { id: 'quality-control', name: 'QUALITY CONTROL', groupId: 'factory', features: ['quality control', 'inspection', 'production'], title: 'Checking product quality', Illustration: QualityControl },
-  { id: 'packing-station', name: 'PACKING STATION', groupId: 'factory', features: ['packing', 'wrapping', 'production'], title: 'A parcel packing station', Illustration: PackingStation },
+  { id: 'team-from-brief', name: 'TEAM FROM A BRIEF', groupId: 'factory', features: ['agent teams', 'task decomposition', 'software engineering'], title: 'One engineering brief branches to three agent specialists for code, tests, and review; one accent brief unifies the team', Illustration: TeamFromBrief },
+  { id: 'parallel-build', name: 'PARALLEL BUILD', groupId: 'factory', features: ['agent teams', 'parallel implementation', 'coding'], title: 'Two agents support oversized code brackets around one shared accent software module, without secondary screens or panels', Illustration: ParallelBuild },
+  { id: 'bug-hunt', name: 'BUG HUNT', groupId: 'factory', features: ['agent teams', 'debugging', 'investigation'], title: 'An agent-held inspection lens reveals a single software bug while a second specialist looks at the same discovery', Illustration: BugHunt },
+  { id: 'test-bench', name: 'TEST BENCH', groupId: 'factory', features: ['agent teams', 'tests', 'verification'], title: 'Two agents verify one code card with an oversized test stamp and a clear checked imprint', Illustration: TestBench },
+  { id: 'patch-review', name: 'PATCH REVIEW', groupId: 'factory', features: ['agent teams', 'pull requests', 'code review'], title: 'Two agents face one another over a simple two-line code diff and agree through a single large checked review bubble', Illustration: PatchReview },
+  { id: 'merge-together', name: 'MERGE TOGETHER', groupId: 'factory', features: ['agent teams', 'integration', 'branches', 'merging'], title: 'Two agent branches converge into one shared code file, using one clean merge route and no extra puzzle or laptop', Illustration: MergeTogether },
+  { id: 'release-crew', name: 'RELEASE CREW', groupId: 'factory', features: ['agent teams', 'release', 'software fixes', 'deployment'], title: 'Two agents steady one launch-ready rocket carrying code brackets, making a software release their shared result', Illustration: ReleaseCrew },
   { id: 'workflow-decision', name: 'WORKFLOW DECISION', groupId: 'workflows', features: ['branching', 'conditions', 'workflows'], title: 'A workflow choosing its next step', Illustration: WorkflowDecision },
   { id: 'approval-queue', name: 'APPROVAL QUEUE', groupId: 'workflows', features: ['approvals', 'handoffs', 'workflows'], title: 'An approval moving work forward', Illustration: ApprovalQueue },
   { id: 'workflow-retry', name: 'WORKFLOW RETRY', groupId: 'workflows', features: ['retry', 'recovery', 'workflows'], title: 'A workflow retrying a step', Illustration: WorkflowRetry },

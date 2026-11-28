@@ -48,10 +48,10 @@ function assertReferences(root) {
   }
 }
 
-test('New Scenes contains six selected Automation illustrations and four illustrations in every other theme, numbered 01 through 30', () => {
+test('New Scenes contains six selected Automation illustrations and eight Agent Factory illustrations, numbered 01 through 34', () => {
   const expected = [
     ['Automation', ['daily-briefing', 'message-trigger', 'ticket-to-task', 'agent-dispatch', 'overnight-run', 'run-history']],
-    ['Factory', ['idea-factory', 'robotic-assembly', 'quality-control', 'packing-station']],
+    ['Agent Factory', ['idea-factory', 'team-from-brief', 'parallel-build', 'bug-hunt', 'test-bench', 'patch-review', 'merge-together', 'release-crew']],
     ['Workflows', ['paused-workflow', 'workflow-decision', 'approval-queue', 'workflow-retry']],
     ['Planning', ['team-planning', 'product-roadmap', 'calendar-schedule', 'priority-board']],
     ['Delivery', ['successful-launch', 'shipment-ready', 'milestone-reached', 'release-ready']],
@@ -64,14 +64,14 @@ test('New Scenes contains six selected Automation illustrations and four illustr
   const root = new JSDOM(renderToStaticMarkup(h(NewScenesGallery))).window.document;
   const tiles = [...root.querySelectorAll('[data-new-scene-tile]')];
   assert.deepEqual(tiles.map(tile => tile.dataset.newSceneTile), expected.flatMap(([, ids]) => ids));
-  assert.deepEqual([...root.querySelectorAll('.new-scenes-heading')].map(node => node.textContent.split(' · ')[0]), Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0')));
+  assert.deepEqual([...root.querySelectorAll('.new-scenes-heading')].map(node => node.textContent.split(' · ')[0]), Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(2, '0')));
   const groups = [...root.querySelectorAll('[data-scene-group]')];
   assert.deepEqual(groups.map(group => [group.querySelector('h2').textContent, [...group.querySelectorAll('[data-new-scene-tile]')].map(tile => tile.dataset.newSceneTile)]), expected);
   assert.equal(root.querySelectorAll('.new-scenes-grid').length, 7);
-  assert.equal(new Set(tiles.map(tile => tile.dataset.newSceneTile)).size, 30, 'each illustration appears exactly once');
+  assert.equal(new Set(tiles.map(tile => tile.dataset.newSceneTile)).size, 34, 'each illustration appears exactly once');
   assert(!root.body.textContent.includes('INK + ACCENT'), 'redundant material captions are absent');
   for (const group of NEW_SCENE_GROUPS) {
-    assert.equal(group.scenes.length, group.id === 'automation' ? 6 : 4, 'Automation retains six selected alternatives; other themes retain four scenes');
+    assert.equal(group.scenes.length, group.id === 'automation' ? 6 : group.id === 'factory' ? 8 : 4, 'Automation has six selected scenes, Agent Factory eight, and other themes four');
     assert(group.features.length >= 3 && group.description.length > 10);
     for (const scene of group.scenes) assert(scene.features.length && scene.groupId === group.id);
   }
@@ -133,7 +133,7 @@ test('uppercase rail navigation reveals its destination and scrolls only the ill
     const rail = view.container.querySelector('nav[aria-label="Illustration sections"]');
     const navigation = [...rail.querySelectorAll('button')];
     assert.equal(rail.querySelector('p').textContent, 'Sections');
-    assert.deepEqual(navigation.map(button => button.textContent), ['AUTOMATION', 'FACTORY', 'WORKFLOWS', 'PLANNING', 'DELIVERY', 'CONTENT', 'COMMUNICATION']);
+    assert.deepEqual(navigation.map(button => button.textContent), ['AUTOMATION', 'AGENT FACTORY', 'WORKFLOWS', 'PLANNING', 'DELIVERY', 'CONTENT', 'COMMUNICATION']);
     const toolbar = view.container.querySelector('[aria-label="New Scenes controls"]');
     assert(!gallery.contains(toolbar) && !gallery.contains(rail), 'settings and rail live outside the scrolling region');
     for (const label of ['New Scenes controls', 'Grid square size in pixels', 'Illustration accent color', 'Scenes layout']) {
@@ -246,7 +246,7 @@ test('the New Scenes header stays sticky, updates its measured height on resize,
   }
 });
 
-test('all 30 ink scenes expose editable, accessible, two-pigment geometry', () => {
+test('all 34 ink scenes expose editable, accessible, two-pigment geometry', () => {
   for (const scene of NEW_SCENES) {
     const { Illustration } = scene.views[0];
     const document = new JSDOM(renderToStaticMarkup(h(Illustration))).window.document;
@@ -320,7 +320,7 @@ test('ink scene palette changes retain geometry, omitted props inherit, and deco
     assert.equal(decorative.getAttribute('aria-labelledby'), null);
   }
   const root = new JSDOM(renderToStaticMarkup(h('div', null, h(NewScenesGallery), h(NewScenesGallery)))).window.document;
-  assert.equal(root.querySelectorAll('svg[role="img"]').length, 60);
+  assert.equal(root.querySelectorAll('svg[role="img"]').length, 68);
   assertReferences(root);
 });
 
@@ -414,14 +414,14 @@ test('New Scenes opens in grid view, switches layout without replacing artwork, 
     assert.equal(gallery.dataset.layout, 'grid');
     assert.equal(view.container.querySelector('[data-scenes-layout="grid"]').getAttribute('aria-checked'), 'true');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
-    assert.equal(drawings.length, 30);
+    assert.equal(drawings.length, 34);
     const thread = view.container.querySelector('[data-scenes-layout="thread"]');
     await act(() => thread.dispatchEvent(new window.MouseEvent('click', { bubbles: true })));
     assert.equal(gallery.dataset.layout, 'thread');
-    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'layout changes retain all 30 drawings');
+    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'layout changes retain all 34 drawings');
     await act(() => view.container.querySelector('[data-scenes-layout="grid"]').click());
     assert.equal(gallery.dataset.layout, 'grid');
-    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'returning to grid retains all 30 drawings');
+    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'returning to grid retains all 34 drawings');
   } finally { await view.unmount(); }
   assert.equal(document.querySelector('[data-new-scenes-gallery]'), null);
   const inactive = await mount(h(ScenesStudio, { active: false, gallery: 'new' }));

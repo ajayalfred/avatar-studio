@@ -28,13 +28,16 @@ const probes = [
   { scene: 'agent-dispatch', object: 'dispatch-scheduler', point: [112, 270], role: 'accent' },
   { scene: 'overnight-run', object: 'sleeper-forearm', point: [144, 261], role: 'surface' },
   { scene: 'run-history', object: 'latest-run', point: [185, 240], role: 'accent' },
-  { scene: 'robotic-assembly', object: 'assembly-parcel', point: [205, 238], role: 'surface' },
-  { scene: 'robotic-assembly', object: 'left-gripper-jaw', point: [218, 171], role: 'surface' },
-  { scene: 'robotic-assembly', object: 'right-gripper-jaw', point: [263, 169], role: 'surface' },
-  { scene: 'quality-control', object: 'caliper', point: [138, 238], role: 'surface' },
-  { scene: 'quality-control', object: 'measuring-head', point: [238, 236], role: 'accent' },
-  { scene: 'packing-station', object: 'wrapped-parcel', point: [154, 252], role: 'surface' },
-  { scene: 'packing-station', object: 'dispenser-stand', point: [282, 252], role: 'surface' },
+  { scene: 'team-from-brief', object: 'engineering-brief', point: [126, 190], role: 'accent' },
+  { scene: 'parallel-build', object: 'shared-code-module', point: [217, 220], role: 'accent' },
+  { scene: 'bug-hunt', object: 'found-bug', point: [195, 164], role: 'accent' },
+  { scene: 'test-bench', object: 'tested-code-card', point: [207, 287], role: 'surface' },
+  { scene: 'test-bench', object: 'stamp-operating-arm', point: [222, 185], role: 'surface' },
+  { scene: 'patch-review', object: 'review-comment', point: [270, 150], role: 'accent' },
+  { scene: 'merge-together', object: 'merged-code-file', point: [231, 323], role: 'accent' },
+  { scene: 'release-crew', object: 'team-rocket', point: [202, 223], role: 'accent' },
+  // Regression: the old late ground stroke crossed this body near canvas (300, 323.25).
+  { scene: 'release-crew', object: 'release-deploy-agent', point: [18.2, 49.32], placement: [280, 269, 1.1], role: 'surface' },
   { scene: 'workflow-decision', object: 'decision-diamond', point: [181, 217], role: 'accent' },
   { scene: 'approval-queue', object: 'approval-page', point: [132, 305], role: 'surface' },
   { scene: 'workflow-retry', object: 'retry-current', point: [267, 255], role: 'accent' },
@@ -83,6 +86,10 @@ for (const [theme, palette] of Object.entries(palettes)) {
       if (probe.rotation) {
         const [degrees, cx, cy] = probe.rotation, angle = degrees * Math.PI / 180;
         canvasPoint = [cx + (x - cx) * Math.cos(angle) - (y - cy) * Math.sin(angle), cy + (x - cx) * Math.sin(angle) + (y - cy) * Math.cos(angle)];
+      }
+      if (probe.placement) {
+        const [tx, ty, scale] = probe.placement;
+        canvasPoint = [tx + canvasPoint[0] * scale, ty + canvasPoint[1] * scale];
       }
       const baseline = sample(await rasterize(document, palette), canvasPoint);
       assert.deepEqual(baseline, rgb(palette[probe.role]), `${probe.scene} ${theme}: foreground owns the overlap pixel`);

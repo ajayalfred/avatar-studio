@@ -57,6 +57,10 @@ Use perspective for roofs, tablets, shelves, and benches. Faces, organic forms, 
 
 Across a batch, preserve distinct artistic angles and tilts suited to each subject. Keep each chosen angle stable in the SVG; do not randomize geometry during React renders or theme changes.
 
+## Simplicity protects the message
+
+Prefer the simplest scene that makes the action clear. Start with a dominant object and a shared action, then keep only supporting shapes that explain what is happening or what changed. At small sizes, extra panels, repeated code rows, overlapping sheets, decorative marks, and mechanical seams can obscure the meaning. Remove those first. A few purposeful details are more useful than a dense illustration, and color can carry a larger meaningful shape when that makes the composition easier to understand.
+
 ## Small-size decisions
 
 The smallest requested size determines what can survive. Preserve the dominant silhouette, action, and distinctive prop. Remove tiny text, repetitive keys, repeated page lines, cloth pattern, excessive spokes, and background clutter first. Do not delete the contextual object that explains the scene.

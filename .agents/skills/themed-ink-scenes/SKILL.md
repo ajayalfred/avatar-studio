@@ -17,6 +17,12 @@ For people or containers, also read [construction.md](references/construction.md
 
 Use the supplied files when present. The user stopped external downloads: do not fetch more references without a new request. Reference files belong in the private study folder, not in the shipped illustration or copied into the skill package.
 
+## Keep the message simple
+
+Use the least complicated composition that clearly communicates the scene. Establish one dominant subject and one shared action; add supporting objects only when they explain that action or its result. Every detail should help the viewer understand the idea at the smallest display size. Remove redundant panels, repeated rows, decorative marks, extra sheets, and unnecessary mechanisms when they compete with the message. Prefer a few clear silhouettes and readable relationships over a busy collection of symbols. Simplify while preserving the details that identify the feature and make the action believable.
+
+Accent may form a meaningful larger mass when it strengthens the composition. Choose its size and placement by visual hierarchy and the story, without a strict small-highlight rule. Accent remains fill-only; outlines, checks, arrows, and connectors remain ink.
+
 ## Turn a description into a drawing
 
 1. Identify the subject, action, and visual metaphor. Decide what must be understood at the smallest intended size. Infer routine details; ask only when ambiguity would change the scene's meaning.
@@ -70,7 +76,9 @@ Do not use a fixed path count as a quality score. Simplify repeated texture, unr
 
 ## Organize scenes by product meaning
 
-Give catalog entries stable semantic IDs, the original scene prompt, a thematic group, and feature keywords. Use those meanings when extending a product's feature set; never infer a scene's purpose from its display number. Each group must represent one theme; split combined categories instead of joining them with an ampersand. This project's groups are Automation, Factory, Workflows, Planning, Delivery, Content, and Communication. Add a new group when a future feature does not fit. Keep display numbers sequential in group order and preserve the scene IDs when regrouping.
+Give catalog entries stable semantic IDs, the original scene prompt, a thematic group, and feature keywords. Use those meanings when extending a product's feature set; never infer a scene's purpose from its display number. Each group must represent one theme; split combined categories instead of joining them with an ampersand. This project's groups are Automation, Agent Factory, Workflows, Planning, Delivery, Content, and Communication. Add a new group when a future feature does not fit. Keep display numbers sequential in group order and preserve the scene IDs when regrouping.
+
+The user's definition of **Agent Factory** is spinning up teams of agents to resolve a particular software engineering task. New concepts should show purposeful teamwork such as dividing a brief, parallel implementation, testing, review, and integrating a solution. Generic carton production or an unrelated group of robot icons does not establish that meaning. Preserve the original retained Idea Factory drawing when requested.
 
 ## Reviewing another supplied batch
 

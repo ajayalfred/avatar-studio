@@ -213,7 +213,7 @@ html[data-theme="dark"] .new-scenes-gallery {
 .new-scenes-heading { text-align: center; }
 
 .new-scenes-grid {
-  --new-scenes-column-gap: 64px;
+  --new-scenes-column-gap: 128px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px var(--new-scenes-column-gap);

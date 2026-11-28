@@ -28,9 +28,11 @@ Sources: [v0.18.0](https://omnigent.ai/releases/0.18.0), [Inbox](https://omnigen
 
 Illustration direction (interpretation): agent messages converge on one attention tray, with a distinction between unread results and requests needing a response.
 
-## Factory
+## Agent Factory
 
-No Factory feature description was found in the public release index or linked Web UI guide. Its meaning, inputs, outputs, and relationship to agents are unverified. Do not equate it with the existing Idea Factory illustration or infer an agent-production pipeline from its name alone.
+User clarification (2026-11-27): Agent Factory spins up teams of agents to resolve one software-engineering task. Team formation, parallel coding, debugging, testing, review, integration, and shipping are appropriate editorial subjects. This definition comes from the user rather than a named feature entry in the public release notes.
+
+No Factory feature description was found in the public release index or linked Web UI guide. The public notes alone do not establish its behavior; use the explicit user definition above for this gallery. The preserved original Idea Factory remains a requested artistic exception.
 
 Sources checked: [release index](https://omnigent.ai/releases), [Web UI](https://omnigent.ai/docs/interact/web-ui).
 

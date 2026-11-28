@@ -1,7 +1,7 @@
 {
   "reviewer_session": "77290926293501",
   "status": "approved",
-  "verified_at": "2026-11-28T05:24:43.540448+00:00",
+  "verified_at": "2026-11-28T05:47:31.960921+00:00",
   "scenes": [
     {
       "id": "daily-briefing",
@@ -59,162 +59,197 @@
       "approved_in": "v1"
     },
     {
-      "id": "robotic-assembly",
-      "label": "08 \u00b7 ROBOTIC ASSEMBLY",
-      "svg": "robotic-assembly.svg",
-      "sha256": "646426ac1f519c93b7eadc31f76cab6b19412e82303eeecd6dcbba4daa648518",
-      "approved_in": "v3"
+      "id": "team-from-brief",
+      "label": "08 \u00b7 TEAM FROM A BRIEF",
+      "svg": "team-from-brief.svg",
+      "sha256": "45c9100e7a4a43ac20b9b13f457523838c864c757879fd40001290caa76cf3c6",
+      "approved_in": "agent-factory-v2",
+      "review_report": "agent-factory-final.md"
     },
     {
-      "id": "quality-control",
-      "label": "09 \u00b7 QUALITY CONTROL",
-      "svg": "quality-control.svg",
-      "sha256": "1280ffc1fdca2f4edb38d12930a2031c884ef2d6c8d51b43aa9018d1599600c4",
-      "approved_in": "v3"
+      "id": "parallel-build",
+      "label": "09 \u00b7 PARALLEL BUILD",
+      "svg": "parallel-build.svg",
+      "sha256": "ce8f74f2dcae8165631133374ca40c78896a98220e09156fd27d0045286414c7",
+      "approved_in": "agent-factory-v2",
+      "review_report": "agent-factory-final.md"
     },
     {
-      "id": "packing-station",
-      "label": "10 \u00b7 PACKING STATION",
-      "svg": "packing-station.svg",
-      "sha256": "e84a98dba16441be8829fa4350afcf4d2212e37a6f6e11f15be04948e19e6a54",
-      "approved_in": "v3"
+      "id": "bug-hunt",
+      "label": "10 \u00b7 BUG HUNT",
+      "svg": "bug-hunt.svg",
+      "sha256": "3e4d389dd6689498c3bddde15911f72c127d34accef158eb4daf353631a5d125",
+      "approved_in": "agent-factory-v2",
+      "review_report": "agent-factory-final.md"
+    },
+    {
+      "id": "test-bench",
+      "label": "11 \u00b7 TEST BENCH",
+      "svg": "test-bench.svg",
+      "sha256": "7a496939c1e85e4bd37a41c6b8d4fdf08c4b166341b05dcec6f4ebafafa5f8a9",
+      "approved_in": "agent-factory-v3",
+      "review_report": "agent-factory-final.md"
+    },
+    {
+      "id": "patch-review",
+      "label": "12 \u00b7 PATCH REVIEW",
+      "svg": "patch-review.svg",
+      "sha256": "f5db23b484466de79fdc3ef5babe9c10aacfe28939ce56c87bfeb5964256e077",
+      "approved_in": "agent-factory-v2",
+      "review_report": "agent-factory-final.md"
+    },
+    {
+      "id": "merge-together",
+      "label": "13 \u00b7 MERGE TOGETHER",
+      "svg": "merge-together.svg",
+      "sha256": "b63494fbccb2bd0e519e6d2ba13a728b317229d2060d83e4fa418d922c01c730",
+      "approved_in": "agent-factory-v2",
+      "review_report": "agent-factory-final.md"
+    },
+    {
+      "id": "release-crew",
+      "label": "14 \u00b7 RELEASE CREW",
+      "svg": "release-crew.svg",
+      "sha256": "3a0796395e4fa2ab8af2e8fa6cf3ecbb8405bf36226d154257db9f0a93eb9d55",
+      "approved_in": "agent-factory-v3",
+      "review_report": "agent-factory-final.md"
     },
     {
       "id": "paused-workflow",
-      "label": "11 \u00b7 PAUSED WORKFLOW",
+      "label": "15 \u00b7 PAUSED WORKFLOW",
       "svg": "paused-workflow.svg",
       "sha256": "bead24dd645c841f37d9da11ee5caf0e201abf6874402cc9ea603a7e26477c8f",
       "approved_in": "v1"
     },
     {
       "id": "workflow-decision",
-      "label": "12 \u00b7 WORKFLOW DECISION",
+      "label": "16 \u00b7 WORKFLOW DECISION",
       "svg": "workflow-decision.svg",
       "sha256": "cc2b073953e8072e6dab4f95909d0d565a2fbf4236b335aefa6d2181a8c309b9",
       "approved_in": "v1"
     },
     {
       "id": "approval-queue",
-      "label": "13 \u00b7 APPROVAL QUEUE",
+      "label": "17 \u00b7 APPROVAL QUEUE",
       "svg": "approval-queue.svg",
       "sha256": "f527f817bb7d922d2de5e5e91a40ef4fb458cc185a646b3ad7bb6f3c125115cc",
       "approved_in": "v1"
     },
     {
       "id": "workflow-retry",
-      "label": "14 \u00b7 WORKFLOW RETRY",
+      "label": "18 \u00b7 WORKFLOW RETRY",
       "svg": "workflow-retry.svg",
       "sha256": "129e1e6c980f4c38e588091220726ba41bf679fc432332fc8849f00f86f7b7ae",
       "approved_in": "v1"
     },
     {
       "id": "team-planning",
-      "label": "15 \u00b7 TEAM PLANNING",
+      "label": "19 \u00b7 TEAM PLANNING",
       "svg": "team-planning.svg",
       "sha256": "f586d489dec5fd577acb9b8cb541e28cdad313e5a5a0b909ff80bd2847af639a",
       "approved_in": "v1"
     },
     {
       "id": "product-roadmap",
-      "label": "16 \u00b7 PRODUCT ROADMAP",
+      "label": "20 \u00b7 PRODUCT ROADMAP",
       "svg": "product-roadmap.svg",
       "sha256": "3c8c56502ae7db77ac6a05cab4678ade42b811fbd93e437eeb32856d6c7eb837",
       "approved_in": "v1"
     },
     {
       "id": "calendar-schedule",
-      "label": "17 \u00b7 CALENDAR SCHEDULE",
+      "label": "21 \u00b7 CALENDAR SCHEDULE",
       "svg": "calendar-schedule.svg",
       "sha256": "0e561b68319e0c244b06d41fab72b86ee782ba53938140fc30fb0a4cb985ef3e",
       "approved_in": "v1"
     },
     {
       "id": "priority-board",
-      "label": "18 \u00b7 PRIORITY BOARD",
+      "label": "22 \u00b7 PRIORITY BOARD",
       "svg": "priority-board.svg",
       "sha256": "a8cf0d77d34b56a5086e5827ce806ef94edbaa4902f699bc7e0cd48e0ce94111",
       "approved_in": "v1"
     },
     {
       "id": "successful-launch",
-      "label": "19 \u00b7 SUCCESSFUL LAUNCH",
+      "label": "23 \u00b7 SUCCESSFUL LAUNCH",
       "svg": "successful-launch.svg",
       "sha256": "d6099118ecd1b6035322e0fa240565aee7586dc8e837cb4d52b565bd5e33be05",
       "approved_in": "v1"
     },
     {
       "id": "shipment-ready",
-      "label": "20 \u00b7 SHIPMENT READY",
+      "label": "24 \u00b7 SHIPMENT READY",
       "svg": "shipment-ready.svg",
       "sha256": "bd3d151b09f206b2713f0c42df476e159559803a06406f11db1cf3e03d4c1918",
       "approved_in": "v1"
     },
     {
       "id": "milestone-reached",
-      "label": "21 \u00b7 MILESTONE REACHED",
+      "label": "25 \u00b7 MILESTONE REACHED",
       "svg": "milestone-reached.svg",
       "sha256": "e7c69b9b3345fe4b0b0be99d55a37c7b1a8435463c39b182652b5f31dcdab10e",
       "approved_in": "v1"
     },
     {
       "id": "release-ready",
-      "label": "22 \u00b7 RELEASE READY",
+      "label": "26 \u00b7 RELEASE READY",
       "svg": "release-ready.svg",
       "sha256": "cf3c36232342ac4448198ca391085503311cb011ab7c8f7a41177b70fb7dac4a",
       "approved_in": "v1"
     },
     {
       "id": "document-library",
-      "label": "23 \u00b7 DOCUMENT LIBRARY",
+      "label": "27 \u00b7 DOCUMENT LIBRARY",
       "svg": "document-library.svg",
       "sha256": "4f4e239ad3681ef82afa48d11b3b062a9fc15159f4dba9fd8f0944c11e21dc8b",
       "approved_in": "v1"
     },
     {
       "id": "document-search",
-      "label": "24 \u00b7 DOCUMENT SEARCH",
+      "label": "28 \u00b7 DOCUMENT SEARCH",
       "svg": "document-search.svg",
       "sha256": "8cb65ba6dc59b692d69742845dcb88146c9b3f7d27d829d9b6822fd3fc3900bd",
       "approved_in": "v1"
     },
     {
       "id": "open-notebook",
-      "label": "25 \u00b7 OPEN NOTEBOOK",
+      "label": "29 \u00b7 OPEN NOTEBOOK",
       "svg": "open-notebook.svg",
       "sha256": "fdcdcd2f3f03c806741777d2ee1ea3ee6a2163f121b0e582bc989460d32c3cae",
       "approved_in": "v1"
     },
     {
       "id": "version-history",
-      "label": "26 \u00b7 VERSION HISTORY",
+      "label": "30 \u00b7 VERSION HISTORY",
       "svg": "version-history.svg",
       "sha256": "903c7bbef7174d4ec0cf090bfd51f74323bcc8b0afabb054f3e88abfeda4e3b6",
       "approved_in": "v1"
     },
     {
       "id": "empty-inbox",
-      "label": "27 \u00b7 EMPTY INBOX",
+      "label": "31 \u00b7 EMPTY INBOX",
       "svg": "empty-inbox.svg",
       "sha256": "e0f1f71db974c3e6ee99babe8bcd17118a8f7826d6d5b72e906e743464e702fd",
       "approved_in": "v1"
     },
     {
       "id": "team-conversation",
-      "label": "28 \u00b7 TEAM CONVERSATION",
+      "label": "32 \u00b7 TEAM CONVERSATION",
       "svg": "team-conversation.svg",
       "sha256": "96b84ccd3521fcaad7bce888a93a09f7d3039ed36c3901014b3165fe38b64742",
       "approved_in": "v1"
     },
     {
       "id": "notification-bell",
-      "label": "29 \u00b7 NOTIFICATION BELL",
+      "label": "33 \u00b7 NOTIFICATION BELL",
       "svg": "notification-bell.svg",
       "sha256": "c2c2c7560c3a6fefb2f99422ecddd579f6792bddf842a90640adff1b76bf8902",
       "approved_in": "v1"
     },
     {
       "id": "outgoing-mail",
-      "label": "30 \u00b7 OUTGOING MAIL",
+      "label": "34 \u00b7 OUTGOING MAIL",
       "svg": "outgoing-mail.svg",
       "sha256": "6db8751e6a4720b08cb22c203bd4cfa4aeb16f00e6fccd8995338fc7bf7634f9",
       "approved_in": "v1"
