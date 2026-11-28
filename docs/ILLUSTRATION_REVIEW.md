@@ -66,3 +66,11 @@ The completed change also passed 16 app/gallery tests, 80 foreground overlap che
 | 32 · TEAM CONVERSATION (`team-conversation`) | v1 |
 | 33 · NOTIFICATION BELL (`notification-bell`) | v1 |
 | 34 · OUTGOING MAIL (`outgoing-mail`) | v1 |
+
+## Daily Briefing motion study
+
+The designated reviewer approved **01 · Daily Briefing v3** for `#/new-scenes-animated`, source SHA256 `34cf1e4c1015016675d85388192b40e2351aa7ad09cb9d74858b46e36f8abcb7`. The initial 5.6-second entrance passed geometry review but was superseded after the user requested more parallel motion. The approved entrance settles in 2.6 seconds, retaining coffee steam and adding a quiet laptop cursor and paper-tip curl alongside sunrise drift and backdrop breathing.
+
+All 15 sampled poses passed in both themes at 160px, 240px and the 320px default. Ten independent paper-opacity probes across five curl/rest poses passed, including deliberately broken controls and a second accent; live clips match the opaque paper silhouette. The reviewer also confirmed that later animated cells are empty, visible scene notes are removed, and Pause/Replay remain accessible. There are no unresolved motion findings. Approval of square 01 does not authorize starting square 02.
+
+See [the independent motion report](illustration-reviews/daily-briefing-motion-v3.md). `approved.json` records the five motion source hashes and all 15 frozen SVG hashes separately from the static catalog. After exporting, run `node scripts/check-ink-review.mjs --motion --input outputs/new-scenes/animated-briefing-v3/source`. The isolated delivery snapshot passed 20 targeted tests, production build, and the unchanged 34-scene static approval check. No browser checks were run.

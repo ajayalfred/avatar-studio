@@ -254,5 +254,114 @@
       "sha256": "6db8751e6a4720b08cb22c203bd4cfa4aeb16f00e6fccd8995338fc7bf7634f9",
       "approved_in": "v1"
     }
+  ],
+  "motion_studies": [
+    {
+      "id": "daily-briefing",
+      "status": "approved",
+      "approved_in": "animated-briefing-v3",
+      "reviewer_session": "77290926293501",
+      "source_hash": "34cf1e4c1015016675d85388192b40e2351aa7ad09cb9d74858b46e36f8abcb7",
+      "review_report": "daily-briefing-motion-v3.md",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/DailyBriefingAnimated.jsx",
+          "sha256": "c342630ec326a3db4a1871c002a41093d3f96b8966070f85ec8a55382a3ef601"
+        },
+        {
+          "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
+          "sha256": "022deaf6953659770d5dada875d8b70c13faf78c58ea2289dde642a2c3620942"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "95a1bf142c034061eb35c8a89fc60034b3159f1ba41c83535f5464bea2d399ec"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-motion.js",
+          "sha256": "2a041f73888585d5c599aa7f4b9d63bbc71487c2db6b2200535fe8ed67c26faa"
+        },
+        {
+          "file": "src/new-scenes/animated/new-scenes-animated.css",
+          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        }
+      ],
+      "frames": [
+        {
+          "id": "daily-briefing-00000",
+          "svg": "daily-briefing-00000.svg",
+          "sha256": "bd3809519c1a14f84ecb79e9263aba622c9200bd927003a6d4bce2d211f1733a"
+        },
+        {
+          "id": "daily-briefing-00250",
+          "svg": "daily-briefing-00250.svg",
+          "sha256": "e8d31dd1a283497e22ef0cdd393b5ab45c5ea320ddabed0d47f86c19b8ba19e3"
+        },
+        {
+          "id": "daily-briefing-00500",
+          "svg": "daily-briefing-00500.svg",
+          "sha256": "e7759ef5536b1c508d4faf2c26a3526d61438ac091f3c49197211377344af236"
+        },
+        {
+          "id": "daily-briefing-00800",
+          "svg": "daily-briefing-00800.svg",
+          "sha256": "df966a5513aec763fd18f68c2463e87c495e094838e76b2ed87bf5634c6b3b17"
+        },
+        {
+          "id": "daily-briefing-01100",
+          "svg": "daily-briefing-01100.svg",
+          "sha256": "83f1df55003275516c914436bb5af882b33be5323dc816704c2b1b3ff14a4bee"
+        },
+        {
+          "id": "daily-briefing-01450",
+          "svg": "daily-briefing-01450.svg",
+          "sha256": "2010ff8c8dec7acca696143b9391aa3e901c7c202cffa0a27c298ae88fdcc78d"
+        },
+        {
+          "id": "daily-briefing-01800",
+          "svg": "daily-briefing-01800.svg",
+          "sha256": "8ec952b32949b03a3a752bffdd66c2e53e8ae28ca667147278729bd914579e72"
+        },
+        {
+          "id": "daily-briefing-02200",
+          "svg": "daily-briefing-02200.svg",
+          "sha256": "61509a82fcb98ef35bc670ebf6fef18748da667f4252fff65c07d47a826047ff"
+        },
+        {
+          "id": "daily-briefing-02600",
+          "svg": "daily-briefing-02600.svg",
+          "sha256": "25a43ea73e04ae96c8329449b5bdfe1b08f2ef4f104ed645dfc638fc207911cc"
+        },
+        {
+          "id": "daily-briefing-03300",
+          "svg": "daily-briefing-03300.svg",
+          "sha256": "6045c0aa687ee400922a4b22565ef382f5661e92d7ff81d9cef17cc5c4134415"
+        },
+        {
+          "id": "daily-briefing-04300",
+          "svg": "daily-briefing-04300.svg",
+          "sha256": "cce698016be52dd1056326e5c0eab8d598cdf280d89774622d3f5097bcd26c72"
+        },
+        {
+          "id": "daily-briefing-05800",
+          "svg": "daily-briefing-05800.svg",
+          "sha256": "1850f8cc0ef63ed6e57e86ac3f5a286f8cb9a15fc3f36aa4b936d320762a196c"
+        },
+        {
+          "id": "daily-briefing-07400",
+          "svg": "daily-briefing-07400.svg",
+          "sha256": "7a3e3ec0e19f888c381bc2719ab667d3a7f683e8d2ea165cb57c2bb84e3beba2"
+        },
+        {
+          "id": "daily-briefing-09000",
+          "svg": "daily-briefing-09000.svg",
+          "sha256": "7b8a53a9bcf9ce21cd5fb7ebb717c3f5914be55f57750bd6b55ca5af4bf62346"
+        },
+        {
+          "id": "daily-briefing-rest",
+          "svg": "daily-briefing-rest.svg",
+          "sha256": "d2e059fbcbf79a5cd753c236c3b057e7c1865d5677de2190105a7336b12df010"
+        }
+      ]
+    }
   ]
 }
