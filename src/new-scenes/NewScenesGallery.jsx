@@ -14,7 +14,7 @@ export const NEW_SCENE_GROUPS = INK_SCENE_GROUPS.map(group => ({
 }));
 
 /** Local illustration studies, independent of the existing @omnitar/scenes library. */
-export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, theme = 'light', strokeWidth = DEFAULT_STROKES[theme], toolbar }) {
+export function NewScenesGallery({ layout = 'grid', tileSize = 240, accent, theme = 'light', strokeWidth = DEFAULT_STROKES[theme], toolbar }) {
   const id = useId();
   const [collapsedGroups, setCollapsedGroups] = useState(() => new Set());
   const [activeGroup, setActiveGroup] = useState(NEW_SCENE_GROUPS[0].id);

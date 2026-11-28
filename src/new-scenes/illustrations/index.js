@@ -4,7 +4,7 @@ import { EmptyInbox } from './EmptyInbox.jsx';
 import { DocumentLibrary } from './DocumentLibrary.jsx';
 import { SuccessfulLaunch } from './SuccessfulLaunch.jsx';
 import { PausedWorkflow } from './PausedWorkflow.jsx';
-import { ScheduledTasks, SmartSorting, ConnectedApps, AutomatedReports } from './AutomationIllustrations.jsx';
+import { DailyBriefing, MessageTrigger, TicketToTask, AgentDispatch, OvernightRun, RunHistory } from './AutomationIllustrations.jsx';
 import { RoboticAssembly, QualityControl, PackingStation } from './FactoryIllustrations.jsx';
 import { WorkflowDecision, ApprovalQueue, WorkflowRetry } from './WorkflowIllustrations.jsx';
 import { ProductRoadmap, CalendarSchedule, PriorityBoard } from './PlanningIllustrations.jsx';
@@ -16,8 +16,8 @@ import { TeamConversation, NotificationBell, OutgoingMail } from './Communicatio
 export const INK_SCENE_GROUPS = [
   {
     id: 'automation', title: 'Automation',
-    description: 'Turn ideas into actions.',
-    features: ['automations', 'integrations', 'agents'],
+    description: 'Run agent work on schedules and integration events.',
+    features: ['automations', 'scheduling', 'integration triggers', 'worker sessions', 'MCP tools'],
   },
   {
     id: 'factory', title: 'Factory',
@@ -58,10 +58,12 @@ const illustrations = [
   { id: 'successful-launch', name: 'SUCCESSFUL LAUNCH', groupId: 'delivery', features: ['releases', 'milestones', 'success'], title: 'A successful launch', Illustration: SuccessfulLaunch },
   { id: 'empty-inbox', name: 'EMPTY INBOX', groupId: 'communication', features: ['inbox', 'notifications', 'empty state'], title: 'An empty inbox', Illustration: EmptyInbox },
   { id: 'document-library', name: 'DOCUMENT LIBRARY', groupId: 'content', features: ['documents', 'knowledge', 'files', 'search'], title: 'A document library', Illustration: DocumentLibrary },
-  { id: 'scheduled-tasks', name: 'SCHEDULED TASKS', groupId: 'automation', features: ['scheduling', 'tasks', 'automations'], title: 'Tasks running on schedule', Illustration: ScheduledTasks },
-  { id: 'smart-sorting', name: 'SMART SORTING', groupId: 'automation', features: ['classification', 'routing', 'automations'], title: 'Automatically sorting incoming work', Illustration: SmartSorting },
-  { id: 'connected-apps', name: 'CONNECTED APPS', groupId: 'automation', features: ['integrations', 'connected apps', 'automations'], title: 'Connected apps working together', Illustration: ConnectedApps },
-  { id: 'automated-reports', name: 'AUTOMATED REPORTS', groupId: 'automation', features: ['reporting', 'generation', 'automations'], title: 'Reports prepared automatically', Illustration: AutomatedReports },
+  { id: 'daily-briefing', name: 'DAILY BRIEFING', groupId: 'automation', features: ['automations', 'recurring schedules', 'morning digest'], title: 'Prepare a daily briefing before the first cup of coffee; an unattended desk at sunrise with a checked report', Illustration: DailyBriefing },
+  { id: 'message-trigger', name: 'MESSAGE TRIGGER', groupId: 'automation', features: ['automations', 'Slack triggers', 'polling', 'messages'], title: 'An incoming message rings a service bell and sets a task in motion; one conversation becomes completed work', Illustration: MessageTrigger },
+  { id: 'ticket-to-task', name: 'TICKET TO TASK', groupId: 'automation', features: ['automations', 'Jira', 'GitHub', 'Linear', 'issue triggers'], title: 'An issue ticket folds into a paper aircraft flying into an agent session that completes the task', Illustration: TicketToTask },
+  { id: 'agent-dispatch', name: 'SCHEDULED DISPATCH', groupId: 'automation', features: ['automations', 'scheduling', 'manager session', 'worker sessions', 'dispatch'], title: 'An unattended clock scheduler routes work to three independent agent sessions: completed, running, and queued', Illustration: AgentDispatch },
+  { id: 'overnight-run', name: 'OVERNIGHT RUN', groupId: 'automation', features: ['automations', 'unattended execution', 'nightly tasks'], title: 'A person rests beside a working laptop under a crescent moon while the scheduled agent finishes its checklist', Illustration: OvernightRun },
+  { id: 'run-history', name: 'RUN HISTORY', groupId: 'automation', features: ['automations', 'run history', 'completed tasks', 'scheduling'], title: 'Two clearly separated completed-run records beside a clock, with a visible earlier check and one dominant current sheet', Illustration: RunHistory },
   { id: 'robotic-assembly', name: 'ROBOTIC ASSEMBLY', groupId: 'factory', features: ['assembly', 'manufacturing', 'robotics'], title: 'A robotic assembly line', Illustration: RoboticAssembly },
   { id: 'quality-control', name: 'QUALITY CONTROL', groupId: 'factory', features: ['quality control', 'inspection', 'production'], title: 'Checking product quality', Illustration: QualityControl },
   { id: 'packing-station', name: 'PACKING STATION', groupId: 'factory', features: ['packing', 'wrapping', 'production'], title: 'A parcel packing station', Illustration: PackingStation },

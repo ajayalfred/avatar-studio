@@ -213,9 +213,10 @@ html[data-theme="dark"] .new-scenes-gallery {
 .new-scenes-heading { text-align: center; }
 
 .new-scenes-grid {
+  --new-scenes-column-gap: 64px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px 40px;
+  gap: 24px var(--new-scenes-column-gap);
   width: var(--new-scene-size);
   max-width: 100%;
   margin-inline: auto;
@@ -225,13 +226,13 @@ html[data-theme="dark"] .new-scenes-gallery {
 .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
-  width: calc(var(--new-scene-size) * 4 + 120px);
+  width: calc(var(--new-scene-size) * 4 + var(--new-scenes-column-gap) * 3);
 }
 
 @media (max-width: 960px) {
   .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: calc(var(--new-scene-size) * 2 + 40px);
+    width: calc(var(--new-scene-size) * 2 + var(--new-scenes-column-gap));
   }
 }
 
@@ -254,7 +255,7 @@ html[data-theme="dark"] .new-scenes-gallery {
   content: '';
   position: absolute;
   inset-block: 0;
-  inset-inline-end: -20px;
+  inset-inline-end: calc(var(--new-scenes-column-gap) / -2);
   width: 1px;
   background: color-mix(in srgb, var(--line-color, #dedede) 55%, transparent);
   pointer-events: none;

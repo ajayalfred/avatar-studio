@@ -1,102 +1,147 @@
 import { ACCENT, SURFACE, InkIllustration, InkObject } from './InkIllustration.jsx';
 
-export function ScheduledTasks(props) {
+/** Six selected editorial illustrations grounded in scheduled tasks and integration triggers. */
+export function DailyBriefing(props) {
   return (
-    <InkIllustration scene="scheduled-tasks" title="Tasks running on schedule" description="A large accent-colored clock rests above a small task terminal. A curling receipt of checked tasks emerges below, connecting time to work getting done automatically." {...props}>
-      <path d="M76 286h25m197-3h27M125 302l-6 22m153-20 9 20" />
-      <InkObject name="task-terminal" outline="M94 220 244 207 292 231 290 299 139 314 94 289Z">
-        <path d="m94 220 45 23 153-12m-153 12v71" />
-        <path d="m153 258 119-12v18l-119 12Z" fill="currentColor" stroke="none" />
+    <InkIllustration scene="daily-briefing" title="Your daily briefing, already prepared" description="Morning light rises behind an unattended desk. A generous checked briefing curls in front of the open laptop, ready before the first cup of coffee." {...props}>
+      <path d="M68 205V82q76-12 151 0v98M68 160h151" />
+      <path d="M91 159a53 53 0 0 1 106 0Z" fill={SURFACE} />
+      <path d="m143 86-1-16m-40 33-11-12m92 13 12-11M77 278l-4 48m239-41 3 40" />
+      <InkObject name="briefing-desk" outline="M51 274 113 240 365 268 290 297Z" />
+      <InkObject name="briefing-laptop" outline="m169 169 133-12q9-1 10 9l5 94-135 12Z">
+        <path d="m182 183 117-11 4 74-117 11Z" fill="currentColor" stroke="none" />
+        <path d="m206 203 8 8 15-19m9 7 42-4m-71 32 70-6" stroke={SURFACE} />
       </InkObject>
-      <path d="m176 243 4 23q1 9 13 6l60-6-1-28Z" fill={SURFACE} />
-      <InkObject name="task-receipt" outline="M156 266 246 257q-8 28 8 43 4 8-8 12l-79 8q-21-18-11-54Z">
-        <path d="m170 282 5 5 9-11m10 3 35-4m-57 26 6 5 8-10m10 3 31-4" />
+      <path d="m182 272-35 12 142 15 28-39Z" fill={SURFACE} />
+      <path d="m195 275 85-8-18 12-78 7" />
+      <InkObject name="morning-brief" outline="M86 205q42 10 87 1l-6 65q-2 27 18 47l-91-5q-17-20-14-43Z" fill={ACCENT} stroke="none">
+        <path d="m99 228 8 8 13-15m9 9 24-1m-55 28 8 8 13-15m9 8 23-1m-56 29 9 8 12-15m10 8 21 1" />
       </InkObject>
-      <g data-part="clock">
-        <path d="m137 188-10 24m86-20 8 18" strokeWidth="var(--illustration-stroke-width, 2.0)" />
-        <InkObject name="clock-body" outline="M169 78c70-8 97 90 40 124-58 34-115-28-89-82q15-34 49-42Z" fill={ACCENT} stroke="none">
-          <circle cx="174" cy="143" r="47" fill={SURFACE} />
-          <path d="M174 111v32l25 14m-25-54v5m39 35h-5m-34 40v-5m-39-35h5" />
-          <circle cx="174" cy="143" r="4" fill="currentColor" stroke="none" />
+      <ellipse cx="344" cy="274" rx="21" ry="4" fill={SURFACE} />
+      <path d="M348 240c24-12 43 14 13 18m-18-40q-7-8 0-16" />
+      <InkObject name="coffee-cup" outline="m329 230 29 1-3 34q-14 14-27-1Z">
+        <path d="M329 233q14 8 29 0" />
+      </InkObject>
+      <path d="m291 331 30 1M85 341h58" />
+    </InkIllustration>
+  );
+}
+
+export function MessageTrigger(props) {
+  return (
+    <InkIllustration scene="message-trigger" title="A new message sets an agent to work" description="An oversized incoming conversation bubble pulls a cord on a service bell. Below, a task card is being completed: a visual metaphor for a polling automation responding to a new message." {...props}>
+      <path d="M135 169c-25 31 8 54 48 55l35-1m-5-91v42" />
+      <InkObject name="trigger-bubble" outline="M68 85q-10 0-11 12l-8 67q-1 12 11 13l24 3-8 25 34-22 55 6q12 1 13-11l8-67q2-12-11-13Z">
+        <path d="m78 121 77 9m-80 10 55 6m-58 12 67 7" />
+      </InkObject>
+      <path d="M182 232q47 17 116-4m-57-60v-15q0-15-15-15h-13" />
+      <InkObject name="event-bell" outline="M179 223q11-9 13-28c2-35 63-41 70-6q4 20 20 26l3 9q-53 17-106 7Z">
+        <path d="M201 197q10-24 39-18m-33 47q29 1 54-7" />
+        <path d="m224 166-2-12q8-7 16-1l1 13" />
+      </InkObject>
+      <path d="m267 147 12-12m-8 29 19-4M158 239l-14 26" />
+      <InkObject name="message-task" outline="m140 260 134-12 8 86-134 12Z">
+        <path d="m150 270 39-4 6 62-39 4Z" fill={ACCENT} stroke="none" />
+        <path d="m158 281 9 8 15-18m11 8 60-5m-92 34 9 8 15-18m10 8 60-5m-89 31 55-5" />
+      </InkObject>
+      <path d="m70 307 20 3m200 37 24-5" />
+    </InkIllustration>
+  );
+}
+
+export function TicketToTask(props) {
+  return (
+    <InkIllustration scene="ticket-to-task" title="A new ticket becomes an agent task" description="An issue ticket folds into a paper aircraft and flies toward a session window. The window holds a completed task, linking incoming tickets with agent work." {...props}>
+      <path d="M74 270c16 54 85 54 105 22m-97-4-12 11m27 3-4 15" strokeDasharray="5 8" />
+      <InkObject name="ticket-session" outline="m208 70 122 26q10 2 8 12l-29 145q-2 11-13 8l-122-26q-10-2-8-13l29-141q2-13 13-11Z">
+        <path d="m196 105 136 29" />
+        <circle cx="210" cy="94" r="3" fill="currentColor" stroke="none" />
+        <circle cx="223" cy="97" r="3" fill="currentColor" stroke="none" />
+        <path d="m229 147 16 22 35-32m-73 51 80 17m-85 4 57 12" />
+      </InkObject>
+      <InkObject name="ticket-sheet" outline="m76 146 86 17-24 120-86-17 8-36q14-2 16-13t-9-18Z">
+        <circle cx="112" cy="178" r="10" />
+        <path d="m87 202 45 9m-49 10 34 8m-41 21 41 9" />
+      </InkObject>
+      <InkObject name="ticket-plane" outline="m123 228 162-64-64 133-30-51-55 17 12-29Z" fill={ACCENT} stroke="none">
+        <path d="m148 234 137-70-94 82m0 0 30 51" />
+      </InkObject>
+      <path d="m292 64 8-15m14 23 15-8M88 334h45" />
+    </InkIllustration>
+  );
+}
+
+export function AgentDispatch(props) {
+  return (
+    <InkIllustration scene="agent-dispatch" title="A scheduler dispatches agent tasks automatically" description="An oversized clock scheduler sends three curved routes to independent worker sessions. One task is complete, one is running, and one is queued; no person needs to conduct the work." {...props}>
+      <path d="M164 182Q155 130 209 99m-24 115q43-60 87-40m-103 78q83-13 133 29" />
+      <g transform="rotate(-12 222 98)">
+        <InkObject name="dispatch-worker-one" outline="M185 62h73v68h-73Z">
+          <path d="M185 78h73m-57 18 8 9 19-19m-27 30h37" />
         </InkObject>
-        <path d="m127 94-14-10m107 0 11-12" />
       </g>
+      <g transform="rotate(9 302 180)">
+        <InkObject name="dispatch-worker-two" outline="M267 145h73v68h-73Z">
+          <path d="M267 161h73m-35 14a12 12 0 1 1-13 18m0 0 1-9m-1 9 9-1m-19 10h36" />
+        </InkObject>
+      </g>
+      <g transform="rotate(-5 306 287)">
+        <InkObject name="dispatch-worker-three" outline="M271 252h73v68h-73Z">
+          <path d="M271 268h73m-56 16h37m-37 13h24" />
+          <circle cx="280" cy="284" r="2" fill="currentColor" stroke="none" />
+          <circle cx="280" cy="297" r="2" fill="currentColor" stroke="none" />
+        </InkObject>
+      </g>
+      <path d="m102 267-14 39m74-37 17 30M111 148l-3-17q13-8 26-3l3 18" />
+      <InkObject name="dispatch-scheduler" outline="M122 150c79-10 98 105 36 127-63 23-111-51-79-98q16-26 43-29Z" fill={ACCENT} stroke="none">
+        <circle cx="130" cy="215" r="47" fill={SURFACE} />
+        <path d="M130 183v32l24-12m-24-27v5m39 34h-5m-34 39v-5m-39-34h5" />
+        <circle cx="130" cy="215" r="4" fill="currentColor" stroke="none" />
+      </InkObject>
+      <path d="M72 311q63 11 128-5" />
     </InkIllustration>
   );
 }
 
-export function SmartSorting(props) {
+export function OvernightRun(props) {
   return (
-    <InkIllustration scene="smart-sorting" title="Automatically sorting incoming work" description="Papers marked with circles and triangles enter one angled sorting machine. Matching circle and triangle papers emerge into two separate attached output trays." {...props}>
-      <path d="M51 330h51m169 8 58-10m-212-35-3 24m168-27 6 20" />
-      <InkObject name="sorting-machine" outline="m92 191 66-35 143 35v91l-67 38-142-35Z">
-        <path d="m92 191 142 34 67-34m-67 34v95" />
-        <path d="m107 212 112 27v63l-112-27Z" fill={ACCENT} stroke="none" />
-        <path d="m103 213 50 11v11l-50-11Zm66 15 50 11v11l-50-11Z" fill="currentColor" stroke="none" />
-        <path d="m131 188 43-22 89 22-43 23Z" fill="currentColor" stroke="none" />
+    <InkIllustration scene="overnight-run" title="Work continues while you rest" description="A person sleeps with their cheek on a bent forearm beside a working laptop. A crescent moon and the laptop's checked task show unattended overnight execution." {...props}>
+      <InkObject name="night-window" outline="M235 65h104v131H235Z">
+        <path d="M296 84q-26 25 7 42-43 10-44-20-1-20 37-22Z" fill={ACCENT} stroke="none" />
+        <path d="m313 149 0 9m-4-5h8m-62-72v7m-4-3h8" />
       </InkObject>
-      <InkObject name="incoming-sort-card" outline="m132 90 54-10 16 106-54 10Z">
-        <circle cx="163" cy="116" r="9" />
-        <path d="m148 143 30-5m-27 19 26-5" />
+      <path d="m64 291 265 3m-241 0-6 44m221-44 8 46" />
+      <InkObject name="sleeper-body" outline="M123 204q-31-4-47 25l-17 43q35 14 85 7l42-15-18-30-16-22Z" fill={ACCENT} stroke="none">
+        <path d="m92 236-12 25m67-33 11 26" />
       </InkObject>
-      <InkObject name="incoming-tag" outline="m218 71 47 9-13 81-46-9Z" fill={ACCENT} stroke="none">
-        <path d="m238 95 9 20-21-4Zm-15 37 23 4" />
+      <InkObject name="sleeper-forearm" outline="M98 252q11-9 31-9l40 3 11-3q13-2 16 7 1 7-12 10l-55 15q-29 1-31-9Z">
+        <path d="m160 250 14 6m-61 4 19 2" />
       </InkObject>
-      <path d="m131 188 89 23 43-23v4l-43 23-89-23Z" fill={SURFACE} />
-      <path d="m99 272 51 12-16 17-51-12Zm69 19 51 12-16 17-51-12Z" fill={SURFACE} />
-      <InkObject name="sorted-card" outline="m110 221 38 9-5 61-38-9Z">
-        <circle cx="126" cy="253" r="8" />
-        <path d="m115 274 19 5" />
+      <InkObject name="sleeping-head" outline="M131 186q25-3 37 17l4 14 9 7-10 6q-9 22-28 15-29-9-29-31Z">
+        <path d="M119 226q-13-3-15-17-5-31 24-37 24-6 38 12l2 20q-17-1-25-15-1 22-24 24Z" fill="currentColor" stroke="none" />
+        <path d="m148 220q6 6 12 1m0 13 5-1" />
       </InkObject>
-      <InkObject name="triangle-output" outline="m177 236 38 9-5 61-38-9Z">
-        <path d="m191 260 9 19-20-4Zm-10 31 19 4" />
+      <InkObject name="night-laptop" outline="m220 209 111 12-19 72-110-12Z">
+        <path d="m229 222 87 9-13 48-87-9Z" fill="currentColor" stroke="none" />
+        <path d="m242 242 11 11 22-20m-40 27 52 5" stroke={SURFACE} />
       </InkObject>
-      <path d="m83 289 51 12 16-17v10l-16 17-51-12Zm69 19 51 12 16-17v10l-16 17-51-12Z" fill={SURFACE} />
-      <path d="m112 131-10-9m190 20 12-7m-93 50-3 12" />
+      <path d="m202 281-26 10 112 12 24-10Z" fill={SURFACE} />
+      <path d="m199 123-9-7 10-4-9-7m11-11 7-4-6-6 8-3" />
     </InkIllustration>
   );
 }
 
-export function ConnectedApps(props) {
+export function RunHistory(props) {
   return (
-    <InkIllustration scene="connected-apps" title="Connected apps working together" description="Two angled app devices are joined by two cable runs meeting at one fitted plug and socket. The pins are enclosed at the connector seam." {...props}>
-      <path d="M116 267c-35 47 19 69 32 40q6-20 19.5-23.5M265 247c41 33 15 79-14 53-20-23-23-33-43.5-27.5" />
-      <InkObject name="left-app" outline="m69 116 103-21q10-2 12 9l23 142q2 10-9 12l-104 21q-9 2-11-8L59 129q-2-11 10-13Z">
-        <path d="m73 134 97-20 20 123-97 20Z" fill={ACCENT} stroke="none" />
-        <path d="m108 157 37-7 6 33-38 7Z" fill={SURFACE} />
-        <path d="m115 216 51-11m-43 20 29-6" />
+    <InkIllustration scene="run-history" title="A clear record of completed runs" description="Two large completed-run sheets sit at gentle opposing angles beside a clock. One complete earlier check remains visible above the dominant current record; there are no extra binding or stand lines." {...props}>
+      <InkObject name="earlier-run" outline="M118 111 263 101 276 277 131 287Z">
+        <path d="m150 129 10 9 20-22m20 9 37-3" />
       </InkObject>
-      <InkObject name="right-app" outline="m236 91 88 20q9 2 7 11l-27 126q-2 9-12 7l-87-19q-10-2-8-12l28-124q2-11 11-9Z">
-        <path d="m236 111 76 17-17 77-76-17Z" fill={SURFACE} />
-        <path d="m244 137 15-8 13 13-5 17-19 1-9-13Zm-17 77 52 11" />
-        <circle cx="261" cy="146" r="5" fill="currentColor" stroke="none" />
+      <InkObject name="latest-run" outline="m103 163 147 12-8 149-147-12Z" fill={ACCENT} stroke="none">
+        <path d="m122 187 108 9m-103 19 10 11 23-20m-36 42 10 11 23-20m-37 46 10 11 23-20m19-57 35 3m-37 33 35 3m-38 37 35 3" />
       </InkObject>
-      <InkObject name="plug-socket" outline="m185 257 17-5 11 41-17 5Z" />
-      <InkObject name="connected-plug" outline="m162 263 23-6 11 41-23 6Z" fill={ACCENT} stroke="none">
-        <path d="m166 272 22-6m-18 23 21-6" />
-      </InkObject>
-      <path d="M97 82l-6-14m208 8 9-10" />
-    </InkIllustration>
-  );
-}
-
-export function AutomatedReports(props) {
-  return (
-    <InkIllustration scene="automated-reports" title="Reports prepared automatically" description="A small three-quarter printer produces a broad accent report with a simple chart. The paper passes through the output slot and rests over the front tray." {...props}>
-      <path d="m78 305 39 8m165 3 42-12" />
-      <InkObject name="printer" outline="m87 181 71-34 146 29v100l-70 35-147-30Z">
-        <path d="m87 181 147 30 70-35m-70 35v100" />
-        <path d="m118 181 52-25 98 20-52 26Z" fill={SURFACE} />
-        <path d="m104 225 112 23v23l-112-23Z" fill="currentColor" stroke="none" />
-        <circle cx="279" cy="218" r="6" fill={ACCENT} stroke="none" />
-      </InkObject>
-      <InkObject name="paper-feed" outline="m151 87 89 17-4 81-88-18Z">
-        <path d="m166 109 56 11m-56 5 44 9" />
-      </InkObject>
-      <path d="m102 250 115 24 7 47-115-24Z" fill={SURFACE} />
-      <InkObject name="printed-report" outline="m115 242 91 18c-5 25 2 55 18 77l-91-18q-24-33-18-77Z" fill={ACCENT} stroke="none">
-        <path d="m139 285 12 2.5 2 19.4-12-2.5Zm19-7 12 2.5 4 30.7-12-2.45Zm19-8 12 2.5 6 43-12-2.4Z" fill="currentColor" stroke="none" />
-        <path d="m134 303 70 14.35" />
+      <InkObject name="history-clock" outline="M287 232c41-5 59 52 26 72-34 20-69-17-53-49q8-20 27-23Z">
+        <path d="M291 247v22l15 10m-15-38v3m28 26h-4m-24 24v-4m-23-20h4" />
       </InkObject>
     </InkIllustration>
   );
