@@ -200,7 +200,7 @@ html[data-theme="dark"] .new-scenes-gallery {
 .new-scenes-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 20px;
 }
 
 .new-scenes-heading {
