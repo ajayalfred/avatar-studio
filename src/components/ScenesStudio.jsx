@@ -4,6 +4,7 @@ import { DEFAULT_STROKES, SCENE_ACCENTS } from '../new-scenes/controls.js';
 
 const galleries = {
   library: lazy(() => import('@omnitar/scenes').then(module => ({ default: module.ScenesGallery }))),
+  animated: lazy(() => import('../new-scenes/animated/NewScenesAnimatedGallery.jsx').then(module => ({ default: module.NewScenesAnimatedGallery }))),
   new: lazy(() => import('../new-scenes/NewScenesGallery.jsx').then(module => ({ default: module.NewScenesGallery }))),
 };
 
@@ -28,18 +29,20 @@ function StrokeControl({ mode, value, onChange }) {
   );
 }
 
-/** `gallery="library"` is the Scenes tab; `gallery="new"` is New Scenes, the work in progress. */
+/** The two ink galleries share their layout and controls; settings persist on tab exit. */
 export function ScenesStudio({ active, gallery = 'library', theme = 'light' }) {
-  const [layout, setLayout] = useState(() => gallery === 'new' ? 'grid' : 'thread');
-  const [tileSize, setTileSize] = useState(240);
+  const isInkGallery = gallery === 'new' || gallery === 'animated';
+  const [layout, setLayout] = useState(() => isInkGallery ? 'grid' : 'thread');
+  const [tileSize, setTileSize] = useState(320);
   const [accent, setAccent] = useState(SCENE_ACCENTS[0].value);
   const [strokes, setStrokes] = useState(DEFAULT_STROKES);
+  const [backdrop, setBackdrop] = useState(true);
   const Gallery = galleries[gallery];
   if (!active) return null;
   const toolbar = (
-    <div className={`scenes-toolbar${gallery === 'new' ? ' scenes-toolbar--new' : ''}`}>
-      <div className={gallery === 'new' ? 'new-scenes-controls' : undefined} role={gallery === 'new' ? 'group' : undefined} aria-label={gallery === 'new' ? 'New Scenes controls' : undefined}>
-        {gallery === 'new' && (
+    <div className={`scenes-toolbar${isInkGallery ? ' scenes-toolbar--new' : ''}`}>
+      <div className={isInkGallery ? 'new-scenes-controls' : undefined} role={isInkGallery ? 'group' : undefined} aria-label={isInkGallery ? (gallery === 'animated' ? 'New Scenes Animated controls' : 'New Scenes controls') : undefined}>
+        {isInkGallery && (
           <>
             <div className="new-scenes-size-controls">
               <span>Square size</span>
@@ -50,12 +53,16 @@ export function ScenesStudio({ active, gallery = 'library', theme = 'light' }) {
               <SegmentedControl label="Illustration accent color" value={accent} onChange={setAccent} className="accent-segments" dataAttribute="data-scene-accent" options={SCENE_ACCENTS.map(color => ({ ...color, content: <span className="new-scenes-swatch" style={{ backgroundColor: color.value }} aria-hidden="true" /> }))} />
             </div>
             {['light', 'dark'].map(mode => <StrokeControl key={mode} mode={mode} value={strokes[mode]} onChange={value => setStrokes(previous => ({ ...previous, [mode]: value }))} />)}
+            <button className="new-scenes-backdrop-toggle" type="button" role="switch" aria-label="Backdrop" aria-checked={backdrop} onClick={() => setBackdrop(previous => !previous)}>
+              <span>Backdrop</span>
+              <span className="new-scenes-switch-track" aria-hidden="true"><span className="new-scenes-switch-thumb" /></span>
+            </button>
           </>
         )}
         <SegmentedControl label="Scenes layout" value={layout} onChange={setLayout} className="scenes-layout-segments" dataAttribute="data-scenes-layout" options={layouts.map(item => ({ ...item, content: <LayoutIcon layout={item.value} /> }))} />
       </div>
     </div>
   );
-  const content = <Suspense fallback={null}><Gallery layout={layout} {...(gallery === 'new' ? { tileSize, accent, theme, strokeWidth: strokes[theme], toolbar } : {})} /></Suspense>;
-  return gallery === 'new' ? content : <>{toolbar}{content}</>;
+  const content = <Suspense fallback={null}><Gallery layout={layout} {...(isInkGallery ? { tileSize, accent, theme, strokeWidth: strokes[theme], backdrop, toolbar } : {})} /></Suspense>;
+  return isInkGallery ? content : <>{toolbar}{content}</>;
 }

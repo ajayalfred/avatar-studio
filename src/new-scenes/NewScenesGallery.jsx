@@ -14,7 +14,7 @@ export const NEW_SCENE_GROUPS = INK_SCENE_GROUPS.map(group => ({
 }));
 
 /** Local illustration studies, independent of the existing @omnitar/scenes library. */
-export function NewScenesGallery({ layout = 'grid', tileSize = 240, accent, theme = 'light', strokeWidth = DEFAULT_STROKES[theme], toolbar }) {
+export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, theme = 'light', strokeWidth = DEFAULT_STROKES[theme], backdrop = true, toolbar, renderIllustration, renderSceneDetails }) {
   const id = useId();
   const [collapsedGroups, setCollapsedGroups] = useState(() => new Set());
   const [activeGroup, setActiveGroup] = useState(NEW_SCENE_GROUPS[0].id);
@@ -69,7 +69,7 @@ export function NewScenesGallery({ layout = 'grid', tileSize = 240, accent, them
       </aside>
       <div className="new-scenes-main">
         {toolbar}
-        <div ref={scroller} className="new-scenes-gallery" data-new-scenes-gallery="" data-layout={layout} data-theme={theme} style={style}>
+        <div ref={scroller} className="new-scenes-gallery" data-new-scenes-gallery="" data-layout={layout} data-theme={theme} data-backdrop={backdrop} style={style}>
           {NEW_SCENE_GROUPS.map(group => (
             <section key={group.id} ref={node => { sections.current[group.id] = node; }} id={`${id}-${group.id}-section`} className="new-scenes-group" data-scene-group={group.id} aria-labelledby={`${id}-${group.id}`}>
               <header className="new-scenes-group-heading">
@@ -86,11 +86,12 @@ export function NewScenesGallery({ layout = 'grid', tileSize = 240, accent, them
                     {scene.views.map(({ id, label, Illustration }) => (
                       <div key={id} className="new-scenes-view">
                         <article className="new-scenes-tile" data-new-scene-tile={scene.id} data-scene-view={id} aria-label={`${scene.label} · ${label}`}>
-                          <Illustration />
+                          {renderIllustration ? renderIllustration(scene, Illustration) : <Illustration />}
                         </article>
                       </div>
                     ))}
                     <h3 className="new-scenes-heading">{scene.label}</h3>
+                    {renderSceneDetails?.(scene)}
                   </section>
                 ))}
               </div>

@@ -84,7 +84,7 @@ test('New Scenes contains six selected Automation illustrations and eight Agent 
   }
   assert.equal(root.querySelector('[data-scenes-gallery], [data-hairline-scene], [data-ink-factory], foreignObject, image, iframe, script, animate'), null);
   assert.equal(root.querySelector('[data-new-scenes-gallery]').dataset.layout, 'grid');
-  assert.equal(root.querySelector('[data-new-scenes-gallery]').style.getPropertyValue('--new-scene-size'), '240px');
+  assert.equal(root.querySelector('[data-new-scenes-gallery]').style.getPropertyValue('--new-scene-size'), '320px');
   assertReferences(root);
 });
 
@@ -363,12 +363,12 @@ test('light and dark stroke sliders keep independent values across themes and ta
       Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, String(value));
       await act(() => input.dispatchEvent(new window.Event('input', { bubbles: true })));
     };
-    assert.equal(range('Light stroke').value, '2');
+    assert.equal(range('Light stroke').value, '1.8');
     assert.equal(range('Dark stroke').value, '1');
-    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '2');
+    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '1.8');
     await setRange(range('Dark stroke'), 1.1);
     assert.equal(range('Dark stroke').parentElement.querySelector('output').textContent, '1.1');
-    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '2', 'editing dark weight leaves light weight intact');
+    assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '1.8', 'editing dark weight leaves light weight intact');
     await view.render(h(ScenesStudio, { ...props, theme: 'dark' }));
     assert.equal(gallery.style.getPropertyValue('--illustration-stroke-width'), '1.1');
     await setRange(range('Light stroke'), 2.8);
@@ -439,8 +439,8 @@ test('New Scenes square sizes run from 160 to 720 in steps of 80, support keyboa
     assert(toolbar.contains(sizes) && toolbar.querySelector('[role="radiogroup"][aria-label="Scenes layout"]'), 'size and layout controls share one bar');
     const gallery = view.container.querySelector('[data-new-scenes-gallery]');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
-    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
-    assert.equal(buttons[1].getAttribute('aria-checked'), 'true', '240 pixels is selected on load');
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px');
+    assert.equal(buttons[2].getAttribute('aria-checked'), 'true', '320 pixels is selected on load');
     await act(() => buttons[1].click());
     assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
     assert.equal(buttons[1].getAttribute('aria-checked'), 'true');

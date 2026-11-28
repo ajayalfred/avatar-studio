@@ -12,4 +12,4 @@ export const SCENE_ACCENTS = [
   { value: '#6b83e6', label: 'Indigo' },
 ];
 
-export const DEFAULT_STROKES = { light: 2.0, dark: 1.0 };
+export const DEFAULT_STROKES = { light: 1.8, dark: 1.0 };

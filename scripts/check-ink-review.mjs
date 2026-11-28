@@ -8,11 +8,30 @@ import path from 'node:path';
 const { values } = parseArgs({ options: {
   input: { type: 'string', default: 'outputs/new-scenes' },
   approval: { type: 'string', default: 'docs/illustration-reviews/approved.json' },
+  motion: { type: 'boolean', default: false },
 } });
 const approval = JSON.parse(await readFile(values.approval, 'utf8'));
 const catalog = JSON.parse(await readFile(path.join(values.input, 'catalog.json'), 'utf8'));
 assert.equal(approval.status, 'approved');
 assert.equal(approval.reviewer_session, '77290926293501');
+if (values.motion) {
+  const motion = JSON.parse(await readFile(path.join(values.input, 'motion-source.json'), 'utf8'));
+  const evidence = approval.motion_studies?.find(record => record.id === motion.scene);
+  assert.equal(evidence?.status, 'approved', `${motion.scene} motion needs independent approval`);
+  assert.equal(evidence.source_hash, motion.sourceHash, 'motion source changed since approval');
+  assert.equal(createHash('sha256').update(JSON.stringify(motion.sourceFiles)).digest('hex'), motion.sourceHash);
+  for (const source of motion.sourceFiles) {
+    assert.equal(createHash('sha256').update(await readFile(source.file)).digest('hex'), source.sha256, `${source.file} changed since review`);
+  }
+  assert.equal(evidence.frames.length, catalog.scenes.length, 'every exported motion frame needs review');
+  for (const scene of catalog.scenes) {
+    const frame = evidence.frames.find(record => record.id === scene.id);
+    assert(frame?.sha256, `${scene.id} has no approved frame`);
+    assert.equal(createHash('sha256').update(await readFile(path.join(values.input, scene.svg))).digest('hex'), frame.sha256, `${scene.id} changed since review`);
+  }
+  console.log(`Verified independent motion review for ${motion.scene}: ${catalog.scenes.length} frames and ${motion.sourceFiles.length} source files.`);
+  process.exit(0);
+}
 assert.equal(approval.scenes.length, catalog.scenes.length, 'every scene needs independent review');
 for (const scene of catalog.scenes) {
   const evidence = approval.scenes.find(record => record.id === scene.id);
