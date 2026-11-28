@@ -1,10 +1,10 @@
 import { bindBriefingArtwork } from './briefing-motion.js';
 
 /** One clock, frozen on pause, offscreen, collapsed sections and hidden pages. */
-export function createBriefingController(host, { onReducedMotion, environment = host.ownerDocument.defaultView } = {}) {
+export function createBriefingController(host, { onReducedMotion, bindArtwork = bindBriefingArtwork, environment = host.ownerDocument.defaultView } = {}) {
   const doc = host.ownerDocument;
   const media = environment.matchMedia?.('(prefers-reduced-motion: reduce)');
-  const paint = bindBriefingArtwork(host);
+  const paint = bindArtwork(host);
   let frame = null, previous = null, elapsed = 0, paused = false, visible = true, destroyed = false;
   let reduced = media?.matches ?? false;
   const canPlay = () => !destroyed && !paused && !reduced && visible && !doc.hidden && !host.closest('[hidden]');

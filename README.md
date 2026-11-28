@@ -105,7 +105,7 @@ The editable React drawings live in `src/new-scenes/illustrations/`. Run `node s
 
 ## Build and verify
 
-**New Scenes Animated**, beside New Scenes, is a separate motion review page at `#/new-scenes-animated`. It defaults to **320px** squares. Only **01 · Daily Briefing** is populated; later squares remain empty until the user approves moving on. Its parallel entrance settles in 2.6 seconds, followed by coffee steam, a quiet sunrise, backdrop breathing, paper curl, and a laptop cursor. Pause and Replay sit below the first square, without scene notes. The page reuses New Scenes navigation, palette, stroke, size, and layout controls. See [motion sources and local review exports](docs/NEW_SCENES_ANIMATED.md).
+**New Scenes Animated**, beside New Scenes, provides all six Automation studies at `#/new-scenes-animated`, defaulting to **320px** squares. Each has only Replay, a quick parallel entrance, and repeating action/reaction sequences using the existing illustration geometry. Accent foreground objects gently bounce; clock minute hands share slow discrete ticks. Other groups remain empty and scene notes are omitted. See [motion sources and verification](docs/NEW_SCENES_ANIMATED.md) and the [project-local motion skill](.agents/skills/animate-ink-scenes/SKILL.md).
 
 Python 3 is required for regeneration and builds; it uses only the standard library.
 

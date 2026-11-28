@@ -5,7 +5,7 @@
   "scenes": [
     {
       "id": "daily-briefing",
-      "label": "01 · DAILY BRIEFING",
+      "label": "01 \u00b7 DAILY BRIEFING",
       "svg": "daily-briefing.svg",
       "sha256": "81202074d4646e212c491f856897b52f6eb36baa869fd46edba05d65f5df0d4d",
       "approved_in": "all-backdrops-v2",
@@ -13,7 +13,7 @@
     },
     {
       "id": "message-trigger",
-      "label": "02 · MESSAGE TRIGGER",
+      "label": "02 \u00b7 MESSAGE TRIGGER",
       "svg": "message-trigger.svg",
       "sha256": "d1f1d5ada52cc24154a1f0af0ef2b39654b90b460eaadac02c38cc523117e1f6",
       "approved_in": "all-backdrops-v2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "ticket-to-task",
-      "label": "03 · TICKET TO TASK",
+      "label": "03 \u00b7 TICKET TO TASK",
       "svg": "ticket-to-task.svg",
       "sha256": "73659f05064c55df89332d149a1f7c79191c2d1dfbbb97346bbae6b9ac2d085b",
       "approved_in": "all-backdrops-v2",
@@ -29,7 +29,7 @@
     },
     {
       "id": "agent-dispatch",
-      "label": "04 · SCHEDULED DISPATCH",
+      "label": "04 \u00b7 SCHEDULED DISPATCH",
       "svg": "agent-dispatch.svg",
       "sha256": "dad44610a80f50b9e28d35ed228f60c6f5e772c63fc46da858fe1d9d7458cb11",
       "approved_in": "all-backdrops-v2",
@@ -37,7 +37,7 @@
     },
     {
       "id": "overnight-run",
-      "label": "05 · OVERNIGHT RUN",
+      "label": "05 \u00b7 OVERNIGHT RUN",
       "svg": "overnight-run.svg",
       "sha256": "64f27e98f5d9bccbee4460987471a9d71c34e831512cc50204616cb052e8d6f8",
       "approved_in": "all-backdrops-v2",
@@ -45,7 +45,7 @@
     },
     {
       "id": "run-history",
-      "label": "06 · RUN HISTORY",
+      "label": "06 \u00b7 RUN HISTORY",
       "svg": "run-history.svg",
       "sha256": "642c2ccbefd13cf1ef87c11612b6971728542d2670a1a450c98ec713a011f7e7",
       "approved_in": "all-backdrops-v2",
@@ -53,7 +53,7 @@
     },
     {
       "id": "idea-factory",
-      "label": "07 · IDEA FACTORY",
+      "label": "07 \u00b7 IDEA FACTORY",
       "svg": "idea-factory.svg",
       "sha256": "8945eeae107966de3d1300a4240520022acfb73ee47d12f1fb530b5f7883fd65",
       "approved_in": "all-backdrops-v2",
@@ -61,7 +61,7 @@
     },
     {
       "id": "team-from-brief",
-      "label": "08 · TEAM FROM A BRIEF",
+      "label": "08 \u00b7 TEAM FROM A BRIEF",
       "svg": "team-from-brief.svg",
       "sha256": "1834f51b1dbc67cc6bbd237a41ec7f37d342100f59c1fdc6cc34be54d83be92e",
       "approved_in": "all-backdrops-v2",
@@ -69,7 +69,7 @@
     },
     {
       "id": "parallel-build",
-      "label": "09 · PARALLEL BUILD",
+      "label": "09 \u00b7 PARALLEL BUILD",
       "svg": "parallel-build.svg",
       "sha256": "5313f8310336a68f4641850aa15a7a7f4f45f4a745220748f9af214111946059",
       "approved_in": "all-backdrops-v2",
@@ -77,7 +77,7 @@
     },
     {
       "id": "bug-hunt",
-      "label": "10 · BUG HUNT",
+      "label": "10 \u00b7 BUG HUNT",
       "svg": "bug-hunt.svg",
       "sha256": "c41b09006ddb2121f07fc5227a34b9d20f310d38a26195d01a68db3ff429b5a9",
       "approved_in": "all-backdrops-v2",
@@ -85,7 +85,7 @@
     },
     {
       "id": "test-bench",
-      "label": "11 · TEST BENCH",
+      "label": "11 \u00b7 TEST BENCH",
       "svg": "test-bench.svg",
       "sha256": "105f0a23a293dc74aa3d919bdb854f5cf9727d01e44b85f8223433e92ccf323d",
       "approved_in": "all-backdrops-v2",
@@ -93,7 +93,7 @@
     },
     {
       "id": "patch-review",
-      "label": "12 · PATCH REVIEW",
+      "label": "12 \u00b7 PATCH REVIEW",
       "svg": "patch-review.svg",
       "sha256": "a9b4f8c6b1420c412317e413678a3d308a82a88d052caef16a0af810784b0c56",
       "approved_in": "all-backdrops-v2",
@@ -101,7 +101,7 @@
     },
     {
       "id": "merge-together",
-      "label": "13 · MERGE TOGETHER",
+      "label": "13 \u00b7 MERGE TOGETHER",
       "svg": "merge-together.svg",
       "sha256": "65780326a359a406a57d0b50e458457119cb24a9a8ce976b524cd6f259077f7e",
       "approved_in": "all-backdrops-v2",
@@ -109,7 +109,7 @@
     },
     {
       "id": "release-crew",
-      "label": "14 · RELEASE CREW",
+      "label": "14 \u00b7 RELEASE CREW",
       "svg": "release-crew.svg",
       "sha256": "81f43536c9d0f0c51d66dab61c8a0a14a0941404bac1e2beda11c90e9d6778ca",
       "approved_in": "all-backdrops-v2",
@@ -117,7 +117,7 @@
     },
     {
       "id": "paused-workflow",
-      "label": "15 · PAUSED WORKFLOW",
+      "label": "15 \u00b7 PAUSED WORKFLOW",
       "svg": "paused-workflow.svg",
       "sha256": "a5c61badfe0388511fd23d61a65602ead587e226f9b673f2535dce3bdaab3c80",
       "approved_in": "all-backdrops-v2",
@@ -125,7 +125,7 @@
     },
     {
       "id": "workflow-decision",
-      "label": "16 · WORKFLOW DECISION",
+      "label": "16 \u00b7 WORKFLOW DECISION",
       "svg": "workflow-decision.svg",
       "sha256": "953db3d2a20ab9d08620389e8681860961b3f84e3b26966498e0bf9dd17deef3",
       "approved_in": "all-backdrops-v2",
@@ -133,7 +133,7 @@
     },
     {
       "id": "team-planning",
-      "label": "17 · TEAM PLANNING",
+      "label": "17 \u00b7 TEAM PLANNING",
       "svg": "team-planning.svg",
       "sha256": "dc600a21e9aa3a5e2fc6bd06a5b1cdf587a8d76bf10c84c79aab452a254d6992",
       "approved_in": "all-backdrops-v2",
@@ -141,7 +141,7 @@
     },
     {
       "id": "product-roadmap",
-      "label": "18 · PRODUCT ROADMAP",
+      "label": "18 \u00b7 PRODUCT ROADMAP",
       "svg": "product-roadmap.svg",
       "sha256": "8d5bf6d0c9ffdefe613de9b4d86013bb4bf6d264ca94fc4bca2d0aa0819c707c",
       "approved_in": "all-backdrops-v2",
@@ -149,7 +149,7 @@
     },
     {
       "id": "goal-compass",
-      "label": "19 · GOAL COMPASS",
+      "label": "19 \u00b7 GOAL COMPASS",
       "svg": "goal-compass.svg",
       "sha256": "aa52d8d1bfc50be17f7ba7c0e0b180dbd4b66e406ceb9824202576323b3f17af",
       "approved_in": "all-backdrops-v2",
@@ -157,7 +157,7 @@
     },
     {
       "id": "scope-lens",
-      "label": "20 · SCOPE LENS",
+      "label": "20 \u00b7 SCOPE LENS",
       "svg": "scope-lens.svg",
       "sha256": "4985566b614ebb5e578090c126b931e13e7a78e3232f209969856ed11da15b83",
       "approved_in": "all-backdrops-v2",
@@ -165,7 +165,7 @@
     },
     {
       "id": "time-blocks",
-      "label": "21 · TIME BLOCKS",
+      "label": "21 \u00b7 TIME BLOCKS",
       "svg": "time-blocks.svg",
       "sha256": "5d9c33cdf00dc7ace2c1d561766c08237d51e49d76779d5e58ee070c95586d4b",
       "approved_in": "all-backdrops-v2",
@@ -173,7 +173,7 @@
     },
     {
       "id": "priority-balance",
-      "label": "22 · PRIORITY BALANCE",
+      "label": "22 \u00b7 PRIORITY BALANCE",
       "svg": "priority-balance.svg",
       "sha256": "1bbcf35d2f681890a8bc8c973ff27a77d2fcfa69be79118bf8011afd5c44c50e",
       "approved_in": "all-backdrops-v2",
@@ -181,7 +181,7 @@
     },
     {
       "id": "plan-shelter",
-      "label": "23 · PLAN SHELTER",
+      "label": "23 \u00b7 PLAN SHELTER",
       "svg": "plan-shelter.svg",
       "sha256": "6fb69dc2a14121f77d7c5c5dd06b358b8538b8faf727259505fb2cc82a76a801",
       "approved_in": "all-backdrops-v2",
@@ -189,7 +189,7 @@
     },
     {
       "id": "room-to-grow",
-      "label": "24 · ROOM TO GROW",
+      "label": "24 \u00b7 ROOM TO GROW",
       "svg": "room-to-grow.svg",
       "sha256": "9e2f1dd9a290374c6855b80e4ca42091affa39c74d0802cda11841693ba7cd3a",
       "approved_in": "all-backdrops-v2",
@@ -197,7 +197,7 @@
     },
     {
       "id": "successful-launch",
-      "label": "25 · SUCCESSFUL LAUNCH",
+      "label": "25 \u00b7 SUCCESSFUL LAUNCH",
       "svg": "successful-launch.svg",
       "sha256": "7a05f3eb1f33f41fd9d3c3f6de25e5047e8b989827d4f8b91d42821a516e5915",
       "approved_in": "all-backdrops-v2",
@@ -205,7 +205,7 @@
     },
     {
       "id": "milestone-reached",
-      "label": "26 · MILESTONE REACHED",
+      "label": "26 \u00b7 MILESTONE REACHED",
       "svg": "milestone-reached.svg",
       "sha256": "8fba7e2a6b105095e8325b685bdc8977b0a2db251e3b94a9a3e7dbaa5616a2f2",
       "approved_in": "all-backdrops-v2",
@@ -213,7 +213,7 @@
     },
     {
       "id": "finish-line",
-      "label": "27 · FINISH LINE",
+      "label": "27 \u00b7 FINISH LINE",
       "svg": "finish-line.svg",
       "sha256": "0d5b277b22165fb497b88c36f8f3eda7227e24a8f6f308658b39d5a2e03bc3e6",
       "approved_in": "all-backdrops-v2",
@@ -221,7 +221,7 @@
     },
     {
       "id": "ready-handoff",
-      "label": "28 · READY HANDOFF",
+      "label": "28 \u00b7 READY HANDOFF",
       "svg": "ready-handoff.svg",
       "sha256": "bd3942bb3b98bc56efac8b4d55d553759db4e0d32908cf489aafb69d95b13a01",
       "approved_in": "all-backdrops-v2",
@@ -229,7 +229,7 @@
     },
     {
       "id": "release-window",
-      "label": "29 · RELEASE WINDOW",
+      "label": "29 \u00b7 RELEASE WINDOW",
       "svg": "release-window.svg",
       "sha256": "c3f43929d9ecddf25952f3f6a5162e091431b72a8a9d02643816bd403dd9fc2b",
       "approved_in": "all-backdrops-v2",
@@ -237,7 +237,7 @@
     },
     {
       "id": "signed-sent",
-      "label": "30 · SIGNED AND SENT",
+      "label": "30 \u00b7 SIGNED AND SENT",
       "svg": "signed-sent.svg",
       "sha256": "9e919c58de2ec8febbd4029dc519732e1340adc48458e3a914eaabf4099b3193",
       "approved_in": "all-backdrops-v2",
@@ -245,7 +245,7 @@
     },
     {
       "id": "soft-landing",
-      "label": "31 · SOFT LANDING",
+      "label": "31 \u00b7 SOFT LANDING",
       "svg": "soft-landing.svg",
       "sha256": "fae7f77845d0f7c3e8ca4dd1d3a312582d0abed6ae37ac7450bcecea3aadb473",
       "approved_in": "all-backdrops-v2",
@@ -253,7 +253,7 @@
     },
     {
       "id": "live-beacon",
-      "label": "32 · LIVE BEACON",
+      "label": "32 \u00b7 LIVE BEACON",
       "svg": "live-beacon.svg",
       "sha256": "bb693e4c6eeb7e41a4be9f80068d8178927eeff4aadf8ee34c4acc251d6f94b1",
       "approved_in": "all-backdrops-v2",
@@ -261,7 +261,7 @@
     },
     {
       "id": "document-library",
-      "label": "33 · DOCUMENT LIBRARY",
+      "label": "33 \u00b7 DOCUMENT LIBRARY",
       "svg": "document-library.svg",
       "sha256": "004d246aa7c9e177245aae8e975b3d881985f519a9f3f45f75e825a14f09f539",
       "approved_in": "all-backdrops-v2",
@@ -269,7 +269,7 @@
     },
     {
       "id": "document-search",
-      "label": "34 · DOCUMENT SEARCH",
+      "label": "34 \u00b7 DOCUMENT SEARCH",
       "svg": "document-search.svg",
       "sha256": "921d2b423f23bef8e34e19f8da0be563ac156b850459a8b56629d3558169686b",
       "approved_in": "all-backdrops-v2",
@@ -277,7 +277,7 @@
     },
     {
       "id": "open-notebook",
-      "label": "35 · OPEN NOTEBOOK",
+      "label": "35 \u00b7 OPEN NOTEBOOK",
       "svg": "open-notebook.svg",
       "sha256": "18196a683b4b7b87a1b466e50f25e6ee02bb50732afa1490c1e3e0fdfe69d77d",
       "approved_in": "all-backdrops-v2",
@@ -285,7 +285,7 @@
     },
     {
       "id": "version-history",
-      "label": "36 · VERSION HISTORY",
+      "label": "36 \u00b7 VERSION HISTORY",
       "svg": "version-history.svg",
       "sha256": "6c32742863a9f8b99a57caefa7f831738bce4964d2a1b46e4bad12480eaa2b5f",
       "approved_in": "all-backdrops-v2",
@@ -293,7 +293,7 @@
     },
     {
       "id": "empty-inbox",
-      "label": "37 · EMPTY INBOX",
+      "label": "37 \u00b7 EMPTY INBOX",
       "svg": "empty-inbox.svg",
       "sha256": "dab99c6df1f1d5c7db2b9fc813455e9dccc5bbbc98933efaa3a94d693bdb06a1",
       "approved_in": "all-backdrops-v2",
@@ -301,7 +301,7 @@
     },
     {
       "id": "team-conversation",
-      "label": "38 · TEAM CONVERSATION",
+      "label": "38 \u00b7 TEAM CONVERSATION",
       "svg": "team-conversation.svg",
       "sha256": "8519dbc64b0f9175e3f9f5012a1dd40bab38ad37fdc29c1400be1a6ccaca239d",
       "approved_in": "all-backdrops-v2",
@@ -309,7 +309,7 @@
     },
     {
       "id": "notification-bell",
-      "label": "39 · NOTIFICATION BELL",
+      "label": "39 \u00b7 NOTIFICATION BELL",
       "svg": "notification-bell.svg",
       "sha256": "d928cc654553e714d4505dd3c21f64cd877d9cf8a9a6449dd48cccb2900d0f61",
       "approved_in": "all-backdrops-v2",
@@ -317,7 +317,7 @@
     },
     {
       "id": "outgoing-mail",
-      "label": "40 · OUTGOING MAIL",
+      "label": "40 \u00b7 OUTGOING MAIL",
       "svg": "outgoing-mail.svg",
       "sha256": "416bd92c2d8a2f65492ec0e688021278fbd439392a0f3292107cf4e383e0ba65",
       "approved_in": "all-backdrops-v2",
@@ -431,6 +431,1014 @@
           "sha256": "d2e059fbcbf79a5cd753c236c3b057e7c1865d5677de2190105a7336b12df010"
         }
       ]
+    }
+  ],
+  "motion_verifications": [
+    {
+      "id": "daily-briefing",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "animation-owner",
+      "verified_at": "2026-11-28T08:15:09.775965+00:00",
+      "source_hash": "6c003ee831991995cefc5b9cf8511f3251c2df22b45956c760272ad24c37deca",
+      "verification_report": "automation-motion-native-v6.md",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/DailyBriefingAnimated.jsx",
+          "sha256": "1a019fc85fbfdd9956a6f0e742a0c7d92c5034f877f271561c885f2354db49c5"
+        },
+        {
+          "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
+          "sha256": "68142e217b41c7121459acbd321cc8f8fd7313e87ae798eccfcda47379be3324"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-motion.js",
+          "sha256": "1f1e627eeaf79dc0284a069d128bc082e042886a4d4b3b359c05cda438285fee"
+        },
+        {
+          "file": "src/new-scenes/animated/clock-motion.js",
+          "sha256": "a39ad18190a2a99372a596b791a28eea81cbc58eff76875810105ff09e853b5f"
+        },
+        {
+          "file": "src/new-scenes/animated/data-flow.js",
+          "sha256": "808b4bf1338e6346075aeb7095e3a234a5e66646ecbac4c81965f4137ac3352b"
+        },
+        {
+          "file": "src/new-scenes/animated/new-scenes-animated.css",
+          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        }
+      ],
+      "frames": [
+        {
+          "id": "daily-briefing-00000",
+          "svg": "daily-briefing-00000.svg",
+          "sha256": "5c1b1ca899bd10fe10ee65d1bce3fdf2970d258c4480de300ad84e5b58744584"
+        },
+        {
+          "id": "daily-briefing-00300",
+          "svg": "daily-briefing-00300.svg",
+          "sha256": "30236998e14e7c09be79b67349ba2704867513f180d79de74d8c79e626276490"
+        },
+        {
+          "id": "daily-briefing-00800",
+          "svg": "daily-briefing-00800.svg",
+          "sha256": "39e497cc065110f4ae33e9ae1f1fe320ef2a8624c40768a498f0e7156f22d287"
+        },
+        {
+          "id": "daily-briefing-01400",
+          "svg": "daily-briefing-01400.svg",
+          "sha256": "2f5bd423a13a16579a1a4c58a61830051aa0743c49c2b09dccf8f2aec108e2c8"
+        },
+        {
+          "id": "daily-briefing-02600",
+          "svg": "daily-briefing-02600.svg",
+          "sha256": "32da8cb344277b18b245fd142881f0e8643c450fcb7cf4df02322885adeb041d"
+        },
+        {
+          "id": "daily-briefing-02980",
+          "svg": "daily-briefing-02980.svg",
+          "sha256": "1049731b22a9579a55dfe4d0bb51d4bddb813339e149cbd74b163822ca1c65f7"
+        },
+        {
+          "id": "daily-briefing-03550",
+          "svg": "daily-briefing-03550.svg",
+          "sha256": "0b84de95c545db952383a1c4c98aed09f64c2cdaa46b998283bffc40cd1ec508"
+        },
+        {
+          "id": "daily-briefing-04880",
+          "svg": "daily-briefing-04880.svg",
+          "sha256": "1be35f14b939a2d99ba80104dfc9c469ec1591519634b4808bc7740e63bfdb73"
+        },
+        {
+          "id": "daily-briefing-06780",
+          "svg": "daily-briefing-06780.svg",
+          "sha256": "22c8a4a334cadb9511105fd683e9b190879c6a73e6ff4ce83ba4ae7de5e9716a"
+        },
+        {
+          "id": "daily-briefing-08680",
+          "svg": "daily-briefing-08680.svg",
+          "sha256": "7b1e88004e310f8c16c499b7ebf3bb3fe357f4629dc5a040f685366f3cb4ceb5"
+        },
+        {
+          "id": "daily-briefing-09440",
+          "svg": "daily-briefing-09440.svg",
+          "sha256": "f31f0cea27b3aef231a96c1d5cc903c69d9d4821196ae38317eda120701c0369"
+        },
+        {
+          "id": "daily-briefing-10048",
+          "svg": "daily-briefing-10048.svg",
+          "sha256": "8d277e0d0c9274dbd812894104e4669a77c9a44aa1bba69c28e1ab595e480673"
+        },
+        {
+          "id": "daily-briefing-10200",
+          "svg": "daily-briefing-10200.svg",
+          "sha256": "bd56ae85ff4f02f7f3b4bfb370ace3d90b1efaa38b6772cd7ed206af274bc11e"
+        },
+        {
+          "id": "daily-briefing-10352",
+          "svg": "daily-briefing-10352.svg",
+          "sha256": "b729b3ac5db4e18c5eacc9d73e4a9f0d080360c0096f7313ee4b189f3cd58d1d"
+        },
+        {
+          "id": "daily-briefing-12480",
+          "svg": "daily-briefing-12480.svg",
+          "sha256": "5719c4f68f325120b53ba2be8b654c55fe2585252613fe45a96fe1040cc75ba5"
+        },
+        {
+          "id": "daily-briefing-14380",
+          "svg": "daily-briefing-14380.svg",
+          "sha256": "20953104c16b597dba9b07e559a9101a85fa2a75eabac400dbf04bac1b304dd7"
+        },
+        {
+          "id": "daily-briefing-16280",
+          "svg": "daily-briefing-16280.svg",
+          "sha256": "4bb8f726eee8aff88ffe790ffdbf9bad8dc28d34c1ac7e094669ca6126b2574d"
+        },
+        {
+          "id": "daily-briefing-17040",
+          "svg": "daily-briefing-17040.svg",
+          "sha256": "059222bca42b01d23156273c4d9a7d6a905200e1015cc7c5f6d3b745d84f9c3c"
+        },
+        {
+          "id": "daily-briefing-17648",
+          "svg": "daily-briefing-17648.svg",
+          "sha256": "e1f2b3b573828e8ec3405cb82b2075ec595feb1d749ac49045f13aa6ea4336ef"
+        },
+        {
+          "id": "daily-briefing-17800",
+          "svg": "daily-briefing-17800.svg",
+          "sha256": "ae1e8f3ef262f841dea7f699a629b69996a53cd103e907e4a81739a2e8c1dbae"
+        },
+        {
+          "id": "daily-briefing-17952",
+          "svg": "daily-briefing-17952.svg",
+          "sha256": "7035a4819698dce2d0da8aba188a86c8822d2cb5ef2c1b736f4aa2ecc1eb509a"
+        },
+        {
+          "id": "daily-briefing-rest",
+          "svg": "daily-briefing-rest.svg",
+          "sha256": "59de94672a8de744ec9bd5b81045a33153ac1d27041cf784e8596210c8e08ef4"
+        }
+      ],
+      "geometry_basis": "all-backdrops-v2 static canonical approval",
+      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+    },
+    {
+      "id": "message-trigger",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "animation-owner",
+      "verified_at": "2026-11-28T08:15:09.778186+00:00",
+      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+      "verification_report": "automation-motion-native-v6.md",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/AutomationAnimated.jsx",
+          "sha256": "05171678c1b7392c722290d7a38202386758c490b015412a051822eaa8eaad67"
+        },
+        {
+          "file": "src/new-scenes/animated/AutomationArtwork.jsx",
+          "sha256": "ae4e0747dc83b98d98a507fb1d2cc0b4a16e3701867aea51647db51fd2547b0f"
+        },
+        {
+          "file": "src/new-scenes/animated/MotionPrimitives.jsx",
+          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+        },
+        {
+          "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
+          "sha256": "68142e217b41c7121459acbd321cc8f8fd7313e87ae798eccfcda47379be3324"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/automation-motion.js",
+          "sha256": "fa8d4fe0f096a67176c96c3063d8e7bf106b664e91cfcae372abbe8566828852"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/clock-motion.js",
+          "sha256": "a39ad18190a2a99372a596b791a28eea81cbc58eff76875810105ff09e853b5f"
+        },
+        {
+          "file": "src/new-scenes/animated/data-flow.js",
+          "sha256": "808b4bf1338e6346075aeb7095e3a234a5e66646ecbac4c81965f4137ac3352b"
+        },
+        {
+          "file": "src/new-scenes/animated/new-scenes-animated.css",
+          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        }
+      ],
+      "frames": [
+        {
+          "id": "message-trigger-00000",
+          "svg": "message-trigger-00000.svg",
+          "sha256": "e003fe5c414d243b3e6e6c594920271c355b5eda17bb552c5d396f8d24331e4c"
+        },
+        {
+          "id": "message-trigger-00300",
+          "svg": "message-trigger-00300.svg",
+          "sha256": "95621142952b2555e35da7d39f381e0415fd46fa3926e9433e80eff9bc1323a0"
+        },
+        {
+          "id": "message-trigger-00800",
+          "svg": "message-trigger-00800.svg",
+          "sha256": "09342ce7717ef72ab3d20d90364623e575aca754b7f7b229f3ed3a33f73970be"
+        },
+        {
+          "id": "message-trigger-01400",
+          "svg": "message-trigger-01400.svg",
+          "sha256": "bce9ce1fe60b5ab4e98112d395d083f2885f4f8e87d174de40b7e17f39739a03"
+        },
+        {
+          "id": "message-trigger-02200",
+          "svg": "message-trigger-02200.svg",
+          "sha256": "de4c6e56ea0998b1c2332f6230501327410f543854500e6cd261bede9626b32d"
+        },
+        {
+          "id": "message-trigger-02560",
+          "svg": "message-trigger-02560.svg",
+          "sha256": "18abd599ffe98177692cb54ff9597419ec8648b62033d203cf140d24bf61a5b5"
+        },
+        {
+          "id": "message-trigger-03100",
+          "svg": "message-trigger-03100.svg",
+          "sha256": "d00ed48a81079210ac31d7e5c2a121b0940718cb7025ae97937880fa4c3a5122"
+        },
+        {
+          "id": "message-trigger-04360",
+          "svg": "message-trigger-04360.svg",
+          "sha256": "42aa11cee4aca1d69788098574b75763dbc5fcaa790577f5ca3a35476d4e4526"
+        },
+        {
+          "id": "message-trigger-06160",
+          "svg": "message-trigger-06160.svg",
+          "sha256": "d42156e1f5cc8d7fa03333225e634666795335c19a10e10ca17c4cdb9415617f"
+        },
+        {
+          "id": "message-trigger-07960",
+          "svg": "message-trigger-07960.svg",
+          "sha256": "222533f6627921c542415ded2ac0a27a2df4ab07c3ffec0d210fac45ee8d7efe"
+        },
+        {
+          "id": "message-trigger-08680",
+          "svg": "message-trigger-08680.svg",
+          "sha256": "efaf24d104d57f35ae5da60f39fff9bbecb4fbfb3ae0c6397ce90e8b9b1002d6"
+        },
+        {
+          "id": "message-trigger-09256",
+          "svg": "message-trigger-09256.svg",
+          "sha256": "335926a5f15aa72c8398f7d6d5869d03729dac8beb0f779cb4387dd3400910b4"
+        },
+        {
+          "id": "message-trigger-09400",
+          "svg": "message-trigger-09400.svg",
+          "sha256": "94205255d65eb1eb4a957862f6403a728d6373a33f19190a59c4f2835965a6fa"
+        },
+        {
+          "id": "message-trigger-09544",
+          "svg": "message-trigger-09544.svg",
+          "sha256": "16629da720f65660105d00ef9b17024e6b0e0318552c591988dc75da5570e9e5"
+        },
+        {
+          "id": "message-trigger-11560",
+          "svg": "message-trigger-11560.svg",
+          "sha256": "59f6cb8a8a945f3c02fa0c3de3e430d630f5b60834d6bc4fddbc29e260951532"
+        },
+        {
+          "id": "message-trigger-13360",
+          "svg": "message-trigger-13360.svg",
+          "sha256": "6c90fe3f69cb0d3966897f8be90a15a7ea278515ba6798e2be915f5a5aa4587e"
+        },
+        {
+          "id": "message-trigger-15160",
+          "svg": "message-trigger-15160.svg",
+          "sha256": "09061167b41ee766a8173252acee0cea71a400f1a81d1f78afb4ccee3dafe585"
+        },
+        {
+          "id": "message-trigger-15880",
+          "svg": "message-trigger-15880.svg",
+          "sha256": "91dbf2d57199e8cee91429236c9a099b4b418884ee911f4799260e09f4f41a2e"
+        },
+        {
+          "id": "message-trigger-16456",
+          "svg": "message-trigger-16456.svg",
+          "sha256": "460b6e254e1fdeef492e9f5650a3f55803038d2f2f5e18314086a50969ce79e3"
+        },
+        {
+          "id": "message-trigger-16600",
+          "svg": "message-trigger-16600.svg",
+          "sha256": "b51ea8e33d65f50d059fa179005d2526ad7c57be07e3699fc06eecbfcb1c1473"
+        },
+        {
+          "id": "message-trigger-16744",
+          "svg": "message-trigger-16744.svg",
+          "sha256": "4b4d1e3850e71623bddc5020081d50290f8ea0f45cf1bd596fa78eb8ea3a3153"
+        },
+        {
+          "id": "message-trigger-rest",
+          "svg": "message-trigger-rest.svg",
+          "sha256": "523897945f3d273de5b921850abf79ee5dc12b5c9313fe2dbfd8b2cadfee4985"
+        }
+      ],
+      "geometry_basis": "all-backdrops-v2 static canonical approval",
+      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+    },
+    {
+      "id": "ticket-to-task",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "animation-owner",
+      "verified_at": "2026-11-28T08:15:09.779880+00:00",
+      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+      "verification_report": "automation-motion-native-v6.md",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/AutomationAnimated.jsx",
+          "sha256": "05171678c1b7392c722290d7a38202386758c490b015412a051822eaa8eaad67"
+        },
+        {
+          "file": "src/new-scenes/animated/AutomationArtwork.jsx",
+          "sha256": "ae4e0747dc83b98d98a507fb1d2cc0b4a16e3701867aea51647db51fd2547b0f"
+        },
+        {
+          "file": "src/new-scenes/animated/MotionPrimitives.jsx",
+          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+        },
+        {
+          "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
+          "sha256": "68142e217b41c7121459acbd321cc8f8fd7313e87ae798eccfcda47379be3324"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/automation-motion.js",
+          "sha256": "fa8d4fe0f096a67176c96c3063d8e7bf106b664e91cfcae372abbe8566828852"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/clock-motion.js",
+          "sha256": "a39ad18190a2a99372a596b791a28eea81cbc58eff76875810105ff09e853b5f"
+        },
+        {
+          "file": "src/new-scenes/animated/data-flow.js",
+          "sha256": "808b4bf1338e6346075aeb7095e3a234a5e66646ecbac4c81965f4137ac3352b"
+        },
+        {
+          "file": "src/new-scenes/animated/new-scenes-animated.css",
+          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        }
+      ],
+      "frames": [
+        {
+          "id": "ticket-to-task-00000",
+          "svg": "ticket-to-task-00000.svg",
+          "sha256": "391a2deb2cc5faf22f9c8c6fd726f74537b0942c174f553dc17690d8b5931316"
+        },
+        {
+          "id": "ticket-to-task-00300",
+          "svg": "ticket-to-task-00300.svg",
+          "sha256": "76d4260653cee0f5333ff03262a906fd09603865855ca7033d7fb3ee0e0da926"
+        },
+        {
+          "id": "ticket-to-task-00800",
+          "svg": "ticket-to-task-00800.svg",
+          "sha256": "123d551b3262ba9d3cf07896fad2c133c9a094123af7901e86e23c3cbab42753"
+        },
+        {
+          "id": "ticket-to-task-01400",
+          "svg": "ticket-to-task-01400.svg",
+          "sha256": "ab94f9bb1c767fadbbe1dc9e22f9874975c64b2ea7853ae5c541bad285a4f1f0"
+        },
+        {
+          "id": "ticket-to-task-02200",
+          "svg": "ticket-to-task-02200.svg",
+          "sha256": "7a8c73abf0ae67dc836143561212a8ea9f4c2b6ce76084d46f4e6f43a8b833c4"
+        },
+        {
+          "id": "ticket-to-task-02580",
+          "svg": "ticket-to-task-02580.svg",
+          "sha256": "460be38603e6e3aca07909e5a582c009529533d2e0af31e67b4c6dd097f26375"
+        },
+        {
+          "id": "ticket-to-task-03150",
+          "svg": "ticket-to-task-03150.svg",
+          "sha256": "296769b514bc8e4f128effb3277c670e8dff5250bb978c84248fbd8d580e85bb"
+        },
+        {
+          "id": "ticket-to-task-04480",
+          "svg": "ticket-to-task-04480.svg",
+          "sha256": "bbb9b6c50db6ec3fc4874258baebdf570637cf2fbebfcd8d8c67bffbf4b4f5ba"
+        },
+        {
+          "id": "ticket-to-task-06380",
+          "svg": "ticket-to-task-06380.svg",
+          "sha256": "741027e6af5f6ccf9d5c05b3d7d7e9b13be0619923fa25d0f4bea4a70ea46cea"
+        },
+        {
+          "id": "ticket-to-task-08280",
+          "svg": "ticket-to-task-08280.svg",
+          "sha256": "8049d142167169d915319f8ba0ae6976d62273f4f7d9c670d41d934804b92a36"
+        },
+        {
+          "id": "ticket-to-task-09040",
+          "svg": "ticket-to-task-09040.svg",
+          "sha256": "0489f9ad267897366bbc93a83745ffb0e820a7551d3ccd68af1467fd4ccd9722"
+        },
+        {
+          "id": "ticket-to-task-09648",
+          "svg": "ticket-to-task-09648.svg",
+          "sha256": "e11212a7eb212a64d3969f6a3ca008d7d474c5c8a117a4e407b674f48b254909"
+        },
+        {
+          "id": "ticket-to-task-09800",
+          "svg": "ticket-to-task-09800.svg",
+          "sha256": "87560c3574a47725e43df7fdcc9e0ce79c3e176a96a5418d86e938f3760753ee"
+        },
+        {
+          "id": "ticket-to-task-09952",
+          "svg": "ticket-to-task-09952.svg",
+          "sha256": "90c6d7c3336d46a23ed8493c221172f7f9be8f58f1c2d44662f2118549c7b794"
+        },
+        {
+          "id": "ticket-to-task-12080",
+          "svg": "ticket-to-task-12080.svg",
+          "sha256": "9a6f3be3687f3701ccdc735a08ed529d61de6b7ff150cc217a91d92035263ae4"
+        },
+        {
+          "id": "ticket-to-task-13980",
+          "svg": "ticket-to-task-13980.svg",
+          "sha256": "3440dccea693de0e0ed20cec781b75a3c84005ea5b2476156560b9fb5ce0f285"
+        },
+        {
+          "id": "ticket-to-task-15880",
+          "svg": "ticket-to-task-15880.svg",
+          "sha256": "ec3f210a971bdd9d7095ca28a2b0614610194ccbfba32e6891a644a33f265fa1"
+        },
+        {
+          "id": "ticket-to-task-16640",
+          "svg": "ticket-to-task-16640.svg",
+          "sha256": "ee6aea60cb20ba602d597b3c52cffa9ca3f715a6e4e7e8afca6bd87660c1165f"
+        },
+        {
+          "id": "ticket-to-task-17248",
+          "svg": "ticket-to-task-17248.svg",
+          "sha256": "4e8fea70bd222b20f9844c16087b05fbfae41b8bef0e5320856cf77dec04b3fc"
+        },
+        {
+          "id": "ticket-to-task-17400",
+          "svg": "ticket-to-task-17400.svg",
+          "sha256": "52689b6503ec0fcb44af42175688d04174d07a63a2b03dd54e2f192af6d5c599"
+        },
+        {
+          "id": "ticket-to-task-17552",
+          "svg": "ticket-to-task-17552.svg",
+          "sha256": "57df1cd0f11eae348e824674657d6d89ae5d1721ce60a71e8a8477a0e0d71d01"
+        },
+        {
+          "id": "ticket-to-task-rest",
+          "svg": "ticket-to-task-rest.svg",
+          "sha256": "9af011f3fc45acaa7b4bd0aa103922fcbb8fcb037762ed70cfb1db44a0b63ab2"
+        }
+      ],
+      "geometry_basis": "all-backdrops-v2 static canonical approval",
+      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+    },
+    {
+      "id": "agent-dispatch",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "animation-owner",
+      "verified_at": "2026-11-28T08:15:09.781825+00:00",
+      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+      "verification_report": "automation-motion-native-v6.md",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/AutomationAnimated.jsx",
+          "sha256": "05171678c1b7392c722290d7a38202386758c490b015412a051822eaa8eaad67"
+        },
+        {
+          "file": "src/new-scenes/animated/AutomationArtwork.jsx",
+          "sha256": "ae4e0747dc83b98d98a507fb1d2cc0b4a16e3701867aea51647db51fd2547b0f"
+        },
+        {
+          "file": "src/new-scenes/animated/MotionPrimitives.jsx",
+          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+        },
+        {
+          "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
+          "sha256": "68142e217b41c7121459acbd321cc8f8fd7313e87ae798eccfcda47379be3324"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/automation-motion.js",
+          "sha256": "fa8d4fe0f096a67176c96c3063d8e7bf106b664e91cfcae372abbe8566828852"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/clock-motion.js",
+          "sha256": "a39ad18190a2a99372a596b791a28eea81cbc58eff76875810105ff09e853b5f"
+        },
+        {
+          "file": "src/new-scenes/animated/data-flow.js",
+          "sha256": "808b4bf1338e6346075aeb7095e3a234a5e66646ecbac4c81965f4137ac3352b"
+        },
+        {
+          "file": "src/new-scenes/animated/new-scenes-animated.css",
+          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        }
+      ],
+      "frames": [
+        {
+          "id": "agent-dispatch-00000",
+          "svg": "agent-dispatch-00000.svg",
+          "sha256": "1e72cc6dc6a8396bea303f0f6e7e9a2d4d06c43cbb9604066b16893350b6766d"
+        },
+        {
+          "id": "agent-dispatch-00300",
+          "svg": "agent-dispatch-00300.svg",
+          "sha256": "eac8befb0a2b3105443894539171aadee9baff87ca00e785c7dfaeb3e4c4ce08"
+        },
+        {
+          "id": "agent-dispatch-00800",
+          "svg": "agent-dispatch-00800.svg",
+          "sha256": "c11552a4e0a21e38cdd3db9234bbb5ac3ec261ef6549d6bdd74b728354e34543"
+        },
+        {
+          "id": "agent-dispatch-01400",
+          "svg": "agent-dispatch-01400.svg",
+          "sha256": "b4672992e9f90310d22b9aa42e1126aa2d144d80cee2c579fe17f4fa1dd2e00e"
+        },
+        {
+          "id": "agent-dispatch-02200",
+          "svg": "agent-dispatch-02200.svg",
+          "sha256": "69cfca4c4441cc7bc5ae4dc03cf5e79816584580a5c886ff5caf68eea6c86557"
+        },
+        {
+          "id": "agent-dispatch-02650",
+          "svg": "agent-dispatch-02650.svg",
+          "sha256": "0a1f8dde319bf1096a3056156990053d840b3b7dfde1bc34b2b34312590d3bd4"
+        },
+        {
+          "id": "agent-dispatch-03325",
+          "svg": "agent-dispatch-03325.svg",
+          "sha256": "b5d51fba8aeceda647a25ab1369919343579b0a59d725ab3f6b957020d841bf2"
+        },
+        {
+          "id": "agent-dispatch-04900",
+          "svg": "agent-dispatch-04900.svg",
+          "sha256": "09937fe457d8278d6418caca4c5a1883d3492d414fbf3e59c66909c64d105067"
+        },
+        {
+          "id": "agent-dispatch-07150",
+          "svg": "agent-dispatch-07150.svg",
+          "sha256": "14317fcc80cdf6108c14c7a0737e71ec3b6086fc021be90ad75c4ce6c409ae53"
+        },
+        {
+          "id": "agent-dispatch-09400",
+          "svg": "agent-dispatch-09400.svg",
+          "sha256": "9470e8416422586c187e319129cfa93d270f57ca632bbc6810b75c91759ec0fd"
+        },
+        {
+          "id": "agent-dispatch-10300",
+          "svg": "agent-dispatch-10300.svg",
+          "sha256": "e40593c069878355341e4928c0b10af3940a2aa81549219407ccc95452efc49c"
+        },
+        {
+          "id": "agent-dispatch-11020",
+          "svg": "agent-dispatch-11020.svg",
+          "sha256": "80e7b876cad8daf2ac3cde5fe74b0a758768070ec906ea96597d6b50ed9fb5ef"
+        },
+        {
+          "id": "agent-dispatch-11200",
+          "svg": "agent-dispatch-11200.svg",
+          "sha256": "14961c6c8de082b6d0256008b7763ef615ec635e7244e2044c1c10c91f38b375"
+        },
+        {
+          "id": "agent-dispatch-11380",
+          "svg": "agent-dispatch-11380.svg",
+          "sha256": "416ecaa1f839ed6909e003ea96c549dadad0519fbe7cddb1b153cd3d1edd5fa6"
+        },
+        {
+          "id": "agent-dispatch-13900",
+          "svg": "agent-dispatch-13900.svg",
+          "sha256": "c771096d0b8e84b9af603270bafd3a7dc8e56658058029fee0166cc5a3e5df1b"
+        },
+        {
+          "id": "agent-dispatch-16150",
+          "svg": "agent-dispatch-16150.svg",
+          "sha256": "cc18e7cc965ae4f1fc8cc819c3bf63a3d66fd0681c179684e5422eb5148f99ab"
+        },
+        {
+          "id": "agent-dispatch-18400",
+          "svg": "agent-dispatch-18400.svg",
+          "sha256": "95a7964ac0bb9466513fe9094c296118d2846d5d3873ba0f44175057f3b3be75"
+        },
+        {
+          "id": "agent-dispatch-19300",
+          "svg": "agent-dispatch-19300.svg",
+          "sha256": "06b19afc805c6541d5204a253d1990642112e26c73d25cb6739669308b585162"
+        },
+        {
+          "id": "agent-dispatch-20020",
+          "svg": "agent-dispatch-20020.svg",
+          "sha256": "1a1863df69d91148077a50b9caaa7f3b16f5612047c295a099c809e17957bbd5"
+        },
+        {
+          "id": "agent-dispatch-20200",
+          "svg": "agent-dispatch-20200.svg",
+          "sha256": "21e5d5f1277bdf47143fdfa9b19d0c1a00b24f4932a26cb5d592152e033178dd"
+        },
+        {
+          "id": "agent-dispatch-20380",
+          "svg": "agent-dispatch-20380.svg",
+          "sha256": "99018e7c0d577b99ebffdebba9c00f3eec3d5035393befe31aed388879f2026e"
+        },
+        {
+          "id": "agent-dispatch-rest",
+          "svg": "agent-dispatch-rest.svg",
+          "sha256": "b4672992e9f90310d22b9aa42e1126aa2d144d80cee2c579fe17f4fa1dd2e00e"
+        }
+      ],
+      "geometry_basis": "all-backdrops-v2 static canonical approval",
+      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+    },
+    {
+      "id": "overnight-run",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "animation-owner",
+      "verified_at": "2026-11-28T08:15:09.783553+00:00",
+      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+      "verification_report": "automation-motion-native-v6.md",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/AutomationAnimated.jsx",
+          "sha256": "05171678c1b7392c722290d7a38202386758c490b015412a051822eaa8eaad67"
+        },
+        {
+          "file": "src/new-scenes/animated/AutomationArtwork.jsx",
+          "sha256": "ae4e0747dc83b98d98a507fb1d2cc0b4a16e3701867aea51647db51fd2547b0f"
+        },
+        {
+          "file": "src/new-scenes/animated/MotionPrimitives.jsx",
+          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+        },
+        {
+          "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
+          "sha256": "68142e217b41c7121459acbd321cc8f8fd7313e87ae798eccfcda47379be3324"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/automation-motion.js",
+          "sha256": "fa8d4fe0f096a67176c96c3063d8e7bf106b664e91cfcae372abbe8566828852"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/clock-motion.js",
+          "sha256": "a39ad18190a2a99372a596b791a28eea81cbc58eff76875810105ff09e853b5f"
+        },
+        {
+          "file": "src/new-scenes/animated/data-flow.js",
+          "sha256": "808b4bf1338e6346075aeb7095e3a234a5e66646ecbac4c81965f4137ac3352b"
+        },
+        {
+          "file": "src/new-scenes/animated/new-scenes-animated.css",
+          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        }
+      ],
+      "frames": [
+        {
+          "id": "overnight-run-00000",
+          "svg": "overnight-run-00000.svg",
+          "sha256": "def230fc9d3153775745cd7150c8111e35331c81a1a2a2be28c583ce35a773d4"
+        },
+        {
+          "id": "overnight-run-00300",
+          "svg": "overnight-run-00300.svg",
+          "sha256": "1723331630d98ae7771037118315d3d4a2327668d2dcc7151827596c6b4581d2"
+        },
+        {
+          "id": "overnight-run-00800",
+          "svg": "overnight-run-00800.svg",
+          "sha256": "d9ab0b79d5190009d2273c988c3cb454392d404857e0ec08613aed33ebb7f8ee"
+        },
+        {
+          "id": "overnight-run-01400",
+          "svg": "overnight-run-01400.svg",
+          "sha256": "8d54cb7abf9a79e3cfedf598572b72cd453d8c744ec8b82daa8e50cfeae7dc90"
+        },
+        {
+          "id": "overnight-run-02200",
+          "svg": "overnight-run-02200.svg",
+          "sha256": "eb9abd59106ad3031e04788d40004bd6c30da3cf5314e06ab1a722be545dcba4"
+        },
+        {
+          "id": "overnight-run-02600",
+          "svg": "overnight-run-02600.svg",
+          "sha256": "2a62d6a0a2155212b462bb2ea372bb9d2f9b671faee57a3fd386600a733479d9"
+        },
+        {
+          "id": "overnight-run-03200",
+          "svg": "overnight-run-03200.svg",
+          "sha256": "87b9dcdc53462474f158b7124917bfb92661c3557f438fca2c1eeb9c667f8b88"
+        },
+        {
+          "id": "overnight-run-04600",
+          "svg": "overnight-run-04600.svg",
+          "sha256": "000f2f90e4f4bc821a51179b7ab5c0e9d43186dd873d8e4e17587514d6f58cdd"
+        },
+        {
+          "id": "overnight-run-06600",
+          "svg": "overnight-run-06600.svg",
+          "sha256": "1487ec9921591d9e20f0493ccba64e550fcd24729f012d556a1798b165767ba2"
+        },
+        {
+          "id": "overnight-run-08600",
+          "svg": "overnight-run-08600.svg",
+          "sha256": "40756128927b9f68a5bc3be99cda86bae584c582da309ba22943e009ebd71c33"
+        },
+        {
+          "id": "overnight-run-09400",
+          "svg": "overnight-run-09400.svg",
+          "sha256": "b86192ccdd3f8828c6e59ac2432497228a5ae47e6cba27e0e85165659fecd1cd"
+        },
+        {
+          "id": "overnight-run-10040",
+          "svg": "overnight-run-10040.svg",
+          "sha256": "55086148998e7abe96f1c71bd35a0f5eb1880213b11318d35cf600405b65f598"
+        },
+        {
+          "id": "overnight-run-10200",
+          "svg": "overnight-run-10200.svg",
+          "sha256": "49fb0e2696519deefd732bfbab7097fec1f483423b7ca8831798d1ad3ec073b3"
+        },
+        {
+          "id": "overnight-run-10360",
+          "svg": "overnight-run-10360.svg",
+          "sha256": "d0d2dd96f0063baf557584c23640fc77d7774e42e3554493f646ff246b34b9ac"
+        },
+        {
+          "id": "overnight-run-12600",
+          "svg": "overnight-run-12600.svg",
+          "sha256": "88f0850b88aef9e884ff04a403a8565003302d08979ac77a3a604020be4e3935"
+        },
+        {
+          "id": "overnight-run-14600",
+          "svg": "overnight-run-14600.svg",
+          "sha256": "8c40cbbb9a49bc930c1eedc73bd1aa26303225ba35b12def2c71eb71668a2c58"
+        },
+        {
+          "id": "overnight-run-16600",
+          "svg": "overnight-run-16600.svg",
+          "sha256": "b336f2a9b4115c79cb683c0c8897c9caa8708cf225ebc86d4b39b6e0ccca7e34"
+        },
+        {
+          "id": "overnight-run-17400",
+          "svg": "overnight-run-17400.svg",
+          "sha256": "317bd4ce7d136e2918e5a14399760c5c62660164976acf3d4f13fe9767a77fc8"
+        },
+        {
+          "id": "overnight-run-18040",
+          "svg": "overnight-run-18040.svg",
+          "sha256": "0830ec63f541d561189fe7b492b7e5425b50c98209b81e8e767f0ee7792f44ff"
+        },
+        {
+          "id": "overnight-run-18200",
+          "svg": "overnight-run-18200.svg",
+          "sha256": "afe5746a917059cf2964d6e1757e18862c0a450d08dcdf8efc2d039486d1361b"
+        },
+        {
+          "id": "overnight-run-18360",
+          "svg": "overnight-run-18360.svg",
+          "sha256": "f53103ebb15d763cd5a0134e275a91351abcb6679b80333b33577b064f315eab"
+        },
+        {
+          "id": "overnight-run-rest",
+          "svg": "overnight-run-rest.svg",
+          "sha256": "728ccf2d246fe4734c0d5a28fd12920a3cdfa47c4fe9c94b27dda33173363e8d"
+        }
+      ],
+      "geometry_basis": "all-backdrops-v2 static canonical approval",
+      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+    },
+    {
+      "id": "run-history",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "animation-owner",
+      "verified_at": "2026-11-28T08:15:09.785288+00:00",
+      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+      "verification_report": "automation-motion-native-v6.md",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/AutomationAnimated.jsx",
+          "sha256": "05171678c1b7392c722290d7a38202386758c490b015412a051822eaa8eaad67"
+        },
+        {
+          "file": "src/new-scenes/animated/AutomationArtwork.jsx",
+          "sha256": "ae4e0747dc83b98d98a507fb1d2cc0b4a16e3701867aea51647db51fd2547b0f"
+        },
+        {
+          "file": "src/new-scenes/animated/MotionPrimitives.jsx",
+          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+        },
+        {
+          "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
+          "sha256": "68142e217b41c7121459acbd321cc8f8fd7313e87ae798eccfcda47379be3324"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/automation-motion.js",
+          "sha256": "fa8d4fe0f096a67176c96c3063d8e7bf106b664e91cfcae372abbe8566828852"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/clock-motion.js",
+          "sha256": "a39ad18190a2a99372a596b791a28eea81cbc58eff76875810105ff09e853b5f"
+        },
+        {
+          "file": "src/new-scenes/animated/data-flow.js",
+          "sha256": "808b4bf1338e6346075aeb7095e3a234a5e66646ecbac4c81965f4137ac3352b"
+        },
+        {
+          "file": "src/new-scenes/animated/new-scenes-animated.css",
+          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        }
+      ],
+      "frames": [
+        {
+          "id": "run-history-00000",
+          "svg": "run-history-00000.svg",
+          "sha256": "f0ae52ea92435cff211c61cf194ee66f6f17f18e458d41b7cb12edf3cfc7bae7"
+        },
+        {
+          "id": "run-history-00300",
+          "svg": "run-history-00300.svg",
+          "sha256": "131f4fdd48bb4557a0c2a9c00f0cb3fd92c197d97b2ef22d87a52e15a149d6c7"
+        },
+        {
+          "id": "run-history-00800",
+          "svg": "run-history-00800.svg",
+          "sha256": "32923bef26800200c09b217d29d39026fd2fb79d6e4e1d9f6a7cee3c6fb4b15d"
+        },
+        {
+          "id": "run-history-01400",
+          "svg": "run-history-01400.svg",
+          "sha256": "ad279cc4a62be659340e23de33553f7669894f0a879a9d994abd33dee789c8d7"
+        },
+        {
+          "id": "run-history-02200",
+          "svg": "run-history-02200.svg",
+          "sha256": "4d57e50eab50dfd8099efbcae7b64a73a0e4d4ceeee84ccca25328286a48ddcb"
+        },
+        {
+          "id": "run-history-02610",
+          "svg": "run-history-02610.svg",
+          "sha256": "fead935abdcbcbe7d4eee37443237e108d1302b5a757ed86f0b441b9baca564d"
+        },
+        {
+          "id": "run-history-03225",
+          "svg": "run-history-03225.svg",
+          "sha256": "2033eaa303529883f370c9808d4f7fc6c8c5de3c579786b21af56a96ff90b933"
+        },
+        {
+          "id": "run-history-04660",
+          "svg": "run-history-04660.svg",
+          "sha256": "e15f539e4c11fa928a937675bea6f03c28c44ba24e9ff5ccb46aec8b69c4dffd"
+        },
+        {
+          "id": "run-history-06710",
+          "svg": "run-history-06710.svg",
+          "sha256": "4337ff8f73cb28f2adaf237e6080f9df3101554089fb0d24a0e2dcd977c382d2"
+        },
+        {
+          "id": "run-history-08760",
+          "svg": "run-history-08760.svg",
+          "sha256": "f9fe5f3cf0e179532b483f838729b6892f65a27bf60e20391044c03e3b0df3eb"
+        },
+        {
+          "id": "run-history-09580",
+          "svg": "run-history-09580.svg",
+          "sha256": "13a5f93dd1ec61e60a5ac3e2f5c7c8c5375482508e87dd44e48cd5f76886fe9e"
+        },
+        {
+          "id": "run-history-10236",
+          "svg": "run-history-10236.svg",
+          "sha256": "468eeb302469afea65b1fa433323038bce0d1942e6e187d02a9cb341a72d7349"
+        },
+        {
+          "id": "run-history-10400",
+          "svg": "run-history-10400.svg",
+          "sha256": "cd9a836ad040fb858c56ad305dc78d2714c923e4b79f3644480b1dd5672a7a16"
+        },
+        {
+          "id": "run-history-10564",
+          "svg": "run-history-10564.svg",
+          "sha256": "da07f478e4477bf60fdbcf48e6d7def623c16b1abf7bf1237f05a316ff63a585"
+        },
+        {
+          "id": "run-history-12860",
+          "svg": "run-history-12860.svg",
+          "sha256": "3d47e7f4acf6127b29a4f5fb4efb8f45e82a75ed2d76422693be2283332c4e89"
+        },
+        {
+          "id": "run-history-14910",
+          "svg": "run-history-14910.svg",
+          "sha256": "4a3657c40dc66f712f5894fa49ab9f6f0e1077184e8b39ac4416653127f8407b"
+        },
+        {
+          "id": "run-history-16960",
+          "svg": "run-history-16960.svg",
+          "sha256": "8f66f3738863aa558d89cc1ad83ec5e8b46f0ca01c6b59ff4fa934c781ba3022"
+        },
+        {
+          "id": "run-history-17780",
+          "svg": "run-history-17780.svg",
+          "sha256": "64c288870202c07d77f2720a472b03735eccc98189caa6b72a4524c32581c074"
+        },
+        {
+          "id": "run-history-18436",
+          "svg": "run-history-18436.svg",
+          "sha256": "db05a4b997731a3e1e90c2d8fc103244b52dcf2565a4e89093b1a3ccdd5f3082"
+        },
+        {
+          "id": "run-history-18600",
+          "svg": "run-history-18600.svg",
+          "sha256": "db61f7d136a11165a04581f72891e9ee92e80901487fab47daa4ed84cf274608"
+        },
+        {
+          "id": "run-history-18764",
+          "svg": "run-history-18764.svg",
+          "sha256": "29cbbccf1c4735fc6fbe649b7099d3f44671e09b4856d95655258f1de1fe55f9"
+        },
+        {
+          "id": "run-history-rest",
+          "svg": "run-history-rest.svg",
+          "sha256": "ac0905285cec04535cd7f6ad47969318e05771bb5d4c49db16f9de8d6d793676"
+        }
+      ],
+      "geometry_basis": "all-backdrops-v2 static canonical approval",
+      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
     }
   ]
 }

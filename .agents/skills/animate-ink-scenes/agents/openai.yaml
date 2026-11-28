@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animate Ink Scenes"
+  short_description: "Existing-art entrances and action/reaction loops"
+  default_prompt: "Use $animate-ink-scenes to animate this Studio illustration with a quick entrance and a repeating action/reaction sequence using its existing geometry."

@@ -1,20 +1,31 @@
 # New Scenes Animated
 
-Open `#/new-scenes-animated`, immediately after New Scenes in the header. The page shares the existing gallery shell, rail, section layout, size, accent and theme stroke controls, and defaults to 320px squares. Only Daily Briefing is populated. Later squares stay empty until the user approves the preceding animation and authorizes the next one. The original New Scenes page keeps its static illustrations; its owner separately requested the same 320px default.
+Open `#/new-scenes-animated`, immediately after New Scenes. All six Automation illustrations animate; other groups remain empty pending authorization. The shared gallery preserves its rail, theme, accent, independent stroke controls, grid/column layout and 320px default. Each square has only Replay, with no scene notes.
 
-Daily Briefing has a 2.6-second entrance with overlapping tracks. The backdrop, window, desk, sun, cup, laptop and paper start during the first 620ms. The three briefing checks still complete in order, by 2400ms. The finished drawing then has staggered coffee steam, a 2.5-unit sunrise drift, 1.2% backdrop breathing, a 2.5-unit paper-tip curl, and a quiet screen cursor. The paper's opaque surface and detail clip share the same live contour. No scene notes appear below Pause and Replay.
+Entrances build objects and backgrounds on parallel tracks: 2.6 seconds for Daily Briefing and within 2.2 seconds for the other five. Each scene then repeats action → reaction → result → ready using **existing illustration geometry only**.
 
-React owns controls; one controller owns live SVG attributes. Its clock freezes on user pause, hidden pages, offscreen visibility and collapsed sections. It releases its RAF, observers and media/page listeners on unmount, including StrictMode. Reduced motion paints the completed still with one static steam wisp and no cursor or paper deformation. Palette, size, theme and layout changes preserve the mounted SVG and playback phase.
+| Scene | Repeating sequence |
+| --- | --- |
+| Daily Briefing | Original screen strokes prepare content → original paper lines write → three checks complete. Coffee steam continues. |
+| Message Trigger | Existing message lines write → moving dashes follow the original cord → bell presses/rings → original connector and checklist react. |
+| Ticket to Task | Original issue content prepares → plane carries the task with its existing wake → session check completes. |
+| Scheduled Dispatch | Clock ticks → original routes carry timed dashes → worker processes → result completes. |
+| Overnight Run | Moon/stars suggest the night trigger → original screen strokes process → run check completes while the person breathes. |
+| Run History | Clock ticks → original header/rows record → three checks complete → next record. |
 
-The files in `src/new-scenes/animated/` own this study. `DailyBriefingAnimated.jsx` separates the retained Daily Briefing geometry into semantic motion layers. `briefing-motion.js` provides the deterministic sampler and SVG binding; `briefing-controller.js` owns lifecycle scheduling. `NewScenesAnimatedGallery.jsx` populates only approved work in the shared gallery shell.
+No animation-only transfer lines, routes, dots, glyphs or cursors are added. If a future sequence needs new artwork, request Main Illustrator session `276059084576399`, wait for the completed underlying illustration, then reanimate that source. The latest removal of decorative ground strokes in Automation 01–04 is carried into these replicas.
 
-Generate frozen SVG frames from the actual sampler, then render versioned evidence without a browser:
+Every accent foreground carrier gently bounces like the plane, moving its complete object/details together. Both clock minute hands share a 6° tick every 1.2 seconds, holding between ticks. Reduced motion paints completed stills. The controller suspends on hidden pages, offscreen/collapsed artwork and tab exit, and cleans up every RAF/listener/observer. Global control changes preserve SVG nodes and independent replay clocks.
+
+The [project-local motion skill](../.agents/skills/animate-ink-scenes/SKILL.md) records the current process, sources and user preferences. The user asks routine animation fixes to be reviewed/fixed directly instead of awaiting external guidance every time. Historical independent approvals are retained separately from the latest owner-verified motion evidence.
 
 ```sh
-node scripts/export-briefing-motion.mjs --output outputs/new-scenes/animated-briefing-v3/source
-node scripts/render-ink-review.mjs --input outputs/new-scenes/animated-briefing-v3/source --output outputs/new-scenes/animated-briefing-v3 --sharp-module /path/to/sharp
-node scripts/check-ink-review.mjs --motion --input outputs/new-scenes/animated-briefing-v3/source
-node --test tests/new-scenes-animated.test.mjs tests/app.test.mjs
+node scripts/export-automation-motion.mjs --output outputs/new-scenes/automation-motion-v6/source
+node scripts/render-ink-review.mjs --input outputs/new-scenes/automation-motion-v6/source --output outputs/new-scenes/automation-motion-v6 --sizes 160,320 --sharp-module /path/to/sharp
+node scripts/check-automation-geometry.mjs --sharp-module /path/to/sharp
+node scripts/check-automation-motion.mjs --input outputs/new-scenes/automation-motion-v6 --sharp-module /path/to/sharp
+node scripts/check-ink-review.mjs --motion --input outputs/new-scenes/automation-motion-v6/source
+node --test tests/new-scenes-animated.test.mjs tests/new-scenes.test.mjs tests/app.test.mjs
 ```
 
-Review exports contain 160px and 240px light/dark frames, labeled sheets, SVG hashes, and a source manifest for all five motion files. Motion review evidence is recorded separately from static drawing approvals in `docs/illustration-reviews/approved.json`; the default static review check remains unchanged. A queued review request never constitutes approval.
+Exports cover the entrance and more than two action/reaction cycles in both themes. Canonical-art comparisons detect additional visible geometry; injected-ink overlap checks include broken-silhouette controls and a second accent. All commit/push requests go exclusively to Repo Pusher session `77290926295025`.

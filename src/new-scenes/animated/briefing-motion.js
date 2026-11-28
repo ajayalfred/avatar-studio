@@ -1,4 +1,6 @@
-/** Parallel entrances settle in 2.6 seconds, followed by quiet independent cycles. */
+import { bindDataFlow } from './data-flow.js';
+import { sampleAccentBounce } from './accent-motion.js';
+/** Parallel entrances settle in 2.6 seconds, followed by an action/reaction cycle. */
 export const BRIEFING_ENTRANCE_MS = 2600;
 const clamp = value => Math.max(0, Math.min(1, value));
 const progress = (time, start, duration) => clamp((time - start) / duration);
@@ -8,7 +10,6 @@ const lines = {
   window: [60, 650], sill: [350, 280],
   'ray-1': [550, 200], 'ray-2': [650, 200], 'ray-3': [750, 200],
   'leg-1': [120, 300], 'leg-2': [160, 300],
-  'ground-1': [380, 300], 'ground-2': [440, 300],
   keys: [730, 300], 'screen-line-1': [900, 260], 'screen-line-2': [1100, 260], 'screen-check': [1360, 260],
   'item-1': [1130, 200], 'check-1': [1320, 240],
   'item-2': [1540, 200], 'check-2': [1730, 240],
@@ -25,7 +26,6 @@ export function sampleBriefing(timeMs, reducedMotion = false) {
     desk: at(100, 650), laptop: at(300, 720), keyboard: at(420, 480),
     paper: at(620, 780), coffee: at(260, 730),
     paperCurl: reducedMotion ? 0 : Math.sin(ambient / 4800 * Math.PI * 2) * 2.5,
-    cursor: reducedMotion || time < 1700 ? 0 : wave(time - 1700, 1800),
     lines: Object.fromEntries(Object.entries(lines).map(([name, [start, duration]]) => [name, reducedMotion ? 1 : progress(time, start, duration)])),
     steam: [0, 1, 2].map(index => {
       if (reducedMotion) return { x: 0, y: 0, opacity: index === 0 ? 1 : 0 };
@@ -40,6 +40,7 @@ export function sampleBriefing(timeMs, reducedMotion = false) {
 
 /** Cache all lookups and native path measurements once; only live SVG attributes change. */
 export function bindBriefingArtwork(host) {
+  const paintFlow = bindDataFlow(host,'daily-briefing');
   const parts = Object.fromEntries([...host.querySelectorAll('[data-briefing-part]')].map(node => [node.dataset.briefingPart, node]));
   const reveals = Object.fromEntries([...host.querySelectorAll('[data-briefing-reveal]')].map(node => [node.dataset.briefingReveal, node]));
   const strokes = [...host.querySelectorAll('[data-briefing-line]')].map(node => {
@@ -52,6 +53,7 @@ export function bindBriefingArtwork(host) {
   const transform = (name, value) => parts[name].setAttribute('transform', value);
   return (time, reducedMotion = false) => {
     const pose = sampleBriefing(time, reducedMotion);
+    const bounce=sampleAccentBounce('daily-briefing',reducedMotion?0:Math.max(0,time-BRIEFING_ENTRANCE_MS));
     transform('backdrop', `translate(200 214) scale(${.35 + .65 * pose.backdrop + pose.backdropBreathe}) translate(-200 -214)`);
     parts.backdrop.setAttribute('opacity', pose.backdrop);
     transform('sun', `translate(0 ${53 * (1 - pose.sun) - pose.sunLift})`);
@@ -63,11 +65,9 @@ export function bindBriefingArtwork(host) {
     // Anchor the keyboard's scale to its own baseline, not the SVG origin.
     transform('keyboard', `translate(0 ${299 * (1 - pose.keyboard)}) scale(1 ${pose.keyboard})`);
     parts.keyboard.setAttribute('visibility', pose.keyboard > 0 ? 'visible' : 'hidden');
-    reveals.paper.setAttribute('height', 121 * pose.paper);
-    transform('paper', `translate(0 ${205 * .06 * (1 - pose.paper)}) scale(1 ${.94 + .06 * pose.paper})`);
+    reveals.paper.setAttribute('height', 128 * pose.paper);
+    transform('paper', `translate(0 ${205 * .06 * (1 - pose.paper)}) scale(1 ${.94 + .06 * pose.paper}) translate(0 ${bounce.y}) rotate(${bounce.angle} 136 255)`);
     for (const node of paperPaths) node.setAttribute('d', `M86 205q42 10 87 1l-6 65q-2 27 ${18 + pose.paperCurl} ${47 - pose.paperCurl * .5}l${-91 - pose.paperCurl} ${-5 + pose.paperCurl * .5}q-17-20-14-43Z`);
-    parts.cursor.setAttribute('visibility', pose.cursor > .01 ? 'visible' : 'hidden');
-    parts.cursor.setAttribute('opacity', pose.cursor);
     reveals.coffee.setAttribute('y', 280 - 58 * pose.coffee);
     reveals.coffee.setAttribute('height', 58 * pose.coffee);
     for (const { node, length, name } of strokes) {
@@ -82,5 +82,6 @@ export function bindBriefingArtwork(host) {
       node.setAttribute('opacity', puff.opacity);
       node.setAttribute('visibility', puff.opacity > 0 ? 'visible' : 'hidden');
     });
+    paintFlow(time,BRIEFING_ENTRANCE_MS,reducedMotion);
   };
 }

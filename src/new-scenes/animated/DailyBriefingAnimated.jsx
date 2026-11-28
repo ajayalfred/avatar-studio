@@ -21,7 +21,7 @@ export function DailyBriefingArtwork(props) {
         <clipPath id={`${id}-sun`}><rect x="89" y="104" width="110" height="56" /></clipPath>
         <clipPath id={`${id}-desk`}><rect data-briefing-reveal="desk" x="44" y="237" width="326" height="105" /></clipPath>
         <clipPath id={`${id}-laptop`}><rect data-briefing-reveal="laptop" x="160" y="151" width="166" height="124" /></clipPath>
-        <clipPath id={`${id}-paper`}><rect data-briefing-reveal="paper" x="76" y="201" width="114" height="121" /></clipPath>
+        <clipPath id={`${id}-paper`}><rect data-briefing-reveal="paper" x="73" y="201" width="120" height="128" /></clipPath>
         <clipPath id={`${id}-coffee`}><rect data-briefing-reveal="coffee" x="320" y="222" width="69" height="58" /></clipPath>
       </defs>
       <g data-briefing-part="backdrop">
@@ -45,9 +45,8 @@ export function DailyBriefingArtwork(props) {
           <InkObject name="briefing-laptop" outline="m169 169 133-12q9-1 10 9l5 94-135 12Z">
             <path d="m182 183 117-11 4 74-117 11Z" fill="currentColor" stroke="none" />
             <Line part="screen-check" length="39" d="m206 203 8 8 15-19" stroke={SURFACE} />
-            <Line part="screen-line-1" length="42.2" d="m238 199 42-4" stroke={SURFACE} />
-            <Line part="screen-line-2" length="70.3" d="m209 227 70-6" stroke={SURFACE} />
-            <path data-briefing-part="cursor" d="m285 215 .4 10" stroke={SURFACE} visibility="hidden" />
+            <Line part="screen-line-1" data-flow-source="" length="42.2" d="m238 199 42-4" stroke={SURFACE} />
+            <Line part="screen-line-2" data-flow-source="" length="70.3" d="m209 227 70-6" stroke={SURFACE} />
           </InkObject>
         </g>
       </g>
@@ -56,14 +55,14 @@ export function DailyBriefingArtwork(props) {
         <Line part="keys" length="183" d="m195 275 85-8-18 12-78 7" />
       </g>
       <g clipPath={clip('paper')}>
-        <g data-briefing-part="paper">
+        <g data-briefing-part="paper" data-accent-bounce="briefing">
           <InkObject name="morning-brief" outline="M86 205q42 10 87 1l-6 65q-2 27 18 47l-91-5q-17-20-14-43Z" fill={ACCENT} stroke="none">
-            <Line part="check-1" length="31.2" d="m99 228 8 8 13-15" />
-            <Line part="item-1" length="24" d="m129 230 24-1" />
-            <Line part="check-2" length="31.2" d="m98 257 8 8 13-15" />
-            <Line part="item-2" length="23" d="m128 258 23-1" />
-            <Line part="check-3" length="31.3" d="m95 286 9 8 12-15" />
-            <Line part="item-3" length="21" d="m126 287 21 1" />
+            <Line part="check-1" data-flow-result="0" length="31.2" d="m99 228 8 8 13-15" />
+            <Line part="item-1" data-flow-work="" length="24" d="m129 230 24-1" />
+            <Line part="check-2" data-flow-result="1" length="31.2" d="m98 257 8 8 13-15" />
+            <Line part="item-2" data-flow-work="" length="23" d="m128 258 23-1" />
+            <Line part="check-3" data-flow-result="2" length="31.3" d="m95 286 9 8 12-15" />
+            <Line part="item-3" data-flow-work="" length="21" d="m126 287 21 1" />
           </InkObject>
         </g>
       </g>
@@ -77,8 +76,6 @@ export function DailyBriefingArtwork(props) {
         </g>
       </g>
       {[0, 1, 2].map(index => <path key={index} data-briefing-steam={index} d="m343 218q-7-8 0-16" visibility={index ? 'hidden' : undefined} />)}
-      <Line part="ground-1" length="30" d="m291 331 30 1" />
-      <Line part="ground-2" length="58" d="M85 341h58" />
     </InkIllustration>
   );
 }
