@@ -215,7 +215,7 @@ html[data-theme="dark"] .new-scenes-gallery {
 .new-scenes-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px 6px;
+  gap: 24px 40px;
   width: var(--new-scene-size);
   max-width: 100%;
   margin-inline: auto;
@@ -225,13 +225,13 @@ html[data-theme="dark"] .new-scenes-gallery {
 .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
-  width: calc(var(--new-scene-size) * 4 + 18px);
+  width: calc(var(--new-scene-size) * 4 + 120px);
 }
 
 @media (max-width: 960px) {
   .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: calc(var(--new-scene-size) * 2 + 6px);
+    width: calc(var(--new-scene-size) * 2 + 40px);
   }
 }
 

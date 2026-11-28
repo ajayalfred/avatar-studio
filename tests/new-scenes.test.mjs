@@ -84,7 +84,7 @@ test('New Scenes contains four illustrations in each of seven themes, numbered 0
   }
   assert.equal(root.querySelector('[data-scenes-gallery], [data-hairline-scene], [data-ink-factory], foreignObject, image, iframe, script, animate'), null);
   assert.equal(root.querySelector('[data-new-scenes-gallery]').dataset.layout, 'grid');
-  assert.equal(root.querySelector('[data-new-scenes-gallery]').style.getPropertyValue('--new-scene-size'), '240px');
+  assert.equal(root.querySelector('[data-new-scenes-gallery]').style.getPropertyValue('--new-scene-size'), '320px');
   assertReferences(root);
 });
 
@@ -439,8 +439,8 @@ test('New Scenes square sizes run from 160 to 720 in steps of 80, support keyboa
     assert(toolbar.contains(sizes) && toolbar.querySelector('[role="radiogroup"][aria-label="Scenes layout"]'), 'size and layout controls share one bar');
     const gallery = view.container.querySelector('[data-new-scenes-gallery]');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
-    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
-    assert.equal(buttons[1].getAttribute('aria-checked'), 'true', '240 pixels is selected on load');
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px');
+    assert.equal(buttons[2].getAttribute('aria-checked'), 'true', '320 pixels is selected on load');
     await act(() => buttons[1].click());
     assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
     assert.equal(buttons[1].getAttribute('aria-checked'), 'true');
