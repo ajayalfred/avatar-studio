@@ -83,7 +83,6 @@ export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, them
               <div id={`${id}-${group.id}-content`} className="new-scenes-grid" hidden={collapsedGroups.has(group.id)}>
                 {group.scenes.map(scene => (
                   <section key={scene.id} className="new-scenes-section" aria-label={scene.label}>
-                    <h3 className="new-scenes-heading">{scene.label}</h3>
                     {scene.views.map(({ id, label, Illustration }) => (
                       <div key={id} className="new-scenes-view">
                         <article className="new-scenes-tile" data-new-scene-tile={scene.id} data-scene-view={id} aria-label={`${scene.label} · ${label}`}>
@@ -91,6 +90,7 @@ export function NewScenesGallery({ layout = 'grid', tileSize = 320, accent, them
                         </article>
                       </div>
                     ))}
+                    <h3 className="new-scenes-heading">{scene.label}</h3>
                   </section>
                 ))}
               </div>
