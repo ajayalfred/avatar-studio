@@ -1,5 +1,9 @@
 # Omnitar Studio agent instructions
 
+## Context management
+
+- At 50% context usage reported by the runtime, checkpoint active work in `.isaac/active-work-checkpoint.md`, invoke supported conversation compaction, then resume from the checkpoint. Follow `.cursor/rules/context-compaction.mdc`. If usage telemetry or compaction controls are unavailable, report that limitation; do not claim automatic enforcement or a successful compaction without confirmation.
+
 ## Delivery
 
 - The user has standing authorization for completed, reviewed work to be committed, merged into `main`, and pushed to `origin/main` through the required hooks. Finish delivery on `main`; pushing only a feature branch does not complete the task. Preserve history and follow repository protections.

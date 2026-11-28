@@ -1,0 +1,11 @@
+---
+description: Checkpoint and compact at 50 percent of the conversation context window
+alwaysApply: true
+---
+
+# Context compaction
+
+- As soon as the runtime reports context usage at or above 50% of its window, save a concise handoff in `.isaac/active-work-checkpoint.md` and invoke the supported conversation-compaction operation.
+- Preserve the active objective, latest user corrections, completed work, pending reviews, changed files, test results, delivery state, and next concrete steps. Preserve `.isaac/` as untracked session state.
+- After compaction, read the checkpoint and continue the same task without repeating completed work or requesting authorization already granted.
+- If the runtime does not expose context usage or a supported compaction operation, state that limitation accurately. Keep the checkpoint current and ask the user to use their available compaction control when needed. Do not claim automatic enforcement or successful compaction without runtime confirmation.
