@@ -1,6 +1,6 @@
 {
   "name": "@omnitar/illustrations",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Themeable ink illustrations with optional animation for React",
   "type": "module",
   "main": "./dist/index.js",

@@ -205,7 +205,7 @@ test('every accent-colored foreground carrier gently moves as one object and sta
   }
 });
 
-test('all six authorized Automation scenes expose Replay only and retain independent clocks and settings while other groups stay empty', async () => {
+test('all fourteen authorized Automation and Factory scenes expose Replay only and retain independent clocks and settings while other groups stay empty', async () => {
   const fake = clock();
   const original = Object.fromEntries(Object.keys(fake.environment).map(key => [key, window[key]]));
   Object.assign(window, fake.environment);
@@ -217,14 +217,14 @@ test('all six authorized Automation scenes expose Replay only and retain indepen
     assert.equal(view.container.querySelector('[data-scene-square-size="320"]').getAttribute('aria-checked'), 'true');
     assert.deepEqual([...view.container.querySelectorAll('[data-scene-square-size]')].map(button => Number(button.dataset.sceneSquareSize)), [160, 200, 240, 320, 400, 480]);
     assert.equal(view.container.querySelectorAll('[data-briefing-part="backdrop"]').length, 1);
-    assert.equal(gallery.querySelectorAll('svg[role="img"]').length, 6);
-    assert([...gallery.querySelectorAll('[data-scene-group]:not([data-scene-group="automation"]) [data-new-scene-tile]')].every(tile => !tile.querySelector('svg')), 'groups outside Automation await authorization');
+    assert.equal(gallery.querySelectorAll('svg[role="img"]').length, 14);
+    assert([...gallery.querySelectorAll('[data-scene-group]:not([data-scene-group="automation"]):not([data-scene-group="factory"]) [data-new-scene-tile]')].every(tile => !tile.querySelector('svg')), 'groups outside Automation and Factory await authorization');
     assert.deepEqual([...view.container.querySelectorAll('[data-new-scene-tile]')].map(node => node.dataset.newSceneTile), NEW_SCENES.map(scene => scene.id));
     const svg = gallery.querySelector('[data-ink-scene="daily-briefing-animated"]');
     const playback = view.container.querySelector('[aria-label="Daily Briefing playback"]');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
     const controls = [...gallery.querySelectorAll('[role="group"][aria-label$=" playback"]')];
-    assert.equal(controls.length, 6);
+    assert.equal(controls.length, 14);
     for (const group of controls) {
       const buttons = [...group.querySelectorAll('button')];
       assert.deepEqual(buttons.map(button => button.textContent), ['Replay'], 'each square has a single Replay action with no Play/Pause toggle');
@@ -232,7 +232,7 @@ test('all six authorized Automation scenes expose Replay only and retain indepen
       assert.equal(buttons[0].disabled, false);
     }
     fake.step(0); fake.step(1100);
-    assert.equal(fake.frames.size, 6);
+    assert.equal(fake.frames.size, 14);
     for (const [index, group] of controls.entries()) {
       fake.step(4000 + index * 250);
       const before = drawings.map(drawing => drawing.outerHTML);
@@ -241,7 +241,7 @@ test('all six authorized Automation scenes expose Replay only and retain indepen
       for (const [other, drawing] of drawings.entries()) {
         if (other !== index) assert.equal(drawing.outerHTML, before[other], 'Replay preserves every other scene pose');
       }
-      assert.equal(fake.frames.size, 6, 'Replay retains exactly one clock per square');
+      assert.equal(fake.frames.size, 14, 'Replay retains exactly one clock per square');
     }
     const size200 = view.container.querySelector('[data-scene-square-size="200"]');
     await act(() => size200.click());
@@ -254,16 +254,16 @@ test('all six authorized Automation scenes expose Replay only and retain indepen
     await act(() => view.container.querySelector('[data-scene-accent="#18a999"]').click());
     await view.render(h(StrictMode, null, h(ScenesStudio, { ...props, theme: 'dark' })));
     assert.equal(gallery.querySelector('[data-ink-scene="daily-briefing-animated"]'), svg);
-    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'global controls preserve all six mounted SVGs');
+    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'global controls preserve all fourteen mounted SVGs');
     assert.equal(playback.querySelector('button').textContent, 'Replay');
     assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '480px');
     assert.equal(gallery.dataset.layout, 'thread');
     assert.equal(gallery.style.getPropertyValue('--ink-scene-accent'), '#18a999');
     await act(() => playback.querySelector('button').click());
     assert.equal(svg.querySelector('[data-briefing-line="window"]').getAttribute('visibility'), 'hidden');
-    assert.equal(fake.frames.size, 6, 'Replay preserves all six independent clocks');
+    assert.equal(fake.frames.size, 14, 'Replay preserves all fourteen independent clocks');
     await act(() => fake.reduced(true));
-    assert(controls.every(group => group.querySelector('button').disabled), 'reduced motion disables all six Replay actions');
+    assert(controls.every(group => group.querySelector('button').disabled), 'reduced motion disables all fourteen Replay actions');
     assert.match(playback.getAttribute('aria-description'), /reduced motion/);
     assert.equal(gallery.querySelector('.new-scenes-motion-notes, .new-scenes-motion-status, ol'), null, 'no scene notes appear below the action buttons');
     await view.render(h(StrictMode, null, h(ScenesStudio, { ...props, active: false })));

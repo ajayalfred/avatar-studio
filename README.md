@@ -68,7 +68,7 @@ You can send this prompt along with the GitHub URL:
 
 ## Install the illustrations in another app
 
-The separate `@omnitar/illustrations` workspace packages all 40 New Scenes drawings. Each component accepts `animated={false | true}`, defaulting to static. The six Automation scenes load their existing motion on demand; other scenes keep their static artwork until motion is available. Theme props, opaque masks, gradient backdrops, accessibility and Factory framing are included, without Studio CSS.
+The separate `@omnitar/illustrations` workspace packages all 40 New Scenes drawings. Each component accepts `animated={false | true}`, defaulting to static. The six Automation and eight Agent Factory scenes load motion on demand; other scenes keep their static artwork until motion is available. Theme props, opaque masks, gradient backdrops, accessibility and Factory framing are included, without Studio CSS.
 
 ```sh
 npm ci
@@ -77,7 +77,7 @@ npm run check:illustrations
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-illustrations-0.2.0.tgz` into the target app's `vendor/` folder and install it with `npm install ./vendor/omnitar-illustrations-0.2.0.tgz`. Commit the archive and lockfile in the target app, recording this repo's source SHA. The consumer needs React 19; producing this package needs Node.js 22+, with no Python build step.
+Copy `outputs/omnitar-illustrations-0.3.0.tgz` into the target app's `vendor/` folder and install it with `npm install ./vendor/omnitar-illustrations-0.3.0.tgz`. Commit the archive and lockfile in the target app, recording this repo's source SHA. The consumer needs React 19; producing this package needs Node.js 22+, with no Python build step.
 
 ```tsx
 import { DailyBriefing } from '@omnitar/illustrations/daily-briefing';
@@ -90,7 +90,7 @@ Use a client component in Next.js. `animated={false}` renders the static version
 
 To delegate integration to another agent, send this prompt with the repository URL:
 
-> Integrate New Scenes illustrations from https://github.com/ajayalfred/avatar-studio. Read packages/illustrations/README.md, build with npm run pack:illustrations, verify with npm run check:illustrations, and vendor the generated .tgz in this app. Use individual @omnitar/illustrations imports and its animated boolean prop; check catalog.hasAnimation because only six scenes currently have motion. Preserve this app's React version and layout, map its theme colors to ink/accent/surface, and record the source commit SHA. Do not import Studio gallery components or CSS.
+> Integrate New Scenes illustrations from https://github.com/ajayalfred/avatar-studio. Read packages/illustrations/README.md, build with npm run pack:illustrations, verify with npm run check:illustrations, and vendor the generated .tgz in this app. Use individual @omnitar/illustrations imports and its animated boolean prop; check catalog.hasAnimation because fourteen scenes currently have motion. Preserve this app's React version and layout, map its theme colors to ink/accent/surface, and record the source commit SHA. Do not import Studio gallery components or CSS.
 
 ## Run the Studio locally
 

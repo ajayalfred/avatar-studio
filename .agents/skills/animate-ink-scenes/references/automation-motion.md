@@ -1,6 +1,6 @@
 # Automation motion memory
 
-The user approved the first Daily Briefing study, then authorized all six Automation scenes. Other groups on New Scenes Animated remain empty. The current rule is **existing illustration geometry only**, with repeating action/reaction sequences. Earlier proposals for orbiting dots and animation-only transfer guides were rejected and removed.
+The user approved the first Daily Briefing study, then authorized all six Automation scenes. The user has also authorized all eight Agent Factory scenes 07–14. Other groups remain empty. The current rule is **existing illustration geometry only**, with repeating action/reaction sequences. Earlier proposals for orbiting dots and animation-only transfer guides were rejected and removed.
 
 | Scene | Action → reaction |
 | --- | --- |
@@ -25,7 +25,7 @@ The user approved the first Daily Briefing study, then authorized all six Automa
 
 `src/new-scenes/animated/` owns the studies. Daily Briefing has its own artwork/sampler; the other five share semantic reveal/draw primitives and an action sampler. `data-flow.js` modifies **existing** paths using metadata, with no additional drawing layer. `accent-motion.js` shares the bounce; `clock-motion.js` shares discrete clock pacing. React UI owns Replay state and the controller owns SVG attributes and lifecycle.
 
-Canonical drawing sources remain in `src/new-scenes/illustrations/AutomationIllustrations.jsx`. Preserve palette roles, whole opaque foreground silhouettes and owner clips. Accent is fill-only. Backdrops are deterministic scene-seeded blobs at 118.8%, with the 2%/5%/12% radial accent gradient.
+Canonical drawing sources remain in `src/new-scenes/illustrations/AutomationIllustrations.jsx`. Preserve palette roles, whole opaque foreground silhouettes and owner clips. Accent is fill-only. Backdrops are deterministic scene-seeded blobs at 118.8%, with the 1%/3%/8% radial accent gradient.
 
 ## Verify locally
 
@@ -43,3 +43,7 @@ Keep immutable versioned source/frame hashes, actual raster sheets, geometry com
 ## Delivery
 
 Commit/push requests go only to Repo Pusher `77290926295025`; no local owner commits. Main Illustrator handles underlying drawing changes, and Illustration Review Agent `77290926293501` is available for requested or specifically needed visual review. The context rule now checkpoints and invokes supported compaction at reported 50% usage; unavailable telemetry/compaction controls must be reported accurately.
+
+## Factory motion
+
+`FactoryAnimated.jsx` renders approved canonical components directly; `factory-motion.js` groups their existing SVG nodes in place. No duplicate drawing source or added visible transfer geometry is needed. Build entries preserve paper edges, terminal shells/bases, filecase walls, the result tag attachment and rocket fins as complete owners. A moving parcel depth mask reuses the existing wall and actual doorway; disable it in the canonical reduced still. Export with `scripts/export-factory-motion.mjs`, verify pixels/masks with `scripts/check-factory-motion.mjs`. Preserve the 40 static approvals and the six prior Automation frame hashes when recording the new eight motion verifications.

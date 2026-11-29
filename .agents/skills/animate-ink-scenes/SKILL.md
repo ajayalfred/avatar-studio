@@ -19,6 +19,14 @@ Use alongside the project-local [drawing skill](../themed-ink-scenes/SKILL.md). 
 - Replay is the only per-square button. No Play/Pause toggle and no visible scene notes below it. Preserve 320px default squares, global theme/palette/stroke/layout controls, stable SVGs, independent Replay, accessible labels, and offscreen/hidden/collapsed suspension.
 - Carry latest drawing edits into motion replicas. In particular, remove decorative ground/floor strokes while retaining actual supports, object edges and functional action lines.
 
+## Entrances and continuity
+
+Use object-local reveal bounds and one easing pass over absolute `(time-start)/duration`. Overlap silhouette tracks so the main props read early; stage structural seams/headers, semantic content and results afterward. Avoid a global eased progress fed into another eased full-canvas sweep. Keep structures physically joined through both entrance and continuing motion.
+
+Separate mutable code/results from structural paper folds, headers, panel boundaries and saved history, including when they share one compound path. Derive equivalent subpaths from the canonical source; do not erase structural marks during refresh. Target the intended semantic object explicitly rather than a positional selector that can select a different icon.
+
+End the entrance in the exact pose where the continuing loop begins. Hold completion, refresh only current work through a short250–350ms reset window, then write the next result. Avoid clearing all details at the entrance handoff or exact cycle wrap. Verify actual frames and pixel changes on both sides of these boundaries in both themes. Smooth seams support the choreography; they do not replace inspecting whether the action reads well.
+
 ## Implementation and verification
 
 Read [the scene map and evidence guide](references/automation-motion.md) for sources, commands and lessons. React owns controls; controllers own live SVG attributes. Use deterministic absolute-time samples, cache queries/measurements, and release RAFs/listeners/observers on unmount/StrictMode.

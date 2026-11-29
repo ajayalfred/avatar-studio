@@ -1,6 +1,6 @@
 # @omnitar/illustrations
 
-Forty editable inline SVG illustrations for React 19, with an `animated` prop on every component. Six Automation scenes currently have motion. Other scenes display their static artwork when `animated` is requested. No Studio CSS, image service, avatar runtime, or animation dependency is needed.
+Forty editable inline SVG illustrations for React 19, with an `animated` prop on every component. Six Automation and eight Agent Factory scenes currently have motion. Other scenes display their static artwork when `animated` is requested. No Studio CSS, image service, avatar runtime, or animation dependency is needed.
 
 ## Build and install from this repository
 
@@ -13,10 +13,10 @@ npm run check:illustrations
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-illustrations-0.2.0.tgz` into the consuming app's `vendor/` folder, then run:
+Copy `outputs/omnitar-illustrations-0.3.0.tgz` into the consuming app's `vendor/` folder, then run:
 
 ```sh
-npm install ./vendor/omnitar-illustrations-0.2.0.tgz
+npm install ./vendor/omnitar-illustrations-0.3.0.tgz
 ```
 
 Commit that archive, manifest, and lockfile in the consuming app, and record the source commit SHA. Installing the root Git URL installs the Studio project, rather than this package. No registry publication is required. Python is not required to build this illustration package.
@@ -84,7 +84,7 @@ import type { IllustrationProps } from '@omnitar/illustrations';
 
 Named root exports are also available. Motion code is dynamically split from the initial render. Components are built directly from this repo's current drawing and motion sources; the package contains no alternate drawings or copied motion implementation.
 
-The six motion-enabled IDs are `daily-briefing`, `message-trigger`, `ticket-to-task`, `agent-dispatch`, `overnight-run`, and `run-history`. All other 34 IDs have the same API and use static fallback. No new animations are implied by packaging them.
+The motion-enabled IDs are `daily-briefing`, `message-trigger`, `ticket-to-task`, `agent-dispatch`, `overnight-run`, `run-history`, `idea-factory`, `divide-the-task`, `shared-codebase`, `separate-workspaces`, `resume-here`, `choose-an-approach`, `show-the-working-result`, and `release-crew`. All other 26 IDs have the same API and use static fallback. Factory 07–14 is animated alongside Automation; the remaining groups retain static fallback.
 
 Use the separate metadata entry to select scenes without importing their artwork:
 

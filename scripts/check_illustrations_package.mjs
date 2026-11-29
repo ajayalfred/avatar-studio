@@ -26,7 +26,7 @@ try {
   const components = await import(pathToFileURL(path.join(installed, 'index.js')));
   const { illustrations } = await import(pathToFileURL(path.join(installed, 'catalog.js')));
   assert.equal(illustrations.length, 40);
-  assert.equal(illustrations.filter(scene => scene.hasAnimation).length, 6);
+  assert.equal(illustrations.filter(scene => scene.hasAnimation).length, 14);
   assert.equal(Object.keys(components).length, 40);
 
   // Compare every packaged static SVG to the live canonical React geometry.
@@ -162,7 +162,7 @@ const badTheme:IllustrationProps={theme:'night'};
     assert.equal(frames.size, 1);
     await render(null); assert.equal(frames.size, 0); assert.equal(listeners.size, 0); assert.equal(intersections.size, 0);
   }
-  console.log('PASS: archive installs offline; 40 components/6 animations; 80 canonical SVG comparisons; SSR and TypeScript; per-scene bundles and lazy motion; toggling, themes, backdrop, independent instances, Replay/pause, offscreen/reduced motion, and StrictMode cleanup.');
+  console.log('PASS: archive installs offline; 40 components/14 animations; 80 canonical SVG comparisons; SSR and TypeScript; per-scene bundles and lazy motion; toggling, themes, backdrop, independent instances, Replay/pause, offscreen/reduced motion, and StrictMode cleanup.');
 } catch (error) {
   if (error.stdout) console.error(error.stdout.toString());
   if (error.stderr) console.error(error.stderr.toString());

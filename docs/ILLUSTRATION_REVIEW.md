@@ -15,7 +15,7 @@ Both New Scenes tabs use three desktop columns with 224px column gaps, two colum
 - [Final balanced Factory/catalog review](illustration-reviews/factory-balanced-v3.md): six new PASS, 34 exact carries. The reviewer independently confirmed all 40 current canonical exports match the frozen manifest.
 - [Retained lighter-backdrop review](illustration-reviews/factory-retained36-lighter-backdrops.md): 36 scoped passes, of which 34 remain unchanged in the final snapshot. Its former 08/09 are superseded by the final six-cell review.
 - Independent final checks: 18 overlap probes with broken controls/second accent, 80 exact 320px source/PNG matches and 80 foreground 720px edge checks pass.
-- Main-session checks: 24 gallery/control/existing-animation tests, 94 overlap probes and 40 SVG palette/reference validators pass. The installable React archive passes 80 canonical SVG comparisons, SSR/TypeScript, per-scene bundles, six animation lifecycles, reduced motion and StrictMode cleanup.
+- Main-session checks: 28 current Factory/gallery/control/existing-animation tests and the prior 94 static overlap probes and 40 SVG palette/reference validators pass. The installable React archive passes 80 canonical SVG comparisons, SSR/TypeScript, per-scene bundles, fourteen animation lifecycles, reduced motion and StrictMode cleanup.
 
 Frozen editable SVGs, labeled PNGs, source hashes and manifests are under `outputs/new-scenes/factory-balanced-v3/`. The current canonical export is `outputs/new-scenes/`. These are local generated evidence; no browser checks or external downloads were used.
 
@@ -72,18 +72,22 @@ node scripts/check-ink-review.mjs
 
 ## Automation motion and backdrop-only update
 
-The six Automation animations retain [owner-verified native-geometry v6 behavior](illustration-reviews/automation-motion-native-v6.md): parallel entrances, continuing action/reaction, Replay-only controls, gently moving accent objects, common slow clock cadence, reduced motion and offscreen/hidden suspension. Other animated-page sections remain empty pending animation work.
+The six Automation animations retain [owner-verified native-geometry v6 behavior](illustration-reviews/automation-motion-native-v6.md): parallel entrances, continuing action/reaction, Replay-only controls, gently moving accent objects, common slow clock cadence, reduced motion and offscreen/hidden suspension. Agent Factory is now animated too; the remaining sections await authorization.
 
 The current [v7 verification](illustration-reviews/automation-backdrops-v7.md) changes only shared backdrop stops to 1%/3%/8%. All 132 complete frozen frame DOMs match v6 after those three stop changes; 60 moving/rest opacity probes pass. The [independent backdrop-only confirmation](illustration-reviews/automation-backdrops-v7-independent.md) separately verifies 132 stop-only comparisons, 12 rest mask probes and 24 rest PNG matches. It is not a new motion/action approval.
 
-`approved.json.motion_verifications` records the six current source sets and 132 frame hashes, including shared backdrop dependencies. Historical `motion_studies` remain data-identical to the previous delivered commit; the earlier [Daily Briefing v3 review](illustration-reviews/daily-briefing-motion-v3.md) is preserved as historical evidence, not the current UI/timing specification.
+`approved.json.motion_verifications` records the fourteen current source sets: 132 existing Automation frames and 136 new Factory frames, including shared backdrop dependencies. Historical `motion_studies` remain data-identical to the previous delivered commit; the earlier [Daily Briefing v3 review](illustration-reviews/daily-briefing-motion-v3.md) is preserved as historical evidence, not the current UI/timing specification.
 
 ```sh
-node scripts/check-ink-review.mjs --motion --input outputs/new-scenes/automation-backdrops-v7/source
+node scripts/check-ink-review.mjs --motion --input outputs/new-scenes/automation-factory-integration-v1/source
 ```
 
 ## Reusable React delivery
 
-`@omnitar/illustrations` version 0.2.0 builds directly from the canonical 40 drawings and six optional animations. Every component accepts `animated`, default false; scenes without motion retain static fallback. `npm run pack:illustrations` creates the archive and `npm run check:illustrations` validates an offline consumer. See [the package guide](../packages/illustrations/README.md).
+`@omnitar/illustrations` version 0.3.0 builds directly from the canonical 40 drawings and fourteen optional animations. Every component accepts `animated`, default false; scenes without motion retain static fallback. `npm run pack:illustrations` creates the archive and `npm run check:illustrations` validates an offline consumer. See [the package guide](../packages/illustrations/README.md).
 
 Commit and push delivery goes exclusively to Repo Pusher session `77290926295025` through normal repository hooks. This document records artwork/package verification, not a production-deployment claim.
+
+## Agent Factory motion
+
+All eight Factory scenes 07–14 now animate beside Automation. The [Factory motion verification](illustration-reviews/agent-factory-motion-v8.md) records the scene actions, 136 frozen frames, 16 pixel-identical canonical still comparisons and 80 moving/rest overlap probes. The canonical forty drawings retain their exact independent approval hashes. The package exposes fourteen optional animations through its existing `animated` prop. This is owner verification of motion; historical independent reviews remain intact.

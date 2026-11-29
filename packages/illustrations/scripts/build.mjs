@@ -8,7 +8,8 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const packageRoot = path.join(root, 'packages/illustrations');
 await mkdir(path.join(root, 'work'), { recursive: true });
 const scratch = await mkdtemp(path.join(root, 'work/illustration-package-'));
-const animated = new Set(['daily-briefing', 'message-trigger', 'ticket-to-task', 'agent-dispatch', 'overnight-run', 'run-history']);
+const factory = new Set(['idea-factory', 'divide-the-task', 'shared-codebase', 'separate-workspaces', 'resume-here', 'choose-an-approach', 'show-the-working-result', 'release-crew']);
+const animated = new Set([...factory, 'daily-briefing', 'message-trigger', 'ticket-to-task', 'agent-dispatch', 'overnight-run', 'run-history']);
 try {
   await build({ entryPoints: [path.join(root, 'src/new-scenes/illustrations/index.js')],
     outfile: path.join(scratch, 'registry.mjs'), bundle: true, format: 'esm', platform: 'node',
@@ -39,15 +40,16 @@ export const ${name} = /* @__PURE__ */ createIllustration({id:${JSON.stringify(s
     declarations.push(`export { ${name} } from './${scene.id}.js';`);
     await writeFile(path.join(packageRoot, `dist/${scene.id}.d.ts`), `import type { IllustrationComponent } from './types.js';\nexport declare const ${name}: IllustrationComponent;\n`);
     if (motion) {
-      const daily = scene.id === 'daily-briefing';
-      const artworkFile = path.join(root, `src/new-scenes/animated/${daily ? 'DailyBriefingAnimated' : 'AutomationArtwork'}.jsx`);
-      const artworkName = daily ? 'DailyBriefingArtwork' : `${name}Artwork`;
-      const binderFile = path.join(root, `src/new-scenes/animated/${daily ? 'briefing' : 'automation'}-motion.js`);
-      const binderName = daily ? 'bindBriefingArtwork' : 'bindAutomationArtwork';
+      const daily = scene.id === 'daily-briefing', isFactory = factory.has(scene.id);
+      const artworkFile = path.join(root, `src/new-scenes/animated/${isFactory ? 'FactoryAnimated' : daily ? 'DailyBriefingAnimated' : 'AutomationArtwork'}.jsx`);
+      const artworkName = isFactory ? 'FactoryArtwork' : daily ? 'DailyBriefingArtwork' : `${name}Artwork`;
+      const binderFile = path.join(root, `src/new-scenes/animated/${isFactory ? 'factory' : daily ? 'briefing' : 'automation'}-motion.js`);
+      const binderName = isFactory ? 'bindFactoryArtwork' : daily ? 'bindBriefingArtwork' : 'bindAutomationArtwork';
       await writeFile(path.join(scratch, `motion-${scene.id}.jsx`), `import { createMotion } from ${JSON.stringify(path.join(packageRoot, 'src/createMotion.jsx'))};
+${isFactory ? `import { createElement } from 'react';` : ''}
 import { ${artworkName} } from ${JSON.stringify(artworkFile)};
 import { ${binderName} } from ${JSON.stringify(binderFile)};
-export default createMotion(${artworkName}, ${daily ? binderName : `host=>${binderName}(host,${JSON.stringify(scene.id)})`});\n`);
+export default createMotion(${isFactory ? `props=>createElement(FactoryArtwork,{...props,scene:${JSON.stringify(scene.id)}})` : artworkName}, ${daily ? binderName : `host=>${binderName}(host,${JSON.stringify(scene.id)})`});\n`);
     }
   }
   await writeFile(path.join(scratch, 'index.js'), declarations.join('\n').replaceAll(".js'", ".jsx'") + '\n');
