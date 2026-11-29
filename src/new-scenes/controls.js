@@ -13,3 +13,4 @@ export const SCENE_ACCENTS = [
 ];
 
 export const DEFAULT_STROKES = { light: 1.8, dark: 1.0 };
+export const SCENE_SQUARE_SIZES = [160, 200, 240, 320, 400, 480];

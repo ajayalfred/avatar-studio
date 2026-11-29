@@ -1,6 +1,6 @@
 import { lazy, Suspense, useId, useState } from 'react';
 import { SegmentedControl } from './SegmentedControl.jsx';
-import { DEFAULT_STROKES, SCENE_ACCENTS } from '../new-scenes/controls.js';
+import { DEFAULT_STROKES, SCENE_ACCENTS, SCENE_SQUARE_SIZES } from '../new-scenes/controls.js';
 
 const galleries = {
   library: lazy(() => import('@omnitar/scenes').then(module => ({ default: module.ScenesGallery }))),
@@ -16,7 +16,6 @@ const layouts = [
   { value: 'grid', label: 'Grid view' },
   { value: 'thread', label: 'Single thread view' },
 ];
-const squareSizes = Array.from({ length: 8 }, (_, index) => 160 + index * 80);
 
 function StrokeControl({ mode, value, onChange }) {
   const id = useId();
@@ -46,7 +45,7 @@ export function ScenesStudio({ active, gallery = 'library', theme = 'light' }) {
           <>
             <div className="new-scenes-size-controls">
               <span>Square size</span>
-              <SegmentedControl label="Grid square size in pixels" value={tileSize} onChange={setTileSize} className="size-segments" dataAttribute="data-scene-square-size" options={squareSizes.map(value => ({ value, label: `${value} pixels` }))} />
+              <SegmentedControl label="Grid square size in pixels" value={tileSize} onChange={setTileSize} className="size-segments" dataAttribute="data-scene-square-size" options={SCENE_SQUARE_SIZES.map(value => ({ value, label: `${value} pixels` }))} />
             </div>
             <div className="new-scenes-accent-controls">
               <span>Accent</span>

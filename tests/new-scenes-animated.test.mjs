@@ -215,6 +215,7 @@ test('all six authorized Automation scenes expose Replay only and retain indepen
     const gallery = view.container.querySelector('[data-new-scenes-gallery]');
     assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px', 'the animated page starts at the requested 320px size');
     assert.equal(view.container.querySelector('[data-scene-square-size="320"]').getAttribute('aria-checked'), 'true');
+    assert.deepEqual([...view.container.querySelectorAll('[data-scene-square-size]')].map(button => Number(button.dataset.sceneSquareSize)), [160, 200, 240, 320, 400, 480]);
     assert.equal(view.container.querySelectorAll('[data-briefing-part="backdrop"]').length, 1);
     assert.equal(gallery.querySelectorAll('svg[role="img"]').length, 6);
     assert([...gallery.querySelectorAll('[data-scene-group]:not([data-scene-group="automation"]) [data-new-scene-tile]')].every(tile => !tile.querySelector('svg')), 'groups outside Automation await authorization');
@@ -242,6 +243,12 @@ test('all six authorized Automation scenes expose Replay only and retain indepen
       }
       assert.equal(fake.frames.size, 6, 'Replay retains exactly one clock per square');
     }
+    const size200 = view.container.querySelector('[data-scene-square-size="200"]');
+    await act(() => size200.click());
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '200px');
+    await act(() => size200.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
+    assert.equal(document.activeElement, view.container.querySelector('[data-scene-square-size="240"]'));
     await act(() => view.container.querySelector('[data-scene-square-size="480"]').click());
     await act(() => view.container.querySelector('[data-scenes-layout="thread"]').click());
     await act(() => view.container.querySelector('[data-scene-accent="#18a999"]').click());

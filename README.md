@@ -66,6 +66,32 @@ You can send this prompt along with the GitHub URL:
 
 > Integrate Omnitar avatars from https://github.com/ajayalfred/avatar-studio into this app. Start with the root README's installation steps and docs/INSTALL_FROM_GITHUB.md. Read AGENTS.md and packages/react/README.md. Build and verify the workspace package, copy its .tgz into this app's vendor folder, install it, and use the public Omnitar component with individual character imports. Preserve this app's existing layout, styles, and React version; check React 19 compatibility first. Include the package CSS once, verify the integration using this app's checks, and record the source commit SHA.
 
+## Install the illustrations in another app
+
+The separate `@omnitar/illustrations` workspace packages all 40 New Scenes drawings. Each component accepts `animated={false | true}`, defaulting to static. The six Automation scenes load their existing motion on demand; other scenes keep their static artwork until motion is available. Theme props, opaque masks, gradient backdrops, accessibility and Factory framing are included, without Studio CSS.
+
+```sh
+npm ci
+npm run pack:illustrations
+npm run check:illustrations
+git rev-parse HEAD
+```
+
+Copy `outputs/omnitar-illustrations-0.1.0.tgz` into the target app's `vendor/` folder and install it with `npm install ./vendor/omnitar-illustrations-0.1.0.tgz`. Commit the archive and lockfile in the target app, recording this repo's source SHA. The consumer needs React 19; producing this package needs Node.js 22+, with no Python build step.
+
+```tsx
+import { DailyBriefing } from '@omnitar/illustrations/daily-briefing';
+
+<DailyBriefing animated={true} size={320} theme="dark"
+  accent="var(--brand-primary)" surface="var(--page-background)" backdrop />
+```
+
+Use a client component in Next.js. `animated={false}` renders the static version without an animation clock. Reduced motion, offscreen suspension and cleanup remain built in. See the [illustration package API](packages/illustrations/README.md) for all props, individual imports and catalog availability.
+
+To delegate integration to another agent, send this prompt with the repository URL:
+
+> Integrate New Scenes illustrations from https://github.com/ajayalfred/avatar-studio. Read packages/illustrations/README.md, build with npm run pack:illustrations, verify with npm run check:illustrations, and vendor the generated .tgz in this app. Use individual @omnitar/illustrations imports and its animated boolean prop; check catalog.hasAnimation because only six scenes currently have motion. Preserve this app's React version and layout, map its theme colors to ink/accent/surface, and record the source commit SHA. Do not import Studio gallery components or CSS.
+
 ## Run the Studio locally
 
 Requires Node.js 22+ and npm. The generated SVG catalog is included.
@@ -93,7 +119,7 @@ Planning, Reading, Writing code, and Using tools are task toggles in the body an
 
 The **New Scenes** tab organizes 40 original ink illustrations into seven single-topic sections: **Automation**, **Agent Factory**, **Workflows**, **Planning**, **Delivery**, **Content**, and **Communication**. Automation has six user-selected illustrations, Agent Factory, Planning and Delivery have eight each, Workflows keeps only Paused Workflow and Workflow Decision (15/16), and Content and Communication have four each, numbered 01–40 in section order. Agent Factory preserves original 07 Idea Factory and uses its compact three-quarter box perspective throughout. Every scene centers a building, table, workbench, or platform around which invented starfish agents work to produce a shared result. The stand-ins loosely reference Otto only, use the scene palette, and contact props with their own arms rather than added hands or extensions. Release Crew retains its original rocket on a launch platform. Factory artwork displays 15% larger within the selected squares, and all decorative ground strokes are removed throughout the gallery. The standalone Omnitars gallery has been removed; the previous assembly, quality-control, and packing scenes are removed. Automation now offers Daily Briefing, Message Trigger, Ticket to Task, Scheduled Dispatch, Overnight Run, and Run History, based on the [Omnigent feature research](docs/OMNIGENT_FEATURE_NOTES.md). These replace the previous four Automation illustrations. The left rail starts below the tabs, with ALL CAPS section shortcuts and a sentence-case “Sections” label. Choosing a shortcut opens a collapsed destination, scrolls the illustration region, and focuses its heading without changing the app route. Reduced motion uses an instant jump.
 
-The page header, left rail, and global settings stay in place while illustrations scroll independently. Header height is measured on resize, including when tabs wrap. Every section has a title-only collapse button, a divider, centered artwork, and grid/column support; sections start expanded. Square sizes run from 160 to 720px in 80px steps (default 320px, grid). The desktop grid shows four illustrations in a row with 128px between columns, reducing to two columns below 960px and one below 640px; column view always stays single-column. Cards have no enclosing border; subtle vertical dividers sit midway between neighboring squares, with none after the final column or in single-column layouts.
+The page header, left rail, and global settings stay in place while illustrations scroll independently. Header height is measured on resize, including when tabs wrap. Every section has a title-only collapse button, a divider, centered artwork, and grid/column support; sections start expanded. Both New Scenes and New Scenes Animated offer square sizes 160, 200, 240, 320, 400 and 480px (default 320px, grid). The desktop grid shows four illustrations in a row with 128px between columns, reducing to two columns below 960px and one below 640px; column view always stays single-column. Cards have no enclosing border; subtle vertical dividers sit midway between neighboring squares, with none after the final column or in single-column layouts.
 
 Every illustration in every section has a soft organic backdrop with an accent radial gradient fading from 2% opacity at the center to 12% at the edge. Every scene has its own stable blob shape, scaled to 118.8%; theme, size, or accent changes retain that silhouette and keep foreground objects opaque. A global Backdrop switch, on by default, hides only these background paths. All future new scenes follow this backdrop rule. Parallel Build and Merge Together use more of this canvas by enlarging and lifting their existing workshop compositions.
 

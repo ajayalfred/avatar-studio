@@ -2,6 +2,8 @@
 
 Source repository: https://github.com/ajayalfred/avatar-studio
 
+For the **New Scenes illustrations**, use the separate [`@omnitar/illustrations` package](../packages/illustrations/README.md): `npm run pack:illustrations` and `npm run check:illustrations` produce and verify `outputs/omnitar-illustrations-0.1.0.tgz`. Every component accepts `animated` (default false); six Automation scenes currently support motion, while other scenes use static fallback. Its individual imports, theme/size/backdrop props and separate metadata catalog work without Studio CSS. Follow the same vendored-archive/source-SHA workflow below. The remaining guide describes the avatar package specifically.
+
 Use this guide when integrating the avatars into a different codebase. The root README contains the complete clone/build/install commands. `packages/react/README.md` documents every public prop, ref command, callback, expression, motion, and task. `AGENTS.md` describes repository rules; `docs/SVG_AVATAR_ANIMATION.md` is the detailed design/engine reference when extending the implementation.
 
 ## 1. Inspect the target app

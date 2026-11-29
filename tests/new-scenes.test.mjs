@@ -435,30 +435,33 @@ test('New Scenes opens in grid view, switches layout without replacing artwork, 
   try { assert.equal(inactive.container.innerHTML, ''); } finally { await inactive.unmount(); }
 });
 
-test('New Scenes square sizes run from 160 to 720 in steps of 80, support keyboard selection, and retain artwork', async () => {
+test('New Scenes square sizes are 160, 200, 240, 320, 400 and 480, support keyboard selection, and retain artwork', async () => {
   const view = await mount(h(ScenesStudio, { active: true, gallery: 'new' }));
   try {
     const sizes = view.container.querySelector('[role="radiogroup"][aria-label="Grid square size in pixels"]');
     assert(sizes, 'square sizes use the shared accessible segmented control');
     const buttons = [...sizes.querySelectorAll('[role="radio"]')];
-    assert.deepEqual(buttons.map(button => Number(button.textContent)), [160, 240, 320, 400, 480, 560, 640, 720]);
+    assert.deepEqual(buttons.map(button => Number(button.textContent)), [160, 200, 240, 320, 400, 480]);
     const toolbar = view.container.querySelector('[role="group"][aria-label="New Scenes controls"]');
     assert(toolbar.contains(sizes) && toolbar.querySelector('[role="radiogroup"][aria-label="Scenes layout"]'), 'size and layout controls share one bar');
     const gallery = view.container.querySelector('[data-new-scenes-gallery]');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
     assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px');
-    assert.equal(buttons[2].getAttribute('aria-checked'), 'true', '320 pixels is selected on load');
+    assert.equal(buttons[3].getAttribute('aria-checked'), 'true', '320 pixels is selected on load');
     await act(() => buttons[1].click());
-    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '200px');
     assert.equal(buttons[1].getAttribute('aria-checked'), 'true');
     await act(() => buttons[1].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
-    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px');
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
     assert.equal(document.activeElement, buttons[2]);
+    await act(() => buttons[2].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px');
+    assert.equal(document.activeElement, buttons[3]);
     await act(() => view.container.querySelector('[data-scenes-layout="thread"]').click());
     assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px', 'layout changes preserve square size');
     assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'size and layout changes retain all drawings');
-    await act(() => buttons[2].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'End', bubbles: true })));
-    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '720px');
+    await act(() => buttons[3].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'End', bubbles: true })));
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '480px');
     assert.equal(buttons.at(-1).getAttribute('aria-checked'), 'true');
   } finally { await view.unmount(); }
 });
