@@ -266,7 +266,7 @@ html[data-theme="dark"] .new-scenes-gallery {
 .new-scenes-heading { text-align: center; }
 
 .new-scenes-grid {
-  --new-scenes-column-gap: 128px;
+  --new-scenes-column-gap: 224px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px var(--new-scenes-column-gap);
@@ -277,9 +277,9 @@ html[data-theme="dark"] .new-scenes-gallery {
 
 /* Keep selected square sizes when additional studies wrap onto another row. */
 .new-scenes-gallery[data-layout="grid"] .new-scenes-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: center;
-  width: calc(var(--new-scene-size) * 4 + var(--new-scenes-column-gap) * 3);
+  width: calc(var(--new-scene-size) * 3 + var(--new-scenes-column-gap) * 2);
 }
 
 @media (max-width: 960px) {
@@ -304,7 +304,7 @@ html[data-theme="dark"] .new-scenes-gallery {
   min-width: 0;
 }
 
-.new-scenes-gallery[data-layout="grid"] .new-scenes-section:not(:nth-child(4n)):not(:last-child) .new-scenes-view::after {
+.new-scenes-gallery[data-layout="grid"] .new-scenes-section:not(:last-child) .new-scenes-view::after {
   content: '';
   position: absolute;
   inset-block: 0;
@@ -314,7 +314,13 @@ html[data-theme="dark"] .new-scenes-gallery {
   pointer-events: none;
 }
 
-@media (max-width: 960px) {
+@media (min-width: 961px) {
+  .new-scenes-gallery[data-layout="grid"] .new-scenes-section:nth-child(3n) .new-scenes-view::after {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
   .new-scenes-gallery[data-layout="grid"] .new-scenes-section:nth-child(2n) .new-scenes-view::after {
     display: none;
   }

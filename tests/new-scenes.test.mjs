@@ -53,7 +53,7 @@ function assertReferences(root) {
 test('New Scenes contains six selected Automation illustrations and eight Agent Factory illustrations, numbered 01 through 40', () => {
   const expected = [
     ['Automation', ['daily-briefing', 'message-trigger', 'ticket-to-task', 'agent-dispatch', 'overnight-run', 'run-history']],
-    ['Agent Factory', ['idea-factory', 'team-from-brief', 'parallel-build', 'bug-hunt', 'test-bench', 'patch-review', 'merge-together', 'release-crew']],
+    ['Agent Factory', ['idea-factory', 'divide-the-task', 'shared-codebase', 'separate-workspaces', 'resume-here', 'choose-an-approach', 'show-the-working-result', 'release-crew']],
     ['Workflows', ['paused-workflow', 'workflow-decision']],
     ['Planning', ['team-planning', 'product-roadmap', 'goal-compass', 'scope-lens', 'time-blocks', 'priority-balance', 'plan-shelter', 'room-to-grow']],
     ['Delivery', ['successful-launch', 'milestone-reached', 'finish-line', 'ready-handoff', 'release-window', 'signed-sent', 'soft-landing', 'live-beacon']],
@@ -467,46 +467,32 @@ test('New Scenes square sizes are 160, 200, 240, 320, 400 and 480, support keybo
 });
 
 
-test('Factory centers a physical three-quarter setting with starfish stand-ins and preserves the original factory and rocket', () => {
-  const settings = {
-    'team-from-brief': 'briefing-bench', 'parallel-build': 'parallel-workshop',
-    'bug-hunt': 'inspection-station', 'test-bench': 'tested-code-card',
-    'patch-review': 'review-table', 'merge-together': 'merge-workshop', 'release-crew': 'launch-platform',
-  };
+test('Factory keeps the original factory and rocket anchors and six constructed character-free work scenes', () => {
   const originalRocket = 'M200 72q-44 48-39 124l10 73h59l10-73q4-76-40-124Z';
-  assert(!NEW_SCENE_GROUPS.some(group => group.id === 'omnitars'), 'standalone portraits were removed');
   const gallery = new JSDOM(renderToStaticMarkup(h(NewScenesGallery)));
   try {
     for (const group of NEW_SCENE_GROUPS) {
       const scale = gallery.window.document.querySelector(`[data-scene-group="${group.id}"]`).style.getPropertyValue('--illustration-artwork-scale');
-      assert.equal(scale, group.id === 'factory' ? '1.15' : '', 'only Factory artwork zooms, retaining the square sizes');
+      assert.equal(scale, group.id === 'factory' ? '1.15' : '', 'Factory framing survives the conceptual redraw');
     }
   } finally { gallery.window.close(); }
-  for (const scene of NEW_SCENES.filter(scene => scene.groupId === 'factory' && scene.id !== 'idea-factory')) {
+  for (const scene of NEW_SCENES.filter(scene => scene.groupId === 'factory')) {
     const dom = new JSDOM(renderToStaticMarkup(h(scene.views[0].Illustration)));
     try {
       const doc = dom.window.document;
-      assert(doc.querySelector(`[data-occluder="${settings[scene.id]}"]`), `${scene.id} has a central physical setting`);
-      assert(doc.querySelectorAll('[data-agent-stand-in="starfish"]').length >= 2, 'an agent team shares the workspace');
-      assert.equal(doc.querySelector('[data-ink-omnitar]'), null, 'canonical characters are not embedded');
-      const surface = doc.querySelector(`[data-occluder="${settings[scene.id]}"] > [data-occlusion-surface]`);
-      const vertices = [...surface.getAttribute('d').matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(match => match.slice(1).map(Number));
-      assert.equal(vertices.length, 6, 'the top, front, and full return wall share six outside corners');
-      const [a,b,c,d,e,f] = vertices;
-      const near = (actual, expected) => assert(Math.abs(actual - expected) < .0001);
-      near((c[1] - b[1]) / (c[0] - b[0]), .22);
-      near((b[1] - a[1]) / (b[0] - a[0]), -.5 / .9);
-      near(c[0], d[0]); near(a[0], f[0]);
-      near(d[1] - c[1], f[1] - a[1]);
-      near(e[1] - (c[1] + a[1] - b[1]), f[1] - a[1]);
-      if (scene.id === 'release-crew') assert.equal(doc.querySelector('[data-occluder="team-rocket"] > [data-occlusion-surface]').getAttribute('d'), originalRocket, 'rocket silhouette is preserved');
+      assert.equal(doc.querySelector('[data-scene-omnitar], [data-agent-stand-in], [data-ink-omnitar]'), null, 'no avatars or stand-ins remain');
+      if (scene.id === 'idea-factory') assert.equal(doc.querySelector('[data-occluder="factory"] > [data-occlusion-surface]').getAttribute('d'), 'm118 210 75-42 99 21v74l-75 43-99-22Z');
+      if (scene.id === 'release-crew') {
+        assert(doc.querySelector('[data-occluder="launch-platform"]'));
+        assert.equal(doc.querySelector('[data-occluder="team-rocket"] > [data-occlusion-surface]').getAttribute('d'), originalRocket);
+      }
       assertReferences(doc);
     } finally { dom.window.close(); }
   }
 });
 
 
-test('New scene batches have distinct stable gradient blobs fading from 2% to 12% accent at 118.8% background scale', () => {
+test('New scene batches have distinct stable gradient blobs fading from 1% to 8% accent at 118.8% background scale', () => {
   const outlines = new Set();
   for (const scene of NEW_SCENES) {
     const dom = new JSDOM(renderToStaticMarkup(h(scene.views[0].Illustration)));
@@ -526,7 +512,7 @@ test('New scene batches have distinct stable gradient blobs fading from 2% to 12
           const gradient = output.window.document.querySelector('[data-scene-backdrop-gradient]');
           const stops = [...gradient.querySelectorAll('stop')];
           assert.deepEqual(stops.map(stop => stop.getAttribute('stop-color')), [palette.accent, palette.accent, palette.accent]);
-          assert.deepEqual(stops.map(stop => Number(stop.getAttribute('stop-opacity'))), [.02, .05, .12]);
+          assert.deepEqual(stops.map(stop => Number(stop.getAttribute('stop-opacity'))), [.01, .03, .08]);
           assert.equal(gradient.getAttribute('r'), '50%');
           assert.equal(output.window.document.querySelector('[data-scene-backdrop]').getAttribute('d'), backdrop.getAttribute('d'), 'theme and accent changes preserve shape');
         } finally { output.window.close(); }

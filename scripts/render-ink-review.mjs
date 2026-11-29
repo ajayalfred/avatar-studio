@@ -29,7 +29,7 @@ for (const group of catalog.groups) {
   const scenes = catalog.scenes.filter(scene => scene.groupId === group.id);
   for (const [theme, palette] of Object.entries(palettes)) {
     for (const size of sizes) {
-      const columns = Math.min(4, scenes.length), rowHeight = size + 32, layers = [];
+      const columns = Math.min(3, scenes.length), rowHeight = size + 32, layers = [];
       for (const [index, scene] of scenes.entries()) {
         const source = resolveIllustrationSvg(sources.get(scene.id), palette);
         const scaledSize = Math.round(size * (group.artworkScale ?? 1));

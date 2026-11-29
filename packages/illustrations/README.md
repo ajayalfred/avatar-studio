@@ -13,10 +13,10 @@ npm run check:illustrations
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-illustrations-0.1.0.tgz` into the consuming app's `vendor/` folder, then run:
+Copy `outputs/omnitar-illustrations-0.2.0.tgz` into the consuming app's `vendor/` folder, then run:
 
 ```sh
-npm install ./vendor/omnitar-illustrations-0.1.0.tgz
+npm install ./vendor/omnitar-illustrations-0.2.0.tgz
 ```
 
 Commit that archive, manifest, and lockfile in the consuming app, and record the source commit SHA. Installing the root Git URL installs the Studio project, rather than this package. No registry publication is required. Python is not required to build this illustration package.

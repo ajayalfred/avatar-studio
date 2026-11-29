@@ -29,24 +29,16 @@ const probes = [
   { scene: 'agent-dispatch', object: 'dispatch-scheduler', point: [112, 270], role: 'accent' },
   { scene: 'overnight-run', object: 'sleeper-forearm', point: [144, 261], role: 'surface' },
   { scene: 'run-history', object: 'latest-run', point: [185, 240], role: 'accent' },
-  { scene: 'team-from-brief', object: 'engineering-brief', point: [267, 199], role: 'accent' },
-  { scene: 'parallel-build', object: 'shared-code-module', point: [340, 251], role: 'surface' },
-  { scene: 'bug-hunt', object: 'found-bug', point: [212, 149], role: 'accent' },
-  { scene: 'test-bench', object: 'tested-code-card', point: [220, 291], role: 'surface' },
-  { scene: 'test-bench', object: 'test-stamp', point: [238, 205], role: 'surface' },
-  { scene: 'patch-review', object: 'review-comment', point: [270, 155], role: 'accent' },
-  { scene: 'merge-together', object: 'merged-code-file', point: [320, 275], role: 'surface' },
-  { scene: 'release-crew', object: 'team-rocket', point: [202, 223], role: 'accent' },
-  // The rebuilt launch scene keeps foreground starfish bodies opaque.
-  { scene: 'release-crew', object: 'release-deploy-agent', point: [26, 33], placement: [309, 260, .9], role: 'surface' },
-  // The return wall of every new central setting must be a complete opaque surface.
-  { scene: 'team-from-brief', object: 'briefing-bench', point: [263, 281], role: 'surface' },
-  { scene: 'parallel-build', object: 'parallel-workshop', point: [279, 247], role: 'surface' },
-  { scene: 'parallel-build', object: 'parallel-workshop', point: [260, 286.5], role: 'surface' },
-  { scene: 'bug-hunt', object: 'inspection-station', point: [265, 268], role: 'surface' },
-  { scene: 'test-bench', object: 'press-head', point: [273, 162], role: 'surface' },
-  { scene: 'patch-review', object: 'review-table', point: [283, 276], role: 'surface' },
-  { scene: 'merge-together', object: 'merge-workshop', point: [277, 241], role: 'surface' },
+  { scene: 'divide-the-task', object: 'parent-task', point: [140, 220], role: 'accent' },
+  { scene: 'shared-codebase', object: 'repository-front', point: [242, 272], role: 'accent' },
+  { scene: 'separate-workspaces', object: 'workspace-one', point: [93, 67], role: 'accent', rotation: [-6, 0, 0], placement: [75, 157, 1] },
+  { scene: 'separate-workspaces', object: 'workspace-two', point: [93, 67], role: 'surface', rotation: [5, 0, 0], placement: [229, 89, 1] },
+  { scene: 'resume-here', object: 'saved-position-bookmark', point: [236, 226], role: 'accent' },
+  { scene: 'choose-an-approach', object: 'selected-approach', point: [130, 93], role: 'accent', rotation: [-6, 0, 0], placement: [181, 222, 1] },
+  { scene: 'show-the-working-result', object: 'working-result', point: [195, 128], role: 'accent', matrix: [1, .073, -.081, 1, 134, 110] },
+  { scene: 'show-the-working-result', object: 'result-code-tag', point: [113, 317], role: 'surface' },
+  { scene: 'release-crew', object: 'team-rocket', point: [202, 223], role: 'surface' },
+    // The return wall of every new central setting must be a complete opaque surface.
   { scene: 'release-crew', object: 'launch-platform', point: [269, 303], role: 'surface' },
   { scene: 'workflow-decision', object: 'decision-diamond', point: [181, 217], role: 'accent' },
   { scene: 'product-roadmap', object: 'roadmap-paper', point: [101, 192], role: 'surface' },
@@ -107,13 +99,20 @@ for (const [theme, palette] of Object.entries(palettes)) {
         const [tx, ty, scale] = probe.placement;
         canvasPoint = [tx + canvasPoint[0] * scale, ty + canvasPoint[1] * scale];
       }
+      if (probe.matrix) {
+        const [a, b, c, d, e, f] = probe.matrix, [px, py] = canvasPoint;
+        canvasPoint = [a * px + c * py + e, b * px + d * py + f];
+      }
       const composition = document.querySelector('[data-scene-composition]');
       if (composition) {
         const [tx, ty, scale] = composition.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
         canvasPoint = [tx + canvasPoint[0] * scale, ty + canvasPoint[1] * scale];
       }
       const baseline = sample(await rasterize(document, palette), canvasPoint);
-      assert.deepEqual(baseline, rgb(palette[probe.role]), `${probe.scene}/${probe.object} ${theme}: foreground owns the overlap pixel`);
+      if (probe.role === 'avatar') {
+        assert.notDeepEqual(baseline, rgb(palette.surface), 'the original Satin body owns this pixel');
+        assert.notDeepEqual(baseline, rgb(palette.ink), 'the probe is inside the colored body, clear of the face');
+      } else assert.deepEqual(baseline, rgb(palette[probe.role]), `${probe.scene}/${probe.object} ${theme}: foreground owns the overlap pixel`);
       const marker = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       marker.setAttribute('d', `M${x - 6} ${y}h12`);
       marker.setAttribute('stroke-width', '4');

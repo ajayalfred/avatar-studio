@@ -1,327 +1,327 @@
 {
   "reviewer_session": "77290926293501",
   "status": "approved",
-  "verified_at": "2026-11-28T07:48:05.495148+00:00",
+  "verified_at": "2026-11-29T07:23:23.002286+00:00",
   "scenes": [
     {
       "id": "daily-briefing",
-      "label": "01 \u00b7 DAILY BRIEFING",
+      "label": "01 · DAILY BRIEFING",
       "svg": "daily-briefing.svg",
-      "sha256": "81202074d4646e212c491f856897b52f6eb36baa869fd46edba05d65f5df0d4d",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "e5434320039864f73772ff4b641029f50c3feb5f36110d639da04b0030ba9081",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "message-trigger",
-      "label": "02 \u00b7 MESSAGE TRIGGER",
+      "label": "02 · MESSAGE TRIGGER",
       "svg": "message-trigger.svg",
-      "sha256": "d1f1d5ada52cc24154a1f0af0ef2b39654b90b460eaadac02c38cc523117e1f6",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "0f015b8d715f33f74199ac50053b3ef2aaf2672cdd50b25bf8a309f1e9c6314a",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "ticket-to-task",
-      "label": "03 \u00b7 TICKET TO TASK",
+      "label": "03 · TICKET TO TASK",
       "svg": "ticket-to-task.svg",
-      "sha256": "73659f05064c55df89332d149a1f7c79191c2d1dfbbb97346bbae6b9ac2d085b",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "2dea4b675146359f232ba3dea0ba7f2c9881199f70a11098594b2c745e00cfa1",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "agent-dispatch",
-      "label": "04 \u00b7 SCHEDULED DISPATCH",
+      "label": "04 · SCHEDULED DISPATCH",
       "svg": "agent-dispatch.svg",
-      "sha256": "dad44610a80f50b9e28d35ed228f60c6f5e772c63fc46da858fe1d9d7458cb11",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "d4d89c01f6da42bf0207a57b9c704fa5fb35f66f64609cb4c2db54217990baf4",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "overnight-run",
-      "label": "05 \u00b7 OVERNIGHT RUN",
+      "label": "05 · OVERNIGHT RUN",
       "svg": "overnight-run.svg",
-      "sha256": "64f27e98f5d9bccbee4460987471a9d71c34e831512cc50204616cb052e8d6f8",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "bf869f7d6f463591741ba6fc916c320bde837a6a8f38747e38ad8fcaa050433f",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "run-history",
-      "label": "06 \u00b7 RUN HISTORY",
+      "label": "06 · RUN HISTORY",
       "svg": "run-history.svg",
-      "sha256": "642c2ccbefd13cf1ef87c11612b6971728542d2670a1a450c98ec713a011f7e7",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "b488a4d04ffc5987a3e4ef61c290baca7a425513669e4062b68007700166f1cb",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "idea-factory",
-      "label": "07 \u00b7 IDEA FACTORY",
+      "label": "07 · IDEA FACTORY",
       "svg": "idea-factory.svg",
-      "sha256": "8945eeae107966de3d1300a4240520022acfb73ee47d12f1fb530b5f7883fd65",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "345350b837b9e72074873e6cc25ed582c30d7a3f53c6038263b1295d024b0542",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
-      "id": "team-from-brief",
-      "label": "08 \u00b7 TEAM FROM A BRIEF",
-      "svg": "team-from-brief.svg",
-      "sha256": "1834f51b1dbc67cc6bbd237a41ec7f37d342100f59c1fdc6cc34be54d83be92e",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "id": "divide-the-task",
+      "label": "08 · DIVIDE THE TASK",
+      "svg": "divide-the-task.svg",
+      "sha256": "a6c0ca504e6b78118fe6385d10fa8495c21320fedbb818b7a5a5825e847566c9",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
-      "id": "parallel-build",
-      "label": "09 \u00b7 PARALLEL BUILD",
-      "svg": "parallel-build.svg",
-      "sha256": "5313f8310336a68f4641850aa15a7a7f4f45f4a745220748f9af214111946059",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "id": "shared-codebase",
+      "label": "09 · ONE SHARED CODEBASE",
+      "svg": "shared-codebase.svg",
+      "sha256": "c58ca47dfed3d3ebc5c52d0a3471a60c70bcf3c09e06e53675749cb73b05496c",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
-      "id": "bug-hunt",
-      "label": "10 \u00b7 BUG HUNT",
-      "svg": "bug-hunt.svg",
-      "sha256": "c41b09006ddb2121f07fc5227a34b9d20f310d38a26195d01a68db3ff429b5a9",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "id": "separate-workspaces",
+      "label": "10 · SEPARATE WORKSPACES",
+      "svg": "separate-workspaces.svg",
+      "sha256": "e7c028bfb8795b795bd99cdb64cfb551697976b1fe01a441f885f173db290b3e",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
-      "id": "test-bench",
-      "label": "11 \u00b7 TEST BENCH",
-      "svg": "test-bench.svg",
-      "sha256": "105f0a23a293dc74aa3d919bdb854f5cf9727d01e44b85f8223433e92ccf323d",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "id": "resume-here",
+      "label": "11 · RESUME HERE",
+      "svg": "resume-here.svg",
+      "sha256": "99edbbf2ce24966ed00b217b8dce48ed0d1b2117684b9857eee1b3224f5ffe31",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
-      "id": "patch-review",
-      "label": "12 \u00b7 PATCH REVIEW",
-      "svg": "patch-review.svg",
-      "sha256": "a9b4f8c6b1420c412317e413678a3d308a82a88d052caef16a0af810784b0c56",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "id": "choose-an-approach",
+      "label": "12 · CHOOSE ONE APPROACH",
+      "svg": "choose-an-approach.svg",
+      "sha256": "308b0e4f27d376d61b84204bd6f8a612f41e6f859af3587ecd55f4e09dbc7bda",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
-      "id": "merge-together",
-      "label": "13 \u00b7 MERGE TOGETHER",
-      "svg": "merge-together.svg",
-      "sha256": "65780326a359a406a57d0b50e458457119cb24a9a8ce976b524cd6f259077f7e",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "id": "show-the-working-result",
+      "label": "13 · SHOW THE WORKING RESULT",
+      "svg": "show-the-working-result.svg",
+      "sha256": "79bf226ebe8b18b6f476354197b9104829883ad3bcdf1f0f69b5a063b2e91a75",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "release-crew",
-      "label": "14 \u00b7 RELEASE CREW",
+      "label": "14 · RELEASE CREW",
       "svg": "release-crew.svg",
-      "sha256": "81f43536c9d0f0c51d66dab61c8a0a14a0941404bac1e2beda11c90e9d6778ca",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "471bc30f18e100bfd9714ec9a699da49d0e2cc1d9f438cc0bbce83ce87667f9f",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "paused-workflow",
-      "label": "15 \u00b7 PAUSED WORKFLOW",
+      "label": "15 · PAUSED WORKFLOW",
       "svg": "paused-workflow.svg",
-      "sha256": "a5c61badfe0388511fd23d61a65602ead587e226f9b673f2535dce3bdaab3c80",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "8e2f12a041c4658cb5aae73c0ce29020ac3f69299f8fd75e727216303b0b1df7",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "workflow-decision",
-      "label": "16 \u00b7 WORKFLOW DECISION",
+      "label": "16 · WORKFLOW DECISION",
       "svg": "workflow-decision.svg",
-      "sha256": "953db3d2a20ab9d08620389e8681860961b3f84e3b26966498e0bf9dd17deef3",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "d88f65e3df24d8fe11f858321a12223852c06c4e3d1320983b17c90921cf5c18",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "team-planning",
-      "label": "17 \u00b7 TEAM PLANNING",
+      "label": "17 · TEAM PLANNING",
       "svg": "team-planning.svg",
-      "sha256": "dc600a21e9aa3a5e2fc6bd06a5b1cdf587a8d76bf10c84c79aab452a254d6992",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "3ecd1d55c996d837d3d40e4e85668cdd333122a02c2a7396663cf1a8cf10297b",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "product-roadmap",
-      "label": "18 \u00b7 PRODUCT ROADMAP",
+      "label": "18 · PRODUCT ROADMAP",
       "svg": "product-roadmap.svg",
-      "sha256": "8d5bf6d0c9ffdefe613de9b4d86013bb4bf6d264ca94fc4bca2d0aa0819c707c",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "b9863648f3b19069285fb1885191cd5e23703f52979988a5d3e5ce8e788275b3",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "goal-compass",
-      "label": "19 \u00b7 GOAL COMPASS",
+      "label": "19 · GOAL COMPASS",
       "svg": "goal-compass.svg",
-      "sha256": "aa52d8d1bfc50be17f7ba7c0e0b180dbd4b66e406ceb9824202576323b3f17af",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "30485e526997e0ed05aff799850ee1982a6759c1f575a50e9fc2078d63b49b0f",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "scope-lens",
-      "label": "20 \u00b7 SCOPE LENS",
+      "label": "20 · SCOPE LENS",
       "svg": "scope-lens.svg",
-      "sha256": "4985566b614ebb5e578090c126b931e13e7a78e3232f209969856ed11da15b83",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "b6202b89962e84b0fecfa6c8a8dcf3848151e1bd74bd302db62f650681282f88",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "time-blocks",
-      "label": "21 \u00b7 TIME BLOCKS",
+      "label": "21 · TIME BLOCKS",
       "svg": "time-blocks.svg",
-      "sha256": "5d9c33cdf00dc7ace2c1d561766c08237d51e49d76779d5e58ee070c95586d4b",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "86456f9ff8b1326cb9a63a5e90af23d702862c5a4a91b6e2de4d00ad7abace63",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "priority-balance",
-      "label": "22 \u00b7 PRIORITY BALANCE",
+      "label": "22 · PRIORITY BALANCE",
       "svg": "priority-balance.svg",
-      "sha256": "1bbcf35d2f681890a8bc8c973ff27a77d2fcfa69be79118bf8011afd5c44c50e",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "84dc57b7d175598198e9c98ab63351da33c6f8df12fe9d5a19b53de0fcffe635",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "plan-shelter",
-      "label": "23 \u00b7 PLAN SHELTER",
+      "label": "23 · PLAN SHELTER",
       "svg": "plan-shelter.svg",
-      "sha256": "6fb69dc2a14121f77d7c5c5dd06b358b8538b8faf727259505fb2cc82a76a801",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "72b7a2a0814d21a758c8988ffdce034c5323a980be4e9a641e1a1b53e6589560",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "room-to-grow",
-      "label": "24 \u00b7 ROOM TO GROW",
+      "label": "24 · ROOM TO GROW",
       "svg": "room-to-grow.svg",
-      "sha256": "9e2f1dd9a290374c6855b80e4ca42091affa39c74d0802cda11841693ba7cd3a",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "1442deb59bd66b1c424c834868b4c15eaadb0cc3957985ccc4370c9ef0b44fc9",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "successful-launch",
-      "label": "25 \u00b7 SUCCESSFUL LAUNCH",
+      "label": "25 · SUCCESSFUL LAUNCH",
       "svg": "successful-launch.svg",
-      "sha256": "7a05f3eb1f33f41fd9d3c3f6de25e5047e8b989827d4f8b91d42821a516e5915",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "491c22dfcbe96862f1c493ad3d1c6789ee5b59f8c8b071b0a084e207bd438b67",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "milestone-reached",
-      "label": "26 \u00b7 MILESTONE REACHED",
+      "label": "26 · MILESTONE REACHED",
       "svg": "milestone-reached.svg",
-      "sha256": "8fba7e2a6b105095e8325b685bdc8977b0a2db251e3b94a9a3e7dbaa5616a2f2",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "8a48c41adfade0d1aa30f0b0d8e23961b414b57bcc8a50705752b05c75392e88",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "finish-line",
-      "label": "27 \u00b7 FINISH LINE",
+      "label": "27 · FINISH LINE",
       "svg": "finish-line.svg",
-      "sha256": "0d5b277b22165fb497b88c36f8f3eda7227e24a8f6f308658b39d5a2e03bc3e6",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "ea6f7682cea9ab9f14fbbc251fd22e797ff1db7a7d9a2429ae86617ff8ff41c3",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "ready-handoff",
-      "label": "28 \u00b7 READY HANDOFF",
+      "label": "28 · READY HANDOFF",
       "svg": "ready-handoff.svg",
-      "sha256": "bd3942bb3b98bc56efac8b4d55d553759db4e0d32908cf489aafb69d95b13a01",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "13eb3d4abeb42ba0cf4f97f5dcbe627e3b28212ec8e6b4c11e6a58434f3b0010",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "release-window",
-      "label": "29 \u00b7 RELEASE WINDOW",
+      "label": "29 · RELEASE WINDOW",
       "svg": "release-window.svg",
-      "sha256": "c3f43929d9ecddf25952f3f6a5162e091431b72a8a9d02643816bd403dd9fc2b",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "0457e75060c5365dd4660c415070e822a085869e3d3ba4afb8b66e0fc22b6b3e",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "signed-sent",
-      "label": "30 \u00b7 SIGNED AND SENT",
+      "label": "30 · SIGNED AND SENT",
       "svg": "signed-sent.svg",
-      "sha256": "9e919c58de2ec8febbd4029dc519732e1340adc48458e3a914eaabf4099b3193",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "c7369d4cc2cb576ca888eda4a824dd119fa6738d55850a8d27ac933b32eacc44",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "soft-landing",
-      "label": "31 \u00b7 SOFT LANDING",
+      "label": "31 · SOFT LANDING",
       "svg": "soft-landing.svg",
-      "sha256": "fae7f77845d0f7c3e8ca4dd1d3a312582d0abed6ae37ac7450bcecea3aadb473",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "076efd4f99f2635dc7414165a60520f83101f8b56072ef417956db6ba86d2f9b",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "live-beacon",
-      "label": "32 \u00b7 LIVE BEACON",
+      "label": "32 · LIVE BEACON",
       "svg": "live-beacon.svg",
-      "sha256": "bb693e4c6eeb7e41a4be9f80068d8178927eeff4aadf8ee34c4acc251d6f94b1",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "840eafee53909188e4ba081031e733e5907cb8f432787def4ccdaf6ca2ee60cb",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "document-library",
-      "label": "33 \u00b7 DOCUMENT LIBRARY",
+      "label": "33 · DOCUMENT LIBRARY",
       "svg": "document-library.svg",
-      "sha256": "004d246aa7c9e177245aae8e975b3d881985f519a9f3f45f75e825a14f09f539",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "cbbef25e96c6fa26ee5bc48347e91545df49da341484ad401ca75d39ecea9a3e",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "document-search",
-      "label": "34 \u00b7 DOCUMENT SEARCH",
+      "label": "34 · DOCUMENT SEARCH",
       "svg": "document-search.svg",
-      "sha256": "921d2b423f23bef8e34e19f8da0be563ac156b850459a8b56629d3558169686b",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "e8e0100496810030a494808d185bdd233e67c215b915f009c2b6996a1e4c3f22",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "open-notebook",
-      "label": "35 \u00b7 OPEN NOTEBOOK",
+      "label": "35 · OPEN NOTEBOOK",
       "svg": "open-notebook.svg",
-      "sha256": "18196a683b4b7b87a1b466e50f25e6ee02bb50732afa1490c1e3e0fdfe69d77d",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "a57b512c18a0886ce47dab930a6b348a3e1688d587eb321cadecde355df42cef",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "version-history",
-      "label": "36 \u00b7 VERSION HISTORY",
+      "label": "36 · VERSION HISTORY",
       "svg": "version-history.svg",
-      "sha256": "6c32742863a9f8b99a57caefa7f831738bce4964d2a1b46e4bad12480eaa2b5f",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "843282544b5a9f41ffa796838e619e6815f32e4e6764496a65c0c745a818a4ad",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "empty-inbox",
-      "label": "37 \u00b7 EMPTY INBOX",
+      "label": "37 · EMPTY INBOX",
       "svg": "empty-inbox.svg",
-      "sha256": "dab99c6df1f1d5c7db2b9fc813455e9dccc5bbbc98933efaa3a94d693bdb06a1",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "35fefde0fc8d94d400773b307dd604956df28010947c520cb2d766f2c6ff874a",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "team-conversation",
-      "label": "38 \u00b7 TEAM CONVERSATION",
+      "label": "38 · TEAM CONVERSATION",
       "svg": "team-conversation.svg",
-      "sha256": "8519dbc64b0f9175e3f9f5012a1dd40bab38ad37fdc29c1400be1a6ccaca239d",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "5cbf6098be115314299cc21ba4bec990f7ae3705ad4ca408ec86d8448706fc44",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "notification-bell",
-      "label": "39 \u00b7 NOTIFICATION BELL",
+      "label": "39 · NOTIFICATION BELL",
       "svg": "notification-bell.svg",
-      "sha256": "d928cc654553e714d4505dd3c21f64cd877d9cf8a9a6449dd48cccb2900d0f61",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "093688d4df391abbf865cb53790b3b96b0cbfe11ad4e22013a2a973cc1a37caf",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     },
     {
       "id": "outgoing-mail",
-      "label": "40 \u00b7 OUTGOING MAIL",
+      "label": "40 · OUTGOING MAIL",
       "svg": "outgoing-mail.svg",
-      "sha256": "416bd92c2d8a2f65492ec0e688021278fbd439392a0f3292107cf4e383e0ba65",
-      "approved_in": "all-backdrops-v2",
-      "review_report": "all-scenes-backdrops-final.md"
+      "sha256": "d4bfe0a71fd6711d34b070824db733e53386d4e796a145733d409f5d065d4cb8",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
     }
   ],
   "motion_studies": [
@@ -440,12 +440,12 @@
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
       "verified_at": "2026-11-28T08:15:09.775965+00:00",
-      "source_hash": "6c003ee831991995cefc5b9cf8511f3251c2df22b45956c760272ad24c37deca",
-      "verification_report": "automation-motion-native-v6.md",
+      "source_hash": "3e0bf3e78aa642d4e2cde351336abaabd0ef2fa0571509b410d09a6fdaa333e3",
+      "verification_report": "automation-backdrops-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/DailyBriefingAnimated.jsx",
-          "sha256": "1a019fc85fbfdd9956a6f0e742a0c7d92c5034f877f271561c885f2354db49c5"
+          "sha256": "58d556bde5e6272e482ce563b56f97a0590b01ea97a4648398d5ef1f070fdbb3"
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
@@ -476,6 +476,14 @@
           "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
         },
         {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+        },
+        {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
         }
@@ -484,116 +492,124 @@
         {
           "id": "daily-briefing-00000",
           "svg": "daily-briefing-00000.svg",
-          "sha256": "5c1b1ca899bd10fe10ee65d1bce3fdf2970d258c4480de300ad84e5b58744584"
+          "sha256": "e7f41ea560a6272801f7f6b8d45bfc07e3d1a32fe71d030e9fe7c95af96aed39"
         },
         {
           "id": "daily-briefing-00300",
           "svg": "daily-briefing-00300.svg",
-          "sha256": "30236998e14e7c09be79b67349ba2704867513f180d79de74d8c79e626276490"
+          "sha256": "1ba51da5278d12bb290ce2e49c1e8141d5f470c4456ce75012896c0277614c61"
         },
         {
           "id": "daily-briefing-00800",
           "svg": "daily-briefing-00800.svg",
-          "sha256": "39e497cc065110f4ae33e9ae1f1fe320ef2a8624c40768a498f0e7156f22d287"
+          "sha256": "745830d80c44614fc83a4f605447ef1709329e1c208405033504fbe5a6544dbf"
         },
         {
           "id": "daily-briefing-01400",
           "svg": "daily-briefing-01400.svg",
-          "sha256": "2f5bd423a13a16579a1a4c58a61830051aa0743c49c2b09dccf8f2aec108e2c8"
+          "sha256": "8ba3c90c8f1d9396de72ece957b1c5c321b7b961f59a02e2636ebe2f877eed78"
         },
         {
           "id": "daily-briefing-02600",
           "svg": "daily-briefing-02600.svg",
-          "sha256": "32da8cb344277b18b245fd142881f0e8643c450fcb7cf4df02322885adeb041d"
+          "sha256": "623aa06d89ed0c821ccd061f256eb34bfc76da49069c87612d5e072161b93cb9"
         },
         {
           "id": "daily-briefing-02980",
           "svg": "daily-briefing-02980.svg",
-          "sha256": "1049731b22a9579a55dfe4d0bb51d4bddb813339e149cbd74b163822ca1c65f7"
+          "sha256": "1fabd9db23aeb525d34d2e8ed848e75b83eadb862ee25b0ec5f8971a9ca4ba0f"
         },
         {
           "id": "daily-briefing-03550",
           "svg": "daily-briefing-03550.svg",
-          "sha256": "0b84de95c545db952383a1c4c98aed09f64c2cdaa46b998283bffc40cd1ec508"
+          "sha256": "841d30d8ad0f1f45bd26e1949e05e5b74b625fbbb0df448aab84e7b0b1e9b31a"
         },
         {
           "id": "daily-briefing-04880",
           "svg": "daily-briefing-04880.svg",
-          "sha256": "1be35f14b939a2d99ba80104dfc9c469ec1591519634b4808bc7740e63bfdb73"
+          "sha256": "24c1269cb389c4b694a7ff97b430ca3e16daf6535242a36edbc36e10026ca542"
         },
         {
           "id": "daily-briefing-06780",
           "svg": "daily-briefing-06780.svg",
-          "sha256": "22c8a4a334cadb9511105fd683e9b190879c6a73e6ff4ce83ba4ae7de5e9716a"
+          "sha256": "d74a5e3b2272b6efa0509aedfb93a1fd65744d227c4864395c590b8736d285ed"
         },
         {
           "id": "daily-briefing-08680",
           "svg": "daily-briefing-08680.svg",
-          "sha256": "7b1e88004e310f8c16c499b7ebf3bb3fe357f4629dc5a040f685366f3cb4ceb5"
+          "sha256": "c08deb1a4886e432daa25915b8069a4a754d2c848b68f2ff1b91c728099ecc1c"
         },
         {
           "id": "daily-briefing-09440",
           "svg": "daily-briefing-09440.svg",
-          "sha256": "f31f0cea27b3aef231a96c1d5cc903c69d9d4821196ae38317eda120701c0369"
+          "sha256": "ab23773356d62f734a0de30ed81b9ff3d3627772a1233ebf55122ea2e66baa82"
         },
         {
           "id": "daily-briefing-10048",
           "svg": "daily-briefing-10048.svg",
-          "sha256": "8d277e0d0c9274dbd812894104e4669a77c9a44aa1bba69c28e1ab595e480673"
+          "sha256": "aa610c715a813ebe00afb8aa0bde7d99c27adef676dc741de26c9495d41e0f78"
         },
         {
           "id": "daily-briefing-10200",
           "svg": "daily-briefing-10200.svg",
-          "sha256": "bd56ae85ff4f02f7f3b4bfb370ace3d90b1efaa38b6772cd7ed206af274bc11e"
+          "sha256": "7bde49f5082ffacf7a6e67eace9d292b01da25dc67bfca3ba9d001a20206c8f3"
         },
         {
           "id": "daily-briefing-10352",
           "svg": "daily-briefing-10352.svg",
-          "sha256": "b729b3ac5db4e18c5eacc9d73e4a9f0d080360c0096f7313ee4b189f3cd58d1d"
+          "sha256": "43331b7453271464c29e1450b76ae43411ecfc0ee0d2bb2805584cc62d93c0b8"
         },
         {
           "id": "daily-briefing-12480",
           "svg": "daily-briefing-12480.svg",
-          "sha256": "5719c4f68f325120b53ba2be8b654c55fe2585252613fe45a96fe1040cc75ba5"
+          "sha256": "d0c0b36da041853e2702b558acdc8eae8f78f623a808a20850491ae2416d32a6"
         },
         {
           "id": "daily-briefing-14380",
           "svg": "daily-briefing-14380.svg",
-          "sha256": "20953104c16b597dba9b07e559a9101a85fa2a75eabac400dbf04bac1b304dd7"
+          "sha256": "cbbd9ffe9123f6b7e98bcda31ec19b67938f9d63f96e48c84e9b87ad2c67e4b1"
         },
         {
           "id": "daily-briefing-16280",
           "svg": "daily-briefing-16280.svg",
-          "sha256": "4bb8f726eee8aff88ffe790ffdbf9bad8dc28d34c1ac7e094669ca6126b2574d"
+          "sha256": "a76d261086d4baa4694fdd536786937c53d7fb7f96a304146ce982e382f44a9b"
         },
         {
           "id": "daily-briefing-17040",
           "svg": "daily-briefing-17040.svg",
-          "sha256": "059222bca42b01d23156273c4d9a7d6a905200e1015cc7c5f6d3b745d84f9c3c"
+          "sha256": "642bb222915bee433f7219677053d8fed7f02a9b8dd154d9c64a4a211e50714d"
         },
         {
           "id": "daily-briefing-17648",
           "svg": "daily-briefing-17648.svg",
-          "sha256": "e1f2b3b573828e8ec3405cb82b2075ec595feb1d749ac49045f13aa6ea4336ef"
+          "sha256": "175cfd3f7586f485d658d6b574db2531f98c5c5cd848a0ba6b96700c522ef23c"
         },
         {
           "id": "daily-briefing-17800",
           "svg": "daily-briefing-17800.svg",
-          "sha256": "ae1e8f3ef262f841dea7f699a629b69996a53cd103e907e4a81739a2e8c1dbae"
+          "sha256": "31909e6102cb32d074dcbce348d2ab7ed565f1d9d14c8a8babfd72835d427f38"
         },
         {
           "id": "daily-briefing-17952",
           "svg": "daily-briefing-17952.svg",
-          "sha256": "7035a4819698dce2d0da8aba188a86c8822d2cb5ef2c1b736f4aa2ecc1eb509a"
+          "sha256": "baff0d846ab1b7f337b8885efa8007d50767a363b7708971be3fb056d6c3f85e"
         },
         {
           "id": "daily-briefing-rest",
           "svg": "daily-briefing-rest.svg",
-          "sha256": "59de94672a8de744ec9bd5b81045a33153ac1d27041cf784e8596210c8e08ef4"
+          "sha256": "6c03677d6b052c679655856c514c5a1c4a916c68dc51aee0909059e8e6cdac08"
         }
       ],
-      "geometry_basis": "all-backdrops-v2 static canonical approval",
-      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
+      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "carried_motion_verification": {
+        "source_hash": "6c003ee831991995cefc5b9cf8511f3251c2df22b45956c760272ad24c37deca",
+        "verification_report": "automation-motion-native-v6.md",
+        "verified_by": "animation-owner",
+        "verified_at": "2026-11-28T08:15:09.775965+00:00"
+      },
+      "backdrop_review_report": "automation-backdrops-v7-independent.md",
+      "backdrop_verified_at": "2026-11-29T07:19:56.370Z"
     },
     {
       "id": "message-trigger",
@@ -601,8 +617,8 @@
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
       "verified_at": "2026-11-28T08:15:09.778186+00:00",
-      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
-      "verification_report": "automation-motion-native-v6.md",
+      "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
+      "verification_report": "automation-backdrops-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -614,7 +630,7 @@
         },
         {
           "file": "src/new-scenes/animated/MotionPrimitives.jsx",
-          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+          "sha256": "f736b6c4781fad4438d3228c41b4e68e0f65dd80df9d5f29d7129f7f81506ad4"
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
@@ -643,6 +659,14 @@
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
           "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -653,116 +677,124 @@
         {
           "id": "message-trigger-00000",
           "svg": "message-trigger-00000.svg",
-          "sha256": "e003fe5c414d243b3e6e6c594920271c355b5eda17bb552c5d396f8d24331e4c"
+          "sha256": "2a28088e0e4af1419a256149e557c05641dacf35ae472f77969af2076d40b033"
         },
         {
           "id": "message-trigger-00300",
           "svg": "message-trigger-00300.svg",
-          "sha256": "95621142952b2555e35da7d39f381e0415fd46fa3926e9433e80eff9bc1323a0"
+          "sha256": "9e53fbd43510f7b7c97a5c929b5bb812ea7e73df0c9c69a7740e0be50f031340"
         },
         {
           "id": "message-trigger-00800",
           "svg": "message-trigger-00800.svg",
-          "sha256": "09342ce7717ef72ab3d20d90364623e575aca754b7f7b229f3ed3a33f73970be"
+          "sha256": "5b810cb3953e76a5ff4cbbd69db6734ec0c17a1a79a5cadfedac39021fdea858"
         },
         {
           "id": "message-trigger-01400",
           "svg": "message-trigger-01400.svg",
-          "sha256": "bce9ce1fe60b5ab4e98112d395d083f2885f4f8e87d174de40b7e17f39739a03"
+          "sha256": "263b45a46510a39de31c560556667163e9bc2f08a5aa812e318e9d579329d3ff"
         },
         {
           "id": "message-trigger-02200",
           "svg": "message-trigger-02200.svg",
-          "sha256": "de4c6e56ea0998b1c2332f6230501327410f543854500e6cd261bede9626b32d"
+          "sha256": "8c0744d8b28ff61adb7420796640a14fb6b85a6e70e5c01ed9f1904e7f306594"
         },
         {
           "id": "message-trigger-02560",
           "svg": "message-trigger-02560.svg",
-          "sha256": "18abd599ffe98177692cb54ff9597419ec8648b62033d203cf140d24bf61a5b5"
+          "sha256": "8d744cff8c9683ac41242e6a1e5d5f169e08a9dbf7601121dfb34ac7ae5ccf17"
         },
         {
           "id": "message-trigger-03100",
           "svg": "message-trigger-03100.svg",
-          "sha256": "d00ed48a81079210ac31d7e5c2a121b0940718cb7025ae97937880fa4c3a5122"
+          "sha256": "44afb6a8e5d52158d4dd4d9558d18c701532233b1437bf274be18bf39ba885de"
         },
         {
           "id": "message-trigger-04360",
           "svg": "message-trigger-04360.svg",
-          "sha256": "42aa11cee4aca1d69788098574b75763dbc5fcaa790577f5ca3a35476d4e4526"
+          "sha256": "282db635fdb03e015a96f8553e7b10ab857ddcb12cbcaa5e95f058cf808db1c7"
         },
         {
           "id": "message-trigger-06160",
           "svg": "message-trigger-06160.svg",
-          "sha256": "d42156e1f5cc8d7fa03333225e634666795335c19a10e10ca17c4cdb9415617f"
+          "sha256": "966fd2898392a2d13267eef64283578c75e3251678658688abc2954304806f00"
         },
         {
           "id": "message-trigger-07960",
           "svg": "message-trigger-07960.svg",
-          "sha256": "222533f6627921c542415ded2ac0a27a2df4ab07c3ffec0d210fac45ee8d7efe"
+          "sha256": "fe989d4a5348142f7f226b83c76413af2c8c65183bb680cc7f38ae5ab55884c8"
         },
         {
           "id": "message-trigger-08680",
           "svg": "message-trigger-08680.svg",
-          "sha256": "efaf24d104d57f35ae5da60f39fff9bbecb4fbfb3ae0c6397ce90e8b9b1002d6"
+          "sha256": "29e1ba60b602269cfd5c2580980d06d4b435810d8b34e77b67157e42131501f3"
         },
         {
           "id": "message-trigger-09256",
           "svg": "message-trigger-09256.svg",
-          "sha256": "335926a5f15aa72c8398f7d6d5869d03729dac8beb0f779cb4387dd3400910b4"
+          "sha256": "dc707f16e2df94b0f962899e0e0c67bcfef6f88bbcd093abbe8f029e7eeb34eb"
         },
         {
           "id": "message-trigger-09400",
           "svg": "message-trigger-09400.svg",
-          "sha256": "94205255d65eb1eb4a957862f6403a728d6373a33f19190a59c4f2835965a6fa"
+          "sha256": "781ac60ca562b2cef823145f0f221e6e5099035b993c850b82752f63a6d3dc3a"
         },
         {
           "id": "message-trigger-09544",
           "svg": "message-trigger-09544.svg",
-          "sha256": "16629da720f65660105d00ef9b17024e6b0e0318552c591988dc75da5570e9e5"
+          "sha256": "be853d2b61b5583b5929a44898307b0629b65a4e946657bec43760b633c900e9"
         },
         {
           "id": "message-trigger-11560",
           "svg": "message-trigger-11560.svg",
-          "sha256": "59f6cb8a8a945f3c02fa0c3de3e430d630f5b60834d6bc4fddbc29e260951532"
+          "sha256": "f9e9217513a550bca976dcc0b7e4ca2c487c4a387836b8a163ea806564313831"
         },
         {
           "id": "message-trigger-13360",
           "svg": "message-trigger-13360.svg",
-          "sha256": "6c90fe3f69cb0d3966897f8be90a15a7ea278515ba6798e2be915f5a5aa4587e"
+          "sha256": "ef4b01dd7cae56af986213f93d4edfaad8d452b99f280cc8ba7fba13c1428c52"
         },
         {
           "id": "message-trigger-15160",
           "svg": "message-trigger-15160.svg",
-          "sha256": "09061167b41ee766a8173252acee0cea71a400f1a81d1f78afb4ccee3dafe585"
+          "sha256": "cdd67f55b74126a82df1fd0d308427cfe284f08ceed778d8774e7cdc1ebd7e2a"
         },
         {
           "id": "message-trigger-15880",
           "svg": "message-trigger-15880.svg",
-          "sha256": "91dbf2d57199e8cee91429236c9a099b4b418884ee911f4799260e09f4f41a2e"
+          "sha256": "49ac3244a1594b7dd6d8d67bc2f0e9883a80f77a65799df5c19f1bcb7a0e7f2b"
         },
         {
           "id": "message-trigger-16456",
           "svg": "message-trigger-16456.svg",
-          "sha256": "460b6e254e1fdeef492e9f5650a3f55803038d2f2f5e18314086a50969ce79e3"
+          "sha256": "6ab1f22a15050f1aef71c3c7deef21f415b4da7385133553fefacb7080b40252"
         },
         {
           "id": "message-trigger-16600",
           "svg": "message-trigger-16600.svg",
-          "sha256": "b51ea8e33d65f50d059fa179005d2526ad7c57be07e3699fc06eecbfcb1c1473"
+          "sha256": "ea85338f109d1bbb755acfad7e7af1b75025051ea418115fbea216aa95f4af80"
         },
         {
           "id": "message-trigger-16744",
           "svg": "message-trigger-16744.svg",
-          "sha256": "4b4d1e3850e71623bddc5020081d50290f8ea0f45cf1bd596fa78eb8ea3a3153"
+          "sha256": "fe40474918ddc2b4af84d00658623f74cbbc271173d518eb36870975d5d68229"
         },
         {
           "id": "message-trigger-rest",
           "svg": "message-trigger-rest.svg",
-          "sha256": "523897945f3d273de5b921850abf79ee5dc12b5c9313fe2dbfd8b2cadfee4985"
+          "sha256": "05c269f26549829787878d9c2d47a82587d1ad33c2e1cc5dbf8571792048c137"
         }
       ],
-      "geometry_basis": "all-backdrops-v2 static canonical approval",
-      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
+      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "carried_motion_verification": {
+        "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+        "verification_report": "automation-motion-native-v6.md",
+        "verified_by": "animation-owner",
+        "verified_at": "2026-11-28T08:15:09.778186+00:00"
+      },
+      "backdrop_review_report": "automation-backdrops-v7-independent.md",
+      "backdrop_verified_at": "2026-11-29T07:19:56.373Z"
     },
     {
       "id": "ticket-to-task",
@@ -770,8 +802,8 @@
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
       "verified_at": "2026-11-28T08:15:09.779880+00:00",
-      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
-      "verification_report": "automation-motion-native-v6.md",
+      "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
+      "verification_report": "automation-backdrops-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -783,7 +815,7 @@
         },
         {
           "file": "src/new-scenes/animated/MotionPrimitives.jsx",
-          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+          "sha256": "f736b6c4781fad4438d3228c41b4e68e0f65dd80df9d5f29d7129f7f81506ad4"
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
@@ -812,6 +844,14 @@
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
           "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -822,116 +862,124 @@
         {
           "id": "ticket-to-task-00000",
           "svg": "ticket-to-task-00000.svg",
-          "sha256": "391a2deb2cc5faf22f9c8c6fd726f74537b0942c174f553dc17690d8b5931316"
+          "sha256": "6e55ac7a689667fbb4f68e5878c2fc5653f64a5c02f216ae4df6b62e55c1a736"
         },
         {
           "id": "ticket-to-task-00300",
           "svg": "ticket-to-task-00300.svg",
-          "sha256": "76d4260653cee0f5333ff03262a906fd09603865855ca7033d7fb3ee0e0da926"
+          "sha256": "80443a6baaf5b025dfee1efe7c0aaa4e28dedb4af5f3dc265ac64d4054dcc494"
         },
         {
           "id": "ticket-to-task-00800",
           "svg": "ticket-to-task-00800.svg",
-          "sha256": "123d551b3262ba9d3cf07896fad2c133c9a094123af7901e86e23c3cbab42753"
+          "sha256": "94a8efb25f31a11da6226b9db1fb2eac7c9b7263f6d1a0a680226a4fdd2f8699"
         },
         {
           "id": "ticket-to-task-01400",
           "svg": "ticket-to-task-01400.svg",
-          "sha256": "ab94f9bb1c767fadbbe1dc9e22f9874975c64b2ea7853ae5c541bad285a4f1f0"
+          "sha256": "8d3500c87f7db71d32479c3e6a3932b7d2068908fec96cadfc54b25ae60389b0"
         },
         {
           "id": "ticket-to-task-02200",
           "svg": "ticket-to-task-02200.svg",
-          "sha256": "7a8c73abf0ae67dc836143561212a8ea9f4c2b6ce76084d46f4e6f43a8b833c4"
+          "sha256": "05f23b701af0394a444d9cfbe8daf9a989b89fb5c109cb00b5f4a64aee4acca0"
         },
         {
           "id": "ticket-to-task-02580",
           "svg": "ticket-to-task-02580.svg",
-          "sha256": "460be38603e6e3aca07909e5a582c009529533d2e0af31e67b4c6dd097f26375"
+          "sha256": "b250e3b0961b5a5b1d5cc33d3a3f61c2be42493a4c640074234cdc2e6c9a4c3f"
         },
         {
           "id": "ticket-to-task-03150",
           "svg": "ticket-to-task-03150.svg",
-          "sha256": "296769b514bc8e4f128effb3277c670e8dff5250bb978c84248fbd8d580e85bb"
+          "sha256": "065c5de6898605e1194b967f7676956467141efbf3f242f08403148912cdce9e"
         },
         {
           "id": "ticket-to-task-04480",
           "svg": "ticket-to-task-04480.svg",
-          "sha256": "bbb9b6c50db6ec3fc4874258baebdf570637cf2fbebfcd8d8c67bffbf4b4f5ba"
+          "sha256": "5fbdc0520a359c8d02e92480374e0ec4c1992b7712d5d2440361ea1d54e5b8a2"
         },
         {
           "id": "ticket-to-task-06380",
           "svg": "ticket-to-task-06380.svg",
-          "sha256": "741027e6af5f6ccf9d5c05b3d7d7e9b13be0619923fa25d0f4bea4a70ea46cea"
+          "sha256": "cce3d911f85f8e27c85cd2662da8494a2954fd581bb1b5693ea2388d08cb6100"
         },
         {
           "id": "ticket-to-task-08280",
           "svg": "ticket-to-task-08280.svg",
-          "sha256": "8049d142167169d915319f8ba0ae6976d62273f4f7d9c670d41d934804b92a36"
+          "sha256": "850d92ddf214b0375f1ee516b6b48170b98f792d5bfc9ca3cd4d7cc2a2390e1c"
         },
         {
           "id": "ticket-to-task-09040",
           "svg": "ticket-to-task-09040.svg",
-          "sha256": "0489f9ad267897366bbc93a83745ffb0e820a7551d3ccd68af1467fd4ccd9722"
+          "sha256": "d8f429a75f948c8dbb9aa451217f553f358ab5d51bed199320b2e22107415e90"
         },
         {
           "id": "ticket-to-task-09648",
           "svg": "ticket-to-task-09648.svg",
-          "sha256": "e11212a7eb212a64d3969f6a3ca008d7d474c5c8a117a4e407b674f48b254909"
+          "sha256": "8cf6aa3a8a2d4d2283a9e110c2b3136bfc79a9affcb47c5fc499e0f23b9873ff"
         },
         {
           "id": "ticket-to-task-09800",
           "svg": "ticket-to-task-09800.svg",
-          "sha256": "87560c3574a47725e43df7fdcc9e0ce79c3e176a96a5418d86e938f3760753ee"
+          "sha256": "3e8b134ef627368baa87f885137192c8d9d834575f96e89227da36dabceb85fe"
         },
         {
           "id": "ticket-to-task-09952",
           "svg": "ticket-to-task-09952.svg",
-          "sha256": "90c6d7c3336d46a23ed8493c221172f7f9be8f58f1c2d44662f2118549c7b794"
+          "sha256": "1a89020ccc0d7ae629a6b375dde47ab0504db7fde96e4bb30c5781989e1454df"
         },
         {
           "id": "ticket-to-task-12080",
           "svg": "ticket-to-task-12080.svg",
-          "sha256": "9a6f3be3687f3701ccdc735a08ed529d61de6b7ff150cc217a91d92035263ae4"
+          "sha256": "8dea9e5e98dfa1cc03ada6fef93396cb44ad58f49c40e820fb5028ae0803def2"
         },
         {
           "id": "ticket-to-task-13980",
           "svg": "ticket-to-task-13980.svg",
-          "sha256": "3440dccea693de0e0ed20cec781b75a3c84005ea5b2476156560b9fb5ce0f285"
+          "sha256": "f35d537a05926bd68d74ee674f64ffae49be3271b366967b547d0c408e02ae65"
         },
         {
           "id": "ticket-to-task-15880",
           "svg": "ticket-to-task-15880.svg",
-          "sha256": "ec3f210a971bdd9d7095ca28a2b0614610194ccbfba32e6891a644a33f265fa1"
+          "sha256": "35b410ff7521748c90ee4466924dd58db1bcc88c3c0b534aad78864713672963"
         },
         {
           "id": "ticket-to-task-16640",
           "svg": "ticket-to-task-16640.svg",
-          "sha256": "ee6aea60cb20ba602d597b3c52cffa9ca3f715a6e4e7e8afca6bd87660c1165f"
+          "sha256": "3e3748f33b005d25327de1cb08bd996457ecea9e49c2457bd716ab4ef2323204"
         },
         {
           "id": "ticket-to-task-17248",
           "svg": "ticket-to-task-17248.svg",
-          "sha256": "4e8fea70bd222b20f9844c16087b05fbfae41b8bef0e5320856cf77dec04b3fc"
+          "sha256": "42149ef00089b3e8bd239ae61cea9846ebd0cb4ed1be59c38d16701dc2534019"
         },
         {
           "id": "ticket-to-task-17400",
           "svg": "ticket-to-task-17400.svg",
-          "sha256": "52689b6503ec0fcb44af42175688d04174d07a63a2b03dd54e2f192af6d5c599"
+          "sha256": "388f45faecc72dc4952fc1b031f02bb30b5b7653666d4d291194617483397559"
         },
         {
           "id": "ticket-to-task-17552",
           "svg": "ticket-to-task-17552.svg",
-          "sha256": "57df1cd0f11eae348e824674657d6d89ae5d1721ce60a71e8a8477a0e0d71d01"
+          "sha256": "40fb8d459fa953a68c759b0621103a61b576af63b4fe8e70ebacd59bcbc5fae7"
         },
         {
           "id": "ticket-to-task-rest",
           "svg": "ticket-to-task-rest.svg",
-          "sha256": "9af011f3fc45acaa7b4bd0aa103922fcbb8fcb037762ed70cfb1db44a0b63ab2"
+          "sha256": "17f4b26c7997cce78376d646ab8aa5847b2060005e5e5ea029051f4b6c1b02e7"
         }
       ],
-      "geometry_basis": "all-backdrops-v2 static canonical approval",
-      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
+      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "carried_motion_verification": {
+        "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+        "verification_report": "automation-motion-native-v6.md",
+        "verified_by": "animation-owner",
+        "verified_at": "2026-11-28T08:15:09.779880+00:00"
+      },
+      "backdrop_review_report": "automation-backdrops-v7-independent.md",
+      "backdrop_verified_at": "2026-11-29T07:19:56.375Z"
     },
     {
       "id": "agent-dispatch",
@@ -939,8 +987,8 @@
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
       "verified_at": "2026-11-28T08:15:09.781825+00:00",
-      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
-      "verification_report": "automation-motion-native-v6.md",
+      "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
+      "verification_report": "automation-backdrops-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -952,7 +1000,7 @@
         },
         {
           "file": "src/new-scenes/animated/MotionPrimitives.jsx",
-          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+          "sha256": "f736b6c4781fad4438d3228c41b4e68e0f65dd80df9d5f29d7129f7f81506ad4"
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
@@ -981,6 +1029,14 @@
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
           "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -991,116 +1047,124 @@
         {
           "id": "agent-dispatch-00000",
           "svg": "agent-dispatch-00000.svg",
-          "sha256": "1e72cc6dc6a8396bea303f0f6e7e9a2d4d06c43cbb9604066b16893350b6766d"
+          "sha256": "34ba13dbefb97e1cfd7eaa3095e0e45f2f712291ab5c5ab2a8c040c1cf4eb0bd"
         },
         {
           "id": "agent-dispatch-00300",
           "svg": "agent-dispatch-00300.svg",
-          "sha256": "eac8befb0a2b3105443894539171aadee9baff87ca00e785c7dfaeb3e4c4ce08"
+          "sha256": "b92bc7027ba734167a2428a48de0fb80f3e1d017b3b1708bf2515d80401d45c7"
         },
         {
           "id": "agent-dispatch-00800",
           "svg": "agent-dispatch-00800.svg",
-          "sha256": "c11552a4e0a21e38cdd3db9234bbb5ac3ec261ef6549d6bdd74b728354e34543"
+          "sha256": "73bc069aa58839f642cad93d36c8c6a6d924a84cfb52916cf98fa46160a40479"
         },
         {
           "id": "agent-dispatch-01400",
           "svg": "agent-dispatch-01400.svg",
-          "sha256": "b4672992e9f90310d22b9aa42e1126aa2d144d80cee2c579fe17f4fa1dd2e00e"
+          "sha256": "708cded4759a4babfa9ad96f702c409461a2fa5753ff80eed60ec1ce123b885c"
         },
         {
           "id": "agent-dispatch-02200",
           "svg": "agent-dispatch-02200.svg",
-          "sha256": "69cfca4c4441cc7bc5ae4dc03cf5e79816584580a5c886ff5caf68eea6c86557"
+          "sha256": "a3e4ea74ff4ade9573724a65a0dd69474ef43da96d53973e21239de46a6d888a"
         },
         {
           "id": "agent-dispatch-02650",
           "svg": "agent-dispatch-02650.svg",
-          "sha256": "0a1f8dde319bf1096a3056156990053d840b3b7dfde1bc34b2b34312590d3bd4"
+          "sha256": "0b2a8f39920290e0ab6fc5c3d4ec76e4bae31ae767947d65ceefb1a2e0f3569a"
         },
         {
           "id": "agent-dispatch-03325",
           "svg": "agent-dispatch-03325.svg",
-          "sha256": "b5d51fba8aeceda647a25ab1369919343579b0a59d725ab3f6b957020d841bf2"
+          "sha256": "73f5548a407dc5420751ab6c602b22470426cf29159faf2ff2e7345b4c45311a"
         },
         {
           "id": "agent-dispatch-04900",
           "svg": "agent-dispatch-04900.svg",
-          "sha256": "09937fe457d8278d6418caca4c5a1883d3492d414fbf3e59c66909c64d105067"
+          "sha256": "7cfaa3eedb164eab04300e96ea6d8a55ba390346f9758ac69fe7e6bb7836e910"
         },
         {
           "id": "agent-dispatch-07150",
           "svg": "agent-dispatch-07150.svg",
-          "sha256": "14317fcc80cdf6108c14c7a0737e71ec3b6086fc021be90ad75c4ce6c409ae53"
+          "sha256": "c7d2a612d604b4b977bf4c55fc585104850383b7d34fc95f181848715483c76b"
         },
         {
           "id": "agent-dispatch-09400",
           "svg": "agent-dispatch-09400.svg",
-          "sha256": "9470e8416422586c187e319129cfa93d270f57ca632bbc6810b75c91759ec0fd"
+          "sha256": "ff297f856e23caa57ffe96422b2c5f69fe4cc79293cc0e404d420a53a1ef0fc2"
         },
         {
           "id": "agent-dispatch-10300",
           "svg": "agent-dispatch-10300.svg",
-          "sha256": "e40593c069878355341e4928c0b10af3940a2aa81549219407ccc95452efc49c"
+          "sha256": "064f4ecf196f3325e5161cfa0cd7f42c562812ce95ea2277cc3033395b69cf2f"
         },
         {
           "id": "agent-dispatch-11020",
           "svg": "agent-dispatch-11020.svg",
-          "sha256": "80e7b876cad8daf2ac3cde5fe74b0a758768070ec906ea96597d6b50ed9fb5ef"
+          "sha256": "bfe3b5e0ed316bc177052ac8d25665dd87b1f874dcbedd33a1bb55d4da3aadad"
         },
         {
           "id": "agent-dispatch-11200",
           "svg": "agent-dispatch-11200.svg",
-          "sha256": "14961c6c8de082b6d0256008b7763ef615ec635e7244e2044c1c10c91f38b375"
+          "sha256": "697ff8e3dd5d04edbf346bca8128dca436e5af151b6963a406459b91e189ad4e"
         },
         {
           "id": "agent-dispatch-11380",
           "svg": "agent-dispatch-11380.svg",
-          "sha256": "416ecaa1f839ed6909e003ea96c549dadad0519fbe7cddb1b153cd3d1edd5fa6"
+          "sha256": "04bcd95cb6090ab4494aa7559ba2dd30ba419efd84e8cc81ad29ef33e06d69c9"
         },
         {
           "id": "agent-dispatch-13900",
           "svg": "agent-dispatch-13900.svg",
-          "sha256": "c771096d0b8e84b9af603270bafd3a7dc8e56658058029fee0166cc5a3e5df1b"
+          "sha256": "ff471bf6a4c26fe2550dc5dca0ee3e19de4ab81f1a6779ada930cd580a12cb4c"
         },
         {
           "id": "agent-dispatch-16150",
           "svg": "agent-dispatch-16150.svg",
-          "sha256": "cc18e7cc965ae4f1fc8cc819c3bf63a3d66fd0681c179684e5422eb5148f99ab"
+          "sha256": "191c54bd7a0e7a85595bff93d12a022b846a9b77ff4d91bed01f720b240e1568"
         },
         {
           "id": "agent-dispatch-18400",
           "svg": "agent-dispatch-18400.svg",
-          "sha256": "95a7964ac0bb9466513fe9094c296118d2846d5d3873ba0f44175057f3b3be75"
+          "sha256": "cad9e27f29c2cbd8267d6701812cec89a6e98369ce8fd09b7fcdca810337bc88"
         },
         {
           "id": "agent-dispatch-19300",
           "svg": "agent-dispatch-19300.svg",
-          "sha256": "06b19afc805c6541d5204a253d1990642112e26c73d25cb6739669308b585162"
+          "sha256": "f789e451c177dca47dfa1ddf840936e523e8004b5445cad5aeb218b2bdbdd1d5"
         },
         {
           "id": "agent-dispatch-20020",
           "svg": "agent-dispatch-20020.svg",
-          "sha256": "1a1863df69d91148077a50b9caaa7f3b16f5612047c295a099c809e17957bbd5"
+          "sha256": "3531e3433f84a824d513314ca8f9eaf18b3440932e2dcef9e739a3a03cfbc678"
         },
         {
           "id": "agent-dispatch-20200",
           "svg": "agent-dispatch-20200.svg",
-          "sha256": "21e5d5f1277bdf47143fdfa9b19d0c1a00b24f4932a26cb5d592152e033178dd"
+          "sha256": "a599e31c06081d088edb773f8e943f8a47af7ac8ca87665159742ea0b618d132"
         },
         {
           "id": "agent-dispatch-20380",
           "svg": "agent-dispatch-20380.svg",
-          "sha256": "99018e7c0d577b99ebffdebba9c00f3eec3d5035393befe31aed388879f2026e"
+          "sha256": "9b1d1dfa135bbe14a79f1664f779cd9728b6e9289eef9dcdb7a62738c0b410bd"
         },
         {
           "id": "agent-dispatch-rest",
           "svg": "agent-dispatch-rest.svg",
-          "sha256": "b4672992e9f90310d22b9aa42e1126aa2d144d80cee2c579fe17f4fa1dd2e00e"
+          "sha256": "708cded4759a4babfa9ad96f702c409461a2fa5753ff80eed60ec1ce123b885c"
         }
       ],
-      "geometry_basis": "all-backdrops-v2 static canonical approval",
-      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
+      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "carried_motion_verification": {
+        "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+        "verification_report": "automation-motion-native-v6.md",
+        "verified_by": "animation-owner",
+        "verified_at": "2026-11-28T08:15:09.781825+00:00"
+      },
+      "backdrop_review_report": "automation-backdrops-v7-independent.md",
+      "backdrop_verified_at": "2026-11-29T07:19:56.378Z"
     },
     {
       "id": "overnight-run",
@@ -1108,8 +1172,8 @@
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
       "verified_at": "2026-11-28T08:15:09.783553+00:00",
-      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
-      "verification_report": "automation-motion-native-v6.md",
+      "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
+      "verification_report": "automation-backdrops-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -1121,7 +1185,7 @@
         },
         {
           "file": "src/new-scenes/animated/MotionPrimitives.jsx",
-          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+          "sha256": "f736b6c4781fad4438d3228c41b4e68e0f65dd80df9d5f29d7129f7f81506ad4"
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
@@ -1150,6 +1214,14 @@
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
           "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -1160,116 +1232,124 @@
         {
           "id": "overnight-run-00000",
           "svg": "overnight-run-00000.svg",
-          "sha256": "def230fc9d3153775745cd7150c8111e35331c81a1a2a2be28c583ce35a773d4"
+          "sha256": "49daf0c670dd9864df4af6d7a99cccb72ebe134d530844a28510e2eab6905fec"
         },
         {
           "id": "overnight-run-00300",
           "svg": "overnight-run-00300.svg",
-          "sha256": "1723331630d98ae7771037118315d3d4a2327668d2dcc7151827596c6b4581d2"
+          "sha256": "9b4be127a4aab958fd61ae3846d888300d584fa85e0290d562a1459645a2e59d"
         },
         {
           "id": "overnight-run-00800",
           "svg": "overnight-run-00800.svg",
-          "sha256": "d9ab0b79d5190009d2273c988c3cb454392d404857e0ec08613aed33ebb7f8ee"
+          "sha256": "54ab36531b11d9bf521dab4412601c8ded6edb5c509adf5d52c557f92f9af735"
         },
         {
           "id": "overnight-run-01400",
           "svg": "overnight-run-01400.svg",
-          "sha256": "8d54cb7abf9a79e3cfedf598572b72cd453d8c744ec8b82daa8e50cfeae7dc90"
+          "sha256": "c414e30acd94363240ddd2d3feb2fe9d7a5fddffa3a123adeaef9b35c2a71d54"
         },
         {
           "id": "overnight-run-02200",
           "svg": "overnight-run-02200.svg",
-          "sha256": "eb9abd59106ad3031e04788d40004bd6c30da3cf5314e06ab1a722be545dcba4"
+          "sha256": "82dd60cf10870ed8ea941c3cca985a4325fee0519b6b236cf81371086f6bcf99"
         },
         {
           "id": "overnight-run-02600",
           "svg": "overnight-run-02600.svg",
-          "sha256": "2a62d6a0a2155212b462bb2ea372bb9d2f9b671faee57a3fd386600a733479d9"
+          "sha256": "882c60b44219c919c10631d751527d6b25c3d7d8b9661a87c597accdb3d98c1e"
         },
         {
           "id": "overnight-run-03200",
           "svg": "overnight-run-03200.svg",
-          "sha256": "87b9dcdc53462474f158b7124917bfb92661c3557f438fca2c1eeb9c667f8b88"
+          "sha256": "3cd71b5d7f30004736a5404e577539e4601acf00e1ac3003004c2827cf422c49"
         },
         {
           "id": "overnight-run-04600",
           "svg": "overnight-run-04600.svg",
-          "sha256": "000f2f90e4f4bc821a51179b7ab5c0e9d43186dd873d8e4e17587514d6f58cdd"
+          "sha256": "495198d59ab10a8040eca18cf2cc594d84f42958da8602dd40e01340a33bfecb"
         },
         {
           "id": "overnight-run-06600",
           "svg": "overnight-run-06600.svg",
-          "sha256": "1487ec9921591d9e20f0493ccba64e550fcd24729f012d556a1798b165767ba2"
+          "sha256": "2a3753e4d876b433aab04cf3baa2ebc5fee95c5ea57db31d6d846ea13c18b6b8"
         },
         {
           "id": "overnight-run-08600",
           "svg": "overnight-run-08600.svg",
-          "sha256": "40756128927b9f68a5bc3be99cda86bae584c582da309ba22943e009ebd71c33"
+          "sha256": "1299ad3221c809f77088c3d03d5b698fcdd18b0ff4f8e415c95d6d672cd0e686"
         },
         {
           "id": "overnight-run-09400",
           "svg": "overnight-run-09400.svg",
-          "sha256": "b86192ccdd3f8828c6e59ac2432497228a5ae47e6cba27e0e85165659fecd1cd"
+          "sha256": "d1cd07a19d1566599589001137c7734f810f2c5cc15382748e1e9f58ad5fd7a3"
         },
         {
           "id": "overnight-run-10040",
           "svg": "overnight-run-10040.svg",
-          "sha256": "55086148998e7abe96f1c71bd35a0f5eb1880213b11318d35cf600405b65f598"
+          "sha256": "c594b613cd4eaabd1e83f882b21260b3e3ca7f3c86a513ddef81cffd0b58404e"
         },
         {
           "id": "overnight-run-10200",
           "svg": "overnight-run-10200.svg",
-          "sha256": "49fb0e2696519deefd732bfbab7097fec1f483423b7ca8831798d1ad3ec073b3"
+          "sha256": "d7b65a81107f43ff561e1d3034e00ad32db29e3633149d2d750462bba9cf3a1a"
         },
         {
           "id": "overnight-run-10360",
           "svg": "overnight-run-10360.svg",
-          "sha256": "d0d2dd96f0063baf557584c23640fc77d7774e42e3554493f646ff246b34b9ac"
+          "sha256": "d811ed94644419710062d60cda4b5a593b21265da4d30d771dd75dd2678e479a"
         },
         {
           "id": "overnight-run-12600",
           "svg": "overnight-run-12600.svg",
-          "sha256": "88f0850b88aef9e884ff04a403a8565003302d08979ac77a3a604020be4e3935"
+          "sha256": "938d1cd9f991480c2715c0aceace019f9c47b9644da733207944c197da1c8cf2"
         },
         {
           "id": "overnight-run-14600",
           "svg": "overnight-run-14600.svg",
-          "sha256": "8c40cbbb9a49bc930c1eedc73bd1aa26303225ba35b12def2c71eb71668a2c58"
+          "sha256": "11eb675f0124285b1a03ed61685a458096efec6bf89e08ff0d0b5e478441d011"
         },
         {
           "id": "overnight-run-16600",
           "svg": "overnight-run-16600.svg",
-          "sha256": "b336f2a9b4115c79cb683c0c8897c9caa8708cf225ebc86d4b39b6e0ccca7e34"
+          "sha256": "e64a9d01d66c3fe4187eb07c4efeecac14ef171ada84f0cad7734b6c5f498a16"
         },
         {
           "id": "overnight-run-17400",
           "svg": "overnight-run-17400.svg",
-          "sha256": "317bd4ce7d136e2918e5a14399760c5c62660164976acf3d4f13fe9767a77fc8"
+          "sha256": "52eec5ba445dbe5a6ca1d11b5a6283373d5a21293523cad9f3f598390055a4da"
         },
         {
           "id": "overnight-run-18040",
           "svg": "overnight-run-18040.svg",
-          "sha256": "0830ec63f541d561189fe7b492b7e5425b50c98209b81e8e767f0ee7792f44ff"
+          "sha256": "0c2fc4f55ba04f5c33c9688e6203a97f784e9e28e4b9981e4288945664cdea1b"
         },
         {
           "id": "overnight-run-18200",
           "svg": "overnight-run-18200.svg",
-          "sha256": "afe5746a917059cf2964d6e1757e18862c0a450d08dcdf8efc2d039486d1361b"
+          "sha256": "044ed832670485bfd9498b30e1ae2733c7c12642925b9aa42c145374bcb18e06"
         },
         {
           "id": "overnight-run-18360",
           "svg": "overnight-run-18360.svg",
-          "sha256": "f53103ebb15d763cd5a0134e275a91351abcb6679b80333b33577b064f315eab"
+          "sha256": "b2f87359e99bb8699d35101244b7a40e6dcd774c1cd34b7859bd3083e4baab7a"
         },
         {
           "id": "overnight-run-rest",
           "svg": "overnight-run-rest.svg",
-          "sha256": "728ccf2d246fe4734c0d5a28fd12920a3cdfa47c4fe9c94b27dda33173363e8d"
+          "sha256": "d952ce648c0eb92ae62f8e10075765a652575ba799224e7d45a12b1b7b706f8a"
         }
       ],
-      "geometry_basis": "all-backdrops-v2 static canonical approval",
-      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
+      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "carried_motion_verification": {
+        "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+        "verification_report": "automation-motion-native-v6.md",
+        "verified_by": "animation-owner",
+        "verified_at": "2026-11-28T08:15:09.783553+00:00"
+      },
+      "backdrop_review_report": "automation-backdrops-v7-independent.md",
+      "backdrop_verified_at": "2026-11-29T07:19:56.380Z"
     },
     {
       "id": "run-history",
@@ -1277,8 +1357,8 @@
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
       "verified_at": "2026-11-28T08:15:09.785288+00:00",
-      "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
-      "verification_report": "automation-motion-native-v6.md",
+      "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
+      "verification_report": "automation-backdrops-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -1290,7 +1370,7 @@
         },
         {
           "file": "src/new-scenes/animated/MotionPrimitives.jsx",
-          "sha256": "f67452f78379ea992f2c35c576e124606040e3c6dc91e10cfa72a40a6f766e93"
+          "sha256": "f736b6c4781fad4438d3228c41b4e68e0f65dd80df9d5f29d7129f7f81506ad4"
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
@@ -1321,6 +1401,14 @@
           "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
         },
         {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+        },
+        {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
         }
@@ -1329,116 +1417,126 @@
         {
           "id": "run-history-00000",
           "svg": "run-history-00000.svg",
-          "sha256": "f0ae52ea92435cff211c61cf194ee66f6f17f18e458d41b7cb12edf3cfc7bae7"
+          "sha256": "97e5919614d14842046563d269116ce06db991e0563347ec93cd4047a349ce37"
         },
         {
           "id": "run-history-00300",
           "svg": "run-history-00300.svg",
-          "sha256": "131f4fdd48bb4557a0c2a9c00f0cb3fd92c197d97b2ef22d87a52e15a149d6c7"
+          "sha256": "d4cd034413fd235f30089f1158e2b73027cb10a7ecbf8bad38384c43e73105ef"
         },
         {
           "id": "run-history-00800",
           "svg": "run-history-00800.svg",
-          "sha256": "32923bef26800200c09b217d29d39026fd2fb79d6e4e1d9f6a7cee3c6fb4b15d"
+          "sha256": "3657edf19e9a07d1e978d7e516091e26176bd6c2d1dabe38b2398e3f814d7a02"
         },
         {
           "id": "run-history-01400",
           "svg": "run-history-01400.svg",
-          "sha256": "ad279cc4a62be659340e23de33553f7669894f0a879a9d994abd33dee789c8d7"
+          "sha256": "2e72f7fef99c3c88a4ecf1df68d7ba663df4e4a7e7477ab7779e88884ad000f4"
         },
         {
           "id": "run-history-02200",
           "svg": "run-history-02200.svg",
-          "sha256": "4d57e50eab50dfd8099efbcae7b64a73a0e4d4ceeee84ccca25328286a48ddcb"
+          "sha256": "595b450a87168355981efcae577e4b7fa9daa6eabe38ebd2760797c34871e174"
         },
         {
           "id": "run-history-02610",
           "svg": "run-history-02610.svg",
-          "sha256": "fead935abdcbcbe7d4eee37443237e108d1302b5a757ed86f0b441b9baca564d"
+          "sha256": "5d1bf2c3d04530a1ab118cdf0d3236ace2ae824e8ba8b0aa11ebe02bbb5f2c4e"
         },
         {
           "id": "run-history-03225",
           "svg": "run-history-03225.svg",
-          "sha256": "2033eaa303529883f370c9808d4f7fc6c8c5de3c579786b21af56a96ff90b933"
+          "sha256": "a223bfa392db6d90315098b04e0ec3cb88af8bdc4d5700e71c8720d1aa663c37"
         },
         {
           "id": "run-history-04660",
           "svg": "run-history-04660.svg",
-          "sha256": "e15f539e4c11fa928a937675bea6f03c28c44ba24e9ff5ccb46aec8b69c4dffd"
+          "sha256": "60b668d4fd3f7d571cff32348ecbc8f30a1d56121cf2caa0998a4db8f47b2538"
         },
         {
           "id": "run-history-06710",
           "svg": "run-history-06710.svg",
-          "sha256": "4337ff8f73cb28f2adaf237e6080f9df3101554089fb0d24a0e2dcd977c382d2"
+          "sha256": "63222050f2485c0dc828de443d46e86881cd4c556186055386172703559e104d"
         },
         {
           "id": "run-history-08760",
           "svg": "run-history-08760.svg",
-          "sha256": "f9fe5f3cf0e179532b483f838729b6892f65a27bf60e20391044c03e3b0df3eb"
+          "sha256": "3750ad58a3dbace3394a9a860d324314049502b434a2cf41759970fd7eb27a2a"
         },
         {
           "id": "run-history-09580",
           "svg": "run-history-09580.svg",
-          "sha256": "13a5f93dd1ec61e60a5ac3e2f5c7c8c5375482508e87dd44e48cd5f76886fe9e"
+          "sha256": "b9fc016facd462dc7b52965024d6abf7708ba37737981675e17b0b421486bd2a"
         },
         {
           "id": "run-history-10236",
           "svg": "run-history-10236.svg",
-          "sha256": "468eeb302469afea65b1fa433323038bce0d1942e6e187d02a9cb341a72d7349"
+          "sha256": "69dd513ffb92085a7ed9a1e488cd94d9c9f291412853f4f3949b2a9f5e6ab9e2"
         },
         {
           "id": "run-history-10400",
           "svg": "run-history-10400.svg",
-          "sha256": "cd9a836ad040fb858c56ad305dc78d2714c923e4b79f3644480b1dd5672a7a16"
+          "sha256": "2aa35080e026f0f5de59b093abb8ff19b4341822f71124c8f49be73fb77708db"
         },
         {
           "id": "run-history-10564",
           "svg": "run-history-10564.svg",
-          "sha256": "da07f478e4477bf60fdbcf48e6d7def623c16b1abf7bf1237f05a316ff63a585"
+          "sha256": "7cc540a781cabaedb2bb3f95d106b8ca47f2bf9ff97e1a766943e9893835a887"
         },
         {
           "id": "run-history-12860",
           "svg": "run-history-12860.svg",
-          "sha256": "3d47e7f4acf6127b29a4f5fb4efb8f45e82a75ed2d76422693be2283332c4e89"
+          "sha256": "3ee2133e47ac956d9c2e8616ed7e8e602e680bae86501502bf7c0a58e5afbbdb"
         },
         {
           "id": "run-history-14910",
           "svg": "run-history-14910.svg",
-          "sha256": "4a3657c40dc66f712f5894fa49ab9f6f0e1077184e8b39ac4416653127f8407b"
+          "sha256": "c1b3a999e4572ac104b5cc956831c5de8bf6290f5217b48e853d3872c60e5fa8"
         },
         {
           "id": "run-history-16960",
           "svg": "run-history-16960.svg",
-          "sha256": "8f66f3738863aa558d89cc1ad83ec5e8b46f0ca01c6b59ff4fa934c781ba3022"
+          "sha256": "3b8587f7fdaebc7f12520eca3af185a02610c64d054024e754d469e89f21ccc0"
         },
         {
           "id": "run-history-17780",
           "svg": "run-history-17780.svg",
-          "sha256": "64c288870202c07d77f2720a472b03735eccc98189caa6b72a4524c32581c074"
+          "sha256": "3ade64da54662125d0cad1e20c94d5f8045a73587a78acbfc81daf5ddafbc520"
         },
         {
           "id": "run-history-18436",
           "svg": "run-history-18436.svg",
-          "sha256": "db05a4b997731a3e1e90c2d8fc103244b52dcf2565a4e89093b1a3ccdd5f3082"
+          "sha256": "b5446676106ca03cfb7e864c5b8afce00e257a96a3e7c4ca6bc0a156ce4b31be"
         },
         {
           "id": "run-history-18600",
           "svg": "run-history-18600.svg",
-          "sha256": "db61f7d136a11165a04581f72891e9ee92e80901487fab47daa4ed84cf274608"
+          "sha256": "2dc32cf30d137a2bb101aa70916b2ea8c906d742514300f0b6fbb90afc19c73b"
         },
         {
           "id": "run-history-18764",
           "svg": "run-history-18764.svg",
-          "sha256": "29cbbccf1c4735fc6fbe649b7099d3f44671e09b4856d95655258f1de1fe55f9"
+          "sha256": "ce4f992f7353657cf79eafa1bb704191a2ffa9a7a903ca638fbab274261aaab1"
         },
         {
           "id": "run-history-rest",
           "svg": "run-history-rest.svg",
-          "sha256": "ac0905285cec04535cd7f6ad47969318e05771bb5d4c49db16f9de8d6d793676"
+          "sha256": "454e4f26d6072be713db820725743c5b06a02f8dd0fd5cace81513c349404443"
         }
       ],
-      "geometry_basis": "all-backdrops-v2 static canonical approval",
-      "motion_basis": "User-directed native-geometry revision; prior independent automation-motion-v2 PASS is historical evidence."
+      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
+      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "carried_motion_verification": {
+        "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
+        "verification_report": "automation-motion-native-v6.md",
+        "verified_by": "animation-owner",
+        "verified_at": "2026-11-28T08:15:09.785288+00:00"
+      },
+      "backdrop_review_report": "automation-backdrops-v7-independent.md",
+      "backdrop_verified_at": "2026-11-29T07:19:56.382Z"
     }
-  ]
+  ],
+  "static_manifest_sha256": "cf20a86435c21a41f4a9edc480a1118303e2d6cfaa54f37a8367635439d88f03",
+  "static_review_sha256": "140e5bbbcd3088affb1445a98c1457ce6f4041a3bb3dcb3f0fe6aff9d7c05d2a"
 }

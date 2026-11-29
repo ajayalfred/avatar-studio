@@ -1,82 +1,89 @@
 # Illustration catalog review
 
-The user-designated Illustration Review Agent, independent session `77290926293501`, reviewed the final **40-scene catalog** in `all-backdrops-v2`. **All 40 pass; no required redraw remains.** The final report lists 17 changed-cell passes and 23 prior approvals carried by exact hash.
+The designated independent Illustration Review Agent, session `77290926293501`, approved **all 40 current static illustrations** in `factory-balanced-v3`: six revised Agent Factory scenes pass and 34 retained approvals carry by exact hash. **No required redraw remains.** The [final report](illustration-reviews/factory-balanced-v3.md) quotes every SVG hash and records actual visual checks in light/dark at 160, 200, 320 and enlarged 720px.
 
-## Current catalog and visual rules
+## Current artwork and page
 
-Automation contains six illustrations; Agent Factory eight; Workflows only the retained Paused Workflow and Workflow Decision (15/16); Planning and Delivery eight each; Content and Communication four each. Display numbers run 01–40. All six replacement Workflow concepts were deleted at the user's request and have no approval in the current catalog.
+The catalog contains six Automation, eight Agent Factory, two Workflows, eight Planning, eight Delivery, four Content and four Communication scenes. Workflows retains only Paused Workflow and Workflow Decision (15/16); canceled replacements and Omnitar drafts are excluded.
 
-Every square uses its own deterministic organic backdrop, scaled to 118.8% around its center. The accent radial gradient uses 2% opacity at center, 5% at 55%, and 12% at the edge; foreground objects remain opaque. The global Backdrop switch defaults on. Every scene omits decorative ground lines, floor dashes, and freestanding baselines. Genuine object edges, supports, action trails and workflow routes remain.
+Agent Factory07 and14 retain the factory and rocket's isometric geometry. Cells08–13 balance conceptual clarity with recognizable constructed objects: a folded brief branches into contributions; files enter an open repository case; two independent coding terminals work apart; a notebook preserves a checkpoint; three implementation sheets offer alternatives; and the chosen split-view layout becomes a working-app result with an attached source change. No characters or decorative floor strokes remain in Factory. The [concept brief](AGENT_FACTORY_CONCEPTS.md) and [official-document study](AGENT_FACTORY_RESEARCH.md) distinguish capability evidence from invented editorial metaphors.
 
-New Scenes defaults to 320px grid squares with four desktop columns, 128px column gaps, 20px between artwork and label, and light/dark stroke defaults of 1.8/1.0. Settings retain mounted SVGs and selections across navigation.
+Both New Scenes tabs use three desktop columns with 224px column gaps, two columns below 960px and one below 640px. Size choices are 160/200/240/320/400/480, default 320. Labels stay 20px below artwork. Factory framing is 115%. All 40 scenes use distinct deterministic blobs at 118.8% scale with accent gradient opacity 1% center / 3% at 55% / 8% edge. Foreground masking stays opaque, accent remains fill-only, and light/dark strokes default 1.8/1.0. The global Backdrop switch defaults on.
 
-## Review and resolved findings
+## Review evidence
 
-- **Agent Factory:** all eight scenes use the original Idea Factory's compact three-quarter building/workbench/platform perspective and invented five-armed starfish agents. Supports and conveyors are physically attached and masked; Test Bench's workpiece sits under the platen; Release Crew preserves the rocket. Factory artwork displays at 115%, with additional approved framing for Parallel Build and Merge Together. See [the action review](illustration-reviews/scene-backdrops-v8.md) and [the final enlarged-backdrop confirmation](illustration-reviews/scene-backdrops-v9.md).
-- **Planning and Delivery:** six new drawings per section join the two user-retained originals. Resolved findings include compass/plan contact, time-block support on the calendar plane, handoff counter legs/handle attachment, pen/signature contact, and Soft Landing's front rope depth and canopy masking. All twelve new drawings pass. See [initial findings](illustration-reviews/planning-delivery-v2.md), [revised findings](illustration-reviews/planning-delivery-v3.md), and [final confirmation](illustration-reviews/planning-delivery-final.md).
-- **Final all-section cleanup:** All 40 pass the final ground consistency, backdrop masking and framing review. See [the independent final report](illustration-reviews/all-scenes-backdrops-final.md). Seventeen drawings had decorative ground strokes removed; the other 23 retain identical SVG hashes from the immediate previous snapshot. Twelve retained illustrations also received the shared backdrop treatment. Foreground geometry before ground cleanup matched approved source SVGs after ID normalization; 24 foreground raster comparisons matched exactly in both themes. The final report confirms every current scene and its hash.
+- [Final balanced Factory/catalog review](illustration-reviews/factory-balanced-v3.md): six new PASS, 34 exact carries. The reviewer independently confirmed all 40 current canonical exports match the frozen manifest.
+- [Retained lighter-backdrop review](illustration-reviews/factory-retained36-lighter-backdrops.md): 36 scoped passes, of which 34 remain unchanged in the final snapshot. Its former 08/09 are superseded by the final six-cell review.
+- Independent final checks: 18 overlap probes with broken controls/second accent, 80 exact 320px source/PNG matches and 80 foreground 720px edge checks pass.
+- Main-session checks: 24 gallery/control/existing-animation tests, 94 overlap probes and 40 SVG palette/reference validators pass. The installable React archive passes 80 canonical SVG comparisons, SSR/TypeScript, per-scene bundles, six animation lifecycles, reduced motion and StrictMode cleanup.
 
-## Evidence and verification
+Frozen editable SVGs, labeled PNGs, source hashes and manifests are under `outputs/new-scenes/factory-balanced-v3/`. The current canonical export is `outputs/new-scenes/`. These are local generated evidence; no browser checks or external downloads were used.
 
-Versioned editable SVGs, labeled light/dark PNGs at 160, 240, 320 and 720px, source hashes, and the exact ground-path edit inventory are under `outputs/new-scenes/all-backdrops-v2/`. Earlier immutable versions remain available locally. Browser checks and external downloads were not used.
+[`approved.json`](illustration-reviews/approved.json) binds the current 40 SVG hashes to the final report. After exporting, verify with:
 
-The current implementation passed **16 gallery/control tests**, **108 foreground overlap checks** in both themes with deliberately broken controls, and **40 SVG palette/reference validations**. The tests cover all 40 distinct blobs, theme/accent changes, global controls, navigation, and retained SVG identity. **Canonical hash verification passes for all 40 exported drawings** (`node scripts/check-ink-review.mjs`).
+```sh
+node scripts/check-ink-review.mjs
+```
 
-[`approved.json`](illustration-reviews/approved.json) records each scene's approved SVG hash and report; `node scripts/check-ink-review.mjs` checks canonical exports against that evidence. Motion records remain separate and are preserved when the static catalog changes.
+## Current static scenes
 
-| Illustration | Review stage |
-| --- | --- |
-| 01 · DAILY BRIEFING (`daily-briefing`) | all-backdrops-v2 |
-| 02 · MESSAGE TRIGGER (`message-trigger`) | all-backdrops-v2 |
-| 03 · TICKET TO TASK (`ticket-to-task`) | all-backdrops-v2 |
-| 04 · SCHEDULED DISPATCH (`agent-dispatch`) | all-backdrops-v2 |
-| 05 · OVERNIGHT RUN (`overnight-run`) | all-backdrops-v2 |
-| 06 · RUN HISTORY (`run-history`) | all-backdrops-v2 |
-| 07 · IDEA FACTORY (`idea-factory`) | all-backdrops-v2 |
-| 08 · TEAM FROM A BRIEF (`team-from-brief`) | all-backdrops-v2 |
-| 09 · PARALLEL BUILD (`parallel-build`) | all-backdrops-v2 |
-| 10 · BUG HUNT (`bug-hunt`) | all-backdrops-v2 |
-| 11 · TEST BENCH (`test-bench`) | all-backdrops-v2 |
-| 12 · PATCH REVIEW (`patch-review`) | all-backdrops-v2 |
-| 13 · MERGE TOGETHER (`merge-together`) | all-backdrops-v2 |
-| 14 · RELEASE CREW (`release-crew`) | all-backdrops-v2 |
-| 15 · PAUSED WORKFLOW (`paused-workflow`) | all-backdrops-v2 |
-| 16 · WORKFLOW DECISION (`workflow-decision`) | all-backdrops-v2 |
-| 17 · TEAM PLANNING (`team-planning`) | all-backdrops-v2 |
-| 18 · PRODUCT ROADMAP (`product-roadmap`) | all-backdrops-v2 |
-| 19 · GOAL COMPASS (`goal-compass`) | all-backdrops-v2 |
-| 20 · SCOPE LENS (`scope-lens`) | all-backdrops-v2 |
-| 21 · TIME BLOCKS (`time-blocks`) | all-backdrops-v2 |
-| 22 · PRIORITY BALANCE (`priority-balance`) | all-backdrops-v2 |
-| 23 · PLAN SHELTER (`plan-shelter`) | all-backdrops-v2 |
-| 24 · ROOM TO GROW (`room-to-grow`) | all-backdrops-v2 |
-| 25 · SUCCESSFUL LAUNCH (`successful-launch`) | all-backdrops-v2 |
-| 26 · MILESTONE REACHED (`milestone-reached`) | all-backdrops-v2 |
-| 27 · FINISH LINE (`finish-line`) | all-backdrops-v2 |
-| 28 · READY HANDOFF (`ready-handoff`) | all-backdrops-v2 |
-| 29 · RELEASE WINDOW (`release-window`) | all-backdrops-v2 |
-| 30 · SIGNED AND SENT (`signed-sent`) | all-backdrops-v2 |
-| 31 · SOFT LANDING (`soft-landing`) | all-backdrops-v2 |
-| 32 · LIVE BEACON (`live-beacon`) | all-backdrops-v2 |
-| 33 · DOCUMENT LIBRARY (`document-library`) | all-backdrops-v2 |
-| 34 · DOCUMENT SEARCH (`document-search`) | all-backdrops-v2 |
-| 35 · OPEN NOTEBOOK (`open-notebook`) | all-backdrops-v2 |
-| 36 · VERSION HISTORY (`version-history`) | all-backdrops-v2 |
-| 37 · EMPTY INBOX (`empty-inbox`) | all-backdrops-v2 |
-| 38 · TEAM CONVERSATION (`team-conversation`) | all-backdrops-v2 |
-| 39 · NOTIFICATION BELL (`notification-bell`) | all-backdrops-v2 |
-| 40 · OUTGOING MAIL (`outgoing-mail`) | all-backdrops-v2 |
+| Illustration | Stable ID | Review |
+| --- | --- | --- |
+| 01 · DAILY BRIEFING | `daily-briefing` | Exact-hash carry PASS |
+| 02 · MESSAGE TRIGGER | `message-trigger` | Exact-hash carry PASS |
+| 03 · TICKET TO TASK | `ticket-to-task` | Exact-hash carry PASS |
+| 04 · SCHEDULED DISPATCH | `agent-dispatch` | Exact-hash carry PASS |
+| 05 · OVERNIGHT RUN | `overnight-run` | Exact-hash carry PASS |
+| 06 · RUN HISTORY | `run-history` | Exact-hash carry PASS |
+| 07 · IDEA FACTORY | `idea-factory` | Exact-hash carry PASS |
+| 08 · DIVIDE THE TASK | `divide-the-task` | New scene PASS |
+| 09 · ONE SHARED CODEBASE | `shared-codebase` | New scene PASS |
+| 10 · SEPARATE WORKSPACES | `separate-workspaces` | New scene PASS |
+| 11 · RESUME HERE | `resume-here` | New scene PASS |
+| 12 · CHOOSE ONE APPROACH | `choose-an-approach` | New scene PASS |
+| 13 · SHOW THE WORKING RESULT | `show-the-working-result` | New scene PASS |
+| 14 · RELEASE CREW | `release-crew` | Exact-hash carry PASS |
+| 15 · PAUSED WORKFLOW | `paused-workflow` | Exact-hash carry PASS |
+| 16 · WORKFLOW DECISION | `workflow-decision` | Exact-hash carry PASS |
+| 17 · TEAM PLANNING | `team-planning` | Exact-hash carry PASS |
+| 18 · PRODUCT ROADMAP | `product-roadmap` | Exact-hash carry PASS |
+| 19 · GOAL COMPASS | `goal-compass` | Exact-hash carry PASS |
+| 20 · SCOPE LENS | `scope-lens` | Exact-hash carry PASS |
+| 21 · TIME BLOCKS | `time-blocks` | Exact-hash carry PASS |
+| 22 · PRIORITY BALANCE | `priority-balance` | Exact-hash carry PASS |
+| 23 · PLAN SHELTER | `plan-shelter` | Exact-hash carry PASS |
+| 24 · ROOM TO GROW | `room-to-grow` | Exact-hash carry PASS |
+| 25 · SUCCESSFUL LAUNCH | `successful-launch` | Exact-hash carry PASS |
+| 26 · MILESTONE REACHED | `milestone-reached` | Exact-hash carry PASS |
+| 27 · FINISH LINE | `finish-line` | Exact-hash carry PASS |
+| 28 · READY HANDOFF | `ready-handoff` | Exact-hash carry PASS |
+| 29 · RELEASE WINDOW | `release-window` | Exact-hash carry PASS |
+| 30 · SIGNED AND SENT | `signed-sent` | Exact-hash carry PASS |
+| 31 · SOFT LANDING | `soft-landing` | Exact-hash carry PASS |
+| 32 · LIVE BEACON | `live-beacon` | Exact-hash carry PASS |
+| 33 · DOCUMENT LIBRARY | `document-library` | Exact-hash carry PASS |
+| 34 · DOCUMENT SEARCH | `document-search` | Exact-hash carry PASS |
+| 35 · OPEN NOTEBOOK | `open-notebook` | Exact-hash carry PASS |
+| 36 · VERSION HISTORY | `version-history` | Exact-hash carry PASS |
+| 37 · EMPTY INBOX | `empty-inbox` | Exact-hash carry PASS |
+| 38 · TEAM CONVERSATION | `team-conversation` | Exact-hash carry PASS |
+| 39 · NOTIFICATION BELL | `notification-bell` | Exact-hash carry PASS |
+| 40 · OUTGOING MAIL | `outgoing-mail` | Exact-hash carry PASS |
 
-## Daily Briefing motion study
+## Automation motion and backdrop-only update
 
-The designated reviewer approved **01 · Daily Briefing v3** for `#/new-scenes-animated`, source SHA256 `34cf1e4c1015016675d85388192b40e2351aa7ad09cb9d74858b46e36f8abcb7`. The initial 5.6-second entrance passed geometry review but was superseded after the user requested more parallel motion. The approved entrance settles in 2.6 seconds, retaining coffee steam and adding a quiet laptop cursor and paper-tip curl alongside sunrise drift and backdrop breathing.
+The six Automation animations retain [owner-verified native-geometry v6 behavior](illustration-reviews/automation-motion-native-v6.md): parallel entrances, continuing action/reaction, Replay-only controls, gently moving accent objects, common slow clock cadence, reduced motion and offscreen/hidden suspension. Other animated-page sections remain empty pending animation work.
 
-All 15 sampled poses passed in both themes at 160px, 240px and the 320px default. Ten independent paper-opacity probes across five curl/rest poses passed, including deliberately broken controls and a second accent; live clips match the opaque paper silhouette. The reviewer also confirmed that later animated cells are empty, visible scene notes are removed, and Pause/Replay remain accessible. There are no unresolved motion findings. Approval of square 01 does not authorize starting square 02.
+The current [v7 verification](illustration-reviews/automation-backdrops-v7.md) changes only shared backdrop stops to 1%/3%/8%. All 132 complete frozen frame DOMs match v6 after those three stop changes; 60 moving/rest opacity probes pass. The [independent backdrop-only confirmation](illustration-reviews/automation-backdrops-v7-independent.md) separately verifies 132 stop-only comparisons, 12 rest mask probes and 24 rest PNG matches. It is not a new motion/action approval.
 
-See [the independent motion report](illustration-reviews/daily-briefing-motion-v3.md). `approved.json` records the five motion source hashes and all 15 frozen SVG hashes separately from the static catalog. After exporting, run `node scripts/check-ink-review.mjs --motion --input outputs/new-scenes/animated-briefing-v3/source`. The isolated delivery snapshot passed 20 targeted tests, production build, and the unchanged 34-scene static approval check. No browser checks were run.
+`approved.json.motion_verifications` records the six current source sets and 132 frame hashes, including shared backdrop dependencies. Historical `motion_studies` remain data-identical to the previous delivered commit; the earlier [Daily Briefing v3 review](illustration-reviews/daily-briefing-motion-v3.md) is preserved as historical evidence, not the current UI/timing specification.
 
-## Automation action/reaction motion — native geometry v6
+```sh
+node scripts/check-ink-review.mjs --motion --input outputs/new-scenes/automation-backdrops-v7/source
+```
 
-The user authorized all six Automation animations and requested direct implementation-owner verification for ordinary motion refinements. The final revision removes all added transfer markers/guides/cursors and sequences only the current illustrations' existing text, routes, props and checks. Main Illustrator's ground-free 01–04 sources are carried into the replicas. Replay is the only per-cell control; every accent foreground carrier gently bounces and both minute hands use the same slow discrete tick.
+## Reusable React delivery
 
-The [owner verification report](illustration-reviews/automation-motion-native-v6.md) records 26 passing targeted tests, a passing production build, 12 canonical-art comparisons with no added visible geometry, 60 passing opacity probes with broken controls, and 132 frozen frames over multiple cycles. `approved.json.motion_verifications` binds the current six source versions and all frames; prior independent approvals remain historical evidence. No browser checks were used. Commit/push delivery is routed exclusively to Repo Pusher.
+`@omnitar/illustrations` version 0.2.0 builds directly from the canonical 40 drawings and six optional animations. Every component accepts `animated`, default false; scenes without motion retain static fallback. `npm run pack:illustrations` creates the archive and `npm run check:illustrations` validates an offline consumer. See [the package guide](../packages/illustrations/README.md).
+
+Commit and push delivery goes exclusively to Repo Pusher session `77290926295025` through normal repository hooks. This document records artwork/package verification, not a production-deployment claim.

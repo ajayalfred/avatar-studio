@@ -78,6 +78,6 @@ Working starting points: keep important gaps a few final-display pixels wide; gi
 - A universal isometric camera, plant, cloud, or action-ray halo applied to every scene.
 - A hard path-count ceiling used as a substitute for inspecting the drawing.
 
-## Agent stand-ins
+## Agent Factory concept scenes
 
-Canonical Omnitars stay out of scene illustrations; the standalone portrait gallery was removed. Scene agents use invented soft five-armed starfish silhouettes with minimal friendly faces, loosely inspired only by Otto. Preserve the normal scene ink/accent/surface palette. Use the starfish’s own extended arm tips for contact; never add hands, grips, sticks, or limb extensions. Agent Factory compositions center a building, workbench, table, or platform in the compact three-quarter perspective of original Idea Factory, with agents working around it to produce a shared result.
+Use character-free software-work scenes with one clear relationship, a dominant accent carrier and a few recognizable objects. Balance Paused Workflow's clarity with the factory and rocket's physical construction: shallow depth, believable filecase openings, page folds/gutters and broad working content. Avoid featureless capsules or symbol-only cards as well as cluttered machinery. No Omnitars, starfish stand-ins or people in this section. Keep Idea Factory07 and Release Crew14 as isometric anchors; vary the remaining compositions. Ink handles all strokes, checks and connections; foreground objects fully mask rear details. Omit decorative ground lines.

@@ -75,11 +75,11 @@ def validate(file):
         if "stop-opacity" in declarations:
             try:
                 opacity = float(declarations["stop-opacity"])
-                valid = tag == "stop" and backdrop_gradient(parents.get(node)) and 0 <= opacity <= .12
+                valid = tag == "stop" and backdrop_gradient(parents.get(node)) and 0 <= opacity <= .08
             except ValueError:
                 valid = False
             if not valid:
-                errors.append("Only backdrop gradient stops may use opacity, up to 12%.")
+                errors.append("Only backdrop gradient stops may use opacity, up to 8%.")
         for name in ("opacity", "fill-opacity", "stroke-opacity"):
             if name in declarations and declarations[name] != "1":
                 errors.append(f"{name} adds a tint/transparent paint; use the two pigment roles and explicit unpainted areas.")

@@ -46,6 +46,7 @@ try {
     names.push('data-flow.js','accent-motion.js','clock-motion.js');
     const files = names.map(name => `src/new-scenes/animated/${name}`);
     files.push('src/new-scenes/illustrations/backdrop.js');
+    files.push('src/new-scenes/controls.js', 'src/new-scenes/illustrations/InkIllustration.jsx');
     files.sort();
     const sourceFiles = await Promise.all(files.map(async file => ({ file, sha256: hash(await readFile(file)) })));
     studies.push({ scene, sourceFiles, sourceHash: hash(JSON.stringify(sourceFiles)), entranceMs:entrance,cycleMs:flow.duration,stages:flow.stages });

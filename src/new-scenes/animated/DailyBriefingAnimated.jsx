@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { ACCENT, SURFACE, InkIllustration, InkObject } from '../illustrations/InkIllustration.jsx';
 import { createBriefingController } from './briefing-controller.js';
+import { SCENE_BACKDROP_STOPS } from '../controls.js';
 
 // The retained Daily Briefing drawing, separated into semantic motion layers.
 // Its finished geometry is checked against the original, rather than redrawn.
@@ -14,9 +15,7 @@ export function DailyBriefingArtwork(props) {
     <InkIllustration scene="daily-briefing-animated" title="Daily Briefing — ready before you arrive" description="The morning backdrop opens, the workstation draws itself, and a briefing unrolls. Three items complete in order. Warm coffee steam and a quiet sunrise keep the finished scene alive." {...props}>
       <defs>
         <radialGradient id={`${id}-backdrop`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={ACCENT} stopOpacity="0.02" />
-          <stop offset="55%" stopColor={ACCENT} stopOpacity="0.05" />
-          <stop offset="100%" stopColor={ACCENT} stopOpacity="0.12" />
+          {SCENE_BACKDROP_STOPS.map(stop => <stop key={stop.offset} offset={stop.offset} stopColor={ACCENT} stopOpacity={stop.opacity} />)}
         </radialGradient>
         <clipPath id={`${id}-sun`}><rect x="89" y="104" width="110" height="56" /></clipPath>
         <clipPath id={`${id}-desk`}><rect data-briefing-reveal="desk" x="44" y="237" width="326" height="105" /></clipPath>

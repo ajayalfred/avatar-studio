@@ -24,9 +24,9 @@ export function IdeaFactory(props) {
         <path d="m69 208 21-4m-19 11 17-3m-13 8 10-2m-7-16-2-23m-5 2 5 6 6-9M48 162l-8-4m23-13-2-9m34 15 8-7" />
       </g>
       <InkObject name="factory" outline="m118 210 75-42 99 21v74l-75 43-99-22Z">
-        <path d="m118 210 99 22v74l-99-22Z" fill={ACCENT} stroke="none" />
+        <path d="m118 210 99 22v74l-99-22Z" fill={SURFACE} stroke="none" />
         <path d="m118 210 99 22 75-43m-75 43v74" />
-        <path d="m135 237 21 5v21l-21-5Zm40 9 23 5v21l-23-5Z" fill={SURFACE} stroke="none" />
+        <path d="m135 237 21 5v21l-21-5Zm40 9 23 5v21l-23-5Z" fill={SURFACE} />
         <path d="m246 289-1-37q0-10 9-15l14-8q9-5 9 5v37Z" fill="currentColor" stroke="none" />
       </InkObject>
       <InkObject name="hopper" outline="m142 167 18-10 32 7-9 26-16 9-15-3Z">

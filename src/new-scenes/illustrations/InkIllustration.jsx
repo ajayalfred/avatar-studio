@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { sceneBackdrop } from './backdrop.js';
+import { SCENE_BACKDROP_STOPS } from '../controls.js';
 
 /** Inline, editable scene frame. Palette props override inherited host tokens. */
 export function InkIllustration({
@@ -39,9 +40,7 @@ export function InkIllustration({
       {backdrop ? <g stroke="currentColor" strokeWidth="var(--illustration-stroke-width, 2.0)">
         <defs>
           <radialGradient id={`${instanceId}-backdrop`} data-scene-backdrop-gradient="" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={ACCENT} stopOpacity="0.02" />
-            <stop offset="55%" stopColor={ACCENT} stopOpacity="0.05" />
-            <stop offset="100%" stopColor={ACCENT} stopOpacity="0.12" />
+            {SCENE_BACKDROP_STOPS.map(stop => <stop key={stop.offset} offset={stop.offset} stopColor={ACCENT} stopOpacity={stop.opacity} />)}
           </radialGradient>
         </defs>
         <path data-scene-backdrop="" d={sceneBackdrop(scene)} transform="translate(200 214) scale(1.188) translate(-200 -214)" fill={`url(#${instanceId}-backdrop)`} stroke="none" />
