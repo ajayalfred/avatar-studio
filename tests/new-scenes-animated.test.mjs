@@ -26,8 +26,7 @@ after(() => { rmSync(outdir, { recursive: true, force: true }); dom.window.close
 await build({ entryPoints: ['src/new-scenes/animated/DailyBriefingAnimated.jsx', 'src/new-scenes/animated/AutomationArtwork.jsx', 'src/new-scenes/animated/NewScenesAnimatedGallery.jsx', 'src/new-scenes/NewScenesGallery.jsx', 'src/components/ScenesStudio.jsx', 'src/App.jsx'], outdir: fileURLToPath(outdir), outbase: 'src', bundle: true, splitting: true, format: 'esm', platform: 'node', packages: 'external', jsx: 'automatic', loader: { '.css': 'empty' }, define: { 'import.meta.env.BASE_URL': JSON.stringify('/') }, logLevel: 'silent' });
 const { DailyBriefingArtwork } = await import(new URL('new-scenes/animated/DailyBriefingAnimated.js', outdir));
 const { AUTOMATION_ARTWORK } = await import(new URL('new-scenes/animated/AutomationArtwork.js', outdir));
-await import(new URL('new-scenes/animated/NewScenesAnimatedGallery.js', outdir));
-const { NEW_SCENES } = await import(new URL('new-scenes/NewScenesGallery.js', outdir));
+const { ANIMATION_SCENES } = await import(new URL('new-scenes/animated/NewScenesAnimatedGallery.js', outdir));
 const { ScenesStudio } = await import(new URL('components/ScenesStudio.js', outdir));
 const { default: App } = await import(new URL('App.js', outdir));
 
@@ -205,7 +204,7 @@ test('every accent-colored foreground carrier gently moves as one object and sta
   }
 });
 
-test('all fourteen authorized Automation and Factory scenes expose Replay only and retain independent clocks and settings while other groups stay empty', async () => {
+test('all fifteen authorized Automation and Factory scenes expose Replay only and retain independent clocks and settings while other groups stay empty', async () => {
   const fake = clock();
   const original = Object.fromEntries(Object.keys(fake.environment).map(key => [key, window[key]]));
   Object.assign(window, fake.environment);
@@ -213,18 +212,18 @@ test('all fourteen authorized Automation and Factory scenes expose Replay only a
   const view = await mount(h(StrictMode, null, h(ScenesStudio, props)));
   try {
     const gallery = view.container.querySelector('[data-new-scenes-gallery]');
-    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px', 'the animated page starts at the requested 320px size');
-    assert.equal(view.container.querySelector('[data-scene-square-size="320"]').getAttribute('aria-checked'), 'true');
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px', 'the animated page starts at the requested 240px size');
+    assert.equal(view.container.querySelector('[data-scene-square-size="240"]').getAttribute('aria-checked'), 'true');
     assert.deepEqual([...view.container.querySelectorAll('[data-scene-square-size]')].map(button => Number(button.dataset.sceneSquareSize)), [160, 200, 240, 320, 400, 480]);
     assert.equal(view.container.querySelectorAll('[data-briefing-part="backdrop"]').length, 1);
-    assert.equal(gallery.querySelectorAll('svg[role="img"]').length, 14);
+    assert.equal(gallery.querySelectorAll('svg[role="img"]').length, 15);
     assert([...gallery.querySelectorAll('[data-scene-group]:not([data-scene-group="automation"]):not([data-scene-group="factory"]) [data-new-scene-tile]')].every(tile => !tile.querySelector('svg')), 'groups outside Automation and Factory await authorization');
-    assert.deepEqual([...view.container.querySelectorAll('[data-new-scene-tile]')].map(node => node.dataset.newSceneTile), NEW_SCENES.map(scene => scene.id));
+    assert.deepEqual([...view.container.querySelectorAll('[data-new-scene-tile]')].map(node => node.dataset.newSceneTile), ANIMATION_SCENES.map(scene => scene.id));
     const svg = gallery.querySelector('[data-ink-scene="daily-briefing-animated"]');
     const playback = view.container.querySelector('[aria-label="Daily Briefing playback"]');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
     const controls = [...gallery.querySelectorAll('[role="group"][aria-label$=" playback"]')];
-    assert.equal(controls.length, 14);
+    assert.equal(controls.length, 15);
     for (const group of controls) {
       const buttons = [...group.querySelectorAll('button')];
       assert.deepEqual(buttons.map(button => button.textContent), ['Replay'], 'each square has a single Replay action with no Play/Pause toggle');
@@ -232,7 +231,7 @@ test('all fourteen authorized Automation and Factory scenes expose Replay only a
       assert.equal(buttons[0].disabled, false);
     }
     fake.step(0); fake.step(1100);
-    assert.equal(fake.frames.size, 14);
+    assert.equal(fake.frames.size, 15);
     for (const [index, group] of controls.entries()) {
       fake.step(4000 + index * 250);
       const before = drawings.map(drawing => drawing.outerHTML);
@@ -241,7 +240,7 @@ test('all fourteen authorized Automation and Factory scenes expose Replay only a
       for (const [other, drawing] of drawings.entries()) {
         if (other !== index) assert.equal(drawing.outerHTML, before[other], 'Replay preserves every other scene pose');
       }
-      assert.equal(fake.frames.size, 14, 'Replay retains exactly one clock per square');
+      assert.equal(fake.frames.size, 15, 'Replay retains exactly one clock per square');
     }
     const size200 = view.container.querySelector('[data-scene-square-size="200"]');
     await act(() => size200.click());
@@ -261,7 +260,7 @@ test('all fourteen authorized Automation and Factory scenes expose Replay only a
     assert.equal(gallery.style.getPropertyValue('--ink-scene-accent'), '#18a999');
     await act(() => playback.querySelector('button').click());
     assert.equal(svg.querySelector('[data-briefing-line="window"]').getAttribute('visibility'), 'hidden');
-    assert.equal(fake.frames.size, 14, 'Replay preserves all fourteen independent clocks');
+    assert.equal(fake.frames.size, 15, 'Replay preserves all fifteen independent clocks');
     await act(() => fake.reduced(true));
     assert(controls.every(group => group.querySelector('button').disabled), 'reduced motion disables all fourteen Replay actions');
     assert.match(playback.getAttribute('aria-description'), /reduced motion/);

@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { resolveIllustrationSvg } from '../.agents/skills/themed-ink-scenes/scripts/resolve-svg.mjs';
-const { values } = parseArgs({ options: { input: { type: 'string', default: 'outputs/new-scenes/factory-motion-v2' }, 'sharp-module': { type: 'string' } } });
+const { values } = parseArgs({ options: { input: { type: 'string', default: 'outputs/new-scenes/factory-production-motion-v7' }, 'sharp-module': { type: 'string' } } });
 const sharp = createRequire(import.meta.url)(values['sharp-module'] || 'sharp');
 const geometry = [];
 const base = values.input, catalog = JSON.parse(await readFile(path.join(base, 'source/catalog.json'))), results = [];
@@ -20,6 +20,7 @@ const probes = {
   'choose-an-approach': ['selected-approach', [130, 93], 'accent'],
   'show-the-working-result': ['working-result', [195, 128], 'accent'],
   'release-crew': ['team-rocket', [221, 229], 'surface'],
+  ...Object.fromEntries(['brief-to-feature','bugs-to-fix','data-to-report','wireframe-to-interface','code-to-build','documents-to-answer','contributions-to-release'].map(scene=>[scene,['factory-front-wall',[123,275],'surface']])),
 };
 function transformPoint(point, node) {
   let [x, y] = point;
@@ -36,15 +37,18 @@ function transformPoint(point, node) {
   return [x, y];
 }
 const render = async (svg, palette, size = 800, composite = false) => {
-  let image = sharp(Buffer.from(resolveIllustrationSvg(svg, palette))).resize(size, size);
+  let image = sharp(Buffer.from(resolveIllustrationSvg(svg, palette)));
+  if (composite) { const scaled = Math.round(size * 1.15), inset = Math.floor((scaled - size) / 2); image = image.resize(scaled, scaled).extract({left:inset,top:inset,width:size,height:size}); }
+  else image = image.resize(size, size);
   if (composite) image = image.flatten({ background: palette.surface });
   return image.ensureAlpha().raw().toBuffer();
 };
 for (const [theme, palette] of Object.entries(palettes)) {
   for (const scene of Object.keys(probes)) {
     const frames = catalog.scenes.filter(s => s.sceneId === scene);
+    if (!frames.length) continue;
     const rest = frames.find(s => s.id.endsWith('-rest'));
-    const canonical = await readFile(path.join('outputs/new-scenes', `${scene}.svg`), 'utf8');
+    const canonical = await readFile(path.join(base, 'source/canonical', `${scene}.svg`), 'utf8');
     const still = await readFile(path.join(base, 'source', rest.svg), 'utf8');
     const [a, b] = await Promise.all([render(canonical, palette, 720, true), render(still, palette, 720, true)]);
     let maxChannelDifference = 0, changedPixels = 0;
@@ -52,7 +56,11 @@ for (const [theme, palette] of Object.entries(palettes)) {
     // Reduced motion bypasses the moving parcel mask and restores canonical pixels.
     assert.equal(maxChannelDifference, 0, `${scene}/${theme}: canonical still pixels are unchanged`);
     geometry.push({scene, theme, changedPixels, maxChannelDifference});
-    for (const frame of [frames[5], frames[7], frames[9], frames[12], rest]) {
+    // The rocket now leaves the canvas; probe its opaque hull only while visible.
+    const overlapFrames = scene === 'release-crew'
+      ? [frames[5], frames[9], frames[10], frames[12], rest]
+      : [frames[5], frames[7], frames[9], frames[12], rest];
+    for (const frame of overlapFrames) {
       const dom = new JSDOM(await readFile(path.join(base, 'source', frame.svg), 'utf8'), { contentType: 'image/svg+xml' });
       try {
         const doc = dom.window.document, [owner, point, role] = probes[scene], object = doc.querySelector(`[data-occluder="${owner}"]`);
@@ -72,4 +80,4 @@ for (const [theme, palette] of Object.entries(palettes)) {
 }
 await writeFile(path.join(base, 'canonical-geometry.json'), JSON.stringify(geometry, null, 2) + '\n');
 await writeFile(path.join(base, 'occlusion-checks.json'), JSON.stringify(results, null, 2) + '\n');
-console.log(`16 exact canonical still comparisons and ${results.length} moving/rest overlap probes PASS (second accent, broken controls).`);
+console.log(`${geometry.length} exact canonical still comparisons and ${results.length} moving/rest overlap probes PASS (second accent, broken controls).`);

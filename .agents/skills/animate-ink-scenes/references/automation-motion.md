@@ -1,6 +1,6 @@
 # Automation motion memory
 
-The user approved the first Daily Briefing study, then authorized all six Automation scenes. The user has also authorized all eight Agent Factory scenes 07–14. Other groups remain empty. The current rule is **existing illustration geometry only**, with repeating action/reaction sequences. Earlier proposals for orbiting dots and animation-only transfer guides were rejected and removed.
+The user approved the first Daily Briefing study, then authorized all six Automation scenes. The user has also authorized all nine current Agent Factory scenes 07–15. Other groups remain empty. The current rule is **existing illustration geometry only**, with repeating action/reaction sequences. Earlier proposals for orbiting dots and animation-only transfer guides were rejected and removed.
 
 | Scene | Action → reaction |
 | --- | --- |
@@ -17,7 +17,7 @@ The user approved the first Daily Briefing study, then authorized all six Automa
 - If approved source art ever uses a transfer dot, use it only for one-way communication or a short acknowledgment, behind foreground surfaces and on an existing sensible dotted curve contained by the blob. Never use a particle to trace the full processing cycle.
 - Every accent foreground object gently bounces like the paper plane. Move complete geometry/details together; preserve physical connections and clipping. The backdrop retains its quieter breathing/entrance.
 - Both clock minute hands tick slowly at one shared cadence: 6° per 1.2 seconds, with holds. Reduced motion is a completed static pose.
-- Replay only; no Pause/Play buttons or scene notes. Default 320px. Keep independent playback, SVG nodes and global settings stable.
+- Replay only; no Pause/Play buttons or scene notes. Default 240px. Keep independent playback, SVG nodes and global settings stable.
 - Main Illustrator's final static Automation art removes decorative ground paths in 01–04. Meaningful props, legs and action trails stay. All 40 static scenes are separate from these six motion studies.
 - The original 5.6-second serial entrance was too slow; parallel 2.6/2.2-second entrances fixed it. Do not slow or replay the entrance each loop.
 
@@ -46,4 +46,8 @@ Commit/push requests go only to Repo Pusher `77290926295025`; no local owner com
 
 ## Factory motion
 
-`FactoryAnimated.jsx` renders approved canonical components directly; `factory-motion.js` groups their existing SVG nodes in place. No duplicate drawing source or added visible transfer geometry is needed. Build entries preserve paper edges, terminal shells/bases, filecase walls, the result tag attachment and rocket fins as complete owners. A moving parcel depth mask reuses the existing wall and actual doorway; disable it in the canonical reduced still. Export with `scripts/export-factory-motion.mjs`, verify pixels/masks with `scripts/check-factory-motion.mjs`. Preserve the 40 static approvals and the six prior Automation frame hashes when recording the new eight motion verifications.
+`FactoryAnimated.jsx` renders approved canonical components directly; `factory-motion.js` groups their existing SVG nodes in place. No duplicate drawing source or added visible transfer geometry is needed. The six older Factory concepts remain compatible exports; their entries preserve paper edges, terminal shells, filecase walls and source-tag attachments. Current factory loops use tall doors, full-size documents and complete load assemblies; Release Crew assembles and launches separate canonical rocket parts. A moving parcel depth mask reuses the existing wall and actual doorway; disable it in the canonical reduced still. Export with `scripts/export-factory-motion.mjs`, verify pixels/masks with `scripts/check-factory-motion.mjs`. Preserve exact static approval hashes and the six prior Automation frame records when recording current Factory motion verifications.
+
+## Current Factory production edition
+
+All nine current Factory scenes replace the previous Factory selection on New Scenes Animated. Eight factory buildings use `production-motion.js`; Release Crew assembles separate body, nose and fins with two articulated arms on a low circular pad, fires its canonical flame only at takeoff, then flies completely offscreen before new parts assemble. Use the canonical gear, wall-aligned status dots, cloud and piston parts: rotate gears around their hub, keep piston rods attached while heads travel, and change only dot fills while their centers retain the wall bottom-edge angle. Incoming materials and finished outputs move as complete assemblies; an answer and source tab stay together. Never mask an emerged load by the entire factory silhouette. Combine the real wall/door with foreground release at the projected exit plane and check `scripts/check-production-exits.mjs`. Material resets must be hidden behind the wall or beyond the belt clip. No new visible geometry, transfers or particles. Default squares are 240px. Six old Factory studies remain compatibility exports only.

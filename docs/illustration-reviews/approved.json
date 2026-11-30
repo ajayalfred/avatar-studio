@@ -1,327 +1,463 @@
 {
   "reviewer_session": "77290926293501",
   "status": "approved",
-  "verified_at": "2026-11-29T07:23:23.002286+00:00",
+  "verified_at": "2026-11-30T05:59:26.538688+00:00",
   "scenes": [
     {
       "id": "daily-briefing",
-      "label": "01 · DAILY BRIEFING",
+      "label": "01 \u00b7 DAILY BRIEFING",
       "svg": "daily-briefing.svg",
       "sha256": "e5434320039864f73772ff4b641029f50c3feb5f36110d639da04b0030ba9081",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "message-trigger",
-      "label": "02 · MESSAGE TRIGGER",
+      "label": "02 \u00b7 MESSAGE TRIGGER",
       "svg": "message-trigger.svg",
       "sha256": "0f015b8d715f33f74199ac50053b3ef2aaf2672cdd50b25bf8a309f1e9c6314a",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "ticket-to-task",
-      "label": "03 · TICKET TO TASK",
+      "label": "03 \u00b7 TICKET TO TASK",
       "svg": "ticket-to-task.svg",
       "sha256": "2dea4b675146359f232ba3dea0ba7f2c9881199f70a11098594b2c745e00cfa1",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "agent-dispatch",
-      "label": "04 · SCHEDULED DISPATCH",
+      "label": "04 \u00b7 SCHEDULED DISPATCH",
       "svg": "agent-dispatch.svg",
       "sha256": "d4d89c01f6da42bf0207a57b9c704fa5fb35f66f64609cb4c2db54217990baf4",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "overnight-run",
-      "label": "05 · OVERNIGHT RUN",
+      "label": "05 \u00b7 OVERNIGHT RUN",
       "svg": "overnight-run.svg",
       "sha256": "bf869f7d6f463591741ba6fc916c320bde837a6a8f38747e38ad8fcaa050433f",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "run-history",
-      "label": "06 · RUN HISTORY",
+      "label": "06 \u00b7 RUN HISTORY",
       "svg": "run-history.svg",
       "sha256": "b488a4d04ffc5987a3e4ef61c290baca7a425513669e4062b68007700166f1cb",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "idea-factory",
-      "label": "07 · IDEA FACTORY",
+      "label": "07 \u00b7 IDEA FACTORY",
       "svg": "idea-factory.svg",
-      "sha256": "345350b837b9e72074873e6cc25ed582c30d7a3f53c6038263b1295d024b0542",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
-    },
-    {
-      "id": "divide-the-task",
-      "label": "08 · DIVIDE THE TASK",
-      "svg": "divide-the-task.svg",
-      "sha256": "a6c0ca504e6b78118fe6385d10fa8495c21320fedbb818b7a5a5825e847566c9",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
-    },
-    {
-      "id": "shared-codebase",
-      "label": "09 · ONE SHARED CODEBASE",
-      "svg": "shared-codebase.svg",
-      "sha256": "c58ca47dfed3d3ebc5c52d0a3471a60c70bcf3c09e06e53675749cb73b05496c",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
-    },
-    {
-      "id": "separate-workspaces",
-      "label": "10 · SEPARATE WORKSPACES",
-      "svg": "separate-workspaces.svg",
-      "sha256": "e7c028bfb8795b795bd99cdb64cfb551697976b1fe01a441f885f173db290b3e",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
-    },
-    {
-      "id": "resume-here",
-      "label": "11 · RESUME HERE",
-      "svg": "resume-here.svg",
-      "sha256": "99edbbf2ce24966ed00b217b8dce48ed0d1b2117684b9857eee1b3224f5ffe31",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
-    },
-    {
-      "id": "choose-an-approach",
-      "label": "12 · CHOOSE ONE APPROACH",
-      "svg": "choose-an-approach.svg",
-      "sha256": "308b0e4f27d376d61b84204bd6f8a612f41e6f859af3587ecd55f4e09dbc7bda",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
-    },
-    {
-      "id": "show-the-working-result",
-      "label": "13 · SHOW THE WORKING RESULT",
-      "svg": "show-the-working-result.svg",
-      "sha256": "79bf226ebe8b18b6f476354197b9104829883ad3bcdf1f0f69b5a063b2e91a75",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "sha256": "852385e71af7aa1315a50cee04e4320b0d494403c7add159799caebd8ec919d5",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
     },
     {
       "id": "release-crew",
-      "label": "14 · RELEASE CREW",
+      "label": "08 \u00b7 RELEASE CREW",
       "svg": "release-crew.svg",
-      "sha256": "471bc30f18e100bfd9714ec9a699da49d0e2cc1d9f438cc0bbce83ce87667f9f",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "sha256": "5900b861dabb8ec64d8d029db0518e88453f4de1df8870de1841c9f25969f1ff",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
+    },
+    {
+      "id": "brief-to-feature",
+      "label": "09 \u00b7 BRIEF TO FEATURE",
+      "svg": "brief-to-feature.svg",
+      "sha256": "92c711d532ce61d659b8eb2963ee463f800faf4811bbf93017cebc8a76b27c31",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
+    },
+    {
+      "id": "bugs-to-fix",
+      "label": "10 \u00b7 BUGS TO FIX",
+      "svg": "bugs-to-fix.svg",
+      "sha256": "17c48dbef1f8ee45ceff2ea2ccbdc107c1abac42d12d5b42f1c25f09b1af2427",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
+    },
+    {
+      "id": "data-to-report",
+      "label": "11 \u00b7 DATA TO REPORT",
+      "svg": "data-to-report.svg",
+      "sha256": "f10bbf6c8dee74001151c6b9567ac6bbd4c7f5617d5cc48e5239af9e991979c7",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
+    },
+    {
+      "id": "wireframe-to-interface",
+      "label": "12 \u00b7 WIREFRAME TO INTERFACE",
+      "svg": "wireframe-to-interface.svg",
+      "sha256": "97bc877f08716da06dc0932aafff4546c76289bce4120e40644d32da483413da",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
+    },
+    {
+      "id": "code-to-build",
+      "label": "13 \u00b7 CODE TO TESTED BUILD",
+      "svg": "code-to-build.svg",
+      "sha256": "d7d851784c460b4538cca6610589890f00db745bfd2f3fa520419c483944ec1b",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
+    },
+    {
+      "id": "documents-to-answer",
+      "label": "14 \u00b7 DOCUMENTS TO ANSWER",
+      "svg": "documents-to-answer.svg",
+      "sha256": "92194747e0cd35154cf6a5b460b2636dbe2143210ec391e6840592cea3ddd2ef",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
+    },
+    {
+      "id": "contributions-to-release",
+      "label": "15 \u00b7 CONTRIBUTIONS TO RELEASE",
+      "svg": "contributions-to-release.svg",
+      "sha256": "2c9b07ccf60e4e9c634e4e8371dfb90b9f5688935d593a1e37a4aa6975d0b0e1",
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md"
     },
     {
       "id": "paused-workflow",
-      "label": "15 · PAUSED WORKFLOW",
+      "label": "16 \u00b7 PAUSED WORKFLOW",
       "svg": "paused-workflow.svg",
       "sha256": "8e2f12a041c4658cb5aae73c0ce29020ac3f69299f8fd75e727216303b0b1df7",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "workflow-decision",
-      "label": "16 · WORKFLOW DECISION",
+      "label": "17 \u00b7 WORKFLOW DECISION",
       "svg": "workflow-decision.svg",
       "sha256": "d88f65e3df24d8fe11f858321a12223852c06c4e3d1320983b17c90921cf5c18",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "team-planning",
-      "label": "17 · TEAM PLANNING",
+      "label": "18 \u00b7 TEAM PLANNING",
       "svg": "team-planning.svg",
       "sha256": "3ecd1d55c996d837d3d40e4e85668cdd333122a02c2a7396663cf1a8cf10297b",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "product-roadmap",
-      "label": "18 · PRODUCT ROADMAP",
+      "label": "19 \u00b7 PRODUCT ROADMAP",
       "svg": "product-roadmap.svg",
       "sha256": "b9863648f3b19069285fb1885191cd5e23703f52979988a5d3e5ce8e788275b3",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "goal-compass",
-      "label": "19 · GOAL COMPASS",
+      "label": "20 \u00b7 GOAL COMPASS",
       "svg": "goal-compass.svg",
       "sha256": "30485e526997e0ed05aff799850ee1982a6759c1f575a50e9fc2078d63b49b0f",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "scope-lens",
-      "label": "20 · SCOPE LENS",
+      "label": "21 \u00b7 SCOPE LENS",
       "svg": "scope-lens.svg",
       "sha256": "b6202b89962e84b0fecfa6c8a8dcf3848151e1bd74bd302db62f650681282f88",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "time-blocks",
-      "label": "21 · TIME BLOCKS",
+      "label": "22 \u00b7 TIME BLOCKS",
       "svg": "time-blocks.svg",
       "sha256": "86456f9ff8b1326cb9a63a5e90af23d702862c5a4a91b6e2de4d00ad7abace63",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "priority-balance",
-      "label": "22 · PRIORITY BALANCE",
+      "label": "23 \u00b7 PRIORITY BALANCE",
       "svg": "priority-balance.svg",
       "sha256": "84dc57b7d175598198e9c98ab63351da33c6f8df12fe9d5a19b53de0fcffe635",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "plan-shelter",
-      "label": "23 · PLAN SHELTER",
+      "label": "24 \u00b7 PLAN SHELTER",
       "svg": "plan-shelter.svg",
       "sha256": "72b7a2a0814d21a758c8988ffdce034c5323a980be4e9a641e1a1b53e6589560",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "room-to-grow",
-      "label": "24 · ROOM TO GROW",
+      "label": "25 \u00b7 ROOM TO GROW",
       "svg": "room-to-grow.svg",
       "sha256": "1442deb59bd66b1c424c834868b4c15eaadb0cc3957985ccc4370c9ef0b44fc9",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "successful-launch",
-      "label": "25 · SUCCESSFUL LAUNCH",
+      "label": "26 \u00b7 SUCCESSFUL LAUNCH",
       "svg": "successful-launch.svg",
       "sha256": "491c22dfcbe96862f1c493ad3d1c6789ee5b59f8c8b071b0a084e207bd438b67",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "milestone-reached",
-      "label": "26 · MILESTONE REACHED",
+      "label": "27 \u00b7 MILESTONE REACHED",
       "svg": "milestone-reached.svg",
       "sha256": "8a48c41adfade0d1aa30f0b0d8e23961b414b57bcc8a50705752b05c75392e88",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "finish-line",
-      "label": "27 · FINISH LINE",
+      "label": "28 \u00b7 FINISH LINE",
       "svg": "finish-line.svg",
       "sha256": "ea6f7682cea9ab9f14fbbc251fd22e797ff1db7a7d9a2429ae86617ff8ff41c3",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "ready-handoff",
-      "label": "28 · READY HANDOFF",
+      "label": "29 \u00b7 READY HANDOFF",
       "svg": "ready-handoff.svg",
       "sha256": "13eb3d4abeb42ba0cf4f97f5dcbe627e3b28212ec8e6b4c11e6a58434f3b0010",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "release-window",
-      "label": "29 · RELEASE WINDOW",
+      "label": "30 \u00b7 RELEASE WINDOW",
       "svg": "release-window.svg",
       "sha256": "0457e75060c5365dd4660c415070e822a085869e3d3ba4afb8b66e0fc22b6b3e",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "signed-sent",
-      "label": "30 · SIGNED AND SENT",
+      "label": "31 \u00b7 SIGNED AND SENT",
       "svg": "signed-sent.svg",
       "sha256": "c7369d4cc2cb576ca888eda4a824dd119fa6738d55850a8d27ac933b32eacc44",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "soft-landing",
-      "label": "31 · SOFT LANDING",
+      "label": "32 \u00b7 SOFT LANDING",
       "svg": "soft-landing.svg",
       "sha256": "076efd4f99f2635dc7414165a60520f83101f8b56072ef417956db6ba86d2f9b",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "live-beacon",
-      "label": "32 · LIVE BEACON",
+      "label": "33 \u00b7 LIVE BEACON",
       "svg": "live-beacon.svg",
       "sha256": "840eafee53909188e4ba081031e733e5907cb8f432787def4ccdaf6ca2ee60cb",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "document-library",
-      "label": "33 · DOCUMENT LIBRARY",
+      "label": "34 \u00b7 DOCUMENT LIBRARY",
       "svg": "document-library.svg",
       "sha256": "cbbef25e96c6fa26ee5bc48347e91545df49da341484ad401ca75d39ecea9a3e",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "document-search",
-      "label": "34 · DOCUMENT SEARCH",
+      "label": "35 \u00b7 DOCUMENT SEARCH",
       "svg": "document-search.svg",
       "sha256": "e8e0100496810030a494808d185bdd233e67c215b915f009c2b6996a1e4c3f22",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "open-notebook",
-      "label": "35 · OPEN NOTEBOOK",
+      "label": "36 \u00b7 OPEN NOTEBOOK",
       "svg": "open-notebook.svg",
       "sha256": "a57b512c18a0886ce47dab930a6b348a3e1688d587eb321cadecde355df42cef",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "version-history",
-      "label": "36 · VERSION HISTORY",
+      "label": "37 \u00b7 VERSION HISTORY",
       "svg": "version-history.svg",
       "sha256": "843282544b5a9f41ffa796838e619e6815f32e4e6764496a65c0c745a818a4ad",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "empty-inbox",
-      "label": "37 · EMPTY INBOX",
+      "label": "38 \u00b7 EMPTY INBOX",
       "svg": "empty-inbox.svg",
       "sha256": "35fefde0fc8d94d400773b307dd604956df28010947c520cb2d766f2c6ff874a",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "team-conversation",
-      "label": "38 · TEAM CONVERSATION",
+      "label": "39 \u00b7 TEAM CONVERSATION",
       "svg": "team-conversation.svg",
       "sha256": "5cbf6098be115314299cc21ba4bec990f7ae3705ad4ca408ec86d8448706fc44",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "notification-bell",
-      "label": "39 · NOTIFICATION BELL",
+      "label": "40 \u00b7 NOTIFICATION BELL",
       "svg": "notification-bell.svg",
       "sha256": "093688d4df391abbf865cb53790b3b96b0cbfe11ad4e22013a2a973cc1a37caf",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     },
     {
       "id": "outgoing-mail",
-      "label": "40 · OUTGOING MAIL",
+      "label": "41 \u00b7 OUTGOING MAIL",
       "svg": "outgoing-mail.svg",
       "sha256": "d4bfe0a71fd6711d34b070824db733e53386d4e796a145733d409f5d065d4cb8",
-      "approved_in": "factory-balanced-v3",
-      "review_report": "factory-balanced-v3.md"
+      "approved_in": "factory-production-v9",
+      "review_report": "factory-production-v9.md",
+      "carried_static_review": {
+        "approved_in": "factory-balanced-v3",
+        "review_report": "factory-balanced-v3.md"
+      }
     }
   ],
   "motion_studies": [
@@ -439,9 +575,9 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
-      "verified_at": "2026-11-28T08:15:09.775965+00:00",
-      "source_hash": "2710b0e8d43ffa88ed09ccce9809d3993b0913e9d3b7e0e6c4a33c57b9933330",
-      "verification_report": "automation-factory-integration-v1.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "source_hash": "4e4b270182e4a2ddab2a228cfcf3546838a2719fe5e8ec669ad97306cd869ae5",
+      "verification_report": "factory-production-motion-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/DailyBriefingAnimated.jsx",
@@ -449,7 +585,7 @@
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
-          "sha256": "74577e48c01cc48598c4f3ac7b3a510fb62d9f33403ad9fdd35dbd931f14ae82"
+          "sha256": "304cfbcfcbc645f069b17d447084141be297af0d1042a91b8c47cc3f79ece644"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -473,7 +609,7 @@
         },
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
-          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+          "sha256": "22edb0ffb9effd96d78ef16c846c98f961e88399b153b004151ea1a091eed504"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -481,7 +617,7 @@
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -600,8 +736,8 @@
           "sha256": "6c03677d6b052c679655856c514c5a1c4a916c68dc51aee0909059e8e6cdac08"
         }
       ],
-      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
-      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
       "carried_motion_verification": {
         "source_hash": "6c003ee831991995cefc5b9cf8511f3251c2df22b45956c760272ad24c37deca",
         "verification_report": "automation-motion-native-v6.md",
@@ -613,6 +749,10 @@
       "carried_integration_verification": {
         "source_hash": "3e0bf3e78aa642d4e2cde351336abaabd0ef2fa0571509b410d09a6fdaa333e3",
         "verification_report": "automation-backdrops-v7.md"
+      },
+      "carried_production_update": {
+        "source_hash": "2710b0e8d43ffa88ed09ccce9809d3993b0913e9d3b7e0e6c4a33c57b9933330",
+        "verification_report": "automation-factory-integration-v1.md"
       }
     },
     {
@@ -620,9 +760,9 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
-      "verified_at": "2026-11-28T08:15:09.778186+00:00",
-      "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
-      "verification_report": "automation-factory-integration-v1.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "source_hash": "c1c2a4a257d6c3a134ee6fc2346768efb1c9c5cc32ea5928d28ac9eb588abc12",
+      "verification_report": "factory-production-motion-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -638,7 +778,7 @@
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
-          "sha256": "74577e48c01cc48598c4f3ac7b3a510fb62d9f33403ad9fdd35dbd931f14ae82"
+          "sha256": "304cfbcfcbc645f069b17d447084141be297af0d1042a91b8c47cc3f79ece644"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -662,7 +802,7 @@
         },
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
-          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+          "sha256": "22edb0ffb9effd96d78ef16c846c98f961e88399b153b004151ea1a091eed504"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -670,7 +810,7 @@
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -789,8 +929,8 @@
           "sha256": "05c269f26549829787878d9c2d47a82587d1ad33c2e1cc5dbf8571792048c137"
         }
       ],
-      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
-      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
       "carried_motion_verification": {
         "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
         "verification_report": "automation-motion-native-v6.md",
@@ -802,6 +942,10 @@
       "carried_integration_verification": {
         "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
         "verification_report": "automation-backdrops-v7.md"
+      },
+      "carried_production_update": {
+        "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
+        "verification_report": "automation-factory-integration-v1.md"
       }
     },
     {
@@ -809,9 +953,9 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
-      "verified_at": "2026-11-28T08:15:09.779880+00:00",
-      "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
-      "verification_report": "automation-factory-integration-v1.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "source_hash": "c1c2a4a257d6c3a134ee6fc2346768efb1c9c5cc32ea5928d28ac9eb588abc12",
+      "verification_report": "factory-production-motion-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -827,7 +971,7 @@
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
-          "sha256": "74577e48c01cc48598c4f3ac7b3a510fb62d9f33403ad9fdd35dbd931f14ae82"
+          "sha256": "304cfbcfcbc645f069b17d447084141be297af0d1042a91b8c47cc3f79ece644"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -851,7 +995,7 @@
         },
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
-          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+          "sha256": "22edb0ffb9effd96d78ef16c846c98f961e88399b153b004151ea1a091eed504"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -859,7 +1003,7 @@
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -978,8 +1122,8 @@
           "sha256": "17f4b26c7997cce78376d646ab8aa5847b2060005e5e5ea029051f4b6c1b02e7"
         }
       ],
-      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
-      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
       "carried_motion_verification": {
         "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
         "verification_report": "automation-motion-native-v6.md",
@@ -991,6 +1135,10 @@
       "carried_integration_verification": {
         "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
         "verification_report": "automation-backdrops-v7.md"
+      },
+      "carried_production_update": {
+        "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
+        "verification_report": "automation-factory-integration-v1.md"
       }
     },
     {
@@ -998,9 +1146,9 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
-      "verified_at": "2026-11-28T08:15:09.781825+00:00",
-      "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
-      "verification_report": "automation-factory-integration-v1.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "source_hash": "c1c2a4a257d6c3a134ee6fc2346768efb1c9c5cc32ea5928d28ac9eb588abc12",
+      "verification_report": "factory-production-motion-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -1016,7 +1164,7 @@
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
-          "sha256": "74577e48c01cc48598c4f3ac7b3a510fb62d9f33403ad9fdd35dbd931f14ae82"
+          "sha256": "304cfbcfcbc645f069b17d447084141be297af0d1042a91b8c47cc3f79ece644"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -1040,7 +1188,7 @@
         },
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
-          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+          "sha256": "22edb0ffb9effd96d78ef16c846c98f961e88399b153b004151ea1a091eed504"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -1048,7 +1196,7 @@
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -1167,8 +1315,8 @@
           "sha256": "708cded4759a4babfa9ad96f702c409461a2fa5753ff80eed60ec1ce123b885c"
         }
       ],
-      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
-      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
       "carried_motion_verification": {
         "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
         "verification_report": "automation-motion-native-v6.md",
@@ -1180,6 +1328,10 @@
       "carried_integration_verification": {
         "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
         "verification_report": "automation-backdrops-v7.md"
+      },
+      "carried_production_update": {
+        "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
+        "verification_report": "automation-factory-integration-v1.md"
       }
     },
     {
@@ -1187,9 +1339,9 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
-      "verified_at": "2026-11-28T08:15:09.783553+00:00",
-      "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
-      "verification_report": "automation-factory-integration-v1.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "source_hash": "c1c2a4a257d6c3a134ee6fc2346768efb1c9c5cc32ea5928d28ac9eb588abc12",
+      "verification_report": "factory-production-motion-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -1205,7 +1357,7 @@
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
-          "sha256": "74577e48c01cc48598c4f3ac7b3a510fb62d9f33403ad9fdd35dbd931f14ae82"
+          "sha256": "304cfbcfcbc645f069b17d447084141be297af0d1042a91b8c47cc3f79ece644"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -1229,7 +1381,7 @@
         },
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
-          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+          "sha256": "22edb0ffb9effd96d78ef16c846c98f961e88399b153b004151ea1a091eed504"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -1237,7 +1389,7 @@
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -1356,8 +1508,8 @@
           "sha256": "d952ce648c0eb92ae62f8e10075765a652575ba799224e7d45a12b1b7b706f8a"
         }
       ],
-      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
-      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
       "carried_motion_verification": {
         "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
         "verification_report": "automation-motion-native-v6.md",
@@ -1369,6 +1521,10 @@
       "carried_integration_verification": {
         "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
         "verification_report": "automation-backdrops-v7.md"
+      },
+      "carried_production_update": {
+        "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
+        "verification_report": "automation-factory-integration-v1.md"
       }
     },
     {
@@ -1376,9 +1532,9 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "animation-owner",
-      "verified_at": "2026-11-28T08:15:09.785288+00:00",
-      "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
-      "verification_report": "automation-factory-integration-v1.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "source_hash": "c1c2a4a257d6c3a134ee6fc2346768efb1c9c5cc32ea5928d28ac9eb588abc12",
+      "verification_report": "factory-production-motion-v7.md",
       "source_files": [
         {
           "file": "src/new-scenes/animated/AutomationAnimated.jsx",
@@ -1394,7 +1550,7 @@
         },
         {
           "file": "src/new-scenes/animated/NewScenesAnimatedGallery.jsx",
-          "sha256": "74577e48c01cc48598c4f3ac7b3a510fb62d9f33403ad9fdd35dbd931f14ae82"
+          "sha256": "304cfbcfcbc645f069b17d447084141be297af0d1042a91b8c47cc3f79ece644"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -1418,7 +1574,7 @@
         },
         {
           "file": "src/new-scenes/animated/new-scenes-animated.css",
-          "sha256": "a6bc333a68406b8feb9b718fcd526ab61dfde52ce96f3804c716e37097873236"
+          "sha256": "22edb0ffb9effd96d78ef16c846c98f961e88399b153b004151ea1a091eed504"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -1426,7 +1582,7 @@
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
@@ -1545,8 +1701,8 @@
           "sha256": "454e4f26d6072be713db820725743c5b06a02f8dd0fd5cace81513c349404443"
         }
       ],
-      "geometry_basis": "Retained all-backdrops-v2 Automation foreground with only backdrop stops changed to 1%/3%/8%.",
-      "motion_basis": "Owner-verified native-geometry v6 actions carried unchanged by complete 132-frame stop-only comparison. Independent v7 confirmation covers backdrops only, not a new action approval.",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
       "carried_motion_verification": {
         "source_hash": "1d00bee4700ea4953aab9913b8d7938ed73da4e127c61fa0d0d5716064ab1904",
         "verification_report": "automation-motion-native-v6.md",
@@ -1558,6 +1714,10 @@
       "carried_integration_verification": {
         "source_hash": "c4da14a5fb523d9d2cce2fe818dfa863ecb6d687fe45a12f56a6da61da10ad52",
         "verification_report": "automation-backdrops-v7.md"
+      },
+      "carried_production_update": {
+        "source_hash": "c456c4484e24ece8dc0d525debe6b17aa03e640eb8cca7b0603ecbe8232da2bb",
+        "verification_report": "automation-factory-integration-v1.md"
       }
     },
     {
@@ -1565,14 +1725,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.438Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -1584,7 +1744,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -1596,110 +1764,126 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
         {
           "id": "idea-factory-00000",
           "svg": "idea-factory-00000.svg",
-          "sha256": "9b676ff348fc5b6a1dfb65ee0325a393ad2d93aaade5c96d6c36abbdf307ac14"
+          "sha256": "995296a5f97b3f98f98965957eaa72b864cd80920b24cd46f29e956f6c941d41"
         },
         {
           "id": "idea-factory-00600",
           "svg": "idea-factory-00600.svg",
-          "sha256": "7bfaef9bcf9451a68effb654b6ea8f6cebfb5876394ab82eae5b0b445786d84e"
+          "sha256": "b5ea2d0a567494431d980fe25d8622ee5297d4e66897f7496ed6cf5c75e96354"
         },
         {
           "id": "idea-factory-01200",
           "svg": "idea-factory-01200.svg",
-          "sha256": "40a49408d8aff1c9af70be9b5cd073a081bbdf3af8a732c9c8c2fcd225f78edb"
+          "sha256": "a97ab57e7611e6bffec2b784ee6fd9a94f53d99d6464db85148090c02db4bc18"
         },
         {
           "id": "idea-factory-02200",
           "svg": "idea-factory-02200.svg",
-          "sha256": "2903580b543d2ef96ac47ca2c1c857ea8e5c70b3ed96ac5e8549fdf007caa94d"
+          "sha256": "5ab1ea9540934f8dc0ee80e54e37fe927b7fa70b9b63235ddc3b41e14dad2d8a"
         },
         {
-          "id": "idea-factory-02968",
-          "svg": "idea-factory-02968.svg",
-          "sha256": "5b87395597dbbbc13dccfe96f144ed83c07bfe65186370c1eeacd233bc0601bc"
+          "id": "idea-factory-02752",
+          "svg": "idea-factory-02752.svg",
+          "sha256": "f48ad0dd92a8489e54a352321b0c5e58a0aed3cc2d633d3cba16b6a6f1bfefed"
         },
         {
-          "id": "idea-factory-03928",
-          "svg": "idea-factory-03928.svg",
-          "sha256": "c0a358e07da60eb409c168b747eae4810dd33db4af7d679e653549ee5fe21b7f"
+          "id": "idea-factory-03442",
+          "svg": "idea-factory-03442.svg",
+          "sha256": "90e6135daafd9620a8741b4865d3fba34fbfca34299374b4ab937b068b3f9340"
         },
         {
-          "id": "idea-factory-04888",
-          "svg": "idea-factory-04888.svg",
-          "sha256": "744023b0ad278bd38b556133352dcde61af9db7b0c076c801ff866325ab4c949"
+          "id": "idea-factory-04132",
+          "svg": "idea-factory-04132.svg",
+          "sha256": "bdd4ad694566cd10200e7d4be0e2efd21afe67e5c7817c755b50ec309f022d23"
         },
         {
-          "id": "idea-factory-05848",
-          "svg": "idea-factory-05848.svg",
-          "sha256": "66efddf0ab0ac7834a1f2b0baff58ec7a6ebfb00d391023e5967e94a43ac6dab"
+          "id": "idea-factory-04822",
+          "svg": "idea-factory-04822.svg",
+          "sha256": "18ec2c2c6b309f02c873151768e298bbd6ba342a1d4d5659d3f42f9980cd16ca"
         },
         {
-          "id": "idea-factory-06808",
-          "svg": "idea-factory-06808.svg",
-          "sha256": "67f365f44fb74cfe67cf328eeffc670de77a36df391074d40a4efb5bd1572529"
+          "id": "idea-factory-05512",
+          "svg": "idea-factory-05512.svg",
+          "sha256": "8339e80a9888d4b2c8af39cad1fd9f66a52389d60ddd9ae8eee27be26c4ddc4a"
         },
         {
-          "id": "idea-factory-07768",
-          "svg": "idea-factory-07768.svg",
-          "sha256": "d7d2e2965d8c1866f8765314fa24d15ef4ef8a278f9cae15ba73c21207302da1"
+          "id": "idea-factory-06202",
+          "svg": "idea-factory-06202.svg",
+          "sha256": "b8fa18ea5163d9a0e980a987040259d63ce507b2a4998cde38bbd77cdabdf612"
         },
         {
-          "id": "idea-factory-08536",
-          "svg": "idea-factory-08536.svg",
-          "sha256": "90fb42a6c4a9fab292d512e2f3c3b2436fe45d7f50965806c6c09aebb05439ee"
+          "id": "idea-factory-06754",
+          "svg": "idea-factory-06754.svg",
+          "sha256": "a82eacede1f57e6a89fb2e5dcfda877938d4eeac0e40a3a642a00bc5421a96fe"
         },
         {
-          "id": "idea-factory-08600",
-          "svg": "idea-factory-08600.svg",
-          "sha256": "2903580b543d2ef96ac47ca2c1c857ea8e5c70b3ed96ac5e8549fdf007caa94d"
+          "id": "idea-factory-06800",
+          "svg": "idea-factory-06800.svg",
+          "sha256": "b2a11e58849024aedc0f71508d086a90e1c7b1f35f7d5eb49634d2d9dfe25099"
         },
         {
-          "id": "idea-factory-10328",
-          "svg": "idea-factory-10328.svg",
-          "sha256": "c0a358e07da60eb409c168b747eae4810dd33db4af7d679e653549ee5fe21b7f"
+          "id": "idea-factory-08042",
+          "svg": "idea-factory-08042.svg",
+          "sha256": "e17eb0196550b87365599255740d92d3941286046d77aaa3b97393a0615f7abb"
         },
         {
-          "id": "idea-factory-12248",
-          "svg": "idea-factory-12248.svg",
-          "sha256": "66efddf0ab0ac7834a1f2b0baff58ec7a6ebfb00d391023e5967e94a43ac6dab"
+          "id": "idea-factory-09422",
+          "svg": "idea-factory-09422.svg",
+          "sha256": "d909a016c3e014664ec308c56162cf9848f5a5e3e2690ec59b8913178bda7fc0"
         },
         {
-          "id": "idea-factory-14168",
-          "svg": "idea-factory-14168.svg",
-          "sha256": "d7d2e2965d8c1866f8765314fa24d15ef4ef8a278f9cae15ba73c21207302da1"
+          "id": "idea-factory-10802",
+          "svg": "idea-factory-10802.svg",
+          "sha256": "8de3db0ea2132708f772e466f8401bdff5abf0a06dfd4f743083623c54511efb"
         },
         {
-          "id": "idea-factory-15000",
-          "svg": "idea-factory-15000.svg",
-          "sha256": "2903580b543d2ef96ac47ca2c1c857ea8e5c70b3ed96ac5e8549fdf007caa94d"
+          "id": "idea-factory-11400",
+          "svg": "idea-factory-11400.svg",
+          "sha256": "243d89bd966fd8e9f924647e43233eb5e99c9b3f54d66e6757275cce9da90a50"
         },
         {
           "id": "idea-factory-rest",
           "svg": "idea-factory-rest.svg",
-          "sha256": "4cb6e6d7620cd8b999dab9c5ab4f855934cbb185a09ee103815ba7ab0024896f"
+          "sha256": "8b6817d6e9e56fcfffa0bf89168db913b25d74c38eae1fb7cd8230b58e2807a9"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
@@ -1712,14 +1896,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.440Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -1731,7 +1915,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -1743,19 +1935,31 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
@@ -1845,8 +2049,12 @@
           "sha256": "b607460be9f127191208f5f2c9e808170882ac5b5a607f9eaa4bed33f11822d2"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
@@ -1859,14 +2067,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.442Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -1878,7 +2086,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -1890,19 +2106,31 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
@@ -1992,8 +2220,12 @@
           "sha256": "1dcbdd0acb26bb3f9e8d9aace5b8998233775226b07ef2d321f53da35c72598b"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
@@ -2006,14 +2238,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.445Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -2025,7 +2257,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -2037,19 +2277,31 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
@@ -2139,8 +2391,12 @@
           "sha256": "8351b4181b9113d84d6861fafba6dab763866b16ee1ebb6303a2305c9fe46c30"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
@@ -2153,14 +2409,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.447Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -2172,7 +2428,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -2184,19 +2448,31 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
@@ -2286,8 +2562,12 @@
           "sha256": "73af8a1ff79b624826ea87f6bc812ca540344d23854d1b25d1147f6dfd88436d"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
@@ -2300,14 +2580,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.450Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -2319,7 +2599,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -2331,19 +2619,31 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
@@ -2433,8 +2733,12 @@
           "sha256": "8c83b60637aab86b8e20172ce67c489affffd7f11c32508d07583c1e638a4044"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
@@ -2447,14 +2751,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.452Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -2466,7 +2770,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -2478,19 +2790,31 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
@@ -2580,8 +2904,12 @@
           "sha256": "471e28f9c17427723f71ec97e3c3a4352b592b5abae97dc068410f7da32fa722"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
@@ -2594,14 +2922,14 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-29T08:02:30.454Z",
-      "geometry_basis": "Canonical Factory React components; exact40 independent static approvals preserved.",
-      "motion_basis": "User-authorized Factory loops refined from Motion Design Expert actual per-cell feedback; all8 v8 choreography PASS, owner16exactstills/80movingopacity/32seams/28tests/packagePASS.",
-      "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
-          "sha256": "909ad642e1c8ac537e96f13b25b04e01d7b6190005208caa296df443d035d812"
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
         },
         {
           "file": "src/new-scenes/animated/accent-motion.js",
@@ -2613,7 +2941,15 @@
         },
         {
           "file": "src/new-scenes/animated/factory-motion.js",
-          "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4"
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
         },
         {
           "file": "src/new-scenes/controls.js",
@@ -2625,118 +2961,1307 @@
         },
         {
           "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
-          "sha256": "9e755c21206f2fb0e42af7f2d66c5a55167628a610f777ed49082cfbf409c762"
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
         },
         {
           "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
-          "sha256": "03d794e2cc6f9acbf44928ea049181ed27d0d4a9c6db47f5e939476ce3532a9d"
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
         },
         {
           "file": "src/new-scenes/illustrations/InkIllustration.jsx",
-          "sha256": "0240cecb499229c9158dc65e78bd568638d199410f88d5c5f168a302982f661b"
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
         },
         {
           "file": "src/new-scenes/illustrations/backdrop.js",
           "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
       "frames": [
         {
           "id": "release-crew-00000",
           "svg": "release-crew-00000.svg",
-          "sha256": "d23ce75f854b684dd6976d9cb398a6d4b38d86ffa8d1537c1b6de1378ab4727a"
+          "sha256": "28cd0bccf1a97f38d135d17c589ce3984a0dc5ab7680853fd3a9b6b718910a49"
         },
         {
           "id": "release-crew-00600",
           "svg": "release-crew-00600.svg",
-          "sha256": "f8186bdb1fc2fd9c98b95d91d58802d9160b8e5e8bd112cd71f662ed30396924"
+          "sha256": "a27a6c34008377f72cbb87aa73aa3d017a25e50c003d5403a84319471dd98119"
         },
         {
           "id": "release-crew-01200",
           "svg": "release-crew-01200.svg",
-          "sha256": "0ea75e344b8a8db1033cc6e1e2dfe24838f3e54940da10ec0199e5dd17b10556"
+          "sha256": "451d4212b3eeb9d8d2cd6e60a745835b6e5821d13628d7edd1a2209267ed81a4"
         },
         {
           "id": "release-crew-02200",
           "svg": "release-crew-02200.svg",
-          "sha256": "d9555a10943cf021429a56c4db1894ef835fc320f0f8fa45e6c94fdf80cf906c"
+          "sha256": "71526444c3e773094e28322d856d05c196a0c66b4d5bfe47a776387802792f8c"
         },
         {
-          "id": "release-crew-02992",
-          "svg": "release-crew-02992.svg",
-          "sha256": "96f0f626ba5295b260f6a3c2e248706552ae66e1fc6df7049b86d76dd9549052"
+          "id": "release-crew-03520",
+          "svg": "release-crew-03520.svg",
+          "sha256": "3155f78c119f8d8b8668995d959bbbbfd3244ca522209ddb287970ccec936a61"
         },
         {
-          "id": "release-crew-03982",
-          "svg": "release-crew-03982.svg",
-          "sha256": "e09fff683089fdc7e4cc8f59556faa29f7b63e3dc09f659d717652cc3b253a31"
+          "id": "release-crew-05170",
+          "svg": "release-crew-05170.svg",
+          "sha256": "92df7b01619d09b909f0f125679eed0ac385ee9e37cc6cf5e6f84862849c24a3"
         },
         {
-          "id": "release-crew-04972",
-          "svg": "release-crew-04972.svg",
-          "sha256": "ed0d9b2a78ecaa1b4330dd54be83362d6171d8f1f4b9de5d149bba77bbff918b"
+          "id": "release-crew-06820",
+          "svg": "release-crew-06820.svg",
+          "sha256": "141d9f36010d86c4f3398b33a71fe4b90b73b1341d0737a47255a895c23b8b0b"
         },
         {
-          "id": "release-crew-05962",
-          "svg": "release-crew-05962.svg",
-          "sha256": "77bfe8bc40827d999ba93f7c1d01ae5969b641ce61dcd46438c68045a6b6cdee"
+          "id": "release-crew-08470",
+          "svg": "release-crew-08470.svg",
+          "sha256": "d550b57df25fa3f35a7c4ef5709aace90b209142136bce72982195382ed832a7"
         },
         {
-          "id": "release-crew-06952",
-          "svg": "release-crew-06952.svg",
-          "sha256": "cc4f7a3c4b0d58cb017cbde62919a4a344fac846b405753b27535be1b600b259"
+          "id": "release-crew-10120",
+          "svg": "release-crew-10120.svg",
+          "sha256": "432ea84fa387b75cc379642fd71ef0fa148e863931bcfbdec710e49b79d51f5b"
         },
         {
-          "id": "release-crew-07942",
-          "svg": "release-crew-07942.svg",
-          "sha256": "9f7fa76b868f2fd781148d008c7c288bc582708289a0032ef594e915db6e00d4"
+          "id": "release-crew-11770",
+          "svg": "release-crew-11770.svg",
+          "sha256": "ad788b5795ad6f30ad1b704e3bdfbabd98d6c44b1b5ce12d5b1c3577603a5ef6"
         },
         {
-          "id": "release-crew-08734",
-          "svg": "release-crew-08734.svg",
-          "sha256": "05f8e6510cf195ca1f2e6eafb3aa8e749cc9bd5e102f1dcf9b2f12906a08d7ce"
+          "id": "release-crew-13090",
+          "svg": "release-crew-13090.svg",
+          "sha256": "d5bcba3f2c6d3e7634655e574e140104ac9da6cf29df411c37b5491c1a466664"
         },
         {
-          "id": "release-crew-08800",
-          "svg": "release-crew-08800.svg",
-          "sha256": "709cc53066f8f481a47b4538998a5d6f092fe91c3de2c70f56de9aabd69266f4"
+          "id": "release-crew-13200",
+          "svg": "release-crew-13200.svg",
+          "sha256": "71526444c3e773094e28322d856d05c196a0c66b4d5bfe47a776387802792f8c"
         },
         {
-          "id": "release-crew-10582",
-          "svg": "release-crew-10582.svg",
-          "sha256": "66102e867a26550816376e73609dddedac075920f029186175d1fb256bba0b3a"
+          "id": "release-crew-16170",
+          "svg": "release-crew-16170.svg",
+          "sha256": "a1bb267db9bbad71821a5e471710e63a92141de74dffd49803830eab5820e294"
         },
         {
-          "id": "release-crew-12562",
-          "svg": "release-crew-12562.svg",
-          "sha256": "77bfe8bc40827d999ba93f7c1d01ae5969b641ce61dcd46438c68045a6b6cdee"
+          "id": "release-crew-19470",
+          "svg": "release-crew-19470.svg",
+          "sha256": "d550b57df25fa3f35a7c4ef5709aace90b209142136bce72982195382ed832a7"
         },
         {
-          "id": "release-crew-14542",
-          "svg": "release-crew-14542.svg",
-          "sha256": "747c237ed1ff26177107f1da212793ffdf85535d24134b24a947e3ee2c9f25ba"
+          "id": "release-crew-22770",
+          "svg": "release-crew-22770.svg",
+          "sha256": "ad788b5795ad6f30ad1b704e3bdfbabd98d6c44b1b5ce12d5b1c3577603a5ef6"
         },
         {
-          "id": "release-crew-15400",
-          "svg": "release-crew-15400.svg",
-          "sha256": "f6fdf5c8df1a92c1c2194104c3f7fe77b9ad934c1796db8dd06679b8321c859b"
+          "id": "release-crew-24200",
+          "svg": "release-crew-24200.svg",
+          "sha256": "71526444c3e773094e28322d856d05c196a0c66b4d5bfe47a776387802792f8c"
         },
         {
           "id": "release-crew-rest",
           "svg": "release-crew-rest.svg",
-          "sha256": "32f4093f430b8f33edd61c1866f5c2268c49bc129ee4ca7dde19cf350bb62a75"
+          "sha256": "1fa1ce15559fb079cfe19592d3fc8e8e788c683895c3dd23a7ebaee6292504ef"
         }
       ],
-      "verification_report": "agent-factory-motion-v8.md",
-      "expert_review": {
+      "verification_report": "factory-production-motion-v7.md",
+      "carried_production_update": {
+        "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
+        "verification_report": "agent-factory-motion-v8.md"
+      },
+      "historical_expert_review": {
         "reviewer_session": "77290926433977",
         "status": "pass",
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
       }
+    },
+    {
+      "id": "brief-to-feature",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "Main Illustrator",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/FactoryAnimated.jsx",
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/factory-motion.js",
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryConceptScenes.jsx",
+          "sha256": "5887b9d50a5ce48bfdb7db967324e8ad750c7729ed3558719224cd797382ca6e"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
+        },
+        {
+          "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
+        }
+      ],
+      "verification_report": "factory-production-motion-v7.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "frames": [
+        {
+          "id": "brief-to-feature-00000",
+          "svg": "brief-to-feature-00000.svg",
+          "sha256": "3f025424c5c8d314ce94a68880a86a2880f0acbec20333c5251198b6c9a21907"
+        },
+        {
+          "id": "brief-to-feature-00600",
+          "svg": "brief-to-feature-00600.svg",
+          "sha256": "b9cfe4dc406c1c90204f47bc720316ff280493246ae46abb2b4aa1b16c341b13"
+        },
+        {
+          "id": "brief-to-feature-01200",
+          "svg": "brief-to-feature-01200.svg",
+          "sha256": "bd94beeeb58059579929366ec8b199c505668049993ccbf9cd02d0dc0dd61568"
+        },
+        {
+          "id": "brief-to-feature-02200",
+          "svg": "brief-to-feature-02200.svg",
+          "sha256": "3bd4ccc5616390a1338f37a57a546cea32ff54f7a5d09b3f7e7d6c09edeb3db0"
+        },
+        {
+          "id": "brief-to-feature-02776",
+          "svg": "brief-to-feature-02776.svg",
+          "sha256": "66a399b666630dcf35c855bb3913f577187a64378cf2942085003977a28bdc17"
+        },
+        {
+          "id": "brief-to-feature-03496",
+          "svg": "brief-to-feature-03496.svg",
+          "sha256": "2653b5261af58f1551678da38f509c77de3fbbb0b6fc9ed401cba72e95f2b461"
+        },
+        {
+          "id": "brief-to-feature-04216",
+          "svg": "brief-to-feature-04216.svg",
+          "sha256": "c1c345589e764d63dfd64beeae1cd34a5a2561d87f4412a2d71c49dfcc112d3c"
+        },
+        {
+          "id": "brief-to-feature-04936",
+          "svg": "brief-to-feature-04936.svg",
+          "sha256": "42b8834cd414a967a1ec5c42f9f574c4c5176682f2c31a0d99bb8a5f74adf5e1"
+        },
+        {
+          "id": "brief-to-feature-05656",
+          "svg": "brief-to-feature-05656.svg",
+          "sha256": "d43834d9a4ac97fb407780a684b7e0a773800300301b9b453595a12ee0218bd4"
+        },
+        {
+          "id": "brief-to-feature-06376",
+          "svg": "brief-to-feature-06376.svg",
+          "sha256": "403ff5092b53dad30c41ffd1035054ea5aac0f7c7c87016f5943344b1582303e"
+        },
+        {
+          "id": "brief-to-feature-06952",
+          "svg": "brief-to-feature-06952.svg",
+          "sha256": "a1f9c7fe25353b651fbb92c414a271aa730873afca31018723efadbe26e02279"
+        },
+        {
+          "id": "brief-to-feature-07000",
+          "svg": "brief-to-feature-07000.svg",
+          "sha256": "563bd73916ab47ea073e132ef17176dda53c9611210fefb56fffc12eae0f5f29"
+        },
+        {
+          "id": "brief-to-feature-08296",
+          "svg": "brief-to-feature-08296.svg",
+          "sha256": "47911aa08b3bc1dfb4405405258a9dada2ad747e1d8f8e576e945df20e4e6f9a"
+        },
+        {
+          "id": "brief-to-feature-09736",
+          "svg": "brief-to-feature-09736.svg",
+          "sha256": "cf86ee7569945807866ae6e4da01a10f82469d6973636df687a5dee1018454a3"
+        },
+        {
+          "id": "brief-to-feature-11176",
+          "svg": "brief-to-feature-11176.svg",
+          "sha256": "f4dae37ff7861cb824886ef2e77606dce59f12e936f3816efc3ef98186cd9ff0"
+        },
+        {
+          "id": "brief-to-feature-11800",
+          "svg": "brief-to-feature-11800.svg",
+          "sha256": "f3b6a1bd755b997103aab000a0799bf36cf907ecc01d0cc88a66f08ee352c388"
+        },
+        {
+          "id": "brief-to-feature-rest",
+          "svg": "brief-to-feature-rest.svg",
+          "sha256": "c3c0685391644761bfe21cb83d8215ab226e99ec6a1c81e0bcb2c25652e14cd3"
+        }
+      ],
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+    },
+    {
+      "id": "bugs-to-fix",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "Main Illustrator",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/FactoryAnimated.jsx",
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/factory-motion.js",
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryConceptScenes.jsx",
+          "sha256": "5887b9d50a5ce48bfdb7db967324e8ad750c7729ed3558719224cd797382ca6e"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
+        },
+        {
+          "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
+        }
+      ],
+      "verification_report": "factory-production-motion-v7.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "frames": [
+        {
+          "id": "bugs-to-fix-00000",
+          "svg": "bugs-to-fix-00000.svg",
+          "sha256": "40a8035c4d8a5865bc211ac42a838c5759d3cc67b4a72b6f317265db902d8923"
+        },
+        {
+          "id": "bugs-to-fix-00600",
+          "svg": "bugs-to-fix-00600.svg",
+          "sha256": "dbb4531116c6954538486d551312d8adac149eb73eb7cd024201cce698b7c96f"
+        },
+        {
+          "id": "bugs-to-fix-01200",
+          "svg": "bugs-to-fix-01200.svg",
+          "sha256": "ca1e1f9cc6b015dfb6f14eb8d83b0e55ad8d8386e41122c13e5b5db9a523aeb7"
+        },
+        {
+          "id": "bugs-to-fix-02200",
+          "svg": "bugs-to-fix-02200.svg",
+          "sha256": "8dcbc50d9b4f8a1ac23acd6eff6ffe4b7d58c543acb2184f64bd4afa1cd6f349"
+        },
+        {
+          "id": "bugs-to-fix-02728",
+          "svg": "bugs-to-fix-02728.svg",
+          "sha256": "9bb12107b96b3ef4acbf55c0a756418f74f80dfaae7e55d0100beb1df7a46cb2"
+        },
+        {
+          "id": "bugs-to-fix-03388",
+          "svg": "bugs-to-fix-03388.svg",
+          "sha256": "5ce948004baee58629ee93ae71cf51316b20be48c7ba95a51c5db2c8f3b742ee"
+        },
+        {
+          "id": "bugs-to-fix-04048",
+          "svg": "bugs-to-fix-04048.svg",
+          "sha256": "b59ec96d3595e3e26198bd0783569ae7170e867d0160a57c756e8d019cfa2a31"
+        },
+        {
+          "id": "bugs-to-fix-04708",
+          "svg": "bugs-to-fix-04708.svg",
+          "sha256": "a5f649a7b49a39364dcba9077e463c017bc673dba60fcabc2459d1d68141d764"
+        },
+        {
+          "id": "bugs-to-fix-05368",
+          "svg": "bugs-to-fix-05368.svg",
+          "sha256": "d5213f43601f9ee7667437270e3923ad5454ece1c795662fb71aaff51e9c7656"
+        },
+        {
+          "id": "bugs-to-fix-06028",
+          "svg": "bugs-to-fix-06028.svg",
+          "sha256": "ec4bde45ff34389b16c454de5e0d1df48ded1ee827ca9fad68d2f290cf173f2f"
+        },
+        {
+          "id": "bugs-to-fix-06556",
+          "svg": "bugs-to-fix-06556.svg",
+          "sha256": "253dcb195f7cc0ed84554f329a339552fd16bafe79422fd693bc0b3e4217cc00"
+        },
+        {
+          "id": "bugs-to-fix-06600",
+          "svg": "bugs-to-fix-06600.svg",
+          "sha256": "0e880e330a2da894298b7aec5e46fb9c88548e7c19c579a0e7f056b28988129c"
+        },
+        {
+          "id": "bugs-to-fix-07788",
+          "svg": "bugs-to-fix-07788.svg",
+          "sha256": "11304e2854f08ec5e950e26c9d6c26b11381704483a918a595fe584077b6ca29"
+        },
+        {
+          "id": "bugs-to-fix-09108",
+          "svg": "bugs-to-fix-09108.svg",
+          "sha256": "799a48ddd013ca4e68c6b592d4c41279cc91b84a12f7fb5493fb7acc0f840063"
+        },
+        {
+          "id": "bugs-to-fix-10428",
+          "svg": "bugs-to-fix-10428.svg",
+          "sha256": "82da6985c24fa4fc8edc3a4b59cebe109dbcfad165ee7b1febcd550e29130175"
+        },
+        {
+          "id": "bugs-to-fix-11000",
+          "svg": "bugs-to-fix-11000.svg",
+          "sha256": "2cdc6e16b225e36a325cfdb7def63de25a12f7b925aca8b291064310b9d7b9dc"
+        },
+        {
+          "id": "bugs-to-fix-rest",
+          "svg": "bugs-to-fix-rest.svg",
+          "sha256": "219088ba4ab82a4a6348ef05156449b0ac3e7882d0de5f7adff3053fdbbeabfd"
+        }
+      ],
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+    },
+    {
+      "id": "data-to-report",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "Main Illustrator",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/FactoryAnimated.jsx",
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/factory-motion.js",
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryConceptScenes.jsx",
+          "sha256": "5887b9d50a5ce48bfdb7db967324e8ad750c7729ed3558719224cd797382ca6e"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
+        },
+        {
+          "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
+        }
+      ],
+      "verification_report": "factory-production-motion-v7.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "frames": [
+        {
+          "id": "data-to-report-00000",
+          "svg": "data-to-report-00000.svg",
+          "sha256": "462f0e8afe6ebf953b4d01903417b9f4a303c0eb4a4b9b9011fb37c7ef67348b"
+        },
+        {
+          "id": "data-to-report-00600",
+          "svg": "data-to-report-00600.svg",
+          "sha256": "0c17f32cc1aa1b0b9c73038188814c12af36359178eb67f6e7a443a731697e2a"
+        },
+        {
+          "id": "data-to-report-01200",
+          "svg": "data-to-report-01200.svg",
+          "sha256": "2b3a9d38601c433390ca58edc4ed5501a2745755cb9bbd04c6747a48085c93c3"
+        },
+        {
+          "id": "data-to-report-02200",
+          "svg": "data-to-report-02200.svg",
+          "sha256": "9438294688ed02a7f6e21c83f39a7d9c10a8a8093a3811914bcf4c8971d752d7"
+        },
+        {
+          "id": "data-to-report-02812",
+          "svg": "data-to-report-02812.svg",
+          "sha256": "3204ead14b6a9329e154b78ce06f4d58261a2a9d3328a31f77107d12ced3abc5"
+        },
+        {
+          "id": "data-to-report-03577",
+          "svg": "data-to-report-03577.svg",
+          "sha256": "d9c229ef266e8bf09b97a32bb887c2e6cf45e2e676ced9133d237c8f4449b775"
+        },
+        {
+          "id": "data-to-report-04342",
+          "svg": "data-to-report-04342.svg",
+          "sha256": "b6b5059034fee64406ba32c3a57e928f3ff69b85ba55dc964c8c6273c0547194"
+        },
+        {
+          "id": "data-to-report-05107",
+          "svg": "data-to-report-05107.svg",
+          "sha256": "be8bf8159f43dbafdf9b72cc1267e31c690274c385d36c43b56fd27d33708027"
+        },
+        {
+          "id": "data-to-report-05872",
+          "svg": "data-to-report-05872.svg",
+          "sha256": "c7a511bf13eb4b5b6f7247f3bd6cfba4fd6786f7aa2b009da326d00d283ea66c"
+        },
+        {
+          "id": "data-to-report-06637",
+          "svg": "data-to-report-06637.svg",
+          "sha256": "85be83fac0a53aab4cb2482cfa9230768cb7f6781ba041ec6520de7f3930c607"
+        },
+        {
+          "id": "data-to-report-07249",
+          "svg": "data-to-report-07249.svg",
+          "sha256": "1d2127a78d43573f8a3fad83e36df95f5d0a34a2e86b11318fd12d9303a5b000"
+        },
+        {
+          "id": "data-to-report-07300",
+          "svg": "data-to-report-07300.svg",
+          "sha256": "5be864a1e9661395e9eb4412a7142ef8167968d48ece4c06ca96e095190da9f1"
+        },
+        {
+          "id": "data-to-report-08677",
+          "svg": "data-to-report-08677.svg",
+          "sha256": "f0f2292025f0404fa5eec7f3d7e994609c5c6f507027f7635d73a8c17b79c9ea"
+        },
+        {
+          "id": "data-to-report-10207",
+          "svg": "data-to-report-10207.svg",
+          "sha256": "fd9af1a0ef89d4017014c0951a173e52cf1695851c738a1bdce37adffff317e4"
+        },
+        {
+          "id": "data-to-report-11737",
+          "svg": "data-to-report-11737.svg",
+          "sha256": "0acd71ef95343b54aea89a04567a85b602e5110b4d0d1e14d1270d39d01307b8"
+        },
+        {
+          "id": "data-to-report-12400",
+          "svg": "data-to-report-12400.svg",
+          "sha256": "0b26af13902f969c19488a38a0fa92ff66adb8dfc770c25fb80f55e856655e31"
+        },
+        {
+          "id": "data-to-report-rest",
+          "svg": "data-to-report-rest.svg",
+          "sha256": "041b58b3ca179ce9fc3eac366034fd1e58883714b51c8b48b5fb169f983de409"
+        }
+      ],
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+    },
+    {
+      "id": "wireframe-to-interface",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "Main Illustrator",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/FactoryAnimated.jsx",
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/factory-motion.js",
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryConceptScenes.jsx",
+          "sha256": "5887b9d50a5ce48bfdb7db967324e8ad750c7729ed3558719224cd797382ca6e"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
+        },
+        {
+          "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
+        }
+      ],
+      "verification_report": "factory-production-motion-v7.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "frames": [
+        {
+          "id": "wireframe-to-interface-00000",
+          "svg": "wireframe-to-interface-00000.svg",
+          "sha256": "6ae5b994d253f6e8e358cc4552b7643807ec06fe0515a710df32a906522d58fe"
+        },
+        {
+          "id": "wireframe-to-interface-00600",
+          "svg": "wireframe-to-interface-00600.svg",
+          "sha256": "edb74576b689050100289433bacabdb74fc7da2251480afa270f62958443c497"
+        },
+        {
+          "id": "wireframe-to-interface-01200",
+          "svg": "wireframe-to-interface-01200.svg",
+          "sha256": "c37db458f69a958339fbfb7e750043497b79499617b30aa28c1d5cf9c77ded44"
+        },
+        {
+          "id": "wireframe-to-interface-02200",
+          "svg": "wireframe-to-interface-02200.svg",
+          "sha256": "0fd52a152637fddf85f15d2120f300534d7e31b98c8965d0ea87bdec9b99c704"
+        },
+        {
+          "id": "wireframe-to-interface-02764",
+          "svg": "wireframe-to-interface-02764.svg",
+          "sha256": "d7a0e358ed210403f93e7f833af808c1e1daf9f347ebebaaabeba26f57e62b5e"
+        },
+        {
+          "id": "wireframe-to-interface-03469",
+          "svg": "wireframe-to-interface-03469.svg",
+          "sha256": "840b72a19743ba5575abe0a11070930f51b13a5de82825e63034f472400c9256"
+        },
+        {
+          "id": "wireframe-to-interface-04174",
+          "svg": "wireframe-to-interface-04174.svg",
+          "sha256": "79a88193239c7df798e7cb4bef846e657de774eb545ed0895dbe91a0d34f3ed2"
+        },
+        {
+          "id": "wireframe-to-interface-04879",
+          "svg": "wireframe-to-interface-04879.svg",
+          "sha256": "8a3c06bdb9b7626ae815876c421bf0a27abb009f5c5bf4ebe8f988ee0ffa19a0"
+        },
+        {
+          "id": "wireframe-to-interface-05584",
+          "svg": "wireframe-to-interface-05584.svg",
+          "sha256": "a798dfecc132f2ba1b002b03db4e6ab6396ce8fae9e502f10eb849ca0dc4a58d"
+        },
+        {
+          "id": "wireframe-to-interface-06289",
+          "svg": "wireframe-to-interface-06289.svg",
+          "sha256": "2827dbab126600bbd8126a6ee6b4a4331f9cba6ed4f7fdc3febb6906fd113c09"
+        },
+        {
+          "id": "wireframe-to-interface-06853",
+          "svg": "wireframe-to-interface-06853.svg",
+          "sha256": "0b1a664e901cb5247d8cad68af1b2ddf89380deb222db8111be5bac76e4c76cd"
+        },
+        {
+          "id": "wireframe-to-interface-06900",
+          "svg": "wireframe-to-interface-06900.svg",
+          "sha256": "73dc9a452c56d0418a44f9ef77506bf7e66987be6f597eafe6cc90575feb5c1e"
+        },
+        {
+          "id": "wireframe-to-interface-08169",
+          "svg": "wireframe-to-interface-08169.svg",
+          "sha256": "a063d15a4a9351d0a95fdde38226a4d7622d4c40e1adc872b69b86dd0641fb1b"
+        },
+        {
+          "id": "wireframe-to-interface-09579",
+          "svg": "wireframe-to-interface-09579.svg",
+          "sha256": "68e1f9cb72e03fcd8daaab2e4732e00f3148af9dfffc2188e53ac066fcb6b1a5"
+        },
+        {
+          "id": "wireframe-to-interface-10989",
+          "svg": "wireframe-to-interface-10989.svg",
+          "sha256": "12d2c1c668b5ac179473003edd4d1f74bc210c20dd117b72bf9905d63d170ce2"
+        },
+        {
+          "id": "wireframe-to-interface-11600",
+          "svg": "wireframe-to-interface-11600.svg",
+          "sha256": "aa83f9b4a947af2bb3f1f72705ff0e8d7540270b09f92d2ef42d9f246b5e6d46"
+        },
+        {
+          "id": "wireframe-to-interface-rest",
+          "svg": "wireframe-to-interface-rest.svg",
+          "sha256": "cd5ca48f5b0462b363c181cc70c42794323a7d8deb11068a9da97a6c01621487"
+        }
+      ],
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+    },
+    {
+      "id": "code-to-build",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "Main Illustrator",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/FactoryAnimated.jsx",
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/factory-motion.js",
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryConceptScenes.jsx",
+          "sha256": "5887b9d50a5ce48bfdb7db967324e8ad750c7729ed3558719224cd797382ca6e"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
+        },
+        {
+          "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
+        }
+      ],
+      "verification_report": "factory-production-motion-v7.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "frames": [
+        {
+          "id": "code-to-build-00000",
+          "svg": "code-to-build-00000.svg",
+          "sha256": "cf88881c1e7113a76cf771b0f0043ec7cc5c3064bb9f119ae8fac52de1b97d63"
+        },
+        {
+          "id": "code-to-build-00600",
+          "svg": "code-to-build-00600.svg",
+          "sha256": "31a62e52e4e0a4f2740130d7ecd7d36b967c95b968b94407f405949ed95a3c0f"
+        },
+        {
+          "id": "code-to-build-01200",
+          "svg": "code-to-build-01200.svg",
+          "sha256": "25483a50c3cbe4b2ee4e32ebadfd0f9dc468e4ef9619a2cfa9f5732c3dccc2b3"
+        },
+        {
+          "id": "code-to-build-02200",
+          "svg": "code-to-build-02200.svg",
+          "sha256": "0939dd2d46921fe84113dec191b414fffc2be257846ad47c5b53d2db74bbe8b0"
+        },
+        {
+          "id": "code-to-build-02788",
+          "svg": "code-to-build-02788.svg",
+          "sha256": "cb939111789ed9fd403f085db2c70fa3ab3ef6d30bb168ad8a98893727b2463b"
+        },
+        {
+          "id": "code-to-build-03523",
+          "svg": "code-to-build-03523.svg",
+          "sha256": "5770a86149f641696118d8ec0a786c9567bc248b6ad8155a52ba9a3492623f13"
+        },
+        {
+          "id": "code-to-build-04258",
+          "svg": "code-to-build-04258.svg",
+          "sha256": "03c30e307904cc0113170e029b046b1c6c44245759d8af709b354dc59836e189"
+        },
+        {
+          "id": "code-to-build-04993",
+          "svg": "code-to-build-04993.svg",
+          "sha256": "677d537009a08a359f6b1730b2f931c08551f2adfd39ba7e261acc96c8369292"
+        },
+        {
+          "id": "code-to-build-05728",
+          "svg": "code-to-build-05728.svg",
+          "sha256": "932df517912117d854616930649370b838948457625b035275108bb7d9e2272f"
+        },
+        {
+          "id": "code-to-build-06463",
+          "svg": "code-to-build-06463.svg",
+          "sha256": "db9e229607b99aa43c03472e09c75776a7aa7fee0f98d7be54ce006b34d63db8"
+        },
+        {
+          "id": "code-to-build-07051",
+          "svg": "code-to-build-07051.svg",
+          "sha256": "0f6bc37d04bb470e73142760875843258b5c9443e5c740e2dc74b9e2cb061bc5"
+        },
+        {
+          "id": "code-to-build-07100",
+          "svg": "code-to-build-07100.svg",
+          "sha256": "7abedfb25b8e2bd32e95a9f91f5339cad09f19efe74a7cd155cc3f7879f2550a"
+        },
+        {
+          "id": "code-to-build-08423",
+          "svg": "code-to-build-08423.svg",
+          "sha256": "cd774f4568618f841cfd9b643cc4732256fca34fcc201ce25ed304f934ed2a89"
+        },
+        {
+          "id": "code-to-build-09893",
+          "svg": "code-to-build-09893.svg",
+          "sha256": "2d9cb038a1f68b22f5c7074c1836f0c92d733476a6596a8f4b3f3d3f10daef75"
+        },
+        {
+          "id": "code-to-build-11363",
+          "svg": "code-to-build-11363.svg",
+          "sha256": "d786827ca2a10f05670f23b10ca90c57aee689f3426a40983900ee54ddcd9fa5"
+        },
+        {
+          "id": "code-to-build-12000",
+          "svg": "code-to-build-12000.svg",
+          "sha256": "259ebcf17ea14a3da78f26a2456fc7bd533b47c638b7de0226cc4eff3a5465d3"
+        },
+        {
+          "id": "code-to-build-rest",
+          "svg": "code-to-build-rest.svg",
+          "sha256": "87e390f1f37329508c62f8e35c4ac31a899f0bd0c3ad22d3ec05b8e69f9d08c3"
+        }
+      ],
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+    },
+    {
+      "id": "documents-to-answer",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "Main Illustrator",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/FactoryAnimated.jsx",
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/factory-motion.js",
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryConceptScenes.jsx",
+          "sha256": "5887b9d50a5ce48bfdb7db967324e8ad750c7729ed3558719224cd797382ca6e"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
+        },
+        {
+          "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
+        }
+      ],
+      "verification_report": "factory-production-motion-v7.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "frames": [
+        {
+          "id": "documents-to-answer-00000",
+          "svg": "documents-to-answer-00000.svg",
+          "sha256": "65777c84245916d7a02f1d5c22c393d4a891249dae763f58aa0750f2b68162fd"
+        },
+        {
+          "id": "documents-to-answer-00600",
+          "svg": "documents-to-answer-00600.svg",
+          "sha256": "b8daef03d568030acc0734eb27d3392da77a7c3f216c545d7d485a907ef7a9ea"
+        },
+        {
+          "id": "documents-to-answer-01200",
+          "svg": "documents-to-answer-01200.svg",
+          "sha256": "7876bdd3656db4d92f01a6865bc1622cbd3b12199417bcfe0a3fdce37150fb90"
+        },
+        {
+          "id": "documents-to-answer-02200",
+          "svg": "documents-to-answer-02200.svg",
+          "sha256": "98102868a901800049752df92072e70e708958e3841d8977259a083dafac24b8"
+        },
+        {
+          "id": "documents-to-answer-02824",
+          "svg": "documents-to-answer-02824.svg",
+          "sha256": "57a53bb0fa488c86768fa58e618c85e9417d2ededf8dafca839e116b8ada4364"
+        },
+        {
+          "id": "documents-to-answer-03604",
+          "svg": "documents-to-answer-03604.svg",
+          "sha256": "616ce8c9b31072e69ca7b7a4cd0d4ef9c74986d415c90cfee449be4ad82424f4"
+        },
+        {
+          "id": "documents-to-answer-04384",
+          "svg": "documents-to-answer-04384.svg",
+          "sha256": "00feb8561d473a7c6ce4663268db68d0c171545f2a346be3c18b54448c9812d2"
+        },
+        {
+          "id": "documents-to-answer-05164",
+          "svg": "documents-to-answer-05164.svg",
+          "sha256": "7a1aa2848cb17c5fa23c04f497498724843ce9eb95ef86e076123221f3e321b4"
+        },
+        {
+          "id": "documents-to-answer-05944",
+          "svg": "documents-to-answer-05944.svg",
+          "sha256": "c4d42f6fcde7f9863738e57aece900b5788ad55143b137452dffc46aa97a7127"
+        },
+        {
+          "id": "documents-to-answer-06724",
+          "svg": "documents-to-answer-06724.svg",
+          "sha256": "282dad627ca4bd05bbd579ed38643b2faab5b30242e361fcc3bc8e447425c9a2"
+        },
+        {
+          "id": "documents-to-answer-07348",
+          "svg": "documents-to-answer-07348.svg",
+          "sha256": "b91e72216d6b2268c173c9e498899512b3bbc14503c7f7a1babdbc45435dce45"
+        },
+        {
+          "id": "documents-to-answer-07400",
+          "svg": "documents-to-answer-07400.svg",
+          "sha256": "98102868a901800049752df92072e70e708958e3841d8977259a083dafac24b8"
+        },
+        {
+          "id": "documents-to-answer-08804",
+          "svg": "documents-to-answer-08804.svg",
+          "sha256": "616ce8c9b31072e69ca7b7a4cd0d4ef9c74986d415c90cfee449be4ad82424f4"
+        },
+        {
+          "id": "documents-to-answer-10364",
+          "svg": "documents-to-answer-10364.svg",
+          "sha256": "7a1aa2848cb17c5fa23c04f497498724843ce9eb95ef86e076123221f3e321b4"
+        },
+        {
+          "id": "documents-to-answer-11924",
+          "svg": "documents-to-answer-11924.svg",
+          "sha256": "282dad627ca4bd05bbd579ed38643b2faab5b30242e361fcc3bc8e447425c9a2"
+        },
+        {
+          "id": "documents-to-answer-12600",
+          "svg": "documents-to-answer-12600.svg",
+          "sha256": "98102868a901800049752df92072e70e708958e3841d8977259a083dafac24b8"
+        },
+        {
+          "id": "documents-to-answer-rest",
+          "svg": "documents-to-answer-rest.svg",
+          "sha256": "a157881dedc421f743cdd15339745fc0057390918b52e0f5c23bed7f481bb8b9"
+        }
+      ],
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+    },
+    {
+      "id": "contributions-to-release",
+      "status": "verified",
+      "verification_mode": "owner-directed",
+      "verified_by": "Main Illustrator",
+      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_files": [
+        {
+          "file": "src/new-scenes/animated/FactoryAnimated.jsx",
+          "sha256": "f5cdc5ffae70109e71a5eff5be73fc7bf3eb86ccb9534d1bf2ff665b39b0e77b"
+        },
+        {
+          "file": "src/new-scenes/animated/accent-motion.js",
+          "sha256": "519811374ceaf7e451cd7b68fc443760a6bd30f7c1dfb179a703e7ada213b7cf"
+        },
+        {
+          "file": "src/new-scenes/animated/briefing-controller.js",
+          "sha256": "cdd460c94617653ef0cc4648a9cc33491419b43b987910fff2d0635ff7bf1a56"
+        },
+        {
+          "file": "src/new-scenes/animated/factory-motion.js",
+          "sha256": "0f73e881c465ca7c4d6ad9867ca34e8b49cceb07ed76d7b1c116656342db6ec9"
+        },
+        {
+          "file": "src/new-scenes/animated/production-motion.js",
+          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+        },
+        {
+          "file": "src/new-scenes/animated/release-motion.js",
+          "sha256": "ce9311a303c446f2d697de4462ef4349116aa0a62304912e9bcc36c3269b23bb"
+        },
+        {
+          "file": "src/new-scenes/controls.js",
+          "sha256": "8fe11df90f77914b1d9627d8c9768cce69f7a065dd26c8306b83259020531706"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryConceptScenes.jsx",
+          "sha256": "5887b9d50a5ce48bfdb7db967324e8ad750c7729ed3558719224cd797382ca6e"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryIllustrations.jsx",
+          "sha256": "93d1582823cd8ec69f994508930198069c9a05bd618fada194a963f1ea1b6664"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryMechanics.jsx",
+          "sha256": "5aa5cc9b0350847ea45a8838ba99b30fa5045bef25bb58145b09ca2ab5ba6f1b"
+        },
+        {
+          "file": "src/new-scenes/illustrations/FactoryProductionScenes.jsx",
+          "sha256": "20a5a67399fd3653b718e825894a66d5762ee74e17372072f4f5626a3b1c4226"
+        },
+        {
+          "file": "src/new-scenes/illustrations/IdeaFactory.jsx",
+          "sha256": "84a459ab89452feebbce09e2843303e6498f3f555e19c8d38105a89310d1d698"
+        },
+        {
+          "file": "src/new-scenes/illustrations/InkIllustration.jsx",
+          "sha256": "c1b2c7b8f1767882e73b4df275555f2f25fb9ac1ff0aa4e3edf3e5a2073189d2"
+        },
+        {
+          "file": "src/new-scenes/illustrations/backdrop.js",
+          "sha256": "aa3f33c64f1f14bdc14bbc582cef80caa6a28017564d083c1fc742e6e2307138"
+        },
+        {
+          "file": "src/new-scenes/illustrations/factory-production-geometry.js",
+          "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
+        }
+      ],
+      "verification_report": "factory-production-motion-v7.md",
+      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "frames": [
+        {
+          "id": "contributions-to-release-00000",
+          "svg": "contributions-to-release-00000.svg",
+          "sha256": "4398089d36ab70ac34a329667b7000351d304bb25451bf9ace86ccf3b9fb3a49"
+        },
+        {
+          "id": "contributions-to-release-00600",
+          "svg": "contributions-to-release-00600.svg",
+          "sha256": "21b0ad011318f90dce851de8a2dd658cf8d3bc34bdeab8407fecd615ec75adc3"
+        },
+        {
+          "id": "contributions-to-release-01200",
+          "svg": "contributions-to-release-01200.svg",
+          "sha256": "e0f5f96806d1479cf339b628f4e31f2d41a61fad0b1e3f436d9853fb345094de"
+        },
+        {
+          "id": "contributions-to-release-02200",
+          "svg": "contributions-to-release-02200.svg",
+          "sha256": "a2931bf4e1bd3b76581ed3bd4166ace4a63ec97ee7f1a414e17387d406940438"
+        },
+        {
+          "id": "contributions-to-release-02800",
+          "svg": "contributions-to-release-02800.svg",
+          "sha256": "06cf63dd586ff02463edccb680fc89a0d3b12f1d0b6e92c7262bb8f91bcb8bf3"
+        },
+        {
+          "id": "contributions-to-release-03550",
+          "svg": "contributions-to-release-03550.svg",
+          "sha256": "da1a1fda1d6c1b377de272ba00b45c770b798b662460787dede4e636b914356f"
+        },
+        {
+          "id": "contributions-to-release-04300",
+          "svg": "contributions-to-release-04300.svg",
+          "sha256": "ee26ad9ef19fd5ab7a8e1822614516c9cd666f7cd8f0dd91eae6be052317b4ab"
+        },
+        {
+          "id": "contributions-to-release-05050",
+          "svg": "contributions-to-release-05050.svg",
+          "sha256": "0bc49d85f7a29452ce608c39b5c44da8e0590344e9dbe10ce06432416e3fc0d5"
+        },
+        {
+          "id": "contributions-to-release-05800",
+          "svg": "contributions-to-release-05800.svg",
+          "sha256": "abbe9ba9fb314783927f8b713f571a5f6e67bdae006b3980e57d88eb21014263"
+        },
+        {
+          "id": "contributions-to-release-06550",
+          "svg": "contributions-to-release-06550.svg",
+          "sha256": "abf695e27429d5b7f2f19c272a1aa51d0bc13bc6acf318024b8be40a015410a2"
+        },
+        {
+          "id": "contributions-to-release-07150",
+          "svg": "contributions-to-release-07150.svg",
+          "sha256": "7bfff2eb282325307d5c0b804255715c317816d99d885599210b4e10d724b324"
+        },
+        {
+          "id": "contributions-to-release-07200",
+          "svg": "contributions-to-release-07200.svg",
+          "sha256": "b55546e09a3109c73742a03c650c9d6659985b210cb469f121a7f4fd2fb33883"
+        },
+        {
+          "id": "contributions-to-release-08550",
+          "svg": "contributions-to-release-08550.svg",
+          "sha256": "a82de09bccb47eb671c4ab6df799c32dadb323ca1929ae28790a212e2a47e9f1"
+        },
+        {
+          "id": "contributions-to-release-10050",
+          "svg": "contributions-to-release-10050.svg",
+          "sha256": "4e1dd388f941749630605dde24d3984f09fa193031c82b83abe4c6a3b8a9ef3c"
+        },
+        {
+          "id": "contributions-to-release-11550",
+          "svg": "contributions-to-release-11550.svg",
+          "sha256": "a2ea9129908c9e2d5d65b919837f270df8ba28915659baa3685e9bfb8cb257c8"
+        },
+        {
+          "id": "contributions-to-release-12200",
+          "svg": "contributions-to-release-12200.svg",
+          "sha256": "258fefcaf3340f7a133c49a27a9037bf79e9900fac0bd8aba4c41a5eb5146853"
+        },
+        {
+          "id": "contributions-to-release-rest",
+          "svg": "contributions-to-release-rest.svg",
+          "sha256": "6cd90e348dc2576bbd6c077114e81b6064767586714441784e19169af3b3a2e9"
+        }
+      ],
+      "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
     }
   ],
   "static_manifest_sha256": "cf20a86435c21a41f4a9edc480a1118303e2d6cfaa54f37a8367635439d88f03",
-  "static_review_sha256": "140e5bbbcd3088affb1445a98c1457ce6f4041a3bb3dcb3f0fe6aff9d7c05d2a"
+  "static_review_sha256": "140e5bbbcd3088affb1445a98c1457ce6f4041a3bb3dcb3f0fe6aff9d7c05d2a",
+  "legacy_scenes": [
+    {
+      "id": "divide-the-task",
+      "label": "08 \u00b7 DIVIDE THE TASK",
+      "svg": "divide-the-task.svg",
+      "sha256": "a6c0ca504e6b78118fe6385d10fa8495c21320fedbb818b7a5a5825e847566c9",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
+    },
+    {
+      "id": "shared-codebase",
+      "label": "09 \u00b7 ONE SHARED CODEBASE",
+      "svg": "shared-codebase.svg",
+      "sha256": "c58ca47dfed3d3ebc5c52d0a3471a60c70bcf3c09e06e53675749cb73b05496c",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
+    },
+    {
+      "id": "separate-workspaces",
+      "label": "10 \u00b7 SEPARATE WORKSPACES",
+      "svg": "separate-workspaces.svg",
+      "sha256": "e7c028bfb8795b795bd99cdb64cfb551697976b1fe01a441f885f173db290b3e",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
+    },
+    {
+      "id": "resume-here",
+      "label": "11 \u00b7 RESUME HERE",
+      "svg": "resume-here.svg",
+      "sha256": "99edbbf2ce24966ed00b217b8dce48ed0d1b2117684b9857eee1b3224f5ffe31",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
+    },
+    {
+      "id": "choose-an-approach",
+      "label": "12 \u00b7 CHOOSE ONE APPROACH",
+      "svg": "choose-an-approach.svg",
+      "sha256": "308b0e4f27d376d61b84204bd6f8a612f41e6f859af3587ecd55f4e09dbc7bda",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
+    },
+    {
+      "id": "show-the-working-result",
+      "label": "13 \u00b7 SHOW THE WORKING RESULT",
+      "svg": "show-the-working-result.svg",
+      "sha256": "79bf226ebe8b18b6f476354197b9104829883ad3bcdf1f0f69b5a063b2e91a75",
+      "approved_in": "factory-balanced-v3",
+      "review_report": "factory-balanced-v3.md"
+    }
+  ],
+  "catalog_review_report": "factory-production-v9.md",
+  "catalog_review_sha256": "8c2c9df070b6fd2cc532631fb447683be417f24c3fded49eeac1fc047c82012e",
+  "catalog_review_manifest_sha256": "24fde3e8a41da8f1889067912e2d91495734211a65abd7f1a1e50146f79f6ba8"
 }

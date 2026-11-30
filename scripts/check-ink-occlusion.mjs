@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
+import { FACTORY_FORMS, factoryPoint } from '../src/new-scenes/illustrations/factory-production-geometry.js';
 import { DEFAULT_STROKES } from '../src/new-scenes/controls.js';
 import { resolveIllustrationSvg } from '../.agents/skills/themed-ink-scenes/scripts/resolve-svg.mjs';
 
@@ -13,8 +14,8 @@ const { values } = parseArgs({ options: {
 } });
 const sharp = createRequire(import.meta.url)(values['sharp-module'] || 'sharp');
 const probes = [
-  { scene: 'idea-factory', object: 'parcel', point: [305, 259], role: 'surface' },
-  { scene: 'idea-factory', object: 'parcel', point: [333, 254], role: 'surface' },
+  { scene: 'idea-factory', object: 'parcel', point: [305, 259], role: 'surface', placement: [0, 17.5, 1] },
+  { scene: 'idea-factory', object: 'parcel', point: [333, 254], role: 'surface', placement: [0, 17.5, 1] },
   { scene: 'team-planning', object: 'pointing-arm', point: [150, 169], role: 'surface' },
   { scene: 'empty-inbox', object: 'tray-front', point: [200, 291], role: 'surface' },
   { scene: 'empty-inbox', object: 'tray-side', point: [294, 276], role: 'accent' },
@@ -39,7 +40,7 @@ const probes = [
   { scene: 'show-the-working-result', object: 'result-code-tag', point: [113, 317], role: 'surface' },
   { scene: 'release-crew', object: 'team-rocket', point: [202, 223], role: 'surface' },
     // The return wall of every new central setting must be a complete opaque surface.
-  { scene: 'release-crew', object: 'launch-platform', point: [269, 303], role: 'surface' },
+  { scene: 'release-crew', object: 'launch-platform', point: [200, 294], role: 'surface' },
   { scene: 'workflow-decision', object: 'decision-diamond', point: [181, 217], role: 'accent' },
   { scene: 'product-roadmap', object: 'roadmap-paper', point: [101, 192], role: 'surface' },
   { scene: 'milestone-reached', object: 'milestone-flag', point: [330, 120], role: 'accent' },
@@ -62,6 +63,25 @@ const probes = [
   { scene: 'soft-landing', object: 'landed-release', point: [184, 294], role: 'surface' },
   { scene: 'live-beacon', object: 'live-module', point: [278, 255], role: 'surface' },
 ];
+// The production drawings share an actual projection, including each load's belt contact.
+for (const [scene, variant, height, output] of [
+  ['brief-to-feature', 'house', 56, 'app'], ['bugs-to-fix', 'works', 56, 'fixed'],
+  ['data-to-report', 'house', 54, 'report'], ['wireframe-to-interface', 'works', 51, 'app'],
+  ['code-to-build', 'hall', 56, 'parcel'], ['documents-to-answer', 'house', 54, 'answer'],
+  ['contributions-to-release', 'hall', 56, 'app'],
+]) {
+  const form=FACTORY_FORMS[variant], P=(u,v,z=8)=>factoryPoint(form,u,v,z);
+  const input=P(-66,24), out=P(form.width+36,26);
+  probes.push({scene,object:'factory-front-wall',point:P(15,0,17),role:'surface'});
+  probes.push({scene,object:'factory-return-wall',point:P(form.width,10,20),role:'surface'});
+  probes.push({scene,object:'input-material',point:[41,height-5],role:'accent',matrix:[1,.22,0,1,input[0],input[1]-height]});
+  if(output==='parcel') probes.push({scene,object:'tested-build',point:[out[0]+38,out[1]-20],role:'accent'});
+  else {
+    const name={app:'finished-application',fixed:'repaired-code',report:'finished-report',answer:'finished-answer'}[output];
+    const h={app:51,fixed:60,report:62,answer:62}[output];
+    probes.push({scene,object:name,point:[output==='app'?54:44,h-5],role:'accent',matrix:[1,.22,0,1,out[0],out[1]-h]});
+  }
+}
 const catalog = JSON.parse(await readFile(path.join(values.input, 'catalog.json'), 'utf8'));
 for (const scene of catalog.scenes) assert(probes.some(probe => probe.scene === scene.id), `${scene.id} needs a real overlap probe`);
 const palettes = {
@@ -76,8 +96,9 @@ const sample = (buffer, [x, y]) => {
   return [...buffer.subarray(offset, offset + 3)];
 };
 
+const activeProbes = probes.filter(probe => catalog.scenes.some(scene => scene.id === probe.scene));
 for (const [theme, palette] of Object.entries(palettes)) {
-  for (const probe of probes) {
+  for (const probe of activeProbes) {
     const source = await readFile(path.join(values.input, `${probe.scene}.svg`), 'utf8');
     const dom = new JSDOM(source, { contentType: 'image/svg+xml' });
     try {
@@ -117,6 +138,7 @@ for (const [theme, palette] of Object.entries(palettes)) {
       marker.setAttribute('d', `M${x - 6} ${y}h12`);
       marker.setAttribute('stroke-width', '4');
       marker.setAttribute('stroke', palette[probe.role === 'surface' ? 'accent' : 'ink']);
+      if (object.hasAttribute('transform')) marker.setAttribute('transform', object.getAttribute('transform'));
       object.parentNode.insertBefore(marker, object);
       assert.deepEqual(sample(await rasterize(document, palette), canvasPoint), baseline, `${probe.scene}/${probe.object} ${theme}: rear line is hidden`);
       surface.remove();
@@ -126,4 +148,4 @@ for (const [theme, palette] of Object.entries(palettes)) {
     }
   }
 }
-console.log(`Passed ${probes.length * 2} overlap checks across ${catalog.scenes.length} scenes, in both themes, with broken-silhouette controls.`);
+console.log(`Passed ${activeProbes.length * 2} overlap checks across ${catalog.scenes.length} scenes, in both themes, with broken-silhouette controls.`);

@@ -1,6 +1,6 @@
 import { GoalCompass, ScopeLens, TimeBlocks, PriorityBalance, PlanShelter, RoomToGrow } from './PlanningExpansion.jsx';
 import { FinishLine, ReadyHandoff, ReleaseWindow, SignedSent, SoftLanding, LiveBeacon } from './DeliveryExpansion.jsx';
-import { IdeaFactory } from './IdeaFactory.jsx';
+import { DetailedIdeaFactory } from './IdeaFactory.jsx';
 import { TeamPlanning } from './TeamPlanning.jsx';
 import { EmptyInbox } from './EmptyInbox.jsx';
 import { DocumentLibrary } from './DocumentLibrary.jsx';
@@ -9,6 +9,7 @@ import { PausedWorkflow } from './PausedWorkflow.jsx';
 import { DailyBriefing, MessageTrigger, TicketToTask, AgentDispatch, OvernightRun, RunHistory } from './AutomationIllustrations.jsx';
 import { ReleaseCrew } from './FactoryIllustrations.jsx';
 import { DivideTheTask, SharedCodebase, SeparateWorkspaces, ResumeHere, ChooseAnApproach, ShowTheWorkingResult } from './FactoryConceptScenes.jsx';
+import { BriefToFeature, BugsToFix, DataToReport, WireframeToInterface, CodeToBuild, DocumentsToAnswer, ContributionsToRelease } from './FactoryProductionScenes.jsx';
 import { WorkflowDecision } from './WorkflowIllustrations.jsx';
 import { ProductRoadmap } from './PlanningIllustrations.jsx';
 import { MilestoneReached } from './DeliveryIllustrations.jsx';
@@ -54,8 +55,25 @@ export const INK_SCENE_GROUPS = [
   },
 ];
 
+export const LEGACY_FACTORY_SCENES = [
+  { id: 'divide-the-task', name: 'DIVIDE THE TASK', groupId: 'factory', features: ['agent teams', 'task decomposition', 'software engineering'], title: 'A folded engineering brief with a clear issue header and requirements branches into two code contribution sheets', Illustration: DivideTheTask },
+  { id: 'shared-codebase', name: 'ONE SHARED CODEBASE', groupId: 'factory', features: ['agent teams', 'parallel implementation', 'shared repository'], title: 'Two folded code files descend into one shallow repository filecase with an open rim, return wall and index slot', Illustration: SharedCodebase },
+  { id: 'separate-workspaces', name: 'SEPARATE WORKSPACES', groupId: 'factory', features: ['agent teams', 'isolated workspaces', 'parallel implementation'], title: 'Two independent open coding terminals, each with its own bounded screen and shallow base, sit apart without a shared connection', Illustration: SeparateWorkspaces },
+  { id: 'resume-here', name: 'RESUME HERE', groupId: 'factory', features: ['agent teams', 'checkpoints', 'resume', 'completed work'], title: 'An open engineering notebook preserves checked code on the left and marks the next code block on the right with a fitted bookmark', Illustration: ResumeHere },
+  { id: 'choose-an-approach', name: 'CHOOSE ONE APPROACH', groupId: 'factory', features: ['agent teams', 'alternative approaches', 'comparison', 'selection'], title: 'Three physical implementation sheets compare distinct broad layouts; one selected split-view proposal is pulled forward', Illustration: ChooseAnApproach },
+  { id: 'show-the-working-result', name: 'SHOW THE WORKING RESULT', groupId: 'factory', features: ['agent teams', 'proof of work', 'running-app evidence', 'source change', 'review'], title: 'A shallow running-app window realizes the selected split-view layout and has its source-change tag attached to the frame', Illustration: ShowTheWorkingResult },
+];
+
 const illustrations = [
-  { id: 'idea-factory', name: 'IDEA FACTORY', groupId: 'factory', features: ['idea processing', 'manufacturing', 'agents'], title: 'A factory processing ideas', Illustration: IdeaFactory },
+  { id: 'idea-factory', name: 'IDEA FACTORY', groupId: 'factory', features: ['idea processing', 'manufacturing', 'agents'], title: 'A factory processing ideas with a small roof piston, a gear and three status dots', exportName: 'IdeaFactory', Illustration: DetailedIdeaFactory },
+  { id: 'release-crew', name: 'RELEASE CREW', groupId: 'factory', features: ['agent teams', 'release', 'software fixes', 'deployment'], title: 'Preserve the original software rocket and place it on a central three-quarter launch platform, with its original launch platform and attached supports in the perspective of Idea Factory', Illustration: ReleaseCrew },
+  { id: 'brief-to-feature', name: 'BRIEF TO FEATURE', groupId: 'factory', features: ['requirements', 'implementation'], title: 'A folded feature brief enters a build house and a working application emerges', Illustration: BriefToFeature },
+  { id: 'bugs-to-fix', name: 'BUGS TO FIX', groupId: 'factory', features: ['bug reports', 'software fixes'], title: 'A bug report enters transformation works and repaired code emerges', Illustration: BugsToFix },
+  { id: 'data-to-report', name: 'DATA TO REPORT', groupId: 'factory', features: ['data processing', 'reports'], title: 'Raw table sheets enter a build house and a bound chart report emerges', Illustration: DataToReport },
+  { id: 'wireframe-to-interface', name: 'WIREFRAME TO INTERFACE', groupId: 'factory', features: ['wireframes', 'implementation'], title: 'A wireframe enters transformation works and the same layout emerges as a finished interface', Illustration: WireframeToInterface },
+  { id: 'code-to-build', name: 'CODE TO TESTED BUILD', groupId: 'factory', features: ['testing', 'software builds'], title: 'Source code enters an assembly hall and a checked software build emerges', Illustration: CodeToBuild },
+  { id: 'documents-to-answer', name: 'DOCUMENTS TO ANSWER', groupId: 'factory', features: ['documents', 'synthesis'], title: 'Reference documents enter a build house and a sourced answer emerges', Illustration: DocumentsToAnswer },
+  { id: 'contributions-to-release', name: 'CONTRIBUTIONS TO RELEASE', groupId: 'factory', features: ['agent teams', 'integration'], title: 'Separate code contributions enter an assembly hall and one integrated application emerges', Illustration: ContributionsToRelease },
   { id: 'paused-workflow', name: 'PAUSED WORKFLOW', groupId: 'workflows', features: ['workflows', 'paused execution', 'approvals'], title: 'A paused workflow', Illustration: PausedWorkflow },
   { id: 'team-planning', name: 'TEAM PLANNING', groupId: 'planning', features: ['collaboration', 'planning', 'projects'], title: 'A team planning together', Illustration: TeamPlanning },
   { id: 'successful-launch', name: 'SUCCESSFUL LAUNCH', groupId: 'delivery', features: ['releases', 'milestones', 'success'], title: 'A successful launch', Illustration: SuccessfulLaunch },
@@ -67,13 +85,6 @@ const illustrations = [
   { id: 'agent-dispatch', name: 'SCHEDULED DISPATCH', groupId: 'automation', features: ['automations', 'scheduling', 'manager session', 'worker sessions', 'dispatch'], title: 'An unattended clock scheduler routes work to three independent agent sessions: completed, running, and queued', Illustration: AgentDispatch },
   { id: 'overnight-run', name: 'OVERNIGHT RUN', groupId: 'automation', features: ['automations', 'unattended execution', 'nightly tasks'], title: 'A person rests beside a working laptop under a crescent moon while the scheduled agent finishes its checklist', Illustration: OvernightRun },
   { id: 'run-history', name: 'RUN HISTORY', groupId: 'automation', features: ['automations', 'run history', 'completed tasks', 'scheduling'], title: 'Two clearly separated completed-run records beside a clock, with a visible earlier check and one dominant current sheet', Illustration: RunHistory },
-  { id: 'divide-the-task', name: 'DIVIDE THE TASK', groupId: 'factory', features: ['agent teams', 'task decomposition', 'software engineering'], title: 'A folded engineering brief with a clear issue header and requirements branches into two code contribution sheets', Illustration: DivideTheTask },
-  { id: 'shared-codebase', name: 'ONE SHARED CODEBASE', groupId: 'factory', features: ['agent teams', 'parallel implementation', 'shared repository'], title: 'Two folded code files descend into one shallow repository filecase with an open rim, return wall and index slot', Illustration: SharedCodebase },
-  { id: 'separate-workspaces', name: 'SEPARATE WORKSPACES', groupId: 'factory', features: ['agent teams', 'isolated workspaces', 'parallel implementation'], title: 'Two independent open coding terminals, each with its own bounded screen and shallow base, sit apart without a shared connection', Illustration: SeparateWorkspaces },
-  { id: 'resume-here', name: 'RESUME HERE', groupId: 'factory', features: ['agent teams', 'checkpoints', 'resume', 'completed work'], title: 'An open engineering notebook preserves checked code on the left and marks the next code block on the right with a fitted bookmark', Illustration: ResumeHere },
-  { id: 'choose-an-approach', name: 'CHOOSE ONE APPROACH', groupId: 'factory', features: ['agent teams', 'alternative approaches', 'comparison', 'selection'], title: 'Three physical implementation sheets compare distinct broad layouts; one selected split-view proposal is pulled forward', Illustration: ChooseAnApproach },
-  { id: 'show-the-working-result', name: 'SHOW THE WORKING RESULT', groupId: 'factory', features: ['agent teams', 'proof of work', 'running-app evidence', 'source change', 'review'], title: 'A shallow running-app window realizes the selected split-view layout and has its source-change tag attached to the frame', Illustration: ShowTheWorkingResult },
-  { id: 'release-crew', name: 'RELEASE CREW', groupId: 'factory', features: ['agent teams', 'release', 'software fixes', 'deployment'], title: 'Preserve the original software rocket and place it on a central three-quarter launch platform, with its original launch platform and attached supports in the perspective of Idea Factory', Illustration: ReleaseCrew },
   { id: 'workflow-decision', name: 'WORKFLOW DECISION', groupId: 'workflows', features: ['branching', 'conditions', 'workflows'], title: 'A workflow choosing its next step', Illustration: WorkflowDecision },
   { id: 'product-roadmap', name: 'PRODUCT ROADMAP', groupId: 'planning', features: ['roadmaps', 'goals', 'planning'], title: 'Mapping a product roadmap', Illustration: ProductRoadmap },
   { id: 'milestone-reached', name: 'MILESTONE REACHED', groupId: 'delivery', features: ['milestones', 'achievement', 'delivery'], title: 'Reaching a milestone', Illustration: MilestoneReached },

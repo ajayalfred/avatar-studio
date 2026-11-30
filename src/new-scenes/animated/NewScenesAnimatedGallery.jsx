@@ -4,14 +4,17 @@ import { DailyBriefingAnimated } from './DailyBriefingAnimated.jsx';
 import { AutomationAnimated } from './AutomationAnimated.jsx';
 import { FactoryAnimated } from './FactoryAnimated.jsx';
 import { FACTORY_MOTIONS } from './factory-motion.js';
+import { INK_SCENES } from '../illustrations/index.js';
 import './new-scenes-animated.css';
+
+export const ANIMATION_SCENES = INK_SCENES;
 
 export const ANIMATED_AUTOMATION = {
   'daily-briefing': 'Daily Briefing', 'message-trigger': 'Message Trigger',
   'ticket-to-task': 'Ticket to Task', 'agent-dispatch': 'Scheduled Dispatch',
   'overnight-run': 'Overnight Run', 'run-history': 'Run History',
 };
-export const ANIMATED_FACTORY = Object.fromEntries(Object.entries(FACTORY_MOTIONS).map(([id, entry]) => [id, entry.title]));
+export const ANIMATED_FACTORY = Object.fromEntries(INK_SCENES.filter(scene => scene.groupId === 'factory').map(scene => [scene.id, FACTORY_MOTIONS[scene.id].title]));
 const animatedScenes = { ...ANIMATED_AUTOMATION, ...ANIMATED_FACTORY };
 const initialPlayback = { replayToken: 0, reducedMotion: false };
 

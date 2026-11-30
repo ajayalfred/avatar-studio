@@ -32,7 +32,7 @@ function StrokeControl({ mode, value, onChange }) {
 export function ScenesStudio({ active, gallery = 'library', theme = 'light' }) {
   const isInkGallery = gallery === 'new' || gallery === 'animated';
   const [layout, setLayout] = useState(() => isInkGallery ? 'grid' : 'thread');
-  const [tileSize, setTileSize] = useState(320);
+  const [tileSize, setTileSize] = useState(240);
   const [accent, setAccent] = useState(SCENE_ACCENTS[0].value);
   const [strokes, setStrokes] = useState(DEFAULT_STROKES);
   const [backdrop, setBackdrop] = useState(true);

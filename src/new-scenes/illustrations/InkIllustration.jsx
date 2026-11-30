@@ -5,7 +5,7 @@ import { SCENE_BACKDROP_STOPS } from '../controls.js';
 /** Inline, editable scene frame. Palette props override inherited host tokens. */
 export function InkIllustration({
   children, title, description, scene, size = 400,
-  ink, accent, surface, strokeWidth, backdrop = false, decorative = false, style, ...props
+  ink, accent, surface, strokeWidth, backdrop = false, backdropFrameScale = 1, decorative = false, style, ...props
 }) {
   const instanceId = useId();
   const titleId = `${instanceId}-title`;
@@ -43,7 +43,7 @@ export function InkIllustration({
             {SCENE_BACKDROP_STOPS.map(stop => <stop key={stop.offset} offset={stop.offset} stopColor={ACCENT} stopOpacity={stop.opacity} />)}
           </radialGradient>
         </defs>
-        <path data-scene-backdrop="" d={sceneBackdrop(scene)} transform="translate(200 214) scale(1.188) translate(-200 -214)" fill={`url(#${instanceId}-backdrop)`} stroke="none" />
+        <path data-scene-backdrop="" data-backdrop-frame-scale={backdropFrameScale === 1 ? undefined : backdropFrameScale} d={sceneBackdrop(scene)} transform={`${backdropFrameScale === 1 ? '' : `translate(200 200) scale(${backdropFrameScale}) translate(-200 -200) `}translate(200 214) scale(1.188) translate(-200 -214)`} fill={`url(#${instanceId}-backdrop)`} stroke="none" />
         {children}
       </g> : <g stroke="currentColor" strokeWidth="var(--illustration-stroke-width, 2.0)">{children}</g>}
     </svg>

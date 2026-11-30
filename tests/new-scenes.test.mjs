@@ -50,10 +50,10 @@ function assertReferences(root) {
   }
 }
 
-test('New Scenes contains six selected Automation illustrations and eight Agent Factory illustrations, numbered 01 through 40', () => {
+test('New Scenes contains six selected Automation illustrations and nine Agent Factory illustrations, numbered 01 through 41', () => {
   const expected = [
     ['Automation', ['daily-briefing', 'message-trigger', 'ticket-to-task', 'agent-dispatch', 'overnight-run', 'run-history']],
-    ['Agent Factory', ['idea-factory', 'divide-the-task', 'shared-codebase', 'separate-workspaces', 'resume-here', 'choose-an-approach', 'show-the-working-result', 'release-crew']],
+    ['Agent Factory', ['idea-factory', 'release-crew', 'brief-to-feature', 'bugs-to-fix', 'data-to-report', 'wireframe-to-interface', 'code-to-build', 'documents-to-answer', 'contributions-to-release']],
     ['Workflows', ['paused-workflow', 'workflow-decision']],
     ['Planning', ['team-planning', 'product-roadmap', 'goal-compass', 'scope-lens', 'time-blocks', 'priority-balance', 'plan-shelter', 'room-to-grow']],
     ['Delivery', ['successful-launch', 'milestone-reached', 'finish-line', 'ready-handoff', 'release-window', 'signed-sent', 'soft-landing', 'live-beacon']],
@@ -66,14 +66,14 @@ test('New Scenes contains six selected Automation illustrations and eight Agent 
   const root = new JSDOM(renderToStaticMarkup(h(NewScenesGallery))).window.document;
   const tiles = [...root.querySelectorAll('[data-new-scene-tile]')];
   assert.deepEqual(tiles.map(tile => tile.dataset.newSceneTile), expected.flatMap(([, ids]) => ids));
-  assert.deepEqual([...root.querySelectorAll('.new-scenes-heading')].map(node => node.textContent.split(' · ')[0]), Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(2, '0')));
+  assert.deepEqual([...root.querySelectorAll('.new-scenes-heading')].map(node => node.textContent.split(' · ')[0]), Array.from({ length: 41 }, (_, i) => String(i + 1).padStart(2, '0')));
   const groups = [...root.querySelectorAll('[data-scene-group]')];
   assert.deepEqual(groups.map(group => [group.querySelector('h2').textContent, [...group.querySelectorAll('[data-new-scene-tile]')].map(tile => tile.dataset.newSceneTile)]), expected);
   assert.equal(root.querySelectorAll('.new-scenes-grid').length, 7);
-  assert.equal(new Set(tiles.map(tile => tile.dataset.newSceneTile)).size, 40, 'each illustration appears exactly once');
+  assert.equal(new Set(tiles.map(tile => tile.dataset.newSceneTile)).size, 41, 'each illustration appears exactly once');
   assert(!root.body.textContent.includes('INK + ACCENT'), 'redundant material captions are absent');
   for (const group of NEW_SCENE_GROUPS) {
-    assert.equal(group.scenes.length, group.id === 'automation' ? 6 : group.id === 'workflows' ? 2 : ['factory', 'planning', 'delivery'].includes(group.id) ? 8 : 4, 'Automation has six, Workflows two, Factory/Planning/Delivery eight each, Content/Communication four each');
+    assert.equal(group.scenes.length, group.id === 'automation' ? 6 : group.id === 'workflows' ? 2 : group.id === 'factory' ? 9 : ['planning', 'delivery'].includes(group.id) ? 8 : 4, 'Automation has six, Workflows two, Factory nine, Planning/Delivery eight each, Content/Communication four each');
     assert(group.features.length >= 3 && group.description.length > 10);
     for (const scene of group.scenes) assert(scene.features.length && scene.groupId === group.id);
   }
@@ -86,7 +86,7 @@ test('New Scenes contains six selected Automation illustrations and eight Agent 
   }
   assert.equal(root.querySelector('[data-scenes-gallery], [data-hairline-scene], [data-ink-factory], foreignObject, image, iframe, script, animate'), null);
   assert.equal(root.querySelector('[data-new-scenes-gallery]').dataset.layout, 'grid');
-  assert.equal(root.querySelector('[data-new-scenes-gallery]').style.getPropertyValue('--new-scene-size'), '320px');
+  assert.equal(root.querySelector('[data-new-scenes-gallery]').style.getPropertyValue('--new-scene-size'), '240px');
   assertReferences(root);
 });
 
@@ -248,7 +248,7 @@ test('the New Scenes header stays sticky, updates its measured height on resize,
   }
 });
 
-test('all 40 ink scenes expose editable, accessible, two-pigment geometry', () => {
+test('all 41 ink scenes expose editable, accessible, two-pigment geometry', () => {
   for (const scene of NEW_SCENES) {
     const { Illustration } = scene.views[0];
     const document = new JSDOM(renderToStaticMarkup(h(Illustration))).window.document;
@@ -327,7 +327,7 @@ test('ink scene palette changes retain geometry, omitted props inherit, and deco
     assert.equal(decorative.getAttribute('aria-labelledby'), null);
   }
   const root = new JSDOM(renderToStaticMarkup(h('div', null, h(NewScenesGallery), h(NewScenesGallery)))).window.document;
-  assert.equal(root.querySelectorAll('svg[role="img"]').length, 80);
+  assert.equal(root.querySelectorAll('svg[role="img"]').length, 82);
   assertReferences(root);
 });
 
@@ -421,14 +421,14 @@ test('New Scenes opens in grid view, switches layout without replacing artwork, 
     assert.equal(gallery.dataset.layout, 'grid');
     assert.equal(view.container.querySelector('[data-scenes-layout="grid"]').getAttribute('aria-checked'), 'true');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
-    assert.equal(drawings.length, 40);
+    assert.equal(drawings.length, 41);
     const thread = view.container.querySelector('[data-scenes-layout="thread"]');
     await act(() => thread.dispatchEvent(new window.MouseEvent('click', { bubbles: true })));
     assert.equal(gallery.dataset.layout, 'thread');
-    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'layout changes retain all 40 drawings');
+    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'layout changes retain all 41 drawings');
     await act(() => view.container.querySelector('[data-scenes-layout="grid"]').click());
     assert.equal(gallery.dataset.layout, 'grid');
-    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'returning to grid retains all 40 drawings');
+    assert.deepEqual([...gallery.querySelectorAll('svg[role="img"]')], drawings, 'returning to grid retains all 41 drawings');
   } finally { await view.unmount(); }
   assert.equal(document.querySelector('[data-new-scenes-gallery]'), null);
   const inactive = await mount(h(ScenesStudio, { active: false, gallery: 'new' }));
@@ -446,8 +446,8 @@ test('New Scenes square sizes are 160, 200, 240, 320, 400 and 480, support keybo
     assert(toolbar.contains(sizes) && toolbar.querySelector('[role="radiogroup"][aria-label="Scenes layout"]'), 'size and layout controls share one bar');
     const gallery = view.container.querySelector('[data-new-scenes-gallery]');
     const drawings = [...gallery.querySelectorAll('svg[role="img"]')];
-    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '320px');
-    assert.equal(buttons[3].getAttribute('aria-checked'), 'true', '320 pixels is selected on load');
+    assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '240px');
+    assert.equal(buttons[2].getAttribute('aria-checked'), 'true', '240 pixels is selected on load');
     await act(() => buttons[1].click());
     assert.equal(gallery.style.getPropertyValue('--new-scene-size'), '200px');
     assert.equal(buttons[1].getAttribute('aria-checked'), 'true');
@@ -467,8 +467,8 @@ test('New Scenes square sizes are 160, 200, 240, 320, 400 and 480, support keybo
 });
 
 
-test('Factory keeps the original factory and rocket anchors and six constructed character-free work scenes', () => {
-  const originalRocket = 'M200 72q-44 48-39 124l10 73h59l10-73q4-76-40-124Z';
+test('Factory keeps the original factory and rocket anchors and seven material-in/product-out factory scenes', () => {
+  const rocketBody = 'M171 115q-14 35-10 81l10 73h59l10-73q3-46-11-81-29 18-58 0Z';
   const gallery = new JSDOM(renderToStaticMarkup(h(NewScenesGallery)));
   try {
     for (const group of NEW_SCENE_GROUPS) {
@@ -481,10 +481,22 @@ test('Factory keeps the original factory and rocket anchors and six constructed 
     try {
       const doc = dom.window.document;
       assert.equal(doc.querySelector('[data-scene-omnitar], [data-agent-stand-in], [data-ink-omnitar]'), null, 'no avatars or stand-ins remain');
-      if (scene.id === 'idea-factory') assert.equal(doc.querySelector('[data-occluder="factory"] > [data-occlusion-surface]').getAttribute('d'), 'm118 210 75-42 99 21v74l-75 43-99-22Z');
+      if (scene.id === 'idea-factory') assert.equal(doc.querySelector('[data-occluder="factory"] > [data-occlusion-surface]').getAttribute('d'), 'm118 186 75-42 99 21v98l-75 43-99-22Z', 'the original footprint has taller walls and the same flat roof');
       if (scene.id === 'release-crew') {
         assert(doc.querySelector('[data-occluder="launch-platform"]'));
-        assert.equal(doc.querySelector('[data-occluder="team-rocket"] > [data-occlusion-surface]').getAttribute('d'), originalRocket);
+        assert.equal(doc.querySelector('[data-occluder="team-rocket"] > [data-occlusion-surface]').getAttribute('d'), rocketBody);
+        assert.equal(doc.querySelectorAll('[data-rocket-arm]').length, 2, 'two robot arms assemble the rocket');
+        assert.equal(doc.querySelectorAll('[data-rocket-piece]').length, 4, 'body, nose and both fins are actual assembly parts');
+      }
+      const building = doc.querySelector('[data-production-building]');
+      if (building) {
+        assert(['house', 'works', 'hall'].includes(building.dataset.productionBuilding));
+        assert(doc.querySelector('[data-production-part="input-belt"]'));
+        assert(doc.querySelector('[data-production-part="output-belt"]'));
+        assert(doc.querySelector('[data-production-door]'));
+        assert([...building.querySelectorAll('[fill]')].every(node => !node.getAttribute('fill').includes('--illustration-accent')), 'architecture stays neutral');
+        assert(doc.querySelector('[data-occluder="input-material"] [fill*="--illustration-accent"]'), 'accent belongs to incoming work');
+        assert.equal(doc.querySelectorAll('[data-production-part="second-input-belt"]').length, scene.id === 'contributions-to-release' ? 1 : 0);
       }
       assertReferences(doc);
     } finally { dom.window.close(); }
@@ -500,7 +512,10 @@ test('New scene batches have distinct stable gradient blobs fading from 1% to 8%
       const doc = dom.window.document, backdrop = doc.querySelector('[data-scene-backdrop]');
       assert(backdrop && backdrop === doc.querySelector('svg > g > path'), 'backdrop is the first painted object');
       assert.equal(backdrop.getAttribute('stroke'), 'none');
-      assert.equal(backdrop.getAttribute('transform'), 'translate(200 214) scale(1.188) translate(-200 -214)');
+      assert(backdrop.getAttribute('transform').endsWith('translate(200 214) scale(1.188) translate(-200 -214)'));
+      const frameScale = Number(backdrop.getAttribute('data-backdrop-frame-scale') || 1);
+      const artworkScale = scene.groupId === 'factory' ? 1.15 : 1;
+      assert(Math.abs(frameScale * artworkScale - (scene.groupId === 'factory' ? .92 : 1)) < 1e-12, 'Factory reserves extra backdrop margin independently of foreground zoom');
       assert.equal(backdrop.getAttribute('d'), sceneBackdrop(scene.id));
       outlines.add(backdrop.getAttribute('d'));
       for (const palette of [
@@ -519,5 +534,5 @@ test('New scene batches have distinct stable gradient blobs fading from 1% to 8%
       }
     } finally { dom.window.close(); }
   }
-  assert.equal(outlines.size, 40, 'each illustration has a different organic silhouette');
+  assert.equal(outlines.size, 41, 'each illustration has a different organic silhouette');
 });

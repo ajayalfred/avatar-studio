@@ -1,4 +1,6 @@
+import { PRODUCTION_MOTIONS, sampleProduction, bindProductionArtwork } from './production-motion.js';
 import { sampleAccentBounce } from './accent-motion.js';
+import { RELEASE_MOTION, bindReleaseArtwork } from './release-motion.js';
 
 export const FACTORY_ENTRANCE_MS = 2200;
 export const FACTORY_MOTIONS = {
@@ -9,7 +11,8 @@ export const FACTORY_MOTIONS = {
   'resume-here': { title: 'Resume Here', duration: 5600, stages: ['Keep completed work', 'Resume at bookmark', 'Write next code block', 'Ready at saved position'] },
   'choose-an-approach': { title: 'Choose One Approach', duration: 6000, stages: ['Inspect first proposal', 'Inspect second proposal', 'Bring chosen approach forward', 'Compare again'] },
   'show-the-working-result': { title: 'Show the Working Result', duration: 5400, stages: ['Run selected implementation', 'Render preview and content', 'Update attached source change', 'Ready for another run'] },
-  'release-crew': { title: 'Release Crew', duration: 6600, stages: ['Prepare software payload', 'Lift off from platform', 'Hold launch result', 'Return ready for next release'] },
+  'release-crew': RELEASE_MOTION,
+  ...PRODUCTION_MOTIONS,
 };
 const clamp = n => Math.min(1, Math.max(0, n));
 const smooth = n => { const t = clamp(n); return t * t * (3 - 2 * t); };
@@ -46,6 +49,7 @@ const refresh = (p, reset, write, end) => p < reset ? 1 : p < reset + .05 ? 1 - 
 const around = (x, y, operation) => `translate(${x} ${y}) ${operation} translate(${-x} ${-y})`;
 
 export function sampleFactory(scene, timeMs, reduced = false) {
+  if (PRODUCTION_MOTIONS[scene]) return sampleProduction(scene, timeMs, reduced);
   const config = FACTORY_MOTIONS[scene];
   if (!config) throw new Error(`Unknown Factory motion: ${scene}`);
   const time = Math.max(0, timeMs), elapsed = reduced ? 0 : Math.max(0, time - FACTORY_ENTRANCE_MS);
@@ -57,6 +61,8 @@ export function sampleFactory(scene, timeMs, reduced = false) {
 
 /** Animate canonical SVG nodes in place: no alternate drawing, cloned props or added visible marks. */
 export function bindFactoryArtwork(host, scene) {
+  if (PRODUCTION_MOTIONS[scene]) return bindProductionArtwork(host, scene);
+  if (scene === 'release-crew') return bindReleaseArtwork(host);
   const svg = host.matches?.('svg') ? host : host.querySelector('svg');
   const instanceId = svg.querySelector('title')?.id || svg.querySelector('[id]').id;
   const doc = svg.ownerDocument, ns = 'http://www.w3.org/2000/svg';

@@ -24,15 +24,17 @@ try {
   assert(files.every(file => /^package\/(dist\/|README\.md$|package\.json$)/.test(file)), 'the archive is self-contained compiled output');
   const installed = path.join(fixture, 'node_modules/@omnitar/illustrations/dist/');
   const components = await import(pathToFileURL(path.join(installed, 'index.js')));
-  const { illustrations } = await import(pathToFileURL(path.join(installed, 'catalog.js')));
-  assert.equal(illustrations.length, 40);
-  assert.equal(illustrations.filter(scene => scene.hasAnimation).length, 14);
-  assert.equal(Object.keys(components).length, 40);
+  const { illustrations, legacyIllustrations } = await import(pathToFileURL(path.join(installed, 'catalog.js')));
+  assert.equal(illustrations.length, 41);
+  assert.equal(legacyIllustrations.length, 6);
+  const allIllustrations = [...illustrations, ...legacyIllustrations];
+  assert.equal(allIllustrations.filter(scene => scene.hasAnimation).length, 21);
+  assert.equal(Object.keys(components).length, 47);
 
   // Compare every packaged static SVG to the live canonical React geometry.
   await build({ entryPoints: ['src/new-scenes/illustrations/index.js'], outfile: path.join(sourceScratch, 'canonical.mjs'),
     bundle: true, platform: 'node', format: 'esm', jsx: 'automatic', packages: 'external', logLevel: 'silent' });
-  const { INK_SCENES, INK_SCENE_GROUPS } = await import(pathToFileURL(path.join(sourceScratch, 'canonical.mjs')));
+  const { INK_SCENES, INK_SCENE_GROUPS, LEGACY_FACTORY_SCENES } = await import(pathToFileURL(path.join(sourceScratch, 'canonical.mjs')));
   function normalize(svg) {
     const doc = new JSDOM(svg, { contentType: 'image/svg+xml' });
     const nodes = [...doc.window.document.querySelectorAll('[id]')];
@@ -47,8 +49,8 @@ try {
     const result = doc.window.document.documentElement.outerHTML;
     doc.window.close(); return result;
   }
-  for (const scene of INK_SCENES) {
-    const Component = components[scene.Illustration.name];
+  for (const scene of [...INK_SCENES, ...LEGACY_FACTORY_SCENES]) {
+    const Component = components[scene.exportName || scene.Illustration.name];
     assert(Component, `${scene.id} has a public component`);
     const artworkScale = INK_SCENE_GROUPS.find(group => group.id === scene.groupId).artworkScale || 1;
     for (const theme of ['light', 'dark']) {
@@ -141,8 +143,15 @@ const badTheme:IllustrationProps={theme:'night'};
   assert.equal(frames.size, 0); assert.equal(listeners.size, 0); assert.equal(intersections.size, 0);
   await render(h(TeamPlanning, { animated: true }));
   assert.equal(frames.size, 0); assert.equal(document.querySelector('[data-animated]').dataset.animated, 'false', 'unsupported motion uses the real static illustration');
-  for (const scene of illustrations.filter(scene => scene.hasAnimation)) {
-    const Component = components[INK_SCENES.find(item => item.id === scene.id).Illustration.name];
+  for (const scene of illustrations.filter(scene => scene.groupId === 'factory' && !scene.hasAnimation)) {
+    const Component = components[INK_SCENES.find(item => item.id === scene.id).exportName || INK_SCENES.find(item => item.id === scene.id).Illustration.name];
+    await render(h(Component, { animated: true }));
+    assert.equal(frames.size, 0, `${scene.id}: new static artwork does not start a legacy motion controller`);
+    assert.equal(document.querySelector('[data-animated]').dataset.animated, 'false');
+    assert(document.querySelector(`[data-ink-scene="${scene.id}"] [data-production-building]`));
+  }
+  for (const scene of allIllustrations.filter(scene => scene.hasAnimation)) {
+    const Component = components[[...INK_SCENES, ...LEGACY_FACTORY_SCENES].find(item => item.id === scene.id).exportName || [...INK_SCENES, ...LEGACY_FACTORY_SCENES].find(item => item.id === scene.id).Illustration.name];
     await render(h(Component, { animated: true, backdrop: false })); await flushMotion(1);
     assert.equal(frames.size, 1); step(0); step(6500);
     const current = document.querySelector('svg');
@@ -162,7 +171,7 @@ const badTheme:IllustrationProps={theme:'night'};
     assert.equal(frames.size, 1);
     await render(null); assert.equal(frames.size, 0); assert.equal(listeners.size, 0); assert.equal(intersections.size, 0);
   }
-  console.log('PASS: archive installs offline; 40 components/14 animations; 80 canonical SVG comparisons; SSR and TypeScript; per-scene bundles and lazy motion; toggling, themes, backdrop, independent instances, Replay/pause, offscreen/reduced motion, and StrictMode cleanup.');
+  console.log('PASS: archive installs offline; 41 current + 6 compatible legacy components/21 animations; 94 canonical SVG comparisons; SSR and TypeScript; per-scene bundles and lazy motion; toggling, themes, backdrop, independent instances, Replay/pause, offscreen/reduced motion, and StrictMode cleanup.');
 } catch (error) {
   if (error.stdout) console.error(error.stdout.toString());
   if (error.stderr) console.error(error.stderr.toString());
