@@ -1,0 +1,28 @@
+---
+description: Project-only Vercel target, identities, and verified production delivery
+alwaysApply: true
+---
+
+# Project delivery
+
+- Applies only to this repository. Read `delivery.config.json` for the pinned account, project, team, Git repository and branch; read `docs/PROJECT_DELIVERY.md` for the workflow and successful deployment receipt.
+- Every Vercel command targets **databricks-design/agentic-coding-ajay**, project `prj_b1fM7Q77ZITlt1iSk15lZYIcBrTH`, team `team_fkuMyULuv5RGwxS4cfnG38sv`. Earlier `omnitar-studio` project-routing hints are superseded. The public alias `omnitar-studio.vercel.app` belongs to this target; an alias or app title does not identify the Vercel project.
+- Vercel deployer: **ajayalfred-data**, `ajay.alfred@databricks.com`, stable user ID `I38ohASOvwc9xnaWQF7efLrm`. Verify the stable ID and email through the authenticated API.
+- Git author/committer: **Ajay Alfred <ajayalfred07@gmail.com>**, GitHub **ajayalfred**. Git and Vercel identities are separate. A Git commit cannot choose the Vercel deployer; do not change Git email to match the Vercel login.
+- Keep Git identity and `.vercel/project.json` local to this checkout. Preserve global settings, other projects, provider connections and memberships.
+- Git hooks are disabled by explicit user instruction: retain local `core.hooksPath=/dev/null`. Do not re-enable hooks or manually run their replacements.
+
+## Execute the proven workflow
+
+1. On a fresh or incorrectly linked checkout, run `git config --local core.hooksPath /dev/null` and `npm run setup:delivery`.
+2. Run `npm run check:delivery`, then commit and push completed work to `origin/main`, preserving history. Existing user delivery authorization covers this workflow; do not ask again for permission already granted.
+3. Run **`npm run deploy:production`**. It verifies the live work account and explicit project/team, then uses the existing Git integration to deploy the immutable pushed SHA. It uploads no local artifacts.
+4. Follow the same deployment ID through READY. After an interrupted request, inspect/resume the existing deployment before creating another. The command reuses a suitable work-created deployment for the same SHA.
+5. Confirm READY, work creator ID, production target, correct project/team/repository, and exact pushed Git SHA. Report the actual deployment URL and SHA; a successful push or a green deployment for another project/commit is insufficient.
+
+## Avoid the previous failure loop
+
+- Automatic Git webhooks have mapped the GitHub author to a personal Vercel account and returned `TEAM_ACCESS_REQUIRED`; changing Git email to the work email caused `COMMIT_AUTHOR_REQUIRED`. A correct CLI login does not prove the webhook chose the same account.
+- Use the authenticated work-account GitSource command above. A blocked webhook entry can coexist with a successful work-created deployment; inspect their actual IDs and metadata separately.
+- If the command fails, report the actual redacted API error and deployment ID. Do not guess at attribution, switch global accounts, relink GitHub providers, or repeatedly retry deployment creation.
+- Keep verification proportional. Reuse valid artwork/package evidence for delivery-rule or documentation changes; do not rerun unrelated suites, restart the dev server, or use a browser without a new user request.

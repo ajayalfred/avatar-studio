@@ -8,24 +8,44 @@ Use these two identities separately:
 
 All Vercel commands and deployments for this repository must use this project and the explicit `databricks-design` team scope. This is the user's corrected project routing and supersedes earlier instructions targeting `omnitar-studio`. `delivery.config.json` pins the target; setup links the ignored `.vercel/project.json` to it for local Vercel commands.
 
-The verified successful reference in this project is deployment `dpl_7LmAVM3h5h2C8PGpDCtQZnPsP8oZ`, commit `e8f14ecb46460ebd91349fec0f19799f92aead65`: its creator is the work user, its Git source is this repository's `main` commit, target is production, and status is READY. A Git email and a Vercel email do not need to match.
+The public alias `omnitar-studio.vercel.app` and the Omnitar Studio app name do not determine the Vercel project. Verify the project ID above for every delivery. A Git email and a Vercel email do not need to match; a commit stores Git author metadata and cannot select the Vercel deployer.
+
+## Proven successful deployment
+
+The verified workflow reference from 2026-11-29 is [deployment dpl_135SQXk2JH9iHXNuwhsZNfchTPQ9](https://vercel.com/databricks-design/agentic-coding-ajay/135SQXk2JH9iHXNuwhsZNfchTPQ9):
+
+- Commit: `5210d8f26c9cd3e647f96b3e89b87d63e821cc89`, pushed to `origin/main`.
+- Creator: `ajayalfred-data`, stable work ID `I38ohASOvwc9xnaWQF7efLrm`.
+- Project/team: the pinned `agentic-coding-ajay` project in `databricks-design`.
+- Target/status: `production`, `READY`; GitSource `ref` and `sha` both equal that exact commit, repository ID `1456178553`.
+- Immutable deployment URL: https://agentic-coding-ajay-f47w38adh-databricks-design.vercel.app . Vercel also assigned the production aliases `omnitar-studio.vercel.app` and `agentic-coding-ajay-databricks-design.vercel.app`.
+- Method: `npm run deploy:production`, authenticated as the work user, with the existing Git integration fetching the immutable GitSource SHA. No local source upload or global account/provider edits.
 
 The automatic webhook mapped Gmail to a personal Vercel account for `3bbe803`, causing `TEAM_ACCESS_REQUIRED`. Changing the Git author to the work email for `ca26a34` instead caused `COMMIT_AUTHOR_REQUIRED`. Do not repeat that email substitution or treat a correct CLI login as proof that the automatic webhook chose the right user.
 
 ## Repeat this workflow for this project
 
 ```sh
+# Once per checkout, or to repair an incorrect local project link:
+git config --local core.hooksPath /dev/null
 npm run setup:delivery
+
+# For delivery of completed work:
 npm run check:delivery
-npm run check:delivery:vercel
 # Commit and push main with this repository's Git hooks disabled.
 npm run deploy:production
 ```
+
+`deploy:production` includes the live account/project/team preflight; `npm run check:delivery:vercel` is also available when only a read-only check is needed. Existing user authorization covers this workflow for completed work; do not request the same permission again.
 
 Git hooks are disabled by explicit user instruction: keep the repository-local `core.hooksPath=/dev/null`. Do not re-enable hooks or manually run their replacements unless the user requests it. Leave global Git configuration and other repositories unchanged.
 
 Setup pins only this checkout's proven Git identity and ignored `.vercel/project.json`. The preflight verifies effective author/committer values, including environment overrides, and the live Vercel user ID/email, project, team and linked Git repository.
 
 Production deployment uses the authenticated work account and the existing Vercel Git integration to fetch the immutable, already-pushed `main` SHA. It uploads no local source. It verifies creator ID, project/team, production target and exact Git SHA, then waits for READY. Re-running resumes an existing valid deployment of the same SHA instead of duplicating it.
+
+Follow the same deployment ID until READY. A successful push alone, a blocked automatic webhook entry, or a READY deployment for another project/commit is not the delivery receipt. If interrupted or an API request fails, inspect that deployment before retrying creation and report the actual redacted error. Verify the work creator, project/team, production target and exact Git SHA before reporting success.
+
+Use the [always-applied project rule](../.cursor/rules/project-delivery.mdc) in future sessions. Keep delivery verification proportional: retain valid artwork/package evidence when only delivery rules or documentation change, and leave unrelated suites, dev-server restarts and browser checks out of that work.
 
 Do not change global Git identity, Vercel login/default-team settings, account-wide GitHub connections, team membership or other projects. Preserve Git history. No delivery setup runs when another app builds the React illustration package.
