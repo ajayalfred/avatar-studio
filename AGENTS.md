@@ -7,7 +7,8 @@
 ## Delivery
 
 - The user has standing authorization for completed, reviewed work to be committed, merged into `main`, and pushed to `origin/main` through the required hooks. Finish delivery on `main`; pushing only a feature branch does not complete the task. Preserve history and follow repository protections.
-- Vercel production deploys from `main`. After pushing, verify that the production deployment for the delivered commit succeeds and report its URL and commit SHA. Use the existing Git integration; browser checks remain disabled.
+- Vercel production deploys from `main`. Routine delivery is commit/push only; perform deployment work or checks when explicitly requested. Use the existing Git integration; browser checks remain disabled.
+- Vercel routing is specific to this repository: project `omnitar-studio` (`prj_COyeaQ2AKatKfHDpKFNteEmwCxkn`) in team `databricks-design` (`team_fkuMyULuv5RGwxS4cfnG38sv`). Use the account from the successful deployments, historically `ajayalfred-1285`, currently `ajayalfred-data`, with stable user ID `I38ohASOvwc9xnaWQF7efLrm` and email `ajay.alfred@databricks.com`. Verify that user ID before deploying and pass the team scope explicitly. Keep the project link local to this checkout. Do not change global Vercel login/default-team settings, Git identity, account-wide GitHub connections, or other projects to configure this project; the user's personal projects use a separate Vercel identity.
 - Background monitoring is stopped. The Monitor and Push Changes session handles delivery when called by the user or main session.
 
 ## Project guidance

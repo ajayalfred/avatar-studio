@@ -34,3 +34,5 @@ work/**
 
 packages/*/dist/
 *.tgz
+.vercel
+.env*
