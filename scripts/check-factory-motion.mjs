@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { resolveIllustrationSvg } from '../.agents/skills/themed-ink-scenes/scripts/resolve-svg.mjs';
-const { values } = parseArgs({ options: { input: { type: 'string', default: 'outputs/new-scenes/factory-production-motion-v7' }, 'sharp-module': { type: 'string' } } });
+const { values } = parseArgs({ options: { input: { type: 'string', default: 'outputs/new-scenes/factory-production-motion-v8' }, 'sharp-module': { type: 'string' } } });
 const sharp = createRequire(import.meta.url)(values['sharp-module'] || 'sharp');
 const geometry = [];
 const base = values.input, catalog = JSON.parse(await readFile(path.join(base, 'source/catalog.json'))), results = [];

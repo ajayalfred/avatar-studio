@@ -1,7 +1,7 @@
 {
   "reviewer_session": "77290926293501",
   "status": "approved",
-  "verified_at": "2026-11-30T05:59:26.538688+00:00",
+  "verified_at": "2026-11-30T06:19:51.105788+00:00",
   "scenes": [
     {
       "id": "daily-briefing",
@@ -1725,10 +1725,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -1748,7 +1748,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -1795,82 +1795,82 @@
         {
           "id": "idea-factory-00000",
           "svg": "idea-factory-00000.svg",
-          "sha256": "995296a5f97b3f98f98965957eaa72b864cd80920b24cd46f29e956f6c941d41"
+          "sha256": "aa680321ab2f6cc2440d0c3d10704d74552bfd4b1908ed0ccc01493d6a84a8f1"
         },
         {
           "id": "idea-factory-00600",
           "svg": "idea-factory-00600.svg",
-          "sha256": "b5ea2d0a567494431d980fe25d8622ee5297d4e66897f7496ed6cf5c75e96354"
+          "sha256": "cc10ea9429cacb321e1b6a2ee2e0ae49e3c3c466cbc803d7bbfbd2fd4aa8d586"
         },
         {
           "id": "idea-factory-01200",
           "svg": "idea-factory-01200.svg",
-          "sha256": "a97ab57e7611e6bffec2b784ee6fd9a94f53d99d6464db85148090c02db4bc18"
+          "sha256": "52f14dc2404d684d8f29c3f12859a70744664748bad8cd88658738eae8248822"
         },
         {
           "id": "idea-factory-02200",
           "svg": "idea-factory-02200.svg",
-          "sha256": "5ab1ea9540934f8dc0ee80e54e37fe927b7fa70b9b63235ddc3b41e14dad2d8a"
+          "sha256": "ca63e3e686f2ded38e0c19cb5f8648cd1a8a7df4db05568756d6a59198afeda1"
         },
         {
           "id": "idea-factory-02752",
           "svg": "idea-factory-02752.svg",
-          "sha256": "f48ad0dd92a8489e54a352321b0c5e58a0aed3cc2d633d3cba16b6a6f1bfefed"
+          "sha256": "d5c19e79a6281ee302d98d95598fc13939375ad6d6b1eada20e4b424878dba90"
         },
         {
           "id": "idea-factory-03442",
           "svg": "idea-factory-03442.svg",
-          "sha256": "90e6135daafd9620a8741b4865d3fba34fbfca34299374b4ab937b068b3f9340"
+          "sha256": "dd3988723c3f840705890cfe80b48f6bae874245b59807a73cf7446a03f3fe80"
         },
         {
           "id": "idea-factory-04132",
           "svg": "idea-factory-04132.svg",
-          "sha256": "bdd4ad694566cd10200e7d4be0e2efd21afe67e5c7817c755b50ec309f022d23"
+          "sha256": "1047ce6545ebc9a80f43cffaf5e7c4dc6b4299f525d90d0caa8b37ceaeb6c127"
         },
         {
           "id": "idea-factory-04822",
           "svg": "idea-factory-04822.svg",
-          "sha256": "18ec2c2c6b309f02c873151768e298bbd6ba342a1d4d5659d3f42f9980cd16ca"
+          "sha256": "97b6e86c19151aeaadbe33df8195da227ab51fb129d75f8480845c885a86f16d"
         },
         {
           "id": "idea-factory-05512",
           "svg": "idea-factory-05512.svg",
-          "sha256": "8339e80a9888d4b2c8af39cad1fd9f66a52389d60ddd9ae8eee27be26c4ddc4a"
+          "sha256": "53fcc4f46304810d0b50acc9e9ded66653b4cc42f0be9d1327dacd49ed298262"
         },
         {
           "id": "idea-factory-06202",
           "svg": "idea-factory-06202.svg",
-          "sha256": "b8fa18ea5163d9a0e980a987040259d63ce507b2a4998cde38bbd77cdabdf612"
+          "sha256": "923090bfb0ccde48021ecf6b5e30ea4676e5200f3d5a715b3b7e943c239d4d11"
         },
         {
           "id": "idea-factory-06754",
           "svg": "idea-factory-06754.svg",
-          "sha256": "a82eacede1f57e6a89fb2e5dcfda877938d4eeac0e40a3a642a00bc5421a96fe"
+          "sha256": "6a6a15fe46c620e7c99d98b19593399e8cba529d4817c81b2b467bf46a6bd024"
         },
         {
           "id": "idea-factory-06800",
           "svg": "idea-factory-06800.svg",
-          "sha256": "b2a11e58849024aedc0f71508d086a90e1c7b1f35f7d5eb49634d2d9dfe25099"
+          "sha256": "bd25e20d5f49c67dddf90e2774134091c0ee268b07ba74b1e58ec0b2d24bef18"
         },
         {
           "id": "idea-factory-08042",
           "svg": "idea-factory-08042.svg",
-          "sha256": "e17eb0196550b87365599255740d92d3941286046d77aaa3b97393a0615f7abb"
+          "sha256": "ace82b10f267bb765c150dd412d896e58fc676782e93e3589a0b08835916cf0c"
         },
         {
           "id": "idea-factory-09422",
           "svg": "idea-factory-09422.svg",
-          "sha256": "d909a016c3e014664ec308c56162cf9848f5a5e3e2690ec59b8913178bda7fc0"
+          "sha256": "28f7a7ecfda679ca665954f854cf9a43eff599cd8e15d218851273965465a0bc"
         },
         {
           "id": "idea-factory-10802",
           "svg": "idea-factory-10802.svg",
-          "sha256": "8de3db0ea2132708f772e466f8401bdff5abf0a06dfd4f743083623c54511efb"
+          "sha256": "5e42b2522fc85db9ad5fd8de2db7f197bcac72c5702aa3b51d23923f460546ca"
         },
         {
           "id": "idea-factory-11400",
           "svg": "idea-factory-11400.svg",
-          "sha256": "243d89bd966fd8e9f924647e43233eb5e99c9b3f54d66e6757275cce9da90a50"
+          "sha256": "24adfa386a308914864c610c7adb94536b420f633ef34e52cb6a58116734d898"
         },
         {
           "id": "idea-factory-rest",
@@ -1878,7 +1878,7 @@
           "sha256": "8b6817d6e9e56fcfffa0bf89168db913b25d74c38eae1fb7cd8230b58e2807a9"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -1889,6 +1889,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -1896,10 +1901,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -1919,7 +1924,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -2049,7 +2054,7 @@
           "sha256": "b607460be9f127191208f5f2c9e808170882ac5b5a607f9eaa4bed33f11822d2"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -2060,6 +2065,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -2067,10 +2077,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -2090,7 +2100,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -2220,7 +2230,7 @@
           "sha256": "1dcbdd0acb26bb3f9e8d9aace5b8998233775226b07ef2d321f53da35c72598b"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -2231,6 +2241,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -2238,10 +2253,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -2261,7 +2276,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -2391,7 +2406,7 @@
           "sha256": "8351b4181b9113d84d6861fafba6dab763866b16ee1ebb6303a2305c9fe46c30"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -2402,6 +2417,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -2409,10 +2429,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -2432,7 +2452,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -2562,7 +2582,7 @@
           "sha256": "73af8a1ff79b624826ea87f6bc812ca540344d23854d1b25d1147f6dfd88436d"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -2573,6 +2593,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -2580,10 +2605,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -2603,7 +2628,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -2733,7 +2758,7 @@
           "sha256": "8c83b60637aab86b8e20172ce67c489affffd7f11c32508d07583c1e638a4044"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -2744,6 +2769,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -2751,10 +2781,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -2774,7 +2804,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -2904,7 +2934,7 @@
           "sha256": "471e28f9c17427723f71ec97e3c3a4352b592b5abae97dc068410f7da32fa722"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -2915,6 +2945,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -2922,10 +2957,10 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "main-illustrator",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
       "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -2945,7 +2980,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -3075,7 +3110,7 @@
           "sha256": "1fa1ce15559fb079cfe19592d3fc8e8e788c683895c3dd23a7ebaee6292504ef"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
+      "verification_report": "factory-production-motion-v8.md",
       "carried_production_update": {
         "source_hash": "1a589dd0e533a1a168b22c5a56fbba3dfa688b3b9ee43918ae87a49355043cfe",
         "verification_report": "agent-factory-motion-v8.md"
@@ -3086,6 +3121,11 @@
         "source_file": "src/new-scenes/animated/factory-motion.js",
         "sha256": "e98ff015d8d3702151dc234872688b466da8bcd472280748705829f0e7dd47b4",
         "report": "agent-factory-motion-v8-expert.md"
+      },
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
       }
     },
     {
@@ -3093,7 +3133,7 @@
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "Main Illustrator",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -3113,7 +3153,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -3156,8 +3196,8 @@
           "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verification_report": "factory-production-motion-v8.md",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "frames": [
         {
           "id": "brief-to-feature-00000",
@@ -3246,14 +3286,19 @@
         }
       ],
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
-      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
+      }
     },
     {
       "id": "bugs-to-fix",
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "Main Illustrator",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -3273,7 +3318,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -3316,8 +3361,8 @@
           "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verification_report": "factory-production-motion-v8.md",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "frames": [
         {
           "id": "bugs-to-fix-00000",
@@ -3406,14 +3451,19 @@
         }
       ],
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
-      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
+      }
     },
     {
       "id": "data-to-report",
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "Main Illustrator",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -3433,7 +3483,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -3476,8 +3526,8 @@
           "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verification_report": "factory-production-motion-v8.md",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "frames": [
         {
           "id": "data-to-report-00000",
@@ -3566,14 +3616,19 @@
         }
       ],
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
-      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
+      }
     },
     {
       "id": "wireframe-to-interface",
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "Main Illustrator",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -3593,7 +3648,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -3636,8 +3691,8 @@
           "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verification_report": "factory-production-motion-v8.md",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "frames": [
         {
           "id": "wireframe-to-interface-00000",
@@ -3726,14 +3781,19 @@
         }
       ],
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
-      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
+      }
     },
     {
       "id": "code-to-build",
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "Main Illustrator",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -3753,7 +3813,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -3796,8 +3856,8 @@
           "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verification_report": "factory-production-motion-v8.md",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "frames": [
         {
           "id": "code-to-build-00000",
@@ -3886,14 +3946,19 @@
         }
       ],
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
-      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
+      }
     },
     {
       "id": "documents-to-answer",
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "Main Illustrator",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -3913,7 +3978,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -3956,8 +4021,8 @@
           "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verification_report": "factory-production-motion-v8.md",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "frames": [
         {
           "id": "documents-to-answer-00000",
@@ -4046,14 +4111,19 @@
         }
       ],
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
-      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
+      }
     },
     {
       "id": "contributions-to-release",
       "status": "verified",
       "verification_mode": "owner-directed",
       "verified_by": "Main Illustrator",
-      "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+      "source_hash": "52811ef30755a17bd916c769199756b8042d2802018ed25de1ce82d3d49d9483",
       "source_files": [
         {
           "file": "src/new-scenes/animated/FactoryAnimated.jsx",
@@ -4073,7 +4143,7 @@
         },
         {
           "file": "src/new-scenes/animated/production-motion.js",
-          "sha256": "e801449f1ae2c8dd862a2dbe0dd40b23d000428b4f4814f15fb22a041a5e353a"
+          "sha256": "0c977be40412ae4aefb52155ad94eabbc86ec58230084de2d96392eb93bb7c6d"
         },
         {
           "file": "src/new-scenes/animated/release-motion.js",
@@ -4116,8 +4186,8 @@
           "sha256": "964012ffa9a0d279526a431c4aa09cf1b66a4ea90412870e238a733baac878bd"
         }
       ],
-      "verification_report": "factory-production-motion-v7.md",
-      "verified_at": "2026-11-30T05:59:26.538688+00:00",
+      "verification_report": "factory-production-motion-v8.md",
+      "verified_at": "2026-11-30T06:19:51.105788+00:00",
       "frames": [
         {
           "id": "contributions-to-release-00000",
@@ -4206,7 +4276,12 @@
         }
       ],
       "geometry_basis": "Current independently approved static production artwork; legacy compatibility drawings retain their earlier approved geometry.",
-      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection."
+      "motion_basis": "Owner verification: canonical stills, moving overlaps, exit-plane regressions, continuity, lifecycle and actual GIF/frame inspection.",
+      "carried_bulb_path_update": {
+        "source_hash": "ab93ba7bc4aca63da955b3858c6b85fe469b97a03a98cbba7b8206b916016641",
+        "verification_report": "factory-production-motion-v7.md",
+        "scope": "Only Idea Factory input-0 changes; all other frozen scene frames exact."
+      }
     }
   ],
   "static_manifest_sha256": "cf20a86435c21a41f4a9edc480a1118303e2d6cfaa54f37a8367635439d88f03",

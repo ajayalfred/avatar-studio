@@ -12,6 +12,33 @@ await build({ entryPoints: ['src/new-scenes/animated/FactoryAnimated.jsx'], outf
 const { FACTORY_ARTWORK } = await import(new URL(`../${bundle}`, import.meta.url));
 after(() => rm(bundle, { force: true }));
 
+test('Idea Factory bulb follows the current belt direction and stays seated at full size', () => {
+  const dom = new JSDOM(renderToStaticMarkup(h(FACTORY_ARTWORK['idea-factory'])));
+  try {
+    const doc=dom.window.document;
+    const points=doc.querySelector('[data-production-part="input-belt"] [data-occlusion-surface]').getAttribute('d').match(/-?\d*\.?\d+/g).map(Number);
+    const slope=(points[7]-points[1])/(points[6]-points[0]);
+    const paint=bindFactoryArtwork(doc,'idea-factory'),duration=FACTORY_MOTIONS['idea-factory'].duration;
+    const translation = phase => {
+      paint(FACTORY_ENTRANCE_MS + phase * duration);
+      const transform=doc.querySelector('[data-production-motion="input-0"]').getAttribute('transform');
+      assert.match(transform,/scale\(1\)/,'the bulb remains full size on the belt');
+      return transform.match(/^translate\(([-\d.]+) ([-\d.]+)\)/).slice(1).map(Number);
+    };
+    const initial=translation(0);
+    assert(Math.abs(219+initial[1]-(points[1]+slope*(80+initial[0]-points[0])))<1,'the bulb base contacts the drawn belt top');
+    for (const phases of [[0,.12,.24,.36,.48,.56],[.73,.8,.9,.99]]) {
+      let previous=translation(phases[0]);
+      for (const phase of phases.slice(1)) {
+        const next=translation(phase),dx=next[0]-previous[0],dy=next[1]-previous[1];
+        assert(dx>0,'visible intake travel advances toward the factory');
+        assert(Math.abs(dy-slope*dx)<.00001,'travel is parallel to the actual new side belt, with no old upward diagonal');
+        previous=next;
+      }
+    }
+  } finally { dom.window.close(); }
+});
+
 test('production pairs alternate with attached rods, two puffs disappear, and belt loads fit the doorway', () => {
   for (const [scene, config] of Object.entries(PRODUCTION_MOTIONS)) {
     const dom = new JSDOM(renderToStaticMarkup(h(FACTORY_ARTWORK[scene])));

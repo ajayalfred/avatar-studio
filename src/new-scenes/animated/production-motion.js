@@ -157,16 +157,16 @@ export function bindProductionArtwork(host, scene) {
       entry(node, `input-${i}`, time, 200 + i * 90, 600, [25, 105, 300, 220], reduced);
       inputWindows[i].setAttribute('clip-path', active ? `url(#${inputClip.id})` : 'none');
       let dx = 0, dy = 0, scale = 1;
-      if (active) {
+      if (idea && !reduced) {
+        // Seat the bulb on the current side belt; its old route climbed to the
+        // former inclined intake. Travel follows the belt's projected 0.22 slope.
+        const q = active ? p : 0;
+        dx = q < .57 ? 125 * ramp(q, 0, .57) : q < .72 ? 125 : -82 * (1 - ramp(q, .72, 1));
+        dy = 39.2 + .22 * dx;
+      } else if (active) {
         const q = p;
-        if (idea) {
-          const approach = ramp(q, .02, .32), drop = ramp(q, .32, .46);
-          if (q < .7) { dx = 83 * approach; dy = -48 * approach + 28 * drop; scale = 1 - drop; }
-          else { dx = -82 * (1 - ramp(q, .7, 1)); }
-        } else {
-          dx = q < .57 ? 125 * ramp(q, 0, .57) : q < .72 ? 125 : -82 * (1 - ramp(q, .72, 1));
-          dy = .22 * dx - .8 * Math.sin(q * Math.PI * 2) ** 2;
-        }
+        dx = q < .57 ? 125 * ramp(q, 0, .57) : q < .72 ? 125 : -82 * (1 - ramp(q, .72, 1));
+        dy = .22 * dx - .8 * Math.sin(q * Math.PI * 2) ** 2;
       }
       const anchor = idea ? [78, 185] : inputFeet[i];
       node.setAttribute('transform', `translate(${number(dx)} ${number(dy)}) ${around(anchor[0], anchor[1], `scale(${number(scale)})`)}`);

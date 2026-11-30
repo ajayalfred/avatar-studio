@@ -18,7 +18,10 @@
     "pack:illustrations": "npm run build:illustrations && node scripts/pack_illustrations.mjs",
     "check:illustrations": "node scripts/check_illustrations_package.mjs",
     "check:package": "node scripts/check_package.mjs",
-    "pretest": "npm run build:library"
+    "pretest": "npm run build:library",
+    "setup:delivery": "node scripts/project-delivery.mjs --setup",
+    "check:delivery": "node scripts/project-delivery.mjs",
+    "check:delivery:vercel": "node scripts/project-delivery.mjs --vercel"
   },
   "dependencies": {
     "@omnitar/react": "file:packages/react",

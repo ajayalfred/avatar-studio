@@ -12,7 +12,7 @@ import path from 'node:path';
 import {PRODUCTION_MOTIONS} from '../src/new-scenes/animated/production-motion.js';
 import {bindFactoryArtwork} from '../src/new-scenes/animated/factory-motion.js';
 import {resolveIllustrationSvg} from '../.agents/skills/themed-ink-scenes/scripts/resolve-svg.mjs';
-const {values}=parseArgs({options:{output:{type:'string',default:'outputs/new-scenes/factory-production-motion-v7'},'sharp-module':{type:'string'}}});
+const {values}=parseArgs({options:{output:{type:'string',default:'outputs/new-scenes/factory-production-motion-v8'},'sharp-module':{type:'string'}}});
 const sharp=createRequire(import.meta.url)(values['sharp-module']||'sharp');
 const bundle=path.resolve(`work/production-exits-${process.pid}.mjs`);
 await build({entryPoints:['src/new-scenes/animated/FactoryAnimated.jsx'],outfile:bundle,bundle:true,format:'esm',platform:'node',packages:'external',jsx:'automatic'});

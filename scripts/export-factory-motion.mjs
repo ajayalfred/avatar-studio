@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { bindFactoryArtwork, FACTORY_MOTIONS, FACTORY_ENTRANCE_MS } from '../src/new-scenes/animated/factory-motion.js';
-const { values } = parseArgs({ options: { output: { type: 'string', default: 'outputs/new-scenes/factory-production-motion-v7/source' } } });
+const { values } = parseArgs({ options: { output: { type: 'string', default: 'outputs/new-scenes/factory-production-motion-v8/source' } } });
 const hash = v => createHash('sha256').update(v).digest('hex');
 await mkdir('work', { recursive: true });
 const scratch = await mkdtemp(path.resolve('work/factory-motion-'));

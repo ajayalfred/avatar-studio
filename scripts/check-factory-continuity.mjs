@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { bindFactoryArtwork, FACTORY_ENTRANCE_MS, FACTORY_MOTIONS } from '../src/new-scenes/animated/factory-motion.js';
 import { resolveIllustrationSvg } from '../.agents/skills/themed-ink-scenes/scripts/resolve-svg.mjs';
-const {values}=parseArgs({options:{output:{type:'string',default:'outputs/new-scenes/factory-production-motion-v7'},'sharp-module':{type:'string'}}});
+const {values}=parseArgs({options:{output:{type:'string',default:'outputs/new-scenes/factory-production-motion-v8'},'sharp-module':{type:'string'}}});
 const sharp=createRequire(import.meta.url)(values['sharp-module']||'sharp');
 await mkdir('work',{recursive:true});const scratch=await mkdtemp(path.resolve('work/factory-continuity-'));const results=[];
 try{
