@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { config, assertGitIdentity, assertVercelUser, assertProject } from '../scripts/project-delivery.mjs';
+import { config, assertGitIdentity, assertVercelUser, assertProject, assertDeployment } from '../scripts/project-delivery.mjs';
 
-test('project delivery rejects personal Git attribution even when the Vercel CLI is correct', () => {
-  const work = `Ajay Alfred <${config.gitEmail}> 1 +0000`, personal = 'Ajay Alfred <ajayalfred07@gmail.com> 1 +0000';
+test('project delivery keeps the proven GitHub author separate from the work Vercel deployer', () => {
+  const work = `Ajay Alfred <${config.gitEmail}> 1 +0000`, personal = 'Ajay Alfred <ajay.alfred@databricks.com> 1 +0000';
   assert.doesNotThrow(() => assertGitIdentity(config.gitEmail, work, work));
   assert.throws(() => assertGitIdentity(config.gitEmail, personal, work), /author/);
   assert.throws(() => assertGitIdentity(config.gitEmail, work, personal), /committer/);
-  assert.throws(() => assertGitIdentity('', work, work), /local Git email/);
+  assert.throws(() => assertGitIdentity('', work, work), /proven Git author email/);
 });
 test('project delivery verifies the work Vercel user and rejects the personal account', () => {
   assert.doesNotThrow(() => assertVercelUser({ id: config.vercelUserId, email: config.vercelEmail }));
@@ -20,4 +20,13 @@ test('project delivery rejects a correct account targeting another project or te
   assert.throws(() => assertProject({ ...project, accountId: 'another-team' }), /Wrong Vercel project/);
   assert.throws(() => assertProject({ ...project, id: 'another-project' }), /Wrong Vercel project/);
   assert.throws(() => assertProject({ ...project, link: { ...project.link, repo: 'another-repo' } }), /different Git repository/);
+});
+
+test('production deployment requires the work creator and exact pushed Git source', () => {
+  const sha='e8f14ecb46460ebd91349fec0f19799f92aead65';
+  const d={projectId:config.projectId,team:{id:config.teamId},target:'production',creator:{uid:config.vercelUserId,username:'ajayalfred-1285'},gitSource:{sha,repoId:config.gitRepositoryId}};
+  assert.doesNotThrow(()=>assertDeployment(d,sha));
+  assert.throws(()=>assertDeployment({...d,creator:{uid:'personal-account'}},sha),/work Vercel user/);
+  assert.throws(()=>assertDeployment(d,'another-sha'),/exact pushed commit/);
+  assert.throws(()=>assertDeployment({...d,team:{id:'another-team'}},sha),/project\/team/);
 });

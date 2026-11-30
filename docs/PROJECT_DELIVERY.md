@@ -1,23 +1,27 @@
-# Project-specific delivery identity
+# Project-only delivery rule
 
-This checkout deploys `omnitar-studio` in the `databricks-design` Vercel team. The owner account is **ajayalfred-data**, email **ajay.alfred@databricks.com**, stable user ID `I38ohASOvwc9xnaWQF7efLrm`. The personal `ajayalfred` Vercel account is not valid for this project. Exact project/team IDs live in `delivery.config.json`.
+Use these two identities separately:
 
-The blocked deployment of `3bbe803d4529036e450373ad06962dc94c550004` had commit author `ajayalfred07@gmail.com`. Vercel attributed that commit to the personal account and returned `TEAM_ACCESS_REQUIRED`, despite the CLI credential belonging to the correct work account. Check both identities.
+- **Git author/committer:** Ajay Alfred `<ajayalfred07@gmail.com>`, GitHub `ajayalfred`.
+- **Vercel deployer:** work account `ajayalfred-data` (historically `ajayalfred-1285`), email `ajay.alfred@databricks.com`, stable user ID `I38ohASOvwc9xnaWQF7efLrm`.
+- **Project/team:** `omnitar-studio` in `databricks-design`; exact IDs are pinned in `delivery.config.json`.
 
-## Set up this checkout
+The verified successful reference is deployment `dpl_3hJcqrahdEEfLXeb4TpB849rFGuY`, commit `e8f14ecb46460ebd91349fec0f19799f92aead65`: its creator is the work user, its Git source is this repository's `main` commit, target is production, and status is READY. A Git email and a Vercel email do not need to match.
+
+The automatic webhook mapped Gmail to a personal Vercel account for `3bbe803`, causing `TEAM_ACCESS_REQUIRED`. Changing the Git author to the work email for `ca26a34` instead caused `COMMIT_AUTHOR_REQUIRED`. Do not repeat that email substitution or treat a correct CLI login as proof that the automatic webhook chose the right user.
+
+## Repeat this workflow for this project
 
 ```sh
 npm run setup:delivery
 npm run check:delivery
 npm run check:delivery:vercel
+# Commit and push main through the required existing hooks, via Repo Pusher.
+npm run deploy:production
 ```
 
-Setup changes only this repository's local Git name/email and ignored `.vercel/project.json`. It backs up an incorrect existing project link locally before replacing it. It does not change global Git configuration, Vercel login/default-team settings, account-wide GitHub connections, team membership or other projects. Building the React package does not run this owner-only setup.
+Setup pins only this checkout's proven Git identity and ignored `.vercel/project.json`. The preflight verifies effective author/committer values, including environment overrides, and the live Vercel user ID/email, project, team and linked Git repository.
 
-The Git check requires an explicit repo-local work email and verifies the effective author and committer, catching `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL` overrides. The Vercel check reads the existing CLI credential (or `VERCEL_TOKEN`) and verifies the actual stable user ID/email plus project/team, Git repository and production branch. It prints no token and modifies no account settings. A wrong account or missing credential fails the preflight.
+Production deployment uses the authenticated work account and the existing Vercel Git integration to fetch the immutable, already-pushed `main` SHA. It uploads no local source. It verifies creator ID, project/team, production target and exact Git SHA, then waits for READY. Re-running resumes an existing valid deployment of the same SHA instead of duplicating it.
 
-## Commit and verify production
-
-Repo Pusher remains the sole delivery owner. Run the preflight before committing, preserve the required existing hooks, push `main`, and verify the production deployment's Git SHA and Vercel attribution. Preserve history; use a follow-up commit for corrections. Never change global identity or relink account-wide connections to resolve this project's delivery.
-
-Production uses the existing GitHub integration for `ajayalfred/avatar-studio`, branch `main`. A successful push is separate from a successful deployment. If Vercel still blocks the new work-authored commit, report its exact reason and deployment URL; do not claim it is live or quietly use a personal account, another project, or a local-source upload.
+Do not change global Git identity, Vercel login/default-team settings, account-wide GitHub connections, team membership or other projects. Preserve Git history. No delivery setup runs when another app builds the React illustration package.
