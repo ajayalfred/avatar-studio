@@ -94,6 +94,10 @@ To delegate integration to another agent, send this prompt with the repository U
 
 > Integrate New Scenes illustrations from https://github.com/ajayalfred/avatar-studio. Read packages/illustrations/README.md, build with npm run pack:illustrations, verify with npm run check:illustrations, and vendor the generated .tgz in this app. Use individual @omnitar/illustrations imports and its animated boolean prop; check catalog.hasAnimation because fifteen current scenes have motion. Preserve this app's React version and layout, map its theme colors to ink/accent/surface, and record the source commit SHA. Do not import Studio gallery components or CSS.
 
+## Deploy the Studio
+
+All Vercel commands for this repository target [databricks-design/agentic-coding-ajay](https://vercel.com/databricks-design/agentic-coding-ajay/) using the work account `ajayalfred-data`. `delivery.config.json` pins the project and team; `npm run setup:delivery` writes the local Vercel link, and `npm run deploy:production` deploys the exact pushed `main` commit through the existing Git integration. Follow [the project delivery rule](docs/PROJECT_DELIVERY.md).
+
 ## Run the Studio locally
 
 Requires Node.js 22+ and npm. The generated SVG catalog is included.

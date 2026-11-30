@@ -15,10 +15,12 @@ test('project delivery verifies the work Vercel user and rejects the personal ac
   assert.throws(() => assertVercelUser({ id: config.vercelUserId, email: 'ajayalfred07@gmail.com' }), /Wrong Vercel account/);
 });
 test('project delivery rejects a correct account targeting another project or team', () => {
-  const project = { id: config.projectId, accountId: config.teamId, link: { productionBranch: 'main', org: 'ajayalfred', repo: 'avatar-studio' } };
+  const project = { id: config.projectId, name: config.projectName, accountId: config.teamId, link: { productionBranch: 'main', org: 'ajayalfred', repo: 'avatar-studio' } };
   assert.doesNotThrow(() => assertProject(project));
   assert.throws(() => assertProject({ ...project, accountId: 'another-team' }), /Wrong Vercel project/);
   assert.throws(() => assertProject({ ...project, id: 'another-project' }), /Wrong Vercel project/);
+  assert.throws(() => assertProject({ ...project, id: 'prj_COyeaQ2AKatKfHDpKFNteEmwCxkn', name: 'omnitar-studio' }), /Wrong Vercel project/);
+  assert.throws(() => assertProject({ ...project, name: 'omnitar-studio' }), /Wrong Vercel project/);
   assert.throws(() => assertProject({ ...project, link: { ...project.link, repo: 'another-repo' } }), /different Git repository/);
 });
 
@@ -29,4 +31,5 @@ test('production deployment requires the work creator and exact pushed Git sourc
   assert.throws(()=>assertDeployment({...d,creator:{uid:'personal-account'}},sha),/work Vercel user/);
   assert.throws(()=>assertDeployment(d,'another-sha'),/exact pushed commit/);
   assert.throws(()=>assertDeployment({...d,team:{id:'another-team'}},sha),/project\/team/);
+  assert.throws(()=>assertDeployment({...d,projectId:'prj_COyeaQ2AKatKfHDpKFNteEmwCxkn'},sha),/project\/team/);
 });

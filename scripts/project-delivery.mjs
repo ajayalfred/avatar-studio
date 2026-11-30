@@ -24,7 +24,7 @@ export function assertVercelUser(user) {
   }
 }
 export function assertProject(project) {
-  if (project?.id !== config.projectId || project?.accountId !== config.teamId || project?.link?.productionBranch !== config.productionBranch) throw new Error('Wrong Vercel project, team or production branch.');
+  if (project?.id !== config.projectId || project?.name !== config.projectName || project?.accountId !== config.teamId || project?.link?.productionBranch !== config.productionBranch) throw new Error('Wrong Vercel project, team or production branch.');
   if (project?.link?.org !== 'ajayalfred' || project?.link?.repo !== 'avatar-studio') throw new Error('Vercel project is linked to a different Git repository.');
 }
 export async function setup() {
@@ -48,7 +48,7 @@ export async function check({ vercel = false } = {}) {
   try { localEmail = git('config', '--local', '--get', 'user.email'); } catch { /* Explicit setup required for a fresh delivery checkout. */ }
   assertGitIdentity(localEmail, git('var', 'GIT_AUTHOR_IDENT'), git('var', 'GIT_COMMITTER_IDENT'));
   const projectLink = JSON.parse(await readFile(path.join(root, '.vercel/project.json'), 'utf8'));
-  if (projectLink.projectId !== config.projectId || projectLink.orgId !== config.teamId) throw new Error('Incorrect checkout-local Vercel link; run npm run setup:delivery.');
+  if (projectLink.projectId !== config.projectId || projectLink.projectName !== config.projectName || projectLink.orgId !== config.teamId) throw new Error('Incorrect checkout-local Vercel link; run npm run setup:delivery.');
   console.log(`PASS: effective Git author/committer use ${config.gitEmail}; checkout project/team link is correct.`);
   if (!vercel) return;
   let token = process.env.VERCEL_TOKEN;
