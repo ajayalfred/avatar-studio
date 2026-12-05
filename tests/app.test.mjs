@@ -2,12 +2,103 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { createElement } from 'react';
+import { act, createElement, StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
 
 const catalog = JSON.parse(readFileSync(new URL('../src/avatar/catalog.generated.json', import.meta.url)));
+
+test('page menu supports hover, keyboard, routing and remembering the last page', async () => {
+  const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost:5173/#/pixel-omni' });
+  const previous = Object.fromEntries(['window', 'document', 'IS_REACT_ACT_ENVIRONMENT'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  Object.assign(globalThis, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });
+  const file = new URL(`../work/pixel-route-test-${process.pid}.mjs`, import.meta.url);
+  let root;
+  try {
+    const bundle = await build({
+      entryPoints: ['src/App.jsx'], bundle: true, write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic',
+      define: { 'import.meta.env.BASE_URL': JSON.stringify('/') },
+      plugins: [{ name: 'unrelated-studios', setup(builder) {
+        builder.onLoad({ filter: /\/(FlatStudio|RotationGallery|GlowingOrbStudio|ScenesStudio|PixelOmniStudio)\.jsx$/ }, ({ path }) => ({ contents: `export function ${path.match(/([^/]+)\.jsx$/)[1]}() { return null; }`, loader: 'jsx' }));
+      } }],
+    });
+    writeFileSync(file, bundle.outputFiles[0].text);
+    const { default: App } = await import(file.href);
+    const { createRoot } = await import('react-dom/client');
+    const mount = async () => {
+      root = createRoot(document.getElementById('root'));
+      await act(async () => root.render(createElement(StrictMode, null, createElement(App))));
+    };
+    const assertPixel = () => {
+      assert.equal(window.location.hash, '#/pixel-omni');
+      assert.equal(document.querySelector('[role="menuitemradio"][aria-checked="true"]').id, 'tab-pixel-omni');
+      assert.equal(document.getElementById('panel-pixel-omni').hidden, false);
+      assert.equal(document.getElementById('panel-new-scenes').hidden, true);
+      assert.equal(document.getElementById('studio-page-trigger').textContent, 'Pixel Omni');
+    };
+    const select = async id => {
+      await act(async () => document.getElementById('studio-page-trigger').click());
+      await act(async () => document.getElementById(`tab-${id}`).click());
+    };
+    await mount();
+    assertPixel();
+    const trigger = document.getElementById('studio-page-trigger');
+    const menu = document.getElementById('studio-page-menu');
+    assert(menu.hidden);
+    await act(async () => trigger.dispatchEvent(new window.MouseEvent('pointerover', { bubbles: true })));
+    assert(!menu.hidden, 'hover opens the menu');
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+    await act(async () => trigger.dispatchEvent(new window.MouseEvent('pointerout', { bubbles: true, relatedTarget: document.body })));
+    assert(menu.hidden, 'leaving closes it');
+    await act(async () => trigger.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+    assert.equal(document.activeElement.id, 'tab-images');
+    await act(async () => document.activeElement.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'End', bubbles: true })));
+    assert.equal(document.activeElement.id, 'tab-new-scenes-animated');
+    await act(async () => document.activeElement.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    assert(menu.hidden);
+    assert.equal(document.activeElement, trigger);
+    await act(async () => trigger.click());
+    await act(async () => document.body.dispatchEvent(new window.MouseEvent('pointerdown', { bubbles: true })));
+    assert(menu.hidden, 'outside clicks close it');
+    await select('flat');
+    assert.equal(window.localStorage.getItem('omnitar-studio:last-page'), 'flat');
+    await select('pixel-omni');
+    await act(async () => new Promise(resolve => setTimeout(resolve, 0)));
+    assertPixel();
+    await select('new-scenes');
+    await act(async () => { window.history.replaceState(null, '', '#/pixel-omni'); window.dispatchEvent(new window.HashChangeEvent('hashchange')); });
+    assertPixel();
+    await act(async () => root.unmount()); root = null;
+    window.history.replaceState(null, '', '/');
+    await mount();
+    assertPixel();
+    assert.equal(window.localStorage.getItem('omnitar-studio:last-page'), 'pixel-omni', 'opening the base URL restores the last page');
+    await act(async () => root.unmount()); root = null;
+    window.localStorage.setItem('omnitar-studio:last-page', 'flat');
+    window.history.replaceState(null, '', '#/pixel-omni');
+    await mount();
+    assertPixel();
+    await act(async () => root.unmount()); root = null;
+    window.history.replaceState(null, '', '/');
+    window.localStorage.setItem('omnitar-studio:last-page', 'deleted-page');
+    await mount();
+    assert.equal(window.location.hash, '#/new-scenes', 'invalid saved pages fall back safely');
+    await act(async () => root.unmount()); root = null;
+    window.history.replaceState(null, '', '/');
+    Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('Storage disabled'); } });
+    await mount();
+    assert.equal(window.location.hash, '#/new-scenes', 'blocked storage does not break navigation');
+  } finally {
+    if (root) await act(async () => root.unmount());
+    dom.window.close();
+    for (const [key, descriptor] of Object.entries(previous)) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete globalThis[key];
+    }
+    try { unlinkSync(file); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
+});
 
 test('React renders the current studio, accessible controls and all historical media', async () => {
   const file = new URL(`../work/react-ssr-${process.pid}.mjs`, import.meta.url);
@@ -16,19 +107,19 @@ test('React renders the current studio, accessible controls and all historical m
     writeFileSync(file, bundle.outputFiles[0].text);
     const { default: App } = await import(file.href);
     const html = renderToString(createElement(App));
-    assert(html.includes('<h1 class="app-title">Omnitar Studio</h1>'));
-    assert(html.includes('id="tab-new-scenes" role="tab" aria-controls="panel-new-scenes" aria-selected="true"'), 'the app opens on New Scenes');
-    assert(html.includes('id="panel-new-scenes" role="tabpanel" aria-labelledby="tab-new-scenes">'), 'its panel is shown');
-    assert(html.includes('id="tab-flat" role="tab" aria-controls="panel-flat" aria-selected="false"'));
-    assert(html.includes('id="panel-flat" role="tabpanel" aria-labelledby="tab-flat" hidden=""'));
-    assert(html.includes('id="tab-orbs" role="tab" aria-controls="panel-orbs" aria-selected="false"'), 'the orb study has its own header tab');
+    assert(html.includes('<h1 class="app-title">OMNI <span class="app-title-studio">STUDIO</span></h1>'));
+    assert(html.includes('id="tab-new-scenes" role="menuitemradio" aria-checked="true" aria-controls="panel-new-scenes"'), 'the app opens on New Scenes');
+    assert(html.includes('id="panel-new-scenes" role="region" aria-labelledby="tab-new-scenes">'), 'its panel is shown');
+    assert(html.includes('id="tab-flat" role="menuitemradio" aria-checked="false" aria-controls="panel-flat"'));
+    assert(html.includes('id="panel-flat" role="region" aria-labelledby="tab-flat" hidden=""'));
+    assert(html.includes('id="tab-orbs" role="menuitemradio" aria-checked="false" aria-controls="panel-orbs"'), 'the orb study has its own header tab');
     assert(html.includes('>Glowing orb agent</button>'));
-    assert(html.includes('id="panel-orbs" role="tabpanel" aria-labelledby="tab-orbs" hidden=""'));
+    assert(html.includes('id="panel-orbs" role="region" aria-labelledby="tab-orbs" hidden=""'));
     assert.equal([...html.matchAll(/data-orb-agent="/g)].length, 11, 'the orb study has a hero, four variants and six state previews');
-    assert(html.includes('id="tab-scenes" role="tab" aria-controls="panel-scenes" aria-selected="false"'), 'the scene library has its own header tab');
+    assert(html.includes('id="tab-scenes" role="menuitemradio" aria-checked="false" aria-controls="panel-scenes"'), 'the scene library has its own header tab');
     assert(html.includes('>Scenes</button>'));
-    assert.deepEqual([...html.matchAll(/role="tab"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]), ['Images', '360° rotation', 'Flat 2D', 'Glowing orb agent', 'Scenes', 'New Scenes', 'New Scenes Animated'], 'the animated study sits immediately right of New Scenes');
-    assert(html.includes('id="panel-scenes" role="tabpanel" aria-labelledby="tab-scenes" hidden=""'));
+    assert.deepEqual([...html.matchAll(/role="menuitemradio"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]), ['Images', '360° rotation', 'Flat 2D', 'Pixel Omni', 'Glowing orb agent', 'Scenes', 'New Scenes', 'New Scenes Animated'], 'Pixel Omni sits immediately right of Flat 2D and the animated study follows New Scenes');
+    assert(html.includes('id="panel-scenes" role="region" aria-labelledby="tab-scenes" hidden=""'));
     assert(!html.includes('data-scenes-gallery'), 'scenes load only when their tab opens');
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);
     assert.deepEqual([...html.matchAll(/data-avatar-color="([^"]+)"/g)].map(match => match[1]), catalog.avatars.map(avatar => avatar.color), 'Huddle receives every avatar’s original primary color');

@@ -277,12 +277,14 @@ test('the new tab has its own hash route and supports keyboard navigation and Ba
   const view = await mount(h(App));
   try {
     const animated = view.container.querySelector('#tab-new-scenes-animated');
-    const current = () => view.container.querySelector('[role="tab"][aria-selected="true"]');
+    const current = () => view.container.querySelector('[role="menuitemradio"][aria-checked="true"]');
     assert.equal(current(), animated);
     assert.equal(animated.previousElementSibling.id, 'tab-new-scenes');
     assert.equal(view.container.querySelector('#panel-new-scenes-animated').hidden, false);
     assert(view.container.querySelector('.tabs-row--sticky'));
-    await act(() => animated.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })));
+    await act(() => view.container.querySelector('#studio-page-trigger').click());
+    await act(() => animated.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })));
+    await act(() => document.activeElement.click());
     assert.equal(window.location.hash, '#/new-scenes');
     assert.equal(current().id, 'tab-new-scenes');
     await act(() => { window.history.replaceState(null, '', '#/new-scenes-animated'); window.dispatchEvent(new window.HashChangeEvent('hashchange')); });

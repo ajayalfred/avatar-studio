@@ -1,8 +1,8 @@
-![Omnitar Studio avatar collection](docs/images/avatar-studio.png)
+![OMNI STUDIO avatar collection](docs/images/avatar-studio.png)
 
-# Omnitar Studio
+# OMNI STUDIO
 
-Reusable animated SVG avatars for React, plus Omnitar Studio to explore all 25 characters, four procedural materials, facial expressions, body motions, and task activities. No backend, API key, image service, or external media host is required.
+Reusable animated SVG avatars for React, plus OMNI STUDIO to explore all 25 characters, four procedural materials, facial expressions, body motions, and task activities. No backend, API key, image service, or external media host is required.
 
 ## Install the avatars in another app
 
@@ -100,6 +100,13 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 
 ## Run the Studio locally
 
+**Pixel Omni** contains the seeded pixel-avatar generator from the supplied
+session: 68 critters, 12 colors, three detail levels, arbitrary seeds, searchable
+species/sample galleries, and SVG/PNG downloads. Open `#/pixel-omni` from the
+page menu. The frozen Python source, import provenance and regeneration steps
+are in [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md); the React
+panel and browser runtime live in `src/pixel-omni/`.
+
 Requires Node.js 22+ and npm. The generated SVG catalog is included.
 
 ```sh
@@ -107,7 +114,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The default is Flat 2D, 96px, light mode, Satin material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
+Open the local URL printed by Vite. The top-left page menu opens on hover or click and remembers the last page in local storage; an explicit hash route takes priority. New Scenes opens on a first visit. Flat 2D uses 96px avatars, light mode, Satin material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
 
 The **Glowing orb agent** header tab has four luminous variations—Azure, Mint, Lilac, and Ember—with soft halos and expressive dark eyes. Choose a glow and a state, or leave Auto selected to cycle through Idle, Listening, Thinking, Done, Needs you, and Paused. The six small previews loop independently. Playback freezes on tab/visibility exit; reduced motion shows static poses. This study belongs to Studio and is separate from the reusable avatar package and historical standalone gallery.
 
@@ -193,7 +200,7 @@ The approved finishes are Flat, Felt, Satin, and Ghostly. Ghostly retains a clea
 
 ## Production integration
 
-The extracted **`@omnitar/react`** workspace is the reusable package. Omnitar Studio now consumes its `Omnitar` and `OmnitarGroup` components. The root app keeps controls, Huddle, and historical media; the library ships only the SVG components, animation runtime, individually importable avatars, CSS, and TypeScript declarations. React 19 is the only runtime peer dependency.
+The extracted **`@omnitar/react`** workspace is the reusable package. OMNI STUDIO now consumes its `Omnitar` and `OmnitarGroup` components. The root app keeps controls, Huddle, and historical media; the library ships only the SVG components, animation runtime, individually importable avatars, CSS, and TypeScript declarations. React 19 is the only runtime peer dependency.
 
 ```sh
 npm run pack:library
