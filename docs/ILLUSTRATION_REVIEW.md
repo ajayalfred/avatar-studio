@@ -86,3 +86,7 @@ for frozen sources, owner verification and exact carries for every other scene.
 The user then requested ⚙️ and 🔎 as the cog and magnifier references.
 See [the v10 follow-up record](illustration-reviews/pixel-emoji-scenes-v10.md)
 for the native-grid gear profile, open-center probes and scoped timing change.
+
+The user requested avatar-themed Searching/Tinkering colors and lighter
+object-to-avatar returns. See [the v11 record](illustration-reviews/pixel-themed-returns-v11.md)
+for source bindings, palette checks and return-transition comparisons.

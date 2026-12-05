@@ -49,7 +49,7 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
   const same = retained?.artwork === artwork && retained.seed === identity.seed;
   const initial = same ? retained.frame : open;
   const changing = same ? retained.action !== action || retained.transitioning : action !== 'default';
-  const plan = { ...goal, initial };
+  const plan = { ...goal, initial, returnLight: action === 'default' ? (artwork.layers ? 'l' : 'L') : null };
   const rest = svg.querySelector('[data-pixel-rest]'), overlay = svg.querySelector('[data-pixel-action]');
   const paths = new Map([...overlay.querySelectorAll('[data-action-role]')].map(path => [path.dataset.actionRole, path]));
   const offset = blinkOffset(`${identity.seed}:${instance}`);

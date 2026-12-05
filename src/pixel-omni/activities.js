@@ -10,7 +10,7 @@ export const PIXEL_ACTIONS = Object.freeze([
   ['wrangling','WRANGLING'], ['conjuring','CONJURING'], ['assembling','ASSEMBLING'], ['untangling','UNTANGLING'],
   ['checking', 'CHECKING'], ['waiting', 'WAITING FOR YOU'],
 ].map(([id, label]) => ({ id, label })));
-export const PIXEL_ACTION_COLORS = Object.freeze({ ...READING_COLORS, _gold: '#EAAF3D', _success: '#64B987', _metal: '#93A1AF', _glass: '#D1E9F3' });
+export const PIXEL_ACTION_COLORS = Object.freeze({ ...READING_COLORS, _gold: '#EAAF3D', _success: '#64B987' });
 export const pixelActionStepDuration = action => action === 'tinkering' ? 125 : 500;
 const cache = new WeakMap();
 
@@ -66,7 +66,7 @@ function rawActionPixelFrame(identity, art, action = 'default', phase = 0) {
       const dx = [0,0,1,1,0,0,-1,-1][step], x=6+dx;
       // A clear lens and one solid handle; move the complete silhouette to scan.
       for(let i=0;i<4;i++)rect(outline,x+3+i,9+i,x+4+i,10+i);
-      circle(outline,x,6,4.5); circle('_glass',x,6,3.3);
+      circle(outline,x,6,4.5); circle(base,x,6,3.3);
     } else if (action === 'thinking') {
       rect(outline,4,4,12,11);rect(outline,3,5,13,10);rect('_paper',4,5,12,10);dot(outline,3,12);
       for (let i=0;i<3;i++) { const x=5+i*3; rect(i===Math.floor(step/2)%3?ink:shade,x,7,x+1,8); }

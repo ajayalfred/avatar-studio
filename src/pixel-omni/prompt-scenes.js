@@ -57,13 +57,14 @@ export function drawPromptScene(c, action, step) {
         }
         if(inside&&Math.hypot(x-cx,y-cy)>2.6)cells.add(`${gx}:${gy}`);
       }
+      const neighbors=c.n<=10?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
       for(const key of cells){
         const[x,y]=key.split(':').map(Number);
-        const rim=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].some(([dx,dy])=>!cells.has(`${x+dx}:${y+dy}`));
+        const rim=neighbors.some(([dx,dy])=>!cells.has(`${x+dx}:${y+dy}`));
         c.put(c.pad+x,c.pad+y,rim?outline:color);
       }
     };
-    gear(7.5,7.5,7.8,step*Math.PI/32,'_metal');
+    gear(7.5,7.5,7.8,step*Math.PI/32,base);
   }else if(action==='pondering'){
     // A scalloped brain is the thought bubble itself; a quiet idea travels its folds.
     const rows=[[5,10],[3,12],[2,13],[2,13],[1,14],[1,14],[1,14],[2,13],[2,13],[4,11],[6,9]];

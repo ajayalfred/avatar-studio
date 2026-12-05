@@ -40,6 +40,31 @@ test('every scene preserves palettes and square pixels at all details, including
   }
 });
 
+test('gear and search use avatar colors, and return morphs carry light pixels before restoring ink',async()=>{
+  const icons=[...FLAT_PIXEL_AVATARS,await createPixelIdentity('agent-87')];
+  for(const icon of icons)for(const detail of[16,12,8]){
+    const art=getPixelArtwork(icon,detail),rest=actionPixelFrame(icon,art);
+    const base=art.layers?'b':'B',outline=art.layers?'o':'O',ink=art.layers?'i':'E',light=art.layers?'l':'L';
+    for(const action of['searching','tinkering'])for(let phase=0;phase<8;phase++){
+      const frame=actionPixelFrame(icon,art,action,phase);
+      assert(frame.pixels.some(p=>p.role===base),`${icon.name}/${detail}/${action} keeps its primary color`);
+      assert(frame.pixels.some(p=>p.role===outline));
+      assert(frame.pixels.every(p=>icon.colors[p.role]),'objects use only the owning avatar palette');
+    }
+    for(const action of['reading','searching','tinkering']){
+      const source=actionPixelFrame(icon,art,action,3),plan={...rest,initial:source,returnLight:light};
+      assert.equal(transitionPixelFrame(plan,0),source,'return begins at the exact current object');
+      assert.deepEqual(transitionPixelFrame(plan,1).pixels,rest.pixels,'return ends at the original avatar');
+      for(const progress of[.25,.5,.65]){
+        const frame=transitionPixelFrame(plan,progress);
+        assert(frame.pixels.every(p=>/^#[0-9a-f]{6}$/i.test(frame.colors[p.role])),'moving colors remain defined');
+        assert(!frame.pixels.some(p=>p.role===outline||p.role===ink),'dark edges and facial ink settle after travel');
+        assert(frame.pixels.some(p=>p.role===light),'return uses the avatar’s own light tone');
+      }
+    }
+  }
+});
+
 test('one shared clock owns independent2.5s blinks, scene changes, reduced motion, visibility and teardown',()=>{
   const icon=FLAT_PIXEL_AVATARS[0],art=getPixelArtwork(icon);
   const paths=Object.entries(pixelFramePaths(actionPixelFrame(icon,art))).map(([role,d])=>`<path d="${d}" fill="${icon.colors[role]}"/>`).join('');
@@ -79,5 +104,10 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     observer.callback([{target:first,isIntersecting:true}]);assert.equal(frames.size,1);
     media.matches=true;media.dispatchEvent(new win.Event('change'));assert.equal(frames.size,0);assert.equal(second.querySelector('[data-pixel-rest]').style.display,'');
     media.matches=false;media.dispatchEvent(new win.Event('change'));assert.equal(frames.size,1);
+    disposeFirst=bindPixelAction(first,art,icon,'default','first');tick(20020);tick(20470);
+    assert.equal(first.dataset.pixelState,'transition');
+    assert.equal(first.querySelector('[data-action-role="o"]').getAttribute('d'),'','live returns retire the object outline during travel');
+    assert(first.querySelector('[data-action-role="l"]').getAttribute('d'),'live returns paint the avatar’s lighter pixels');
+    tick(21020);assert.equal(first.dataset.pixelState,'default');
   }finally{disposeFirst();disposeSecond();assert.equal(frames.size,0);assert.equal(observer.observed.size,0);assert(observer.disconnected);dom.window.close();}
 });

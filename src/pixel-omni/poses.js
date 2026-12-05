@@ -71,13 +71,27 @@ export function transitionPixelFrame(reading, progress) {
   if (progress <= 0) return reading.initial;
   if (progress >= 1) return reading;
   const pixels = new Map();
+  // Source roles can still be visible before a handoff, including on return.
+  const colors = { ...reading.initial.colors, ...reading.colors };
+  const dark = reading.returnLight ? new Set(Object.entries(colors).filter(([,color]) => {
+    const rgb = parseInt(color.slice(1),16);
+    return ((rgb>>16)*.2126+((rgb>>8)&255)*.7152+(rgb&255)*.0722)/255 < .45;
+  }).map(([role])=>role)) : null;
   for (const { from, to } of readingRoutes(reading)) {
     const delay = from.y / reading.tile * .14;
     const local = Math.max(0, Math.min(1, (progress - delay) / (1 - delay)));
     const ease = local * local * (3 - 2 * local);
     const x = Math.round(from.x + (to.x - from.x) * ease);
     const y = Math.max(0, Math.min(reading.tile - 1, Math.round(from.y + (to.y - from.y) * ease - .7 * Math.sin(Math.PI * local))));
-    pixels.set(`${x}:${y}`, { x, y, role: local < .5 ? from.role : to.role });
+    let role = local < .5 ? from.role : to.role;
+    if (dark) {
+      const release = .04 + ((from.x + from.y * 7) % 4) * .02;
+      const settled = local >= .72 && x === to.x && y === to.y;
+      // Retire the object's dark edges early; reveal avatar ink after landing.
+      if (local < .5 && local > release && dark.has(from.role)) role = reading.returnLight;
+      if (local >= .5 && !settled && dark.has(to.role)) role = reading.returnLight;
+    }
+    pixels.set(`${x}:${y}`, { x, y, role });
   }
-  return { tile: reading.tile, colors: reading.colors, pixels: [...pixels.values()] };
+  return { tile: reading.tile, colors, pixels: [...pixels.values()] };
 }

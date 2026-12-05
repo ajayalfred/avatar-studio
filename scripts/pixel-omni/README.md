@@ -94,10 +94,12 @@ from paired-eye blinks every 2.5 seconds, independently phased per instance.
 All 21 other scenes remove the avatar entirely and animate a dominant object.
 `activities.js` lists the controls and common scenes; `prompt-scenes.js` draws
 the whimsical activities. Pondering is a brain-shaped thought bubble with a
-thought moving through its folds. Tinkering turns a classic gray eight-tooth cog with a transparent center hole
+thought moving through its folds. Tinkering turns a classic eight-tooth cog with a transparent center hole
 and a continuous dark border, following ⚙️. Its 125ms steps keep the turn legible;
-other scenes retain 500ms steps. Searching follows 🔎 with a pale-blue round lens
-and a solid lower-right handle without inner marks. Wrangling corrals four scattered tiles between large brackets; Conjuring raises
+other scenes retain 500ms steps. Searching follows 🔎 with a round lens
+and a solid lower-right handle without inner marks. Both objects use only the
+owning avatar’s primary fill and dark outline colors, retaining visible primary
+pixels even on the smallest detail grids. Wrangling corrals four scattered tiles between large brackets; Conjuring raises
 a star out of a hat. Analyzing, Writing, Using tools and Done are removed.
 
 `poses.js` samples whole-pixel correspondence during 900ms transitions.
@@ -109,9 +111,16 @@ stable while parts move. Display sizes are 24/32/48/64/96/128px.
 
 Run `node scripts/render-pixel-actions.mjs` for versioned 24/32/48/96px sheets,
 a moving GIF, focused focused GIF and a source/frame-hash manifest
-under `outputs/pixel-omni/actions-v10/`. It renders the actual sampler locally
+under `outputs/pixel-omni/actions-v11/`. It renders the actual sampler locally
 using FFmpeg/librsvg without a browser. Add `--stills` to omit GIF rendering, or `--focus=wrangling` for a
 Wrangling-only moving preview. Use `--focus=searching,tinkering` to compare
 multiple actions side by side.
 Run `node --test tests/pixel-motion.test.mjs tests/pixel-omni.test.mjs tests/app.test.mjs`
 for lifecycle, blink, interrupted-transition, geometry, palette and UI checks.
+
+
+Object-to-avatar returns preserve the exact starting frame, then retire dark
+source contours into the avatar’s light tone while pixels travel. Avatar ink
+returns after pixels reach their destination; final artwork and blinking are
+unchanged. The return plan supplies `returnLight`, and the pure sampler retains
+both source and target palette roles throughout an interrupted handoff.
