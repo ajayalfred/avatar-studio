@@ -68,6 +68,9 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     disposeFirst=bindPixelAction(first,art,icon,'tinkering','first');
     assert.equal(first.querySelector('[data-pixel-action]').innerHTML,before,'interrupted transitions start at the current pixel frame');
     tick(11450);assert.equal(first.dataset.pixelState,'tinkering');assert.equal(frames.size,1);
+    const gear=first.querySelector('[data-pixel-action]').innerHTML;
+    tick(11474);assert.equal(first.querySelector('[data-pixel-action]').innerHTML,gear,'cog holds its sampled rotation until the next turn step');
+    tick(11475);assert.notEqual(first.querySelector('[data-pixel-action]').innerHTML,gear,'cog advances every125ms without speeding up other scenes');
     const held=first.querySelector('[data-pixel-action]').innerHTML;
     hidden=true;doc.dispatchEvent(new win.Event('visibilitychange'));assert.equal(frames.size,0);
     tick(20000);hidden=false;doc.dispatchEvent(new win.Event('visibilitychange'));tick(20010);

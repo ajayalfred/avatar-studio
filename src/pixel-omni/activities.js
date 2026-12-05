@@ -10,7 +10,8 @@ export const PIXEL_ACTIONS = Object.freeze([
   ['wrangling','WRANGLING'], ['conjuring','CONJURING'], ['assembling','ASSEMBLING'], ['untangling','UNTANGLING'],
   ['checking', 'CHECKING'], ['waiting', 'WAITING FOR YOU'],
 ].map(([id, label]) => ({ id, label })));
-export const PIXEL_ACTION_COLORS = Object.freeze({ ...READING_COLORS, _gold: '#EAAF3D', _success: '#64B987' });
+export const PIXEL_ACTION_COLORS = Object.freeze({ ...READING_COLORS, _gold: '#EAAF3D', _success: '#64B987', _metal: '#93A1AF', _glass: '#D1E9F3' });
+export const pixelActionStepDuration = action => action === 'tinkering' ? 125 : 500;
 const cache = new WeakMap();
 
 function cached(art, palette, key, create) {
@@ -42,7 +43,7 @@ function canvas(identity, art) {
   const circle = (role,cx,cy,radius) => {
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if ((x-cx)**2+(y-cy)**2 <= radius**2) dot(role,x,y);
   };
-  return { pixels, put, rect, dot, circle, base, outline, shade, ink, light,
+  return { pixels, put, rect, dot, circle, n:art.n, pad:art.pad, base, outline, shade, ink, light,
     frame: () => ({tile:art.tile, colors:{...identity.colors,...PIXEL_ACTION_COLORS}, pixels:[...pixels.values()]}) };
 }
 
@@ -62,10 +63,10 @@ function rawActionPixelFrame(identity, art, action = 'default', phase = 0) {
     const {rect,dot,circle,base,outline,shade,ink,light} = c;
     const grow = step < 4 ? step : 7-step;
     if (action === 'searching') {
-      const dx = [0,0,1,1,0,0,-1,-1][step], x=8+dx;
+      const dx = [0,0,1,1,0,0,-1,-1][step], x=6+dx;
       // A clear lens and one solid handle; move the complete silhouette to scan.
-      for(let i=0;i<4;i++)rect(outline,x-3-i,9+i,x-2-i,10+i);
-      circle(outline,x,6,4.2); circle('_paper',x,6,3.2);
+      for(let i=0;i<4;i++)rect(outline,x+3+i,9+i,x+4+i,10+i);
+      circle(outline,x,6,4.5); circle('_glass',x,6,3.3);
     } else if (action === 'thinking') {
       rect(outline,4,4,12,11);rect(outline,3,5,13,10);rect('_paper',4,5,12,10);dot(outline,3,12);
       for (let i=0;i<3;i++) { const x=5+i*3; rect(i===Math.floor(step/2)%3?ink:shade,x,7,x+1,8); }

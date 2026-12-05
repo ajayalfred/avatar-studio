@@ -4,10 +4,10 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {FLAT_PIXEL_AVATARS} from '../src/pixel-omni/flat-cast.js';
 import {getPixelArtwork} from '../src/pixel-omni/generator.js';
-import {PIXEL_ACTIONS,actionPixelFrame,blinkPixelFrame,blinkOffset} from '../src/pixel-omni/activities.js';
+import {PIXEL_ACTIONS,actionPixelFrame,blinkPixelFrame,blinkOffset,pixelActionStepDuration} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
 
-const output='outputs/pixel-omni/actions-v9';
+const output='outputs/pixel-omni/actions-v10';
 const focusActions=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8).split(',')||[];
 const focusIndices=focusActions.map(id=>{
   const index=PIXEL_ACTIONS.findIndex(action=>action.id===id);
@@ -39,7 +39,7 @@ if(!process.argv.includes('--stills')){
       if(action.id==='default'||time<500||time>=6300)return blinkPixelFrame(icon,art,(time+blinkOffset(icon.seed))%2500<140);
       const goal=actionPixelFrame(icon,art,action.id,3);
       if(time<1400)return transitionPixelFrame({...goal,initial:rest},(time-500)/900);
-      if(time<5400)return actionPixelFrame(icon,art,action.id,3+Math.floor((time-1400)/500));
+      if(time<5400)return actionPixelFrame(icon,art,action.id,3+Math.floor((time-1400)/pixelActionStepDuration(action.id)));
       return transitionPixelFrame({...rest,initial:goal},(time-5400)/900);
     });
     await raster(`${output}/frames/frame-${String(frame).padStart(3,'0')}`,sheet(96,poses,'Default blink → pixel morph → agent action → default'));
@@ -52,7 +52,7 @@ if(!process.argv.includes('--stills')){
   if(focus.status)throw new Error(focus.stderr);
 }
 const hash=value=>createHash('sha256').update(value).digest('hex');
-const manifest={version:'pixel-actions-v9',sources:{},actions:[],previews:{}};
+const manifest={version:'pixel-actions-v10',sources:{},actions:[],previews:{}};
 for(const file of['src/pixel-omni/activities.js','src/pixel-omni/prompt-scenes.js','src/pixel-omni/poses.js','src/pixel-omni/motion.js','src/pixel-omni/generator.js','src/pixel-omni/flat-cast.js','src/pixel-omni/flat-cast.generated.json','src/pixel-omni/PixelAvatar.jsx','src/pixel-omni/PixelOmniStudio.jsx','src/pixel-omni/pixel-omni.css','scripts/render-pixel-actions.mjs'])manifest.sources[file]=hash(await readFile(file));
 for(const[actionIndex,action]of PIXEL_ACTIONS.entries())for(const detail of[16,12,8]){
   const icon=icons[actionIndex],art=getPixelArtwork(icon,detail);

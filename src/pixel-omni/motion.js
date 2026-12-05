@@ -1,5 +1,5 @@
 import { transitionPixelFrame, pixelFramePaths } from './poses.js';
-import { actionPixelFrame, blinkPixelFrame, blinkOffset } from './activities.js';
+import { actionPixelFrame, blinkPixelFrame, blinkOffset, pixelActionStepDuration } from './activities.js';
 
 const clocks = new WeakMap(), bindings = new WeakMap(), states = new WeakMap();
 export const PIXEL_TRANSITION_DURATION = 900;
@@ -77,7 +77,7 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
         const closed = (elapsed + offset) % 2500 < 140;
         paint(blinkPixelFrame(identity, artwork, closed), `default:${closed}`, !closed, false, closed);
       } else {
-        const phase = 3 + Math.floor(Math.max(0, elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0)) / 500);
+        const phase = 3 + Math.floor(Math.max(0, elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0)) / pixelActionStepDuration(action));
         paint(actionPixelFrame(identity, artwork, action, phase), `action:${phase % 8}`);
       }
     },

@@ -36,26 +36,34 @@ export function drawPromptScene(c, action, step) {
     for(const[x,y]of[[5,7],[8,7],[5,10],[8,10]])rect(x===5&&step%2?'_gold':shade,x,y,x+1,y+1);
     rect(base,5,13,10,13);
   }else if(action==='tinkering'){
-    // One generous cog leaves room for broad teeth and a continuous dark rim.
+    // A classic eight-tooth cog: round body, regular teeth and an open axle hole.
     const gear=(cx,cy,radius,angle,color)=>{
       const cells=new Set();
-      const teeth=Array.from({length:6},(_,i)=>({cos:Math.cos(angle+i*Math.PI/3),sin:Math.sin(angle+i*Math.PI/3)}));
-      for(let y=0;y<16;y++)for(let x=0;x<16;x++){
-        const dx=x-cx,dy=y-cy;
-        const tooth=teeth.some(({cos,sin})=>{
-          const radial=dx*cos+dy*sin,side=-dx*sin+dy*cos;
-          return radial>=radius-3.6&&radial<=radius&&Math.abs(side)<=1.6;
-        });
-        if(Math.hypot(dx,dy)<=radius-1.3||tooth)cells.add(`${x}:${y}`);
+      const pitch=Math.PI/4;
+      const vertices=Array.from({length:8},(_,i)=>[
+        [-.38,radius-1.4],[-.23,radius],[.23,radius],[.38,radius-1.4],
+      ].map(([offset,r])=>{
+        const a=angle+(i+offset)*pitch;
+        return[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+      })).flat();
+      // Sample the same rigid profile on each native grid; downsampling a16px
+      // mask would fill the axle hole or break teeth at lower detail levels.
+      for(let gy=0;gy<c.n;gy++)for(let gx=0;gx<c.n;gx++){
+        const x=(gx+.5)*16/c.n-.5,y=(gy+.5)*16/c.n-.5;
+        let inside=false;
+        for(let i=0,j=vertices.length-1;i<vertices.length;j=i++){
+          const[xi,yi]=vertices[i],[xj,yj]=vertices[j];
+          if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;
+        }
+        if(inside&&Math.hypot(x-cx,y-cy)>2.6)cells.add(`${gx}:${gy}`);
       }
       for(const key of cells){
         const[x,y]=key.split(':').map(Number);
         const rim=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].some(([dx,dy])=>!cells.has(`${x+dx}:${y+dy}`));
-        dot(rim?outline:color,x,y);
+        c.put(c.pad+x,c.pad+y,rim?outline:color);
       }
-      rect(outline,cx-.5,cy-.5,cx+.5,cy+.5);
     };
-    gear(7.5,7.5,7.5,step*Math.PI/24,'_gold');
+    gear(7.5,7.5,7.8,step*Math.PI/32,'_metal');
   }else if(action==='pondering'){
     // A scalloped brain is the thought bubble itself; a quiet idea travels its folds.
     const rows=[[5,10],[3,12],[2,13],[2,13],[1,14],[1,14],[1,14],[2,13],[2,13],[4,11],[6,9]];

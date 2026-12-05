@@ -82,3 +82,7 @@ for the new source binding and exact carry checks for every other scene.
 Searching and Tinkering were subsequently simplified at the user’s request.
 See [the v9 follow-up record](illustration-reviews/pixel-searching-tinkering-v9.md)
 for frozen sources, owner verification and exact carries for every other scene.
+
+The user then requested ⚙️ and 🔎 as the cog and magnifier references.
+See [the v10 follow-up record](illustration-reviews/pixel-emoji-scenes-v10.md)
+for the native-grid gear profile, open-center probes and scoped timing change.
