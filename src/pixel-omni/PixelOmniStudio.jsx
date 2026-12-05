@@ -74,7 +74,6 @@ export function PixelOmniStudio() {
         aria-label={icon.kind === 'flat' ? `${icon.name}, pixel ${icon.shape}` : `${icon.name}, seed ${icon.seed}`} onClick={() => { setFlatId(icon.kind === 'flat' ? icon.id : null); if (icon.kind !== 'flat') setSeed(icon.seed); setError(''); }}>
         <PixelAvatar identity={icon} detail={detail} size={size} background={background} action={action} decorative />
         <span className="pixel-omni-card-name">{icon.name}</span>
-        <span className="pixel-omni-card-seed">{icon.kind === 'flat' ? icon.shape : icon.seed}</span>
       </button>)}
     </div>;
   }
