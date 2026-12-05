@@ -6,7 +6,7 @@ alwaysApply: true
 # Project delivery
 
 - Applies only to this repository. Read `delivery.config.json` for the pinned account, project, team, Git repository and branch; read `docs/PROJECT_DELIVERY.md` for the workflow and successful deployment receipt.
-- Every Vercel command targets **databricks-design/agentic-coding-ajay**, project `prj_b1fM7Q77ZITlt1iSk15lZYIcBrTH`, team `team_fkuMyULuv5RGwxS4cfnG38sv`. Earlier `omnitar-studio` project-routing hints are superseded. The public alias `omnitar-studio.vercel.app` belongs to this target; an alias or app title does not identify the Vercel project.
+- Every Vercel command targets **databricks-design/agentic-coding-ajay**, project `prj_b1fM7Q77ZITlt1iSk15lZYIcBrTH`, team `team_fkuMyULuv5RGwxS4cfnG38sv`. The user deleted the old `omnitar-studio` Vercel project; never recreate it or use it as a fallback. This is the only authorized deployment target: https://vercel.com/databricks-design/agentic-coding-ajay/deployments . An alias or app title does not identify the Vercel project.
 - Vercel deployer: **ajayalfred-data**, `ajay.alfred@databricks.com`, stable user ID `I38ohASOvwc9xnaWQF7efLrm`. Verify the stable ID and email through the authenticated API.
 - Git author/committer: **Ajay Alfred <ajayalfred07@gmail.com>**, GitHub **ajayalfred**. Git and Vercel identities are separate. A Git commit cannot choose the Vercel deployer; do not change Git email to match the Vercel login.
 - Keep Git identity and `.vercel/project.json` local to this checkout. Preserve global settings, other projects, provider connections and memberships.

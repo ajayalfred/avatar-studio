@@ -6,7 +6,7 @@ Use these two identities separately:
 - **Vercel deployer:** work account `ajayalfred-data` (historically `ajayalfred-1285`), email `ajay.alfred@databricks.com`, stable user ID `I38ohASOvwc9xnaWQF7efLrm`.
 - **Project/team:** [databricks-design/agentic-coding-ajay](https://vercel.com/databricks-design/agentic-coding-ajay/), project `prj_b1fM7Q77ZITlt1iSk15lZYIcBrTH`, team `team_fkuMyULuv5RGwxS4cfnG38sv`.
 
-All Vercel commands and deployments for this repository must use this project and the explicit `databricks-design` team scope. This is the user's corrected project routing and supersedes earlier instructions targeting `omnitar-studio`. `delivery.config.json` pins the target; setup links the ignored `.vercel/project.json` to it for local Vercel commands.
+All Vercel commands and deployments for this repository must use this project and the explicit `databricks-design` team scope. The user deleted the old `omnitar-studio` Vercel project; never recreate it or use it as a fallback. The only authorized deployment target is https://vercel.com/databricks-design/agentic-coding-ajay/deployments . `delivery.config.json` pins the target; setup links the ignored `.vercel/project.json` to it for local Vercel commands.
 
 The public alias `omnitar-studio.vercel.app` and the Omnitar Studio app name do not determine the Vercel project. Verify the project ID above for every delivery. A Git email and a Vercel email do not need to match; a commit stores Git author metadata and cannot select the Vercel deployer.
 
