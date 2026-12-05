@@ -27,12 +27,12 @@
 .pixel-omni-gallery-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line-color); }
 .pixel-omni-studio .segmented-control > button { padding: 6px 9px; }
 .pixel-omni-search input { width: 220px; }
-.pixel-omni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--pixel-icon-size) + 24px)), 1fr)); gap: 16px 8px; }
+.pixel-omni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(100px, calc(var(--pixel-icon-size) + 2px))), 1fr)); gap: 16px 8px; }
 .pixel-omni-collection-divider { margin: 32px 0; border: 0; border-top: 1px solid var(--line-color); }
-.pixel-omni-card { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; padding: 10px 6px; border: 1px solid transparent; border-radius: 8px; }
+.pixel-omni-card { display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: inline-size; aspect-ratio: 1; gap: 8px; min-width: 0; padding: 0; border: 1px solid transparent; border-radius: 8px; }
 .pixel-omni-card:hover { background: var(--selected-bg); }
 .pixel-omni-card[aria-pressed='true'] { border-color: var(--selected-border); }
-.pixel-omni-card-name { display: block; width: 100%; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; font-family: 'Minecraft', monospace; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; line-height: 1.5; }
+.pixel-omni-card-name { display: block; width: 100%; max-width: 100%; white-space: nowrap; text-align: center; font-family: 'Minecraft', monospace; font-size: clamp(7px, 7cqw, 11px); font-weight: 400; text-transform: uppercase; letter-spacing: .5px; line-height: 1.4; }
 .pixel-omni-empty { padding: 32px 0; text-align: center; color: var(--muted-text); }
 .pixel-omni-error { color: var(--text-color); }
 .pixel-omni-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
