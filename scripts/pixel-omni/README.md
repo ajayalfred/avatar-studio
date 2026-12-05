@@ -38,4 +38,76 @@ mapping needs a new version so existing agent identities remain stable.
 `src/pixel-omni/PixelAvatar.jsx` renders the drawings as React SVGs;
 `generator.js` supplies seeded identities, SVG export and PNG export. Pixel
 Omni is lazy-loaded only when its page opens. It adds no dependencies, server,
-embedded session HTML, animation clock or external image requests.
+embedded session HTML or external image requests. The shared animation clock is
+implemented locally in `motion.js`.
+
+## Flat 2D pixel cast
+
+The first 25 cards in “All 68 critters” are the named Omnitars in their
+original order and primary colors. A divider separates them from the original
+68 critters. The page opens with Otto at 16-pixel detail. Detail controls
+offer 16, 12 and 8. The current design was informed by inspecting every one of
+the 68 representative critters at actual 48px and enlarged 160px. At default
+detail, both collections use a 16×16 sprite and a 20×20 padded tile: a pixel
+occupies 2.4 display pixels at 48px. The latest refinement also studied all120
+actual seed samples at48px and enlarged144px. It favors a clear expression over
+decoration: tall curious eyes, happy arches, calm closed eyes, attentive glints
+or bright eyes, with a small expressive mouth. Each avatar has at most one quiet
+body accent; large face panels and most blush have been removed. Otto uses
+Pip's exact eyes and Nimbus's exact smile at all three detail levels, per the
+latest user correction. Features fit each original silhouette.
+An external one-pixel outline preserves room for the face. Orbit's aperture
+remains transparent. All faces are centered and mirrored; Bean and Ziggy retain
+their identifying asymmetric silhouettes. Pastel backgrounds contrast with the
+original body colors. The 8-pixel option removes ornamental highlights.
+Backgrounds, sizes, search, selection and downloads work across the cast and
+the unchanged seeded collections.
+
+Run `python3.12 scripts/generate-flat-pixels.py` to generate
+`src/pixel-omni/flat-cast.generated.json`. It samples the canonical contours in
+`work/flat-avatar/build_markup.py`, paints authored portraits on the pixel grid,
+and records each original SVG's SHA-256. It imports shape definitions without
+regenerating or editing the Flat 2D artwork. Do not hand-edit the generated file.
+The cast has its own version (`flat-pixels-v4`); the imported critter atlas,
+species ordering and seed mapping remain unchanged.
+
+`node scripts/render-flat-pixel-review.mjs` creates versioned light/dark PNG
+sheets at 48, 96 and 240px for every detail level, 75 frozen SVGs, a canonical
+shape comparison and a source-hash manifest. It uses the installed FFmpeg
+librsvg renderer without a browser or extra packages. The current output is
+`outputs/pixel-omni/flat-cast-v4/`.
+
+Body, cheeks, left eye, right eye and mouth are separate stable SVG groups in
+React and standalone exports, with per-detail facial anchors. Hiding a facial
+group reveals a clean body underneath. The PNG export composites the same
+layers to identical pixels. The runtime retains these groups while an overlay renders scene transitions
+and blinking. PNG and SVG downloads are still images of the selected scene.
+
+Run `node scripts/render-pixel-study.mjs samples` to reproduce all120 actual
+seed samples at48/144px; use `species` for the68-critter collection.
+
+
+## Scenes and motion
+
+The Scene row sits under Detail. Default keeps the original avatar still apart
+from paired-eye blinks every 2.5 seconds, independently phased per instance.
+All 21 other scenes remove the avatar entirely and animate a dominant object.
+`activities.js` lists the controls and common scenes; `prompt-scenes.js` draws
+the whimsical activities. Pondering is a brain-shaped thought bubble with a
+thought moving through its folds. Tinkering uses two broad-toothed gears turning
+in opposite directions. Wrangling gathers blocks into a tray; Conjuring raises
+a star out of a hat. Analyzing, Writing, Using tools and Done are removed.
+
+`poses.js` samples whole-pixel correspondence during 900ms transitions.
+`motion.js` owns one RAF per document, resumes from the current frame during
+interruptions, pauses offscreen and while hidden, and releases listeners and
+RAF on teardown. Reduced motion shows a representative still. Each scene uses
+the union of its eight animation phases to fit the sprite area, keeping framing
+stable while parts move. Display sizes are 24/32/48/64/96/128px.
+
+Run `node scripts/render-pixel-actions.mjs` for versioned 24/32/48/96px sheets,
+a moving GIF, focused Tinkering/Pondering GIF and a source/frame-hash manifest
+under `outputs/pixel-omni/actions-v7/`. It renders the actual sampler locally
+using FFmpeg/librsvg without a browser. Add `--stills` to omit GIF rendering.
+Run `node --test tests/pixel-motion.test.mjs tests/pixel-omni.test.mjs tests/app.test.mjs`
+for lifecycle, blink, interrupted-transition, geometry, palette and UI checks.

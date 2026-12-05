@@ -100,12 +100,24 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 
 ## Run the Studio locally
 
-**Pixel Omni** contains the seeded pixel-avatar generator from the supplied
-session: 68 critters, 12 colors, three detail levels, arbitrary seeds, searchable
-species/sample galleries, and SVG/PNG downloads. Open `#/pixel-omni` from the
-page menu. The frozen Python source, import provenance and regeneration steps
-are in [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md); the React
-panel and browser runtime live in `src/pixel-omni/`.
+**Pixel Omni** puts pixel counterparts of all 25 Flat 2D avatars first in
+“All 68 critters,” followed by a divider and the original 68 critters. Their
+names, colors and silhouettes stay recognizable on expressive 16/12/8 grids.
+Default avatars blink independently every 2.5 seconds and otherwise stay still.
+The **Scene** row under Detail switches to 21 looping object-only activities:
+Reading, Searching, Thinking, Percolating, Finagling, Whirring, Puzzling,
+Working, Cooking, Generating, Crunching, Tinkering, Pondering, Brewing,
+Noodling, Wrangling, Conjuring, Assembling, Untangling, Checking and Waiting
+for you. Whole-pixel transitions morph between the avatar and centered scene
+objects. Tinkering uses counter-rotating gears; Pondering uses a brain-shaped
+thought bubble. Reduced motion shows static poses.
+
+Size choices are 24, 32, 48, 64, 96 and 128px. The seeded generator retains its
+12 colors, arbitrary seeds and 120-sample gallery. Search, backgrounds and
+SVG/PNG downloads work across collections; exports capture the selected scene
+as a still. Open `#/pixel-omni` from the page menu. See
+[scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
+regeneration; the React studio and runtime live in `src/pixel-omni/`.
 
 Requires Node.js 22+ and npm. The generated SVG catalog is included.
 

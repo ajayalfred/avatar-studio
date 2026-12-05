@@ -64,3 +64,13 @@ Both illustration tabs default to 240px, retaining the shared size choices, thre
 | 41 · OUTGOING MAIL | `outgoing-mail` | Exact-hash carry PASS |
 
 Prior exact reviews remain in `docs/illustration-reviews/`. Run `node scripts/check-ink-review.mjs` after canonical export; use `--motion` with each frozen motion-source directory to verify the recorded source/frame evidence.
+
+## Pixel Omni cast and scenes — user-authorized delivery
+
+The 25 pixel counterparts (75 detail variants) and 21 object-only action scenes
+have owner checks and frozen evidence. On 2026-12-05 the user explicitly
+authorized commit, push and deployment after being shown the current preview
+and asked for a one-batch exception for the offline designated reviewer.
+See [the source-bound record](illustration-reviews/pixel-scenes-v7.md).
+No independent approval is claimed; the existing 41-scene ink approval record
+is unchanged. The exception applies only to this pixel batch.

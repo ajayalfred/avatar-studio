@@ -1,0 +1,102 @@
+// Small physical metaphors: one dominant object and a few purposeful pixel beats.
+export function drawPromptScene(c, action, step) {
+  const {rect,dot,circle,outline,shade,base,light,ink}=c;
+  const grow=step<4?step:7-step;
+  if(action==='percolating'){
+    rect(outline,5,3,11,13);rect('_paper',6,4,10,11);rect(shade,6,10,10,12);
+    rect(outline,4,2,12,3);rect(outline,4,13,12,14);
+    rect(outline,12,5,14,10);rect('_paper',12,6,13,9);
+    dot(base,7,9-step%4);dot(base,9,7-step%3);
+  }else if(action==='finagling'){
+    rect(outline,2,3,13,13);rect('_paper',3,4,12,12);
+    for(let i=0;i<3;i++){const y=5+i*3;rect('_line',4,y,11,y);const x=4+(step+i*2)%7;rect(i===1?'_gold':base,x,y-1,x+1,y+1);}
+  }else if(action==='whirring'){
+    circle(outline,7.5,7.5,5.3);circle(light,7.5,7.5,4.3);
+    const blades=step%2?[[4,4,6,5],[10,4,11,6],[9,10,11,11],[4,9,5,11]]:[[7,3,8,6],[9,7,12,8],[7,9,8,12],[3,7,6,8]];
+    blades.forEach((b,i)=>rect(i===Math.floor(step/2)?'_gold':shade,...b));rect(ink,7,7,8,8);
+  }else if(action==='puzzling'){
+    rect(outline,2,6,6,11);rect(base,3,7,5,10);rect(outline,6,8,7,9);dot(light,6,8);
+    const x=11-grow;rect(outline,x,6,x+4,11);rect(light,x+1,7,x+3,10);rect('_paper',x,8,x,9);
+  }else if(action==='working'){
+    rect(outline,3,4,12,12);rect('_paper',4,5,11,11);
+    for(let i=0;i<3;i++)rect(i===step%3?base:light,4+i*3,6,5+i*3,8);
+    rect(shade,4,10,5+grow*2,10);
+  }else if(action==='cooking'){
+    rect(outline,2,7,13,9);rect(outline,3,9,12,13);rect(base,4,9,11,12);
+    rect('_gold',3,8,12,8);rect(outline,0,8,2,9);rect(outline,13,8,15,9);
+    const dx=grow>1?1:0;for(let i=0;i<5;i++)dot(ink,8+dx+i%2,4+i);
+    dot('_crease',5,5-step%2);dot('_crease',11,4-step%2);
+  }else if(action==='generating'){
+    rect(outline,3,7,12,13);rect(shade,4,8,11,12);rect(ink,5,9,10,10);
+    const top=5-grow;rect(outline,5,top,10,12);rect('_paper',6,top+1,9,11);
+    rect('_line',7,top+3,9,top+3);rect('_line',7,top+5,8,top+5);dot('_gold',11,9);
+  }else if(action==='crunching'){
+    rect(outline,4,2,11,14);rect('_paper',5,3,10,13);rect(ink,5,3,10,5);
+    for(let i=0;i<4;i++)dot(i===step%4?'_gold':light,6+i,4);
+    for(const[x,y]of[[5,7],[8,7],[5,10],[8,10]])rect(x===5&&step%2?'_gold':shade,x,y,x+1,y+1);
+    rect(base,5,13,10,13);
+  }else if(action==='tinkering'){
+    // Four broad teeth survive the small grid; each gear drives its neighbour.
+    const gear=(cx,cy,radius,angle,color)=>{
+      for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+        const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);
+        const tooth=Math.cos(4*(Math.atan2(dy,dx)-angle))>.1;
+        const edge=tooth?radius:radius-1.1;
+        if(d<=edge)dot(color,x,y);
+      }
+      rect('_paper',cx-.5,cy-.5,cx+.5,cy+.5);
+    };
+    gear(4.5,5.5,4.1,step*Math.PI/16,base);
+    gear(10.5,9.5,4.1,Math.PI/4-step*Math.PI/16,'_gold');
+  }else if(action==='pondering'){
+    // A scalloped brain is the thought bubble itself; a quiet idea travels its folds.
+    const rows=[[5,10],[3,12],[2,13],[2,13],[1,14],[1,14],[1,14],[2,13],[2,13],[4,11],[6,9]];
+    rows.forEach(([left,right],y)=>{
+      rect(outline,left,y+1,right,y+1);
+      if(y>0&&y<10)rect(base,left+1,y+1,right-1,y+1);
+    });
+    rect(light,4,3,6,4);rect(light,9,3,11,4);
+    rect(shade,7,2,8,9);
+    for(const[x,y]of[[3,5],[4,5],[5,6],[5,7],[3,8],[10,6],[11,5],[12,5],[10,7],[12,8],[6,9],[9,9]])dot(shade,x,y);
+    const thoughts=[[4,4],[5,6],[4,8],[6,9],[9,9],[11,8],[10,6],[11,4]];
+    dot('_paper',...thoughts[step]);
+    dot(outline,4,12);dot(step%4<2?base:light,2,14);
+  }else if(action==='brewing'){
+    rect(outline,6,1,9,6);rect('_paper',7,2,8,6);
+    for(let y=6;y<=12;y++){const spread=Math.floor((y-5)/2);rect(outline,6-spread,y,9+spread,y);rect('_paper',7-spread,y,8+spread,y);}
+    rect(outline,3,13,12,14);rect(base,4,10,11,13);rect(light,5,9,10,9);
+    dot('_paper',7,12-step%3);dot('_paper',9,10-step%3);
+  }else if(action==='noodling'){
+    rect(outline,2,8,13,9);rect('_paper',3,9,12,10);rect(outline,3,11,12,11);
+    rect(base,4,11,11,12);rect(outline,4,13,11,13);rect(outline,6,14,9,14);
+    for(let i=0;i<3;i++)for(let y=5+(i+step)%3;y<10;y++)dot('_gold',5+i*2+(y+step)%2,y);
+    for(let i=0;i<6;i++){dot(ink,8+i,2+i);dot(shade,9+i,2+i);}
+  }else if(action==='wrangling'){
+    rect(outline,2,8,13,14);rect('_paper',3,8,12,12);
+    const t=grow/3,starts=[[2,3],[7,1],[12,4]];
+    for(let i=0;i<3;i++){
+      const x=Math.round(starts[i][0]*(1-t)+(4+i*3)*t),y=Math.round(starts[i][1]*(1-t)+10*t);
+      rect(outline,x,y,x+2,y+2);dot(i===1?'_gold':base,x+1,y+1);
+    }
+    rect(outline,2,13,13,14);rect(shade,3,13,12,13);
+  }else if(action==='conjuring'){
+    const y=10-grow*2,r=1+Math.min(2,grow);
+    for(let i=-r;i<=r;i++){dot('_gold',8+i,y);dot('_gold',8,y+i);}
+    dot('_paper',8,y);
+    rect(outline,5,10,11,14);rect(shade,6,11,10,13);
+    rect('_gold',6,11,10,11);rect(outline,2,9,14,10);rect(ink,5,9,11,9);
+  }else if(action==='assembling'){
+    const block=(x,y,color)=>{rect(outline,x,y,x+4,y+4);rect(color,x+1,y+1,x+3,y+3);};
+    block(3,10,base);block(8,10,shade);block(6,2+grow,light);
+  }else if(action==='untangling'){
+    rect(outline,3,3,12,13);rect('_paper',4,4,11,12);
+    const t=grow/3;
+    const paths=[[[3,5],[5,5],[5,9],[9,9],[9,5],[12,5]],[[3,11],[6,11],[6,7],[10,7],[10,11],[12,11]]];
+    for(let k=0;k<2;k++){
+      const points=paths[k].map(([x,y])=>[x,Math.round(y*(1-t)+(k?10:6)*t)]);
+      for(let i=1;i<points.length;i++){let[x,y]=points[i-1];const[tx,ty]=points[i];dot(k?'_gold':shade,x,y);while(x!==tx){x+=Math.sign(tx-x);dot(k?'_gold':shade,x,y);}while(y!==ty){y+=Math.sign(ty-y);dot(k?'_gold':shade,x,y);}}
+      rect(outline,2,k?10:4,3,k?11:5);rect(outline,12,k?10:4,13,k?11:5);
+    }
+  }else return false;
+  return true;
+}

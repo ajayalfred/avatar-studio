@@ -8,6 +8,73 @@ import { JSDOM } from 'jsdom';
 import references from './fixtures/pixel-reference.json' with { type: 'json' };
 import atlas from '../src/pixel-omni/atlas.generated.json' with { type: 'json' };
 import { createPixelIdentity, getPixelArtwork, pixelSvg, PIXEL_SPECIES, REPRESENTATIVE_SEEDS } from '../src/pixel-omni/generator.js';
+import { FLAT_PIXEL_AVATARS, FLAT_PIXEL_DETAILS } from '../src/pixel-omni/flat-cast.js';
+import flatPixels from '../src/pixel-omni/flat-cast.generated.json' with { type: 'json' };
+import { PIXEL_ACTIONS } from '../src/pixel-omni/activities.js';
+
+test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-pixel artwork', async () => {
+  const canonical = JSON.parse(await readFile('src/avatar/catalog.generated.json', 'utf8')).avatars;
+  assert.equal(FLAT_PIXEL_AVATARS.length, 25);
+  assert.deepEqual(FLAT_PIXEL_DETAILS, [16, 12, 8]);
+  assert.deepEqual(FLAT_PIXEL_AVATARS.map(({id, name, color}) => ({id, name, color})), canonical.map(({id, name, color}) => ({id, name, color})));
+  for (const [i, icon] of FLAT_PIXEL_AVATARS.entries()) {
+    assert.equal(flatPixels.avatars[i].sourceSvgSha256, createHash('sha256').update(canonical[i].svg).digest('hex'));
+    assert.equal(icon.colors.b, canonical[i].color);
+    for (const detail of FLAT_PIXEL_DETAILS) {
+      const art = getPixelArtwork(icon, detail);
+      assert.equal(art.cells.length, detail * detail);
+      assert(art.cells.includes('i') && art.cells.includes('b') && art.cells.includes('o'));
+      assert(art.cells.every(role => ['.', 'b', 'o', 'i', 'l', 'd', 'w', 'p'].includes(role)), 'art uses whole-pixel palette roles');
+      if (detail === 16) {
+        assert.equal(art.tile, 20, '48px sprites match the 68 critters’ pixel pitch');
+        assert(art.layers[0].cells.filter(role => role === 'l').length <= 8, `${icon.name} keeps body accents quiet`);
+      }
+      assert.deepEqual(art.layers.map(layer => layer.id), ['body', 'cheeks', 'eye-left', 'eye-right', 'mouth']);
+      const composed = Array(detail * detail).fill('.');
+      for (const layer of art.layers) layer.cells.forEach((role, index) => {
+        if (role === '.') return;
+        if (layer.id !== 'body') assert.notEqual(art.layers[0].cells[index], '.', 'facial pixels stay inside the permanent body');
+        composed[index] = role;
+      });
+      assert.deepEqual(composed, art.cells, 'independent face layers compose to the PNG export pixels');
+      assert.equal(art.anchors['eye-left'].x + art.anchors['eye-right'].x, detail, 'eye anchors stay balanced');
+      assert.equal(art.anchors['eye-left'].y, art.anchors['eye-right'].y);
+      assert(art.layers[0].cells.every(role => !['i', 'w', 'p'].includes(role)), 'hiding the eyes/mouth reveals a clean underlying body');
+      if (!['bean', 'asymmetric-triangle'].includes(icon.id)) {
+        for (let y = 0; y < detail; y++) for (let x = 0; x < detail / 2; x++) {
+          assert.equal(art.cells[y * detail + x], art.cells[y * detail + detail - 1 - x], `${icon.name}/${detail}: bilateral symmetry`);
+        }
+      }
+      assert(art.cells.every(role => role === '.' || /^#[0-9a-f]{6}$/i.test(icon.colors[role])));
+      assert(art.pad >= 1, 'transparent tile padding keeps the external outline clear of every canvas edge');
+      const xml = new JSDOM(pixelSvg(icon, {detail, background: false}), {contentType: 'image/svg+xml'});
+      try {
+        assert.equal(xml.window.document.querySelector('title').textContent, icon.name);
+        assert.equal(xml.window.document.querySelector('rect, image, filter, script, foreignObject'), null);
+        for (const p of xml.window.document.querySelectorAll('path')) assert(/^(M\d+ \d+h\d+v1h-\d+Z)+$/.test(p.getAttribute('d')));
+        assert.deepEqual([...xml.window.document.querySelectorAll('[data-pixel-part]')].map(node => node.dataset.pixelPart), art.layers.map(layer => layer.id));
+        const painted = Array(detail * detail).fill(null);
+        for (const p of xml.window.document.querySelectorAll('path')) {
+          for (const match of p.getAttribute('d').matchAll(/M(\d+) (\d+)h(\d+)v1h-\d+Z/g)) {
+            const [, x, y, width] = match.map(Number);
+            for (let dx = 0; dx < width; dx++) painted[(y - art.pad) * detail + x - art.pad + dx] = p.getAttribute('fill');
+          }
+        }
+        assert.deepEqual(painted, art.cells.map(role => role === '.' ? null : icon.colors[role]), 'layered SVG and flattened PNG exports paint identical pixels');
+      } finally { xml.window.close(); }
+    }
+  }
+  for (const detail of FLAT_PIXEL_DETAILS) {
+    const otto = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.name === 'Otto'), detail);
+    const pip = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.name === 'Pip'), detail);
+    const nimbus = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.name === 'Nimbus'), detail);
+    for (const part of ['eye-left', 'eye-right']) assert.deepEqual(otto.layers.find(layer => layer.id === part).cells, pip.layers.find(layer => layer.id === part).cells, 'Otto keeps Pip’s eyes');
+    assert.deepEqual(otto.layers.find(layer => layer.id === 'mouth').cells, nimbus.layers.find(layer => layer.id === 'mouth').cells, 'Otto keeps Nimbus’s smile');
+    const art = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.id === 'ring'), detail);
+    const holeY = Math.round(detail / 2 - 75 / (360 / detail) - .5);
+    assert.equal(art.cells[holeY * detail + detail / 2], '.', `Orbit retains its transparent opening at ${detail}px`);
+  }
+});
 
 test('browser generator exactly matches the imported Python pixels and colors at all three detail levels', async () => {
   assert.equal(PIXEL_SPECIES.length, 68);
@@ -72,8 +139,29 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       }
       assert.fail('Pixel view did not settle');
     };
-    await settle(() => document.querySelectorAll('.pixel-omni-card').length === 68 && document.querySelector('h2').textContent === 'pink cat');
-    assert.equal(document.querySelectorAll('.pixel-omni-card svg').length, 68);
+    await settle(() => document.querySelectorAll('.pixel-omni-card').length === 93 && document.querySelector('h2').textContent === 'Otto');
+    assert.deepEqual([...document.querySelectorAll('.pixel-omni-card-name')].slice(0,25).map(node => node.textContent), FLAT_PIXEL_AVATARS.map(icon => icon.name));
+    assert.equal(document.querySelector('.pixel-omni-grid').getAttribute('aria-label'),'Flat 2D avatars');
+    assert.equal(document.querySelector('.pixel-omni-grid').nextElementSibling.tagName,'HR');
+    assert.equal(document.querySelectorAll('[aria-label="68 critters"] .pixel-omni-card').length,68);
+    assert.equal(document.querySelector('[aria-label="All 25 Flat 2D avatars"]'),null);
+    const flatHero = document.querySelector('.pixel-omni-hero svg');
+    const eye = flatHero.querySelector('[data-pixel-part="eye-left"]');
+    await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
+    assert.equal(document.querySelector('.pixel-omni-hero svg'), flatHero);
+    assert.equal(flatHero.querySelector('[data-pixel-part="eye-left"]'), eye, 'future animation owners remain mounted across detail changes');
+    assert.equal(flatHero.getAttribute('viewBox'), '0 0 14 14');
+    await act(async () => document.querySelector('[aria-label="Orbit, pixel ring"]').click());
+    assert.equal(document.querySelector('h2').textContent, 'Orbit');
+    assert.equal(flatHero.dataset.pixelAvatar, 'flat:ring');
+    for(const item of PIXEL_ACTIONS){
+      await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent===item.label).click());
+      assert.equal(document.querySelectorAll(`[data-pixel-state="${item.id}"]`).length,94,`${item.label} applies to the selected avatar and all93 gallery avatars`);
+    }
+    await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent==='DEFAULT').click());
+    await act(async () => document.querySelector('[aria-label="68 critters"] .pixel-omni-card').click());
+    await settle(() => document.querySelector('h2').textContent === 'pink cat');
+    assert.equal(document.querySelectorAll('[aria-label="68 critters"] svg').length, 68);
     const hero = document.querySelector('.pixel-omni-hero svg');
     await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
     assert.equal(document.querySelector('.pixel-omni-hero svg'), hero, 'detail changes retain the SVG');
@@ -105,6 +193,17 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
       assert.equal(download, 'hello-12.svg');
       assert((await blob.text()).includes('<title>yellow puffer</title>'));
+      await act(async () => document.querySelector('[aria-label="All 68 critters"]').click());
+      assert.equal(document.querySelectorAll('.pixel-omni-card').length, 93);
+      assert.equal(document.querySelector('.pixel-omni-hero svg').getAttribute('viewBox'), '0 0 14 14', 'shared detail survives collection changes');
+      await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
+      assert.equal(download, 'pixel-otto-12.svg');
+      assert((await blob.text()).includes('<title>Otto</title>'));
+      await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent==='READING').click());
+      await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
+      assert.equal(download,'pixel-otto-reading-12.svg');
+      assert((await blob.text()).includes('#FFF5DF'),'action export includes the prominent document');
+      for(const size of [24,32]){await act(async()=>document.querySelector(`[aria-label="${size} pixels"]`).click());assert.equal(document.querySelector('.pixel-omni-card svg').getAttribute('width'),String(size));}
     } finally { URL.createObjectURL = oldUrl; URL.revokeObjectURL = oldRevoke; window.HTMLAnchorElement.prototype.click = oldClick; }
   } finally {
     if (root) await act(async () => root.unmount());
