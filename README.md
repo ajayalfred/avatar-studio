@@ -114,7 +114,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The top-left page menu opens on hover or click and remembers the last page in local storage; an explicit hash route takes priority. New Scenes opens on a first visit. Flat 2D uses 96px avatars, light mode, Satin material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
+Open the local URL printed by Vite. The top-left page menu opens on hover or click and remembers the last page in local storage; an explicit hash route takes priority. Pixel Omni opens on a first visit. Flat 2D uses 96px avatars, light mode, Satin material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
 
 The **Glowing orb agent** header tab has four luminous variations—Azure, Mint, Lilac, and Ember—with soft halos and expressive dark eyes. Choose a glow and a state, or leave Auto selected to cycle through Idle, Listening, Thinking, Done, Needs you, and Paused. The six small previews loop independently. Playback freezes on tab/visibility exit; reduced motion shows static poses. This study belongs to Studio and is separate from the reusable avatar package and historical standalone gallery.
 

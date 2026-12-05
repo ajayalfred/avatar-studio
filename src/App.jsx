@@ -19,8 +19,8 @@ const tabs = [
   { id: 'new-scenes', label: 'New Scenes' },
   { id: 'new-scenes-animated', label: 'New Scenes Animated' },
 ];
-/** The app opens on New Scenes. Each page has its own route, `#/<tab id>`, so it can be bookmarked and Back works. */
-const DEFAULT_TAB = 'new-scenes';
+/** First visits open Pixel Omni. Each page has its own route, `#/<tab id>`, so it can be bookmarked and Back works. */
+const DEFAULT_TAB = 'pixel-omni';
 const LAST_PAGE_KEY = 'omnitar-studio:last-page';
 const routeTab = () => {
   if (typeof window === 'undefined') return DEFAULT_TAB;

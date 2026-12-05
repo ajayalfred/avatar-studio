@@ -83,12 +83,12 @@ test('page menu supports hover, keyboard, routing and remembering the last page'
     window.history.replaceState(null, '', '/');
     window.localStorage.setItem('omnitar-studio:last-page', 'deleted-page');
     await mount();
-    assert.equal(window.location.hash, '#/new-scenes', 'invalid saved pages fall back safely');
+    assert.equal(window.location.hash, '#/pixel-omni', 'invalid saved pages fall back to Pixel Omni');
     await act(async () => root.unmount()); root = null;
     window.history.replaceState(null, '', '/');
     Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('Storage disabled'); } });
     await mount();
-    assert.equal(window.location.hash, '#/new-scenes', 'blocked storage does not break navigation');
+    assert.equal(window.location.hash, '#/pixel-omni', 'blocked storage defaults to Pixel Omni');
   } finally {
     if (root) await act(async () => root.unmount());
     dom.window.close();
@@ -108,8 +108,8 @@ test('React renders the current studio, accessible controls and all historical m
     const { default: App } = await import(file.href);
     const html = renderToString(createElement(App));
     assert(html.includes('<h1 class="app-title">OMNI <span class="app-title-studio">STUDIO</span></h1>'));
-    assert(html.includes('id="tab-new-scenes" role="menuitemradio" aria-checked="true" aria-controls="panel-new-scenes"'), 'the app opens on New Scenes');
-    assert(html.includes('id="panel-new-scenes" role="region" aria-labelledby="tab-new-scenes">'), 'its panel is shown');
+    assert(html.includes('id="tab-pixel-omni" role="menuitemradio" aria-checked="true" aria-controls="panel-pixel-omni"'), 'the app opens on Pixel Omni');
+    assert(html.includes('id="panel-pixel-omni" role="region" aria-labelledby="tab-pixel-omni">'), 'its panel is shown');
     assert(html.includes('id="tab-flat" role="menuitemradio" aria-checked="false" aria-controls="panel-flat"'));
     assert(html.includes('id="panel-flat" role="region" aria-labelledby="tab-flat" hidden=""'));
     assert(html.includes('id="tab-orbs" role="menuitemradio" aria-checked="false" aria-controls="panel-orbs"'), 'the orb study has its own header tab');
