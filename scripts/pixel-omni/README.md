@@ -94,8 +94,8 @@ from paired-eye blinks every 2.5 seconds, independently phased per instance.
 All 21 other scenes remove the avatar entirely and animate a dominant object.
 `activities.js` lists the controls and common scenes; `prompt-scenes.js` draws
 the whimsical activities. Pondering is a brain-shaped thought bubble with a
-thought moving through its folds. Tinkering uses two broad-toothed gears turning
-in opposite directions. Wrangling corrals four scattered tiles between large brackets; Conjuring raises
+thought moving through its folds. Tinkering turns one large amber cog with six broad teeth and a continuous
+dark border. Searching uses a clear lens and a solid handle without inner marks. Wrangling corrals four scattered tiles between large brackets; Conjuring raises
 a star out of a hat. Analyzing, Writing, Using tools and Done are removed.
 
 `poses.js` samples whole-pixel correspondence during 900ms transitions.
@@ -107,8 +107,9 @@ stable while parts move. Display sizes are 24/32/48/64/96/128px.
 
 Run `node scripts/render-pixel-actions.mjs` for versioned 24/32/48/96px sheets,
 a moving GIF, focused focused GIF and a source/frame-hash manifest
-under `outputs/pixel-omni/actions-v8/`. It renders the actual sampler locally
+under `outputs/pixel-omni/actions-v9/`. It renders the actual sampler locally
 using FFmpeg/librsvg without a browser. Add `--stills` to omit GIF rendering, or `--focus=wrangling` for a
-Wrangling-only moving preview.
+Wrangling-only moving preview. Use `--focus=searching,tinkering` to compare
+multiple actions side by side.
 Run `node --test tests/pixel-motion.test.mjs tests/pixel-omni.test.mjs tests/app.test.mjs`
 for lifecycle, blink, interrupted-transition, geometry, palette and UI checks.

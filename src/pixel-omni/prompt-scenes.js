@@ -36,18 +36,26 @@ export function drawPromptScene(c, action, step) {
     for(const[x,y]of[[5,7],[8,7],[5,10],[8,10]])rect(x===5&&step%2?'_gold':shade,x,y,x+1,y+1);
     rect(base,5,13,10,13);
   }else if(action==='tinkering'){
-    // Four broad teeth survive the small grid; each gear drives its neighbour.
+    // One generous cog leaves room for broad teeth and a continuous dark rim.
     const gear=(cx,cy,radius,angle,color)=>{
+      const cells=new Set();
+      const teeth=Array.from({length:6},(_,i)=>({cos:Math.cos(angle+i*Math.PI/3),sin:Math.sin(angle+i*Math.PI/3)}));
       for(let y=0;y<16;y++)for(let x=0;x<16;x++){
-        const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);
-        const tooth=Math.cos(4*(Math.atan2(dy,dx)-angle))>.1;
-        const edge=tooth?radius:radius-1.1;
-        if(d<=edge)dot(color,x,y);
+        const dx=x-cx,dy=y-cy;
+        const tooth=teeth.some(({cos,sin})=>{
+          const radial=dx*cos+dy*sin,side=-dx*sin+dy*cos;
+          return radial>=radius-3.6&&radial<=radius&&Math.abs(side)<=1.6;
+        });
+        if(Math.hypot(dx,dy)<=radius-1.3||tooth)cells.add(`${x}:${y}`);
       }
-      rect('_paper',cx-.5,cy-.5,cx+.5,cy+.5);
+      for(const key of cells){
+        const[x,y]=key.split(':').map(Number);
+        const rim=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].some(([dx,dy])=>!cells.has(`${x+dx}:${y+dy}`));
+        dot(rim?outline:color,x,y);
+      }
+      rect(outline,cx-.5,cy-.5,cx+.5,cy+.5);
     };
-    gear(4.5,5.5,4.1,step*Math.PI/16,base);
-    gear(10.5,9.5,4.1,Math.PI/4-step*Math.PI/16,'_gold');
+    gear(7.5,7.5,7.5,step*Math.PI/24,'_gold');
   }else if(action==='pondering'){
     // A scalloped brain is the thought bubble itself; a quiet idea travels its folds.
     const rows=[[5,10],[3,12],[2,13],[2,13],[1,14],[1,14],[1,14],[2,13],[2,13],[4,11],[6,9]];

@@ -78,3 +78,7 @@ is unchanged. The exception applies only to this pixel batch.
 Wrangling was subsequently refined at the user’s explicit request into bracketed
 tile gathering. See [the v8 follow-up record](illustration-reviews/pixel-wrangling-v8.md)
 for the new source binding and exact carry checks for every other scene.
+
+Searching and Tinkering were subsequently simplified at the user’s request.
+See [the v9 follow-up record](illustration-reviews/pixel-searching-tinkering-v9.md)
+for frozen sources, owner verification and exact carries for every other scene.

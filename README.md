@@ -109,7 +109,8 @@ Reading, Searching, Thinking, Percolating, Finagling, Whirring, Puzzling,
 Working, Cooking, Generating, Crunching, Tinkering, Pondering, Brewing,
 Noodling, Wrangling, Conjuring, Assembling, Untangling, Checking and Waiting
 for you. Whole-pixel transitions morph between the avatar and centered scene
-objects. Tinkering uses counter-rotating gears; Pondering uses a brain-shaped
+objects. Tinkering turns one large, dark-outlined cog; Searching scans with a clear
+lens and a solid handle. Pondering uses a brain-shaped
 thought bubble. Reduced motion shows static poses.
 
 Size choices are 24, 32, 48, 64, 96 and 128px. The seeded generator retains its

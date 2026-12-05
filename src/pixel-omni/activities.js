@@ -63,9 +63,9 @@ function rawActionPixelFrame(identity, art, action = 'default', phase = 0) {
     const grow = step < 4 ? step : 7-step;
     if (action === 'searching') {
       const dx = [0,0,1,1,0,0,-1,-1][step], x=8+dx;
+      // A clear lens and one solid handle; move the complete silhouette to scan.
+      for(let i=0;i<4;i++)rect(outline,x-3-i,9+i,x-2-i,10+i);
       circle(outline,x,6,4.2); circle('_paper',x,6,3.2);
-      rect('_line',x-2,5,x+1,5); rect('_line',x-2,7,x,7);
-      for(let i=0;i<4;i++){ dot(outline,x-3-i,10+i); dot(shade,x-3-i,11+i); }
     } else if (action === 'thinking') {
       rect(outline,4,4,12,11);rect(outline,3,5,13,10);rect('_paper',4,5,12,10);dot(outline,3,12);
       for (let i=0;i<3;i++) { const x=5+i*3; rect(i===Math.floor(step/2)%3?ink:shade,x,7,x+1,8); }
