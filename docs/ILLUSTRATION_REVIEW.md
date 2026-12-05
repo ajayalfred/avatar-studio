@@ -74,3 +74,7 @@ and asked for a one-batch exception for the offline designated reviewer.
 See [the source-bound record](illustration-reviews/pixel-scenes-v7.md).
 No independent approval is claimed; the existing 41-scene ink approval record
 is unchanged. The exception applies only to this pixel batch.
+
+Wrangling was subsequently refined at the user’s explicit request into bracketed
+tile gathering. See [the v8 follow-up record](illustration-reviews/pixel-wrangling-v8.md)
+for the new source binding and exact carry checks for every other scene.

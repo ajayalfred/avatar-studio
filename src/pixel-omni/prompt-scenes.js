@@ -72,13 +72,21 @@ export function drawPromptScene(c, action, step) {
     for(let i=0;i<3;i++)for(let y=5+(i+step)%3;y<10;y++)dot('_gold',5+i*2+(y+step)%2,y);
     for(let i=0;i<6;i++){dot(ink,8+i,2+i);dot(shade,9+i,2+i);}
   }else if(action==='wrangling'){
-    rect(outline,2,8,13,14);rect('_paper',3,8,12,12);
-    const t=grow/3,starts=[[2,3],[7,1],[12,4]];
-    for(let i=0;i<3;i++){
-      const x=Math.round(starts[i][0]*(1-t)+(4+i*3)*t),y=Math.round(starts[i][1]*(1-t)+10*t);
-      rect(outline,x,y,x+2,y+2);dot(i===1?'_gold':base,x+1,y+1);
+    // Oversized brackets corral four unruly tiles into a clean, readable grid.
+    const t=[0,.2,.65,1,1,1,.65,.2][step];
+    const inset=Math.round(t),top=1+inset,bottom=14-inset;
+    for(const x of[inset,15-inset]){
+      const tip=x<8?x+1:x-1;
+      rect(outline,x,top,x,bottom);
+      rect(outline,Math.min(x,tip),top,Math.max(x,tip),top);
+      rect(outline,Math.min(x,tip),bottom,Math.max(x,tip),bottom);
     }
-    rect(outline,2,13,13,14);rect(shade,3,13,12,13);
+    const starts=[[2,1],[10,0],[0,10],[11,11]],targets=[[3,3],[9,3],[3,9],[9,9]];
+    for(let i=0;i<4;i++){
+      const x=Math.round(starts[i][0]*(1-t)+targets[i][0]*t),y=Math.round(starts[i][1]*(1-t)+targets[i][1]*t);
+      rect(outline,x,y,x+3,y+3);
+      rect([base,'_gold',light,shade][i],x+1,y+1,x+2,y+2);
+    }
   }else if(action==='conjuring'){
     const y=10-grow*2,r=1+Math.min(2,grow);
     for(let i=-r;i<=r;i++){dot('_gold',8+i,y);dot('_gold',8,y+i);}

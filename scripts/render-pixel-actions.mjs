@@ -7,7 +7,11 @@ import {getPixelArtwork} from '../src/pixel-omni/generator.js';
 import {PIXEL_ACTIONS,actionPixelFrame,blinkPixelFrame,blinkOffset} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
 
-const output='outputs/pixel-omni/actions-v7';
+const output='outputs/pixel-omni/actions-v8';
+const focusAction=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8);
+const focusIndex=focusAction?PIXEL_ACTIONS.findIndex(action=>action.id===focusAction):-1;
+if(focusAction&&focusIndex<0)throw new Error(`Unknown action: ${focusAction}`);
+const focusName=focusAction?`${focusAction}.gif`:'tinkering-pondering.gif';
 await mkdir(`${output}/frames`,{recursive:true});
 const icons=PIXEL_ACTIONS.map((_,index)=>FLAT_PIXEL_AVATARS[(index*3)%25]);
 function artwork(icon,frame,size,x,y){
@@ -39,16 +43,17 @@ if(!process.argv.includes('--stills')){
   }
   const gif=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-framerate','12','-i',`${output}/frames/frame-%03d.png`,'-filter_complex','[0:v]split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none','-loop','0',`${output}/actions.gif`],{encoding:'utf8'});
   if(gif.status)throw new Error(gif.stderr);
-  const focus=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',`${output}/actions.gif`,'-filter_complex','[0:v]crop=300:144:300:330,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none','-loop','0',`${output}/tinkering-pondering.gif`],{encoding:'utf8'});
+  const crop=focusAction?`150:144:${focusIndex%5*150}:${Math.floor(focusIndex/5)*144+42}`:'300:144:300:330';
+  const focus=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',`${output}/actions.gif`,'-filter_complex',`[0:v]crop=${crop},split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none`,'-loop','0',`${output}/${focusName}`],{encoding:'utf8'});
   if(focus.status)throw new Error(focus.stderr);
 }
 const hash=value=>createHash('sha256').update(value).digest('hex');
-const manifest={version:'pixel-actions-v7',sources:{},actions:[],previews:{}};
+const manifest={version:'pixel-actions-v8',sources:{},actions:[],previews:{}};
 for(const file of['src/pixel-omni/activities.js','src/pixel-omni/prompt-scenes.js','src/pixel-omni/poses.js','src/pixel-omni/motion.js','src/pixel-omni/generator.js','src/pixel-omni/flat-cast.js','src/pixel-omni/flat-cast.generated.json','src/pixel-omni/PixelAvatar.jsx','src/pixel-omni/PixelOmniStudio.jsx','src/pixel-omni/pixel-omni.css','scripts/render-pixel-actions.mjs'])manifest.sources[file]=hash(await readFile(file));
 for(const[actionIndex,action]of PIXEL_ACTIONS.entries())for(const detail of[16,12,8]){
   const icon=icons[actionIndex],art=getPixelArtwork(icon,detail);
   manifest.actions.push({id:action.id,seed:icon.seed,detail,frames:Array.from({length:8},(_,phase)=>hash(JSON.stringify(actionPixelFrame(icon,art,action.id,phase))))});
 }
-for(const file of['actions-24.png','actions-32.png','actions-48.png','actions-96.png',...process.argv.includes('--stills')?[]:['actions.gif','tinkering-pondering.gif']])manifest.previews[file]=hash(await readFile(`${output}/${file}`));
+for(const file of['actions-24.png','actions-32.png','actions-48.png','actions-96.png',...process.argv.includes('--stills')?[]:['actions.gif',focusName]])manifest.previews[file]=hash(await readFile(`${output}/${file}`));
 await writeFile(`${output}/manifest.json`,JSON.stringify(manifest,null,2)+'\n');
 console.log(`Rendered action sheets${process.argv.includes('--stills')?'':' and GIF'} in ${output}`);
