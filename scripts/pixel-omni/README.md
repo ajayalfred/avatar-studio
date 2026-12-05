@@ -110,8 +110,8 @@ the union of its eight animation phases to fit the sprite area, keeping framing
 stable while parts move. Display sizes are 24/32/48/64/96/128px.
 
 Run `node scripts/render-pixel-actions.mjs` for versioned 24/32/48/96px sheets,
-a moving GIF, focused focused GIF and a source/frame-hash manifest
-under `outputs/pixel-omni/actions-v11/`. It renders the actual sampler locally
+a moving GIF, focused GIF and a source/frame-hash manifest
+under `outputs/pixel-omni/actions-v12/`. It renders the actual sampler locally
 using FFmpeg/librsvg without a browser. Add `--stills` to omit GIF rendering, or `--focus=wrangling` for a
 Wrangling-only moving preview. Use `--focus=searching,tinkering` to compare
 multiple actions side by side.
@@ -119,8 +119,8 @@ Run `node --test tests/pixel-motion.test.mjs tests/pixel-omni.test.mjs tests/app
 for lifecycle, blink, interrupted-transition, geometry, palette and UI checks.
 
 
-Object-to-avatar returns preserve the exact starting frame, then retire dark
-source contours into the avatar’s light tone while pixels travel. Avatar ink
-returns after pixels reach their destination; final artwork and blinking are
-unchanged. The return plan supplies `returnLight`, and the pure sampler retains
-both source and target palette roles throughout an interrupted handoff.
+Object-to-avatar returns use the same 900ms whole-pixel morph as every other
+scene transition. Pixels retain their source and destination colors during
+the shared handoff, with no return-specific recoloring or delayed ink. Exact
+starting/ending artwork, interruption continuity and independent blinking are
+preserved. Both palettes remain available throughout the handoff.

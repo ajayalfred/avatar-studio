@@ -111,8 +111,8 @@ Noodling, Wrangling, Conjuring, Assembling, Untangling, Checking and Waiting
 for you. Whole-pixel transitions morph between the avatar and centered scene
 objects. Tinkering turns a classic eight-tooth cog with an open center; Searching
 uses a round lens and a solid handle angled down-right, following 🔎. Both use
-the owning avatar’s colors. Returns carry lighter pixels before restoring the
-avatar’s dark outlines and face. Pondering uses a brain-shaped
+the owning avatar’s colors. Returning to the avatar uses the same whole-pixel
+morph as switching between scenes. Pondering uses a brain-shaped
 thought bubble. Reduced motion shows static poses.
 
 Size choices are 24, 32, 48, 64, 96 and 128px. The seeded generator retains its
