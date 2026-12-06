@@ -13,7 +13,7 @@ export function PixelOmniStudio() {
   const [seed, setSeed] = useState('agent-87');
   const [detail, setDetail] = useState(16);
   const [flatId, setFlatId] = useState(FLAT_PIXEL_AVATARS[0].id);
-  const [size, setSize] = useState(96);
+  const [size, setSize] = useState(64);
   const [background, setBackground] = useState(true);
   const [action, setAction] = useState('default');
   const [collection, setCollection] = useState('species');

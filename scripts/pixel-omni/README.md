@@ -45,7 +45,7 @@ implemented locally in `motion.js`.
 
 The first 25 cards in “All 68 critters” are the named Omnitars in their
 original order and primary colors. A divider separates them from the original
-68 critters. The page opens with Otto at 16-pixel detail. Detail controls
+68 critters. The page opens with Otto at 16-pixel detail and 64px display size. Detail controls
 offer 16, 12 and 8. The current design was informed by inspecting every one of
 the 68 representative critters at actual 48px and enlarged 160px. At default
 detail, both collections use a 16×16 sprite and a 20×20 padded tile: a pixel
@@ -54,8 +54,16 @@ actual seed samples at48px and enlarged144px. It favors a clear expression over
 decoration: tall curious eyes, happy arches, calm closed eyes, attentive glints
 or bright eyes, with a small expressive mouth. Each avatar has at most one quiet
 body accent; large face panels and most blush have been removed. Otto uses
-Pip's exact eyes and Nimbus's exact smile at all three detail levels, per the
-latest user correction. Features fit each original silhouette.
+Pip's eye glyphs and Nimbus's upward-curving smile at all three detail levels.
+Following the latest starfish and OG Omnigent logo references, Otto has fuller
+symmetric arms with gently upturned tips, and
+its eyes/mouth sit one native pixel higher, clear of the lower-leg gap. The v5
+body refinement uses stronger shape-specific
+contours for sixteen avatars, informed by all68 animal/object silhouettes and
+120 seed samples. Broad turns, deliberate notches and clear proportions help
+each original shape read at32–64px. The other 24 avatars retain their exact
+facial layers; all 25 palettes remain unchanged. Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff are fully
+unchanged at all three details.
 An external one-pixel outline preserves room for the face. Orbit's aperture
 remains transparent. All faces are centered and mirrored; Bean and Ziggy retain
 their identifying asymmetric silhouettes. Pastel backgrounds contrast with the
@@ -64,18 +72,23 @@ Backgrounds, sizes, search, selection and downloads work across the cast and
 the unchanged seeded collections.
 
 Run `python3.12 scripts/generate-flat-pixels.py` to generate
-`src/pixel-omni/flat-cast.generated.json`. It samples the canonical contours in
-`work/flat-avatar/build_markup.py`, paints authored portraits on the pixel grid,
-and records each original SVG's SHA-256. It imports shape definitions without
+`src/pixel-omni/flat-cast.generated.json`. It imports the canonical contours from
+`work/flat-avatar/build_markup.py`, uses authored 16-unit row spans for the 16
+refined silhouettes and canonical sampling for the nine protected keepers,
+paints the existing portraits on the pixel grid and records each original SVG's SHA-256. It imports shape definitions without
 regenerating or editing the Flat 2D artwork. Do not hand-edit the generated file.
-The cast has its own version (`flat-pixels-v4`); the imported critter atlas,
+The cast has its own version (`flat-pixels-v5`); the imported critter atlas,
 species ordering and seed mapping remain unchanged.
 
 `node scripts/render-flat-pixel-review.mjs` creates versioned light/dark PNG
-sheets at 48, 96 and 240px for every detail level, 75 frozen SVGs, a canonical
-shape comparison and a source-hash manifest. It uses the installed FFmpeg
+sheets at 32, 48, 64, 128 and 240px for every detail level, 75 frozen SVGs, a canonical
+shape comparison and a source-hash manifest. Add `--before=PATH` for before/after
+sheets, exact keeper and facial-layer checks; use
+`--allow-face-change=starfish` for the explicitly requested raised Otto face
+(recorded with per-part hashes in the manifest); add `--blink` for an actual64px
+independent-blink GIF. It uses the installed FFmpeg
 librsvg renderer without a browser or extra packages. The current output is
-`outputs/pixel-omni/flat-cast-v4/`.
+`outputs/pixel-omni/flat-cast-v5/`.
 
 Body, cheeks, left eye, right eye and mouth are separate stable SVG groups in
 React and standalone exports, with per-detail facial anchors. Hiding a facial

@@ -11,6 +11,33 @@ import { createPixelIdentity, getPixelArtwork, pixelSvg, PIXEL_SPECIES, REPRESEN
 import { FLAT_PIXEL_AVATARS, FLAT_PIXEL_DETAILS } from '../src/pixel-omni/flat-cast.js';
 import flatPixels from '../src/pixel-omni/flat-cast.generated.json' with { type: 'json' };
 import { PIXEL_ACTIONS } from '../src/pixel-omni/activities.js';
+import preserved from './fixtures/pixel-cast-v4-preserved.json' with { type: 'json' };
+
+test('silhouette refinements preserve all nine keepers and the intended facial layers', () => {
+  const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  assert.equal(Object.keys(preserved.protectedAvatars).length, 9);
+  for (const avatar of flatPixels.avatars) {
+    if (preserved.protectedAvatars[avatar.id]) {
+      assert.equal(hash(avatar), preserved.protectedAvatars[avatar.id], `${avatar.name} remains exactly unchanged`);
+    } else {
+      const body = avatar.layers[8].body;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        if (x === 0 || y === 0 || x === 7 || y === 7) {
+          assert(['.', 'o'].includes(body[y * 8 + x]), `${avatar.name}/8 keeps its external rim around the body`);
+        }
+      }
+    }
+    const face = FLAT_PIXEL_DETAILS.map(n => ['cheeks', 'eye-left', 'eye-right', 'mouth'].map(part => avatar.layers[n][part]));
+    assert.equal(hash(face), preserved.facialOverrides?.[avatar.id]?.sha256 || preserved.facialLayers[avatar.id], `${avatar.name} retains its intended face at every detail`);
+  }
+  const gemma = flatPixels.avatars.find(avatar => avatar.name === 'Gemma');
+  const clover = flatPixels.avatars.find(avatar => avatar.name === 'Clover');
+  assert.notEqual(gemma.layers[8].body, clover.layers[8].body, 'coarse diamond and clover retain distinct contours');
+  const refined = flatPixels.avatars.filter(avatar => !preserved.protectedAvatars[avatar.id]);
+  for (const detail of FLAT_PIXEL_DETAILS) {
+    assert.equal(new Set(refined.map(avatar => avatar.grids[detail])).size, refined.length, `all sixteen refined portraits stay distinct at ${detail} detail`);
+  }
+});
 
 test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-pixel artwork', async () => {
   const canonical = JSON.parse(await readFile('src/avatar/catalog.generated.json', 'utf8')).avatars;
@@ -68,8 +95,17 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
     const otto = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.name === 'Otto'), detail);
     const pip = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.name === 'Pip'), detail);
     const nimbus = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.name === 'Nimbus'), detail);
-    for (const part of ['eye-left', 'eye-right']) assert.deepEqual(otto.layers.find(layer => layer.id === part).cells, pip.layers.find(layer => layer.id === part).cells, 'Otto keeps Pip’s eyes');
-    assert.deepEqual(otto.layers.find(layer => layer.id === 'mouth').cells, nimbus.layers.find(layer => layer.id === 'mouth').cells, 'Otto keeps Nimbus’s smile');
+    const glyph = (art, part) => {
+      const points = art.layers.find(layer => layer.id === part).cells.flatMap((role, i) => role === '.' ? [] : [{ x: i % art.n, y: Math.floor(i / art.n), role }]);
+      const left = Math.min(...points.map(p => p.x)), top = Math.min(...points.map(p => p.y));
+      return points.map(p => ({ x: p.x - left, y: p.y - top, role: p.role }));
+    };
+    for (const part of ['eye-left', 'eye-right']) {
+      assert.deepEqual(glyph(otto, part), glyph(pip, part), 'Otto keeps Pip’s eye glyphs');
+      assert.equal(otto.anchors[part].y, pip.anchors[part].y - 1, 'Otto’s eyes sit higher above the lower-leg notch');
+    }
+    assert.deepEqual(glyph(otto, 'mouth'), glyph(nimbus, 'mouth'), 'Otto keeps Nimbus’s upward-curving smile');
+    assert.equal(otto.anchors.mouth.y, nimbus.anchors.mouth.y - 1, 'Otto’s smile is raised clear of its lower legs');
     const art = getPixelArtwork(FLAT_PIXEL_AVATARS.find(icon => icon.id === 'ring'), detail);
     const holeY = Math.round(detail / 2 - 75 / (360 / detail) - .5);
     assert.equal(art.cells[holeY * detail + detail / 2], '.', `Orbit retains its transparent opening at ${detail}px`);
@@ -140,6 +176,8 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       assert.fail('Pixel view did not settle');
     };
     await settle(() => document.querySelectorAll('.pixel-omni-card').length === 93 && document.querySelector('h2').textContent === 'Otto');
+    assert.equal(document.querySelector('[aria-label="64 pixels"]').getAttribute('aria-checked'), 'true', 'Pixel Omni starts at 64px');
+    assert([...document.querySelectorAll('.pixel-omni-card svg')].every(svg => svg.getAttribute('width') === '64'), 'all gallery avatars use the 64px default');
     assert.deepEqual([...document.querySelectorAll('.pixel-omni-card-name')].slice(0,25).map(node => node.textContent), FLAT_PIXEL_AVATARS.map(icon => icon.name));
     assert.equal(document.querySelector('.pixel-omni-grid').getAttribute('aria-label'),'Flat 2D avatars');
     assert.equal(document.querySelector('.pixel-omni-grid').nextElementSibling.tagName,'HR');

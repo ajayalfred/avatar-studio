@@ -103,6 +103,10 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 **Pixel Omni** puts pixel counterparts of all 25 Flat 2D avatars first in
 “All 68 critters,” followed by a divider and the original 68 critters. Their
 names, colors and silhouettes stay recognizable on expressive 16/12/8 grids.
+Pixel Omni opens at 64px. Sixteen pixel silhouettes have clearer shape-specific
+contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
+previous pixels. Otto’s rounder starfish outline has a higher-set face; the
+other 24 avatars keep their original faces.
 Default avatars blink independently every 2.5 seconds and otherwise stay still.
 The **Scene** row under Detail switches to 21 looping object-only activities:
 Reading, Searching, Thinking, Percolating, Finagling, Whirring, Puzzling,

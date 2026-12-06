@@ -4338,5 +4338,574 @@
   ],
   "catalog_review_report": "factory-production-v9.md",
   "catalog_review_sha256": "8c2c9df070b6fd2cc532631fb447683be417f24c3fded49eeac1fc047c82012e",
-  "catalog_review_manifest_sha256": "24fde3e8a41da8f1889067912e2d91495734211a65abd7f1a1e50146f79f6ba8"
+  "catalog_review_manifest_sha256": "24fde3e8a41da8f1889067912e2d91495734211a65abd7f1a1e50146f79f6ba8",
+  "pixel_casts": [
+    {
+      "id": "flat-pixels-v5",
+      "revision": "final-v2",
+      "status": "approved",
+      "reviewer_session": "77290926293501",
+      "verified_at": "2026-12-06T04:52:20.478167+00:00",
+      "review_report": "pixel-silhouettes-v5.md",
+      "review_report_sha256": "8e2bd8944e9f387f2462af1dfeda07597e8f4a7e0fbb529ae61b52712194d256",
+      "manifest": "outputs/pixel-omni/silhouette-v5/final-v2/manifest.json",
+      "manifest_sha256": "6f64d06d5c4cc2c8f1508db97ccc7e6929a7c791c89c994dde6eda7fb66d1c5e",
+      "source": "src/pixel-omni/flat-cast.generated.json",
+      "source_sha256": "91facd605be66e9edef0e94b7ca6d447fde8e9dfaac809390d34297d7acba34d",
+      "generator": "scripts/generate-flat-pixels.py",
+      "generator_sha256": "ed57376a3384b50ed2a0b05c7d20d0c128995be9c04c3e8f87a78cc903a73e28",
+      "avatars": [
+        {
+          "id": "starfish",
+          "name": "Otto",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "starfish-16.svg",
+              "sha256": "29da5bfdc3d47debc94f551d823a9e2d73cad4552f0aeaec5b09313f94ebbeea"
+            },
+            {
+              "detail": 12,
+              "file": "starfish-12.svg",
+              "sha256": "2271ee8adcc41e6b8042deabb608d02ac8420203d7f29b9cb41969ec77cfca8f"
+            },
+            {
+              "detail": 8,
+              "file": "starfish-8.svg",
+              "sha256": "58a68925556eafb1a5da42008d7f8d96603760dc14096d90f28438147c43b8c3"
+            }
+          ]
+        },
+        {
+          "id": "circle",
+          "name": "Pip",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "circle-16.svg",
+              "sha256": "c5627178f018ae4de6f8c0165565c6feba4ac11c3c1cd279db7ae621e7021ce4"
+            },
+            {
+              "detail": 12,
+              "file": "circle-12.svg",
+              "sha256": "ee16c2e8552c5d4ad9b7bc3d52436446bbb3e3cb364130b0289822a156adc0ae"
+            },
+            {
+              "detail": 8,
+              "file": "circle-8.svg",
+              "sha256": "ad5327230e2687f2b55202a078862462bebcd59ad570e21d0e9f33068bb31c0a"
+            }
+          ]
+        },
+        {
+          "id": "blob",
+          "name": "Blob",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "blob-16.svg",
+              "sha256": "927ced89365da3936828af1aa3bf454255e196fe0b786f7c039674c5f46bfcbc"
+            },
+            {
+              "detail": 12,
+              "file": "blob-12.svg",
+              "sha256": "9a82d7f6aa5ea2c2ddf6d897b7133c210e42e4b97cb7c0decf13705e640f5123"
+            },
+            {
+              "detail": 8,
+              "file": "blob-8.svg",
+              "sha256": "fbe6785d1462af0bb698980be881814cae355ce84efcb4c4a831c9aa546df41b"
+            }
+          ]
+        },
+        {
+          "id": "squircle",
+          "name": "Squircle",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "squircle-16.svg",
+              "sha256": "9879dee8e429a6a037ff10a308e12951486949074a0264d34536302a196b2b9b"
+            },
+            {
+              "detail": 12,
+              "file": "squircle-12.svg",
+              "sha256": "afd7895dea3876b9c6e63a44832bead95170b05f52fb4c7a317534898f6d3ad5"
+            },
+            {
+              "detail": 8,
+              "file": "squircle-8.svg",
+              "sha256": "86d260ebb65e757c054f3d21c49757abfe119951f6e417ba343b25b87b2d602b"
+            }
+          ]
+        },
+        {
+          "id": "mochi",
+          "name": "Mochi",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "mochi-16.svg",
+              "sha256": "d2ada02a92d793c743eeb927544a470789918ac3e97d609cf3051a97ba374eb0"
+            },
+            {
+              "detail": 12,
+              "file": "mochi-12.svg",
+              "sha256": "a81d861be1f678fd4b4a4c78fcf7e79d9b9f0c47405eb2f5a26e41a35d840801"
+            },
+            {
+              "detail": 8,
+              "file": "mochi-8.svg",
+              "sha256": "9b84f66f63f64da87a7405fe32c75d8848808956778be47d9ca6e9084228c22d"
+            }
+          ]
+        },
+        {
+          "id": "rounded-diamond",
+          "name": "Gemma",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "rounded-diamond-16.svg",
+              "sha256": "adde91215cc7f371161507f84f44ca6d934ba0143d94d6a384890f29df3abe3f"
+            },
+            {
+              "detail": 12,
+              "file": "rounded-diamond-12.svg",
+              "sha256": "987ec967494f2c170be44dd067ffa4981166a16d7720fed7b9b96447dc7a2554"
+            },
+            {
+              "detail": 8,
+              "file": "rounded-diamond-8.svg",
+              "sha256": "cb2f3fa9a5db1f6f0461151b2566bed997510d3fd85811099c30fb86df864c21"
+            }
+          ]
+        },
+        {
+          "id": "teardrop",
+          "name": "Dewey",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "teardrop-16.svg",
+              "sha256": "4328d69861393fda8748f976ae33c8e33e977ea3e874f9b99afacb23a0fb8784"
+            },
+            {
+              "detail": 12,
+              "file": "teardrop-12.svg",
+              "sha256": "1e0222e373523442f1bed8486cd37893a38e74e00de74922c6b2a394ebb3e602"
+            },
+            {
+              "detail": 8,
+              "file": "teardrop-8.svg",
+              "sha256": "95ff21cc3cfece897e97d9513d3198d215ffab87f474a957e8ca595a216f3848"
+            }
+          ]
+        },
+        {
+          "id": "bean",
+          "name": "Bean",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "bean-16.svg",
+              "sha256": "0e143460172e4b0bf19a6a66003dd1f62b6a4d2a1793581ca68db13fcb6d1ee9"
+            },
+            {
+              "detail": 12,
+              "file": "bean-12.svg",
+              "sha256": "46e29591f4666bf8a5a2623d81a7f8124cdccc8ab0617a72591afda0c6f8654b"
+            },
+            {
+              "detail": 8,
+              "file": "bean-8.svg",
+              "sha256": "62d60fe6cf4773f2b46759dd6a7763a3f112cd572599732281592d0a58a7ee8c"
+            }
+          ]
+        },
+        {
+          "id": "cloud",
+          "name": "Nimbus",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "cloud-16.svg",
+              "sha256": "362d4d799da734217d72ee9e69931bfa957bd4c065da95ba24b4c77437f2e59a"
+            },
+            {
+              "detail": 12,
+              "file": "cloud-12.svg",
+              "sha256": "af1fdf34fa920fbb7827c0949aab7f75e723effc8c79ae378797a9c4a6cdc8aa"
+            },
+            {
+              "detail": 8,
+              "file": "cloud-8.svg",
+              "sha256": "ebb1d67655a4a67a44c3df7395d13104dc7bae61e7e6a42777ca2708372aebc1"
+            }
+          ]
+        },
+        {
+          "id": "four-petal-flower",
+          "name": "Clover",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "four-petal-flower-16.svg",
+              "sha256": "9729b8a5566667e39a6c79f071420cc09bc32ea2c3b9ecd0182866d9ef94e0cc"
+            },
+            {
+              "detail": 12,
+              "file": "four-petal-flower-12.svg",
+              "sha256": "250cd4708dc82a17ec83c3705742aadf9bc16adffff165bb1cba2f2a1fe4f13d"
+            },
+            {
+              "detail": 8,
+              "file": "four-petal-flower-8.svg",
+              "sha256": "07591c7fefda250353ef640bc9ab8b6b79dffc3eded360261f2089cf9ea344a1"
+            }
+          ]
+        },
+        {
+          "id": "soft-hexagon",
+          "name": "Hugo",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "soft-hexagon-16.svg",
+              "sha256": "5858a19771d48b7d2e2f1a612fea8464fb575bbbb6d633bd9cf401b73a8836b3"
+            },
+            {
+              "detail": 12,
+              "file": "soft-hexagon-12.svg",
+              "sha256": "0e1dabd0720ee321fe9fb29791c4c5cc3785d0818efc5f719b2a4e3c9425e57d"
+            },
+            {
+              "detail": 8,
+              "file": "soft-hexagon-8.svg",
+              "sha256": "2a31bd62fa0e8d10157fec922a12ce0c6d206bd3a13fb1ce791753e424409ed0"
+            }
+          ]
+        },
+        {
+          "id": "ring",
+          "name": "Orbit",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "ring-16.svg",
+              "sha256": "7ca05b72635c843cd41ff3c4c4774c9bb6960b75f1eeda6ab740ed79107923e4"
+            },
+            {
+              "detail": 12,
+              "file": "ring-12.svg",
+              "sha256": "44e1dad7c067344784184d1ba524c0344cbb793155cb45a188c5cde6ac3f92cf"
+            },
+            {
+              "detail": 8,
+              "file": "ring-8.svg",
+              "sha256": "0e9e96944faac0c746c0a920874ca9514a16823eb572d564633c8ab2699d91e9"
+            }
+          ]
+        },
+        {
+          "id": "rounded-triangle",
+          "name": "Tilda",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "rounded-triangle-16.svg",
+              "sha256": "d2f5e2b91088c96dcac2679278a4c72cee33d7379257b6283e55fa94aec776f0"
+            },
+            {
+              "detail": 12,
+              "file": "rounded-triangle-12.svg",
+              "sha256": "0618cac1f9ca696ec282f6376cfb3989a0cf8a505f1b442646c48239bd1a0411"
+            },
+            {
+              "detail": 8,
+              "file": "rounded-triangle-8.svg",
+              "sha256": "31b7a4692369901023dc8e48586a97b344479b89cc11a9dfe25c8b5e891dd98a"
+            }
+          ]
+        },
+        {
+          "id": "beveled-rectangle",
+          "name": "Brio",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "beveled-rectangle-16.svg",
+              "sha256": "22d951443efa07bad4e54e989134cbdc553c1b7a20e40880c5f71cf9334ce3d6"
+            },
+            {
+              "detail": 12,
+              "file": "beveled-rectangle-12.svg",
+              "sha256": "ba8e7b87f859bf13ce7482e67026afc762480c1e6854c881ef704f89af17703e"
+            },
+            {
+              "detail": 8,
+              "file": "beveled-rectangle-8.svg",
+              "sha256": "6a454f39444eea3b89a0730a1fd6d99fb2abff6338556b4cd0ae51353e421357"
+            }
+          ]
+        },
+        {
+          "id": "tall-hexagon",
+          "name": "Felix",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "tall-hexagon-16.svg",
+              "sha256": "53cb6aa55ad4e53be64b40fc11160734389b992263206b4258a8a51aa65e4353"
+            },
+            {
+              "detail": 12,
+              "file": "tall-hexagon-12.svg",
+              "sha256": "8fea4e8ac05506739211dbbee211a0abcbc8459d6c69aed0eef05ca9f7d21193"
+            },
+            {
+              "detail": 8,
+              "file": "tall-hexagon-8.svg",
+              "sha256": "6474aac5fca6222687033c410e38c8bc248ce3c3da7504f8972e2a05d4767d2f"
+            }
+          ]
+        },
+        {
+          "id": "rounded-polygon",
+          "name": "Koda",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "rounded-polygon-16.svg",
+              "sha256": "61d0b13872339a2dcfc5378884ce2de041fad64dc11f346d47928170c680bff1"
+            },
+            {
+              "detail": 12,
+              "file": "rounded-polygon-12.svg",
+              "sha256": "43304121b83e797c5f434a90b7123eedf581c7986552d95115df1a3c029e81f0"
+            },
+            {
+              "detail": 8,
+              "file": "rounded-polygon-8.svg",
+              "sha256": "1a61ba41a95d4cd71db3908698880ab3f913ad6f128bfd35353704c1ef6d03a4"
+            }
+          ]
+        },
+        {
+          "id": "capsule",
+          "name": "Milo",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "capsule-16.svg",
+              "sha256": "938f8ed089dbdc8a4404efb6a1192c1aa4995ab1c26cbac54c5c0dca59342187"
+            },
+            {
+              "detail": 12,
+              "file": "capsule-12.svg",
+              "sha256": "c7970cf2398368cb4aa0d6001e22cfdfb481da227b44a828252187b017ef5a47"
+            },
+            {
+              "detail": 8,
+              "file": "capsule-8.svg",
+              "sha256": "1a7cdd6762f6e5c8a97f7ab9825a60107f12951dce2c9ea9dc0b89f0a2771b43"
+            }
+          ]
+        },
+        {
+          "id": "soft-ticket",
+          "name": "Margo",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "soft-ticket-16.svg",
+              "sha256": "17ebd7e0b8a5beb28c9ab3c6a716b6639a5dabf48985f230a590c6bffa2437fa"
+            },
+            {
+              "detail": 12,
+              "file": "soft-ticket-12.svg",
+              "sha256": "59802fac494c0c4dfc5f89f98543896b5d82d006acc3c84982b31f9c442075dd"
+            },
+            {
+              "detail": 8,
+              "file": "soft-ticket-8.svg",
+              "sha256": "4ed5833352e4faaca2121fad236ba29055cc1b850a1fed28b6d42d659a59e66c"
+            }
+          ]
+        },
+        {
+          "id": "stamp",
+          "name": "Penny",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "stamp-16.svg",
+              "sha256": "573dd51e3756b7516f66b7cc4ebdf89312786775248b5648f785fcb35c6a4d8c"
+            },
+            {
+              "detail": 12,
+              "file": "stamp-12.svg",
+              "sha256": "e9333df0891af644e68662a545ac52b656ede5a88c35e4faa95fd3581852de65"
+            },
+            {
+              "detail": 8,
+              "file": "stamp-8.svg",
+              "sha256": "fe4be3349163948125971f2326aa756fa1f2167081046b8203295e5e092e3831"
+            }
+          ]
+        },
+        {
+          "id": "asymmetric-triangle",
+          "name": "Ziggy",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "asymmetric-triangle-16.svg",
+              "sha256": "c5bb2e004d6e2564ceb3027e44e92666d31c4870882eb5bc89da7d4b6e6c1c7e"
+            },
+            {
+              "detail": 12,
+              "file": "asymmetric-triangle-12.svg",
+              "sha256": "b7c141fefecc986d38e1c16e00bbf7ce41ab9d2c9e8ab18792a9ad8906eb06b7"
+            },
+            {
+              "detail": 8,
+              "file": "asymmetric-triangle-8.svg",
+              "sha256": "aec56459c109cc015ead678970c903b7b59570bb926f7659304e4e8f62c445a6"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "name": "Sol",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "sun-16.svg",
+              "sha256": "48721ae6fe987b331fd0082ddf4c72e6a3414bb1bd7cb5626cea1233feb75b29"
+            },
+            {
+              "detail": 12,
+              "file": "sun-12.svg",
+              "sha256": "6a171a559f777c3810bb3e3576e4394435814a97c4e769010cdff68891b172c1"
+            },
+            {
+              "detail": 8,
+              "file": "sun-8.svg",
+              "sha256": "8a6c7f08d47926bf6de74e5bc737c407ac903d7269454ee039d96b2203ac867c"
+            }
+          ]
+        },
+        {
+          "id": "butterfly",
+          "name": "Bibi",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "butterfly-16.svg",
+              "sha256": "f4b769457367a5c1540a453063d7c4928e8cdb73b7a7c63d481e2aaa13fbe508"
+            },
+            {
+              "detail": 12,
+              "file": "butterfly-12.svg",
+              "sha256": "29a644c6f08b6fa05291dca0ffc75a728dfe97fd145b336729b888387a4a0232"
+            },
+            {
+              "detail": 8,
+              "file": "butterfly-8.svg",
+              "sha256": "078f6850c5d2f17fa1743f7bc9daee451730285fb61589c518c72a36a644c976"
+            }
+          ]
+        },
+        {
+          "id": "three-arm-octopus",
+          "name": "Echo",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "three-arm-octopus-16.svg",
+              "sha256": "8c2c7b9d3e3ced6f29dd5dc840105e200ee4d49a0994db51747cffc5752c411e"
+            },
+            {
+              "detail": 12,
+              "file": "three-arm-octopus-12.svg",
+              "sha256": "7b135c4a5e0d66b4f5ace7a6666ef8ce2a316aa07faba9ea2fe97399c8d738aa"
+            },
+            {
+              "detail": 8,
+              "file": "three-arm-octopus-8.svg",
+              "sha256": "2023aaece3e7296591059eb1d3755cb1f71dcbb9fe4992f695c5cce0f0f04946"
+            }
+          ]
+        },
+        {
+          "id": "fan",
+          "name": "Faye",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "fan-16.svg",
+              "sha256": "cfacbe261b97f327f7f68cd1715f1cb69ca65f54daaf014d0e2a4d8d19921706"
+            },
+            {
+              "detail": 12,
+              "file": "fan-12.svg",
+              "sha256": "5a9204bd9a06be75fddf4d93b21ac0e19deadd14059aff3d4433d8907eac50b0"
+            },
+            {
+              "detail": 8,
+              "file": "fan-8.svg",
+              "sha256": "24ab34ede186c243b3b3d62e632ccd66049ccef083d4681fadacf23573a99a23"
+            }
+          ]
+        },
+        {
+          "id": "wavy-cushion",
+          "name": "Puff",
+          "status": "PASS",
+          "frames": [
+            {
+              "detail": 16,
+              "file": "wavy-cushion-16.svg",
+              "sha256": "d6c4246de75e6f1f34da70f181d80a0f257f5ac82800853d628214045a45e3de"
+            },
+            {
+              "detail": 12,
+              "file": "wavy-cushion-12.svg",
+              "sha256": "5a1473d5f0275d7054563872604b94d69c330321f237a4a0ee5c1667c3cb11ee"
+            },
+            {
+              "detail": 8,
+              "file": "wavy-cushion-8.svg",
+              "sha256": "816df5884c6a0b72459b45f75077c37d12548e9409e34f9fac9bd573ac78e701"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

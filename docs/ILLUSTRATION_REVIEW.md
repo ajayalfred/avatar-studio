@@ -90,3 +90,25 @@ for the native-grid gear profile, open-center probes and scoped timing change.
 The user requested avatar-themed Searching/Tinkering colors and lighter
 object-to-avatar returns. See [the v11 record](illustration-reviews/pixel-themed-returns-v11.md)
 for source bindings, palette checks and return-transition comparisons.
+
+
+## Pixel Omni silhouette v5 — independent approval
+
+All 25 named pixel avatars at all three details pass the designated reviewer's
+[final independent review](illustration-reviews/pixel-silhouettes-v5.md).
+The final packet includes the OG-logo-inspired Otto body with its raised face,
+15 other refined silhouettes, and nine exact protected keepers. All 24 other
+faces and all 25 palettes are unchanged. The initial coarse-rim finding and
+coarse-shape convergence were corrected and re-reviewed.
+
+The exact report SHA256 is `8e2bd8944e9f387f2462af1dfeda07597e8f4a7e0fbb529ae61b52712194d256`.
+`approved.json.pixel_casts` binds the current cast source, generator, manifest
+and all 75 canonical SVG hashes. Existing ink-scene approvals are unchanged.
+The [owner implementation record](illustration-reviews/pixel-silhouettes-v5-owner.md)
+covers the 64px default, preservation checks, tests and build separately.
+
+All sixteen refined portraits are distinct within the revised set at every
+detail; the coarsest 8-detail still has some similarities to protected keepers.
+Independent blinking remains on its existing 2.5-second cadence. Browser checks
+remain disabled; the independent verdict covers frozen renders/source, while
+runtime tests and the production build are owner verification.

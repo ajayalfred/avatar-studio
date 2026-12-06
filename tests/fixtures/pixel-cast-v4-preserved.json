@@ -1,0 +1,47 @@
+{
+  "sourceVersion": "flat-pixels-v4",
+  "protectedAvatars": {
+    "mochi": "34483ab4484502c0e09fb71292437cd8e36612071a5391d736b51a9ff935b357",
+    "bean": "96d13c2041f38b0244ffdb9be6aacd7e34a4804da61907cedd20ffa4abe73798",
+    "cloud": "ace26277ed93539b1c1cfd84ace13dcc2281ef2a979ec43d25f6f707c0ea5859",
+    "beveled-rectangle": "46fda678c2b488da2f615f2348b79e968ae3789a648ea230f6e8ffaf556855ea",
+    "stamp": "a5c75c59970ca8e4b005a26a537d6df9e477e5fa3dd2fa6f195fcf70db19e2c0",
+    "sun": "766c22bf3d0065b09e66f339e996729ba617b58531499d3e6ccf377f9357437a",
+    "three-arm-octopus": "1c25a9f9c736a62f43e60696ae841937aaa04c8377ece5d4d615740dd2d0ad6a",
+    "fan": "3df21d3e1306c4dd8702a470d03127d621422aff450c810d56ae4928cb21fb22",
+    "wavy-cushion": "3be312e566b5f9960b1949b0113cc2506dd7ca5ba51937c3e83b3bef0a3a9110"
+  },
+  "facialLayers": {
+    "starfish": "ba019bd03385305578c963d5a2e37248174336d7420d33f9b48647977344ff64",
+    "circle": "f5069af0bab108dfabb90f12550a260f5a2159c16b41306915dbf0a0c6c4d901",
+    "blob": "774f1118fdd1b9d88654fb5e55157eaa5a59eff0b4e2e965602d7924242b7f7c",
+    "squircle": "b13aab81b72e16eb4d2a29cdc20c2b7e7040cbd2ac1f997c8216ca38f4123bad",
+    "mochi": "e7e47dbc883a949d356bbf7ab84499d2f51933da26e95edaaaf4693b8c525edc",
+    "rounded-diamond": "f5069af0bab108dfabb90f12550a260f5a2159c16b41306915dbf0a0c6c4d901",
+    "teardrop": "155d2bad784861ea9216b59675c2fd0112026107a823d1bf9211db48830515f2",
+    "bean": "ed20a265d5d689a637626992612a0ee988412efc259ee940360f362dd93b62f4",
+    "cloud": "2e5cce781017af3529dfc880d103440a8cb5df70344a12ebc1e05b0d1d4cafa7",
+    "four-petal-flower": "ed20a265d5d689a637626992612a0ee988412efc259ee940360f362dd93b62f4",
+    "soft-hexagon": "b13aab81b72e16eb4d2a29cdc20c2b7e7040cbd2ac1f997c8216ca38f4123bad",
+    "ring": "f5069af0bab108dfabb90f12550a260f5a2159c16b41306915dbf0a0c6c4d901",
+    "rounded-triangle": "4a12db01fe7bfa1948edeffb499075973231191dfc0cc9390bcc601b677de3a4",
+    "beveled-rectangle": "155d2bad784861ea9216b59675c2fd0112026107a823d1bf9211db48830515f2",
+    "tall-hexagon": "7642b81f72a704a94c54f351f728da5dcf3d7e09eeaf8ac197570efeda589d09",
+    "rounded-polygon": "ed20a265d5d689a637626992612a0ee988412efc259ee940360f362dd93b62f4",
+    "capsule": "f5069af0bab108dfabb90f12550a260f5a2159c16b41306915dbf0a0c6c4d901",
+    "soft-ticket": "2e5cce781017af3529dfc880d103440a8cb5df70344a12ebc1e05b0d1d4cafa7",
+    "stamp": "7642b81f72a704a94c54f351f728da5dcf3d7e09eeaf8ac197570efeda589d09",
+    "asymmetric-triangle": "a3235bf9722e479fa25f4564bb30308f74b68befd9fc1b79ecb74225e02e23d1",
+    "sun": "d9c5fc68eb57a81e41906d7e1baf603f78feb1064ef2cb2e0865ff5cac19872d",
+    "butterfly": "7642b81f72a704a94c54f351f728da5dcf3d7e09eeaf8ac197570efeda589d09",
+    "three-arm-octopus": "1b081a68db782c9240a8d5e0ea3a3fb6ce01e58d9acec3dcfd742ca4d6a6537f",
+    "fan": "ed20a265d5d689a637626992612a0ee988412efc259ee940360f362dd93b62f4",
+    "wavy-cushion": "2e5cce781017af3529dfc880d103440a8cb5df70344a12ebc1e05b0d1d4cafa7"
+  },
+  "facialOverrides": {
+    "starfish": {
+      "reason": "User requested Otto eyes and smile one native pixel higher on the symmetric starfish body.",
+      "sha256": "8a1e87437be9edea95d1edab35c2ec76b5b409d8086933f4b3c47f3b9c8fd302"
+    }
+  }
+}

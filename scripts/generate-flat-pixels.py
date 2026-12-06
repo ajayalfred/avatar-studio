@@ -35,6 +35,101 @@ BACKDROPS = [
     '#CFE7F8', '#FAEBC4', '#D9DDE3', '#C7E9D8', '#FAD9C4',
 ]
 
+# Pixel-authored contours emphasize each original idea instead of rounding all
+# of them into the same face. These are filled spans on the 16-unit design grid;
+# the same contours are sampled at every detail, then receive a one-cell rim.
+# The nine user-selected keepers deliberately stay on their original geometry.
+SILHOUETTES = {
+    'starfish': [
+        None, (7, 8), (6, 9), (6, 9), [(2, 3), (5, 10), (12, 13)], (1, 14), (1, 14), (2, 13),
+        (3, 12), (4, 11), (4, 11), (3, 12), (2, 13), [(2, 6), (9, 13)], [(3, 5), (10, 12)], None,
+    ],
+    'circle': [
+        None, None, (5, 10), (3, 12), (2, 13), (2, 13), (1, 14), (1, 14),
+        (1, 14), (1, 14), (2, 13), (2, 13), (3, 12), (5, 10), None, None,
+    ],
+    'blob': [
+        None, None, [(4, 6), (9, 11)], (3, 12), (2, 13), (1, 14), (1, 14), (2, 13),
+        (2, 13), (1, 14), (1, 14), (2, 13), (3, 12), [(4, 6), (9, 11)], None, None,
+    ],
+    'squircle': [
+        None, None, (3, 12), (2, 13), (2, 13), (2, 13), (2, 13), (2, 13),
+        (2, 13), (2, 13), (2, 13), (2, 13), (2, 13), (3, 12), None, None,
+    ],
+    'rounded-diamond': [
+        None, (7, 8), (6, 9), (5, 10), (4, 11), (3, 12), (2, 13), (1, 14),
+        (1, 14), (2, 13), (3, 12), (4, 11), (5, 10), (6, 9), (7, 8), None,
+    ],
+    'teardrop': [
+        None, (7, 8), (7, 8), (6, 9), (6, 9), (5, 10), (4, 11), (3, 12),
+        (2, 13), (2, 13), (2, 13), (2, 13), (3, 12), (5, 10), None, None,
+    ],
+    'four-petal-flower': [
+        None, (6, 9), (5, 10), (5, 10), (6, 9), (2, 13), (1, 14), (1, 14),
+        (1, 14), (2, 13), (5, 10), (5, 10), (5, 10), (6, 9), None, None,
+    ],
+    'soft-hexagon': [
+        None, None, (4, 11), (3, 12), (2, 13), (1, 14), (1, 14), (1, 14),
+        (1, 14), (1, 14), (1, 14), (2, 13), (3, 12), (4, 11), None, None,
+    ],
+    'ring': [
+        None, None, (5, 10), (3, 12), (2, 13), (1, 14), (1, 14), (1, 14),
+        (1, 14), (1, 14), (1, 14), (2, 13), (3, 12), (5, 10), None, None,
+    ],
+    'rounded-triangle': [
+        None, None, (7, 8), (6, 9), (6, 9), (5, 10), (5, 10), (4, 11),
+        (4, 11), (3, 12), (3, 12), (2, 13), (2, 13), (3, 12), None, None,
+    ],
+    'tall-hexagon': [
+        None, (7, 8), (5, 10), (3, 12), (3, 12), (3, 12), (3, 12), (3, 12),
+        (3, 12), (3, 12), (3, 12), (3, 12), (3, 12), (5, 10), (7, 8), None,
+    ],
+    'rounded-polygon': [
+        None, None, (5, 10), (3, 12), (3, 12), (2, 13), (1, 14), (1, 14),
+        (1, 14), (1, 14), (2, 13), (3, 12), (3, 12), (5, 10), None, None,
+    ],
+    'capsule': [
+        None, (6, 9), (4, 11), (3, 12), (3, 12), (3, 12), (3, 12), (3, 12),
+        (3, 12), (3, 12), (3, 12), (3, 12), (3, 12), (4, 11), (6, 9), None,
+    ],
+    'soft-ticket': [
+        None, None, (3, 12), (2, 13), (1, 14), (1, 14), (2, 13), (3, 12),
+        (3, 12), (2, 13), (1, 14), (1, 14), (2, 13), (3, 12), None, None,
+    ],
+    'asymmetric-triangle': [
+        None, None, (5, 6), (5, 7), (5, 8), (4, 9), (4, 10), (4, 11),
+        (3, 12), (3, 12), (3, 13), (2, 13), (2, 14), (3, 13), None, None,
+    ],
+    'butterfly': [
+        None, [(3, 4), (11, 12)], [(2, 5), (10, 13)], [(1, 5), (10, 14)], (1, 14), (1, 14), (2, 13), (3, 12),
+        (4, 11), (3, 12), (2, 13), (2, 13), [(3, 6), (9, 12)], [(4, 5), (10, 11)], None, None,
+    ],
+}
+
+# At eight cells, independently preserve the few turns that identify each
+# small body. Every span stays inside the outline's one-cell margin.
+COARSE_SILHOUETTES = {
+    'starfish': [None, (3, 4), (1, 6), (2, 5), (2, 5), (1, 6), [(1, 2), (5, 6)], None],
+    'circle': [None, (2, 5), (1, 6), (1, 6), (1, 6), (1, 6), (2, 5), None],
+    'blob': [None, [(2, 2), (5, 5)], (1, 6), (1, 6), (1, 6), (1, 6), (2, 5), None],
+    'rounded-diamond': [None, (3, 4), (2, 5), (1, 6), (1, 6), (2, 5), (3, 4), None],
+    'four-petal-flower': [None, (3, 4), (3, 4), (1, 6), (1, 6), (3, 4), (3, 4), None],
+    'soft-hexagon': [None, None, (2, 5), (1, 6), (1, 6), (2, 5), None, None],
+    'tall-hexagon': [None, (3, 4), (2, 5), (2, 5), (2, 5), (2, 5), (3, 4), None],
+    'rounded-polygon': [None, (3, 4), (2, 5), (1, 6), (1, 6), (1, 6), (3, 4), None],
+    'capsule': [None, (2, 5), (2, 5), (2, 5), (2, 5), (2, 5), (2, 5), None],
+    'soft-ticket': [None, (1, 6), (1, 6), (2, 5), (2, 5), (1, 6), (1, 6), None],
+}
+
+
+def span_contains(row, x):
+    spans = row if isinstance(row, list) else [row] if row else []
+    return any(left <= x < right + 1 for left, right in spans)
+
+
+def silhouette_contains(shape, x, y):
+    return span_contains(SILHOUETTES[shape][int(y)], x)
+
 
 def mix(color, target, amount):
     a = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
@@ -61,7 +156,8 @@ def sprite(shape, points, n):
         row = []
         for x in range(n):
             px, py = (x + .5) * step - 180, (y + .5) * step - 180
-            occupied = contains(points, px, py)
+            occupied = (silhouette_contains(shape, (x + .5) * 16 / n, (y + .5) * 16 / n)
+                        if shape in SILHOUETTES else contains(points, px, py))
             if shape == 'ring' and (px / 70) ** 2 + ((py + 75) / 18) ** 2 < 1:
                 occupied = False
             row.append(occupied)
@@ -71,6 +167,14 @@ def sprite(shape, points, n):
     # Bean and Ziggy retain the asymmetric profiles that identify their originals.
     if shape not in ['bean', 'asymmetric-triangle']:
         mask = [[row[x] or row[n - 1 - x] for x in range(n)] for row in mask]
+    if n == 8 and shape in SILHOUETTES:
+        # Keep a cell for the external outline on every side. Sampling a
+        # 16-unit contour at eight cells can otherwise put fill on the edge.
+        for edge in range(n):
+            mask[0][edge] = mask[n - 1][edge] = False
+            mask[edge][0] = mask[edge][n - 1] = False
+        if shape in COARSE_SILHOUETTES:
+            mask = [[span_contains(row, x) for x in range(n)] for row in COARSE_SILHOUETTES[shape]]
     if shape == 'stamp' and n >= 12:
         occupied_rows = [y for y in range(n) if any(mask[y])]
         first, last = occupied_rows[0], occupied_rows[-1]
@@ -150,6 +254,8 @@ def sprite(shape, points, n):
     # Store an unpainted face area underneath every removable facial part.
     layers['body'] = [row[:] for row in cells]
     eye_y = 8 if shape in ['rounded-triangle', 'asymmetric-triangle'] else 7
+    if shape == 'starfish':
+        eye_y -= 1
     owner = 'eyes'
     if n == 16:
         eye_x = 5 if shape == 'rounded-triangle' else 4
@@ -178,13 +284,16 @@ def sprite(shape, points, n):
             top = eye_y + 3
             rect('i', 7, top, 7, top + 1)
         elif mouth_style in ['happy', 'calm']:
-            put('i', 6, 10)
-            put('i', 7, 11)
+            mouth_lift = 1 if shape == 'starfish' else 0
+            put('i', 6, 10 - mouth_lift)
+            put('i', 7, 11 - mouth_lift)
         else:
             put('i', 7, 11)
     else:
         # Keep the expression's main eye/mouth relationship at coarser detail.
         left, top = n // 2 - 2, n // 2 - 1
+        if shape == 'starfish':
+            top -= 1
         if shape == 'asymmetric-triangle' and n == 8:
             top += 1
         height = 2 if n == 12 and eye_style in ['curious', 'focused', 'attentive', 'bright'] else 1
@@ -192,6 +301,8 @@ def sprite(shape, points, n):
             paint('i', left, y)
         owner = 'mouth'
         mouth_y = n // 2 + 2 if n == 12 else n // 2 + 1
+        if shape == 'starfish':
+            mouth_y -= 1
         paint('i', n // 2 - 1, mouth_y)
         if n == 12 and mouth_style == 'curious':
             paint('i', n // 2 - 1, mouth_y + 1)
@@ -232,7 +343,7 @@ for index, (shape, name, color, points) in enumerate(geometry.shape_catalog()):
         'layers': {n: art['layers'] for n, art in artwork.items()},
         'anchors': {n: art['anchors'] for n, art in artwork.items()},
     })
-result = {'version': 'flat-pixels-v4', 'details': DETAILS, 'avatars': avatars}
+result = {'version': 'flat-pixels-v5', 'details': DETAILS, 'avatars': avatars}
 destination = ROOT / 'src/pixel-omni/flat-cast.generated.json'
 destination.write_text(json.dumps(result, separators=(',', ':')) + '\n')
 print(f'Generated {len(avatars)} Flat 2D pixel avatars at {DETAILS}: {destination.relative_to(ROOT)}')
