@@ -70,6 +70,37 @@ try {
     parsed.window.close();
   }
 
+  const backgroundOptions = { backgroundColor: '#123456', backgroundOpacity: 0.25, backgroundRadius: 0 };
+  for (const markup of [renderToStaticMarkup(h(PixelOmni, { avatar: otto, animated: false, ...backgroundOptions })),
+    output.pixelSvg(otto, backgroundOptions)]) {
+    const parsed = new JSDOM(markup, { contentType: 'image/svg+xml' });
+    const tile = parsed.window.document.querySelector('rect');
+    assert.equal(tile.getAttribute('fill'), '#123456');
+    assert.equal(tile.getAttribute('fill-opacity'), '0.25');
+    assert.equal(tile.getAttribute('rx'), '0');
+    assert([...parsed.window.document.querySelectorAll('path')].every(node => !node.hasAttribute('opacity') && !node.hasAttribute('fill-opacity')),
+      'background transparency does not affect avatar or scene paths');
+    parsed.window.close();
+  }
+  const clamped = new JSDOM(output.pixelSvg(otto, { backgroundOpacity: 2, backgroundRadius: 100 }), { contentType: 'image/svg+xml' });
+  assert.equal(clamped.window.document.querySelector('rect').getAttribute('rx'), '11');
+  assert.equal(clamped.window.document.querySelector('rect').getAttribute('fill-opacity'), null, 'full opacity is the default');
+  clamped.window.close();
+  const oldDocument = Object.getOwnPropertyDescriptor(globalThis, 'document'), paints = [];
+  const context = { globalAlpha: 1, beginPath() {}, roundRect(...args) { this.rounded = args; },
+    fill() { paints.push({ color: this.fillStyle, alpha: this.globalAlpha, rounded: this.rounded }); },
+    fillRect() { paints.push({ alpha: this.globalAlpha }); } };
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement() {
+    return { getContext: () => context, toBlob: callback => callback(new Blob(['png'])) };
+  } } });
+  try {
+    await output.pixelPng(otto, { ...backgroundOptions, scale: 2 });
+    assert.deepEqual(paints[0], { color: '#123456', alpha: 0.25, rounded: [0, 0, 44, 44, 0] });
+    assert(paints.length > 1 && paints.slice(1).every(paint => paint.alpha === 1), 'PNG foreground pixels remain opaque');
+  } finally {
+    if (oldDocument) Object.defineProperty(globalThis, 'document', oldDocument); else delete globalThis.document;
+  }
+
   await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, type PixelScene } from '@omnitar/pixel';
 import { otto } from '@omnitar/pixel/avatars/otto';
 import { avatars } from '@omnitar/pixel/avatars';
@@ -77,9 +108,10 @@ import { createPixelIdentity } from '@omnitar/pixel/generator';
 import { scenes } from '@omnitar/pixel/catalog';
 import { pixelSvg, pixelPng } from '@omnitar/pixel/export';
 const scene: PixelScene = 'reading';
-export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background aria-label="Reading" />;
+export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background
+  backgroundColor="#123456" backgroundOpacity={0.5} backgroundRadius={3} aria-label="Reading" />;
 export const seeded = createPixelIdentity('agent-87');
-export const still = pixelSvg(avatars[0], {scene});
+export const still = pixelSvg(avatars[0], {scene, backgroundColor: '#123456', backgroundOpacity: 0.5, backgroundRadius: 3});
 export const png = () => pixelPng(otto, {detail: 8, scene});
 export const available = scenes;
 `);
@@ -123,6 +155,15 @@ export const available = scenes;
   assert.equal(frames.size, 1, 'duplicate instances and StrictMode share one clock');
   const svg = doc.querySelector('svg'), eyes = svg.querySelector('[data-pixel-part="eye-left"]');
   tick(0); tick(700);
+  assert.equal(svg.dataset.pixelState, 'reading');
+  const foregroundBefore = svg.querySelector('[data-pixel-action]').innerHTML, clockBefore = [...frames.keys()];
+  await render({ scene: 'reading', ...backgroundOptions });
+  assert.equal(doc.querySelector('svg'), svg);
+  assert.equal(svg.querySelector('[data-pixel-part="eye-left"]'), eyes);
+  assert.equal(svg.querySelector('[data-pixel-action]').innerHTML, foregroundBefore);
+  assert.deepEqual([...frames.keys()], clockBefore, 'background styling does not restart playback');
+  assert.equal(svg.querySelector('rect').getAttribute('fill-opacity'), '0.25');
+  assert.equal(svg.querySelector('rect').getAttribute('rx'), '0');
   assert.equal(svg.dataset.pixelState, 'reading');
   await render({ scene: 'working', size: 64, background: false });
   assert.equal(doc.querySelector('svg'), svg);

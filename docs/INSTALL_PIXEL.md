@@ -18,6 +18,8 @@ or illustration packages.
    `otto` from `@omnitar/pixel/avatars/otto`. No stylesheet import is required.
    Use `scene` for the current activity, `animated={false}` for stills, and
    `background={false}` for a transparent tile. In Next.js, use a client wrapper.
+   When enabled, customize the tile with `backgroundColor`, `backgroundOpacity`
+   (0–1) and `backgroundRadius` (native grid units). These also work with exports.
 5. Use `@omnitar/pixel/generator` only when arbitrary seeds are needed. It returns
    definitions accepted by the same component. Use `@omnitar/pixel/catalog` for
    lists of names and scenes without loading the generator. SVG/PNG helpers are

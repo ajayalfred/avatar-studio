@@ -73,11 +73,26 @@ not depend on the separate Flat 2D package.
 | `animated` | `true` | Blinking, activity loops and scene transitions. False shows an open-eye still with no animation scheduler. |
 | `active` | `true` | False releases playback and shows a still; useful for app-controlled tabs. Re-enabling resumes the retained controller state. |
 | `background` | `true` | Show the avatar's pastel tile. False gives a transparent backdrop. |
+| `backgroundColor` | Avatar's background | Override the tile fill color. |
+| `backgroundOpacity` | `1` | Tile-only opacity, clamped to `0`–`1`. Avatar and scene objects remain opaque. |
+| `backgroundRadius` | `floor(native sprite width / 4)` | Corner radius in native SVG grid units, clamped to `0`–half the tile width. Use `0` for square corners. |
 | `transition` | `"dissolve"` | `"dissolve"` or `"beam"`; existing 650ms pixel transport for every scene change. |
 | `decorative` | `false` | Hide the SVG from assistive technology. |
 | `aria-label` | Avatar name | Override the accessible name. Other SVG accessibility attributes are forwarded. |
 | `className`, `style` | — | Customize this SVG without styling the host application. |
 | `ref` | — | Access the SVG element; use props to select playback. |
+
+```tsx
+<PixelOmni avatar={otto} size={48} background
+  backgroundColor="#C0E7E4" backgroundOpacity={0.5} backgroundRadius={4} />
+```
+
+The existing radius defaults remain unchanged: `4` grid units at 16 detail,
+`3` at 12 detail and `2` at 8 detail. For Otto's 22-unit tile at 48px, a radius
+of `4` appears as approximately `8.7px`. Radius scales with display size. Opacity
+and radius accept finite numbers. These props affect only the background tile;
+changing them preserves the mounted avatar and animation playback. The Studio's
+Tile background switch still starts off on page load.
 
 Scenes: `default`, `reading`, `searching`, `thinking`, `percolating`, `puzzling`,
 `working`, `cooking`, `crunching`, `brewing`, `noodling`, `checking`, `waiting`.
@@ -131,6 +146,10 @@ import { pixelSvg, pixelPng } from '@omnitar/pixel/export';
 const svg = pixelSvg(otto, { scene: 'reading', detail: 16, size: 320, background: false });
 const png = await pixelPng(otto, { scene: 'reading', detail: 16, scale: 16 });
 ```
+
+Both export helpers also accept `backgroundColor`, `backgroundOpacity` and
+`backgroundRadius` with the same units and defaults. PNG colors must be directly
+usable by the browser canvas; resolve CSS variables to colors before exporting.
 
 SVG export is DOM-free. PNG export needs a browser canvas and returns a Blob;
 `scale` multiplies each native tile pixel. Both capture the selected scene's

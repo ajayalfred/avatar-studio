@@ -1,12 +1,15 @@
 import { pixelFramePaths } from './poses.js';
 import { scenePixelFrame } from './activities.js';
+import { pixelBackground } from './background.js';
 
 const escapeXml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
 
 /** A standalone SVG, with the original pastel tile and whole-pixel outline. */
-export function renderPixelSvg(identity, art, { detail = 16, size = 320, background = true, action = 'default' } = {}) {
-  const { n, tile, paths, layers } = art;
-  const backdrop = background ? `<rect width="${tile}" height="${tile}" rx="${Math.floor(n / 4)}" fill="${identity.background}" shape-rendering="geometricPrecision"/>` : '';
+export function renderPixelSvg(identity, art, { detail = 16, size = 320, background = true, action = 'default', ...backgroundOptions } = {}) {
+  const { tile, paths, layers } = art;
+  const tileStyle = pixelBackground(identity, art, backgroundOptions);
+  const opacity = tileStyle.opacity === 1 ? '' : ` fill-opacity="${tileStyle.opacity}"`;
+  const backdrop = background ? `<rect width="${tile}" height="${tile}" rx="${tileStyle.radius}" fill="${escapeXml(tileStyle.color)}"${opacity} shape-rendering="geometricPrecision"/>` : '';
   const paint = paths => Object.entries(paths).map(([role, d]) => `<path d="${d}" fill="${identity.colors[role]}"/>`).join('');
   const reading = action !== 'default' ? scenePixelFrame(identity, art, action, 3) : null;
   const foreground = reading ? Object.entries(pixelFramePaths(reading)).map(([role, d]) => `<path d="${d}" fill="${reading.colors[role]}"/>`).join('') : layers ? layers.map(layer => `<g data-pixel-part="${layer.id}">${paint(layer.paths)}</g>`).join('') : paint(paths);
@@ -24,17 +27,20 @@ export function downloadFile(blob, filename) {
   URL.revokeObjectURL(url);
 }
 
-export async function renderPixelPng(identity, art, { detail = 16, background = true, scale = 16, action = 'default' } = {}) {
-  const { n, tile } = art;
+export async function renderPixelPng(identity, art, { detail = 16, background = true, scale = 16, action = 'default', ...backgroundOptions } = {}) {
+  const { tile } = art;
+  const tileStyle = pixelBackground(identity, art, backgroundOptions);
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = tile * scale;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('PNG export is unavailable in this browser.');
   if (background) {
-    ctx.fillStyle = identity.background;
+    ctx.fillStyle = tileStyle.color;
+    ctx.globalAlpha = tileStyle.opacity;
     ctx.beginPath();
-    ctx.roundRect(0, 0, canvas.width, canvas.height, Math.floor(n / 4) * scale);
+    ctx.roundRect(0, 0, canvas.width, canvas.height, tileStyle.radius * scale);
     ctx.fill();
+    ctx.globalAlpha = 1;
   }
   const frame = scenePixelFrame(identity, art, action, 3);
   for (const {x, y, role} of frame.pixels) { ctx.fillStyle = frame.colors[role]; ctx.fillRect(x * scale, y * scale, scale, scale); }

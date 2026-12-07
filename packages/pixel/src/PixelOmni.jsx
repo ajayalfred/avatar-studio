@@ -4,18 +4,21 @@ import { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef } fr
 import { bindPixelAction } from '../../../src/pixel-omni/motion.js';
 import { actionPixelFrame, PIXEL_ACTIONS, PIXEL_ACTION_COLORS } from '../../../src/pixel-omni/activities.js';
 import { pixelFramePaths } from '../../../src/pixel-omni/poses.js';
+import { pixelBackground } from '../../../src/pixel-omni/background.js';
 import { getArtwork } from './definition.js';
 
 /** The same canonical pixel artwork and motion used by the Studio. */
 export const PixelOmni = forwardRef(function PixelOmni({
   avatar, detail = 16, size = 48, scene = 'default', animated = true,
   active = true, background = true, transition = 'dissolve', decorative = false,
+  backgroundColor, backgroundOpacity, backgroundRadius,
   className, style, 'aria-label': label, ...svgProps
 }, forwardedRef) {
   const artwork = getArtwork(avatar, detail);
   if (!PIXEL_ACTIONS.some(item => item.id === scene)) throw new RangeError(`Unknown Pixel Omni scene: ${scene}`);
   if (!['dissolve', 'beam'].includes(transition)) throw new RangeError('Pixel transition must be dissolve or beam.');
-  const { n, tile, paths, layers } = artwork;
+  const { tile, paths, layers } = artwork;
+  const tileStyle = pixelBackground(avatar, artwork, { backgroundColor, backgroundOpacity, backgroundRadius });
   const ref = useRef(null), instance = useId();
   useImperativeHandle(forwardedRef, () => ref.current, []);
   const foreground = useMemo(() => scene === 'default' ? {} : pixelFramePaths(actionPixelFrame(avatar, artwork, scene, 3)),
@@ -42,7 +45,8 @@ export const PixelOmni = forwardRef(function PixelOmni({
     width={size} height={size} shapeRendering="crispEdges" data-pixel-avatar={avatar.seed}
     className={className} style={{ display: 'block', flexShrink: 0, imageRendering: 'pixelated', ...style }}
     role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : label ?? avatar.name} aria-hidden={decorative || undefined}>
-    {background && <rect width={tile} height={tile} rx={Math.floor(n / 4)} fill={avatar.background} shapeRendering="geometricPrecision" />}
+    {background && <rect width={tile} height={tile} rx={tileStyle.radius} fill={tileStyle.color}
+      fillOpacity={tileStyle.opacity} shapeRendering="geometricPrecision" />}
     <g data-pixel-rest="">
       {layers ? layers.map(layer => <g key={layer.id} data-pixel-part={layer.id}>
         {Object.entries(layer.paths).map(([role, d]) => <path key={role} data-pixel-role={role} d={d} fill={avatar.colors[role]} />)}

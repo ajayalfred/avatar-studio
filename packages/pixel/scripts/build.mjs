@@ -53,7 +53,7 @@ try {
   const componentEntry = path.join(dist, 'index.js');
   await writeFile(componentEntry, `'use client';\n${await readFile(componentEntry, 'utf8')}`);
   await cp(path.join(pkg, 'src/types.d.ts'), path.join(dist, 'types.d.ts'));
-  await writeFile(path.join(dist, 'index.d.ts'), `export type { PixelDetail, PixelScene, PixelTransition, PixelAvatarDefinition, PixelOmniProps, PixelOmniComponent } from './types.js';
+  await writeFile(path.join(dist, 'index.d.ts'), `export type { PixelDetail, PixelScene, PixelTransition, PixelAvatarDefinition, PixelBackgroundOptions, PixelOmniProps, PixelOmniComponent } from './types.js';
 import type { PixelOmniComponent, PixelDetail, PixelScene } from './types.js';
 export declare const PixelOmni: PixelOmniComponent;
 export declare const PIXEL_DETAILS: readonly PixelDetail[];

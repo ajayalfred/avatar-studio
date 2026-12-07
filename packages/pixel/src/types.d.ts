@@ -29,7 +29,17 @@ export interface PixelAvatarDefinition {
   readonly frames: Readonly<Record<PixelDetail, PixelArtwork>>;
 }
 
-export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height' | 'color' | 'size'> {
+export interface PixelBackgroundOptions {
+  background?: boolean;
+  /** Tile fill color; defaults to the avatar's original pastel background. */
+  backgroundColor?: string;
+  /** Tile-only opacity, clamped to 0–1. Defaults to 1. */
+  backgroundOpacity?: number;
+  /** Native SVG grid units; defaults to floor(native sprite width / 4). Clamped to 0–half the tile width. */
+  backgroundRadius?: number;
+}
+
+export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height' | 'color' | 'size'>, PixelBackgroundOptions {
   avatar: PixelAvatarDefinition;
   detail?: PixelDetail;
   size?: number | string;
@@ -38,7 +48,6 @@ export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children'
   animated?: boolean;
   /** False suspends playback and shows the selected scene's still pose. */
   active?: boolean;
-  background?: boolean;
   transition?: PixelTransition;
   decorative?: boolean;
   className?: string;
@@ -47,10 +56,9 @@ export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children'
 
 export type PixelOmniComponent = ForwardRefExoticComponent<PixelOmniProps & RefAttributes<SVGSVGElement>>;
 
-export interface PixelExportOptions {
+export interface PixelExportOptions extends PixelBackgroundOptions {
   detail?: PixelDetail;
   size?: number;
-  background?: boolean;
   /** Export a still of this scene, defaulting to the default avatar. */
   scene?: PixelScene;
   /** Native pixel multiplier for PNG, default 16. */
