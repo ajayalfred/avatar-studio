@@ -9,6 +9,7 @@ import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../../../src/pixel
 import { createPixelIdentity, getPixelArtwork } from '../../../src/pixel-omni/generator.js';
 import { PIXEL_ACTIONS } from '../../../src/pixel-omni/activities.js';
 import { PIXEL_DETAILS, PIXEL_SIZES } from '../src/definition.js';
+import { fitPrimaryPortrait } from '../../../src/pixel-omni/placement.js';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const pkg = path.join(root, 'packages/pixel'), dist = path.join(pkg, 'dist');
@@ -26,7 +27,7 @@ try {
     const name = identity.name.toLowerCase();
     if (!/^[a-z]+$/.test(name) || names.has(name)) throw new Error(`Invalid/duplicate pixel avatar import: ${name}`);
     names.add(name);
-    const definition = { ...identity, frames: Object.fromEntries(PIXEL_DETAILS.map(detail => [detail, getPixelArtwork(identity, detail)])) };
+    const definition = { ...identity, frames: Object.fromEntries(PIXEL_DETAILS.map(detail => [detail, fitPrimaryPortrait(getPixelArtwork(identity, detail))])) };
     const source = path.join(scratch, `avatars/${name}.js`);
     await writeFile(source, `export const ${name} = ${JSON.stringify(definition)};\n`);
     entries[`avatars/${name}`] = source;

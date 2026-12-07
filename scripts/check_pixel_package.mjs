@@ -12,7 +12,9 @@ import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
 import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
 import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
-import { createPixelIdentity, getPixelArtwork, pixelSvg } from '../src/pixel-omni/generator.js';
+import { createPixelIdentity, getPixelArtwork } from '../src/pixel-omni/generator.js';
+import { renderPixelSvg } from '../src/pixel-omni/export-artwork.js';
+import { actionPixelFrame, blinkPixelFrame } from '../src/pixel-omni/activities.js';
 
 const root = path.resolve('.'), fixture = await mkdtemp(path.join(tmpdir(), 'pixel-consumer-'));
 let dom, mounted;
@@ -50,9 +52,26 @@ try {
     const individual = await imported(`avatars/${avatar.name.toLowerCase()}.js`);
     assert.equal(individual[avatar.name.toLowerCase()], avatar, 'individual and aggregate imports share definitions');
     for (const detail of PIXEL_DETAILS) {
-      assert.deepEqual(avatar.frames[detail], getPixelArtwork(identity, detail), `${avatar.name}/${detail} exact canonical pixels, layers, anchors and rim`);
+      const art = avatar.frames[detail], { placement, ...unchangedArtwork } = art;
+      const original = getPixelArtwork(identity, detail);
+      assert.deepEqual(unchangedArtwork, original, `${avatar.name}/${detail} exact canonical pixels, layers, anchors and rim`);
+      assert(placement.scale > 0 && Number.isFinite(placement.scale), 'portrait presentation has one uniform scale');
+      for (const closed of [false, true]) {
+        const raw = blinkPixelFrame(identity, original, closed), placed = blinkPixelFrame(avatar, art, closed);
+        assert.deepEqual(placed.pixels, raw.pixels, `${avatar.name}/${detail} keeps every open/blinking native pixel without resampling`);
+        assert.deepEqual(placed.layers[0].placement, placement);
+        const xs = placed.pixels.map(p => p.x), ys = placed.pixels.map(p => p.y);
+        const left = Math.min(...xs) * placement.scale + placement.x, right = (Math.max(...xs) + 1) * placement.scale + placement.x;
+        const top = Math.min(...ys) * placement.scale + placement.y, bottom = (Math.max(...ys) + 1) * placement.scale + placement.y;
+        assert(Math.abs(left - (art.tile - right)) < 1e-9, `${avatar.name}/${detail} is horizontally centered`);
+        assert(Math.abs(top / art.tile - 0.18) < 1e-9 && Math.abs((art.tile - bottom) / art.tile - 0.18) < 1e-9,
+          `${avatar.name}/${detail} shares the exact 18% top and bottom inset`);
+        assert(left >= 0 && top >= 0 && right <= art.tile && bottom <= art.tile, 'the complete silhouette remains inside its tile');
+      }
+      for (const scene of PIXEL_SCENES.filter(scene => scene.id !== 'default')) assert.deepEqual(
+        actionPixelFrame(avatar, art, scene.id, 3), actionPixelFrame(identity, original, scene.id, 3), 'scene object geometry and corner anchors are unchanged');
       for (const scene of PIXEL_SCENES) assert.equal(output.pixelSvg(avatar, { detail, scene: scene.id }),
-        pixelSvg(identity, { detail, action: scene.id }), `${avatar.name}/${detail}/${scene.id} canonical still export`);
+        renderPixelSvg(identity, art, { detail, action: scene.id }), `${avatar.name}/${detail}/${scene.id} canonical still export`);
       const markup = renderToStaticMarkup(h(PixelOmni, { avatar, detail, animated: false }));
       assert(markup.includes(`viewBox="0 0 ${avatar.frames[detail].tile} ${avatar.frames[detail].tile}"`));
     }
@@ -60,6 +79,8 @@ try {
   const cat = await generator.createPixelIdentity('agent-87');
   assert.equal(cat.name, 'pink cat');
   for (const detail of PIXEL_DETAILS) assert.deepEqual(cat.frames[detail], getPixelArtwork(await createPixelIdentity('agent-87'), detail));
+  for (const avatar of avatars.filter(avatar => avatar.kind !== 'flat')) assert.deepEqual(
+    (await generator.createPixelIdentity(avatar.seed)).frames, avatar.frames, 'Studio seeded primary avatars match individual package imports');
   for (const scene of PIXEL_SCENES) {
     const markup = renderToStaticMarkup(h(PixelOmni, { avatar: otto, scene: scene.id, animated: false }));
     const parsed = new JSDOM(markup, { contentType: 'image/svg+xml' });
@@ -154,8 +175,13 @@ export const available = scenes;
   await render({ scene: 'reading' });
   assert.equal(frames.size, 1, 'duplicate instances and StrictMode share one clock');
   const svg = doc.querySelector('svg'), eyes = svg.querySelector('[data-pixel-part="eye-left"]');
-  tick(0); tick(700);
+  assert.equal(svg.querySelector('[data-pixel-transport-avatar]').getAttribute('transform'), svg.querySelector('[data-pixel-rest]').getAttribute('transform'),
+    'the transport portrait retains its normalized fit');
+  tick(0); tick(325);
+  assert([...svg.querySelectorAll('[data-pixel-action] path')].every(path => !path.getAttribute('d')), 'layered transports keep the clear midpoint');
+  tick(700);
   assert.equal(svg.dataset.pixelState, 'reading');
+  assert.equal(svg.querySelector('[data-pixel-transport-avatar]').style.display, 'none', 'transport artwork hides after the scene arrives');
   const foregroundBefore = svg.querySelector('[data-pixel-action]').innerHTML, clockBefore = [...frames.keys()];
   await render({ scene: 'reading', ...backgroundOptions });
   assert.equal(doc.querySelector('svg'), svg);

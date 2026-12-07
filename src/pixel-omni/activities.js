@@ -1,5 +1,6 @@
 import { defaultPixelFrame, readingPixelFrame, READING_COLORS } from './poses.js';
 import { drawPromptScene } from './prompt-scenes.js';
+import { portraitFrame } from './placement.js';
 
 export const PIXEL_ACTIONS = Object.freeze([
   ['default', 'DEFAULT'], ['reading', 'READING'], ['searching', 'SEARCHING'],
@@ -195,7 +196,7 @@ export function blinkPixelFrame(identity,art,closed=false){
       const squeeze=top===bottom, start=squeeze?(left<art.n/2?right:left):left,end=squeeze?start:right;
       for(let x=start;x<=end;x++)if(art.cells[bottom*art.n+x]!=='.')grid[bottom*art.n+x]=ink;
     }
-    return {...frame,pixels:grid.flatMap((role,index)=>role==='.'?[]:[{x:index%art.n+art.pad,y:Math.floor(index/art.n)+art.pad,role}]).concat(art.overflow||[])};
+    return portraitFrame(art,{...frame,pixels:grid.flatMap((role,index)=>role==='.'?[]:[{x:index%art.n+art.pad,y:Math.floor(index/art.n)+art.pad,role}]).concat(art.overflow||[])});
   });
 }
 
@@ -208,5 +209,6 @@ export function scenePixelFrame(identity, art, action = 'default', step = 3, clo
   const foreground = actionPixelFrame(identity, art, action, step);
   const pixels = new Map(base.pixels.map(p => [`${p.x}:${p.y}`, p]));
   for (const p of foreground.pixels) pixels.set(`${p.x}:${p.y}`, p);
-  return { tile: art.tile, colors: { ...base.colors, ...foreground.colors }, pixels: [...pixels.values()] };
+  return { tile: art.tile, colors: { ...base.colors, ...foreground.colors }, pixels: [...pixels.values()],
+    ...(base.layers ? { layers: [...base.layers, { ...foreground, kind: 'foreground' }] } : {}) };
 }

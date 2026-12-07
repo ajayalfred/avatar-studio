@@ -31,6 +31,15 @@ React peer dependency, DOM-free server imports and per-document animation cleanu
 Do not add a dependency on the Flat 2D, Hairline or ink illustration packages.
 The archive workflow is available now; npm publication requires separate user
 authorization. Package builds need no Python or regeneration of approved art.
+Primary-group pixel portraits fit their visible silhouettes into one invisible
+box at all three details: 64% of tile height, with exact18% top/bottom insets
+and horizontal centering. Use one uniform vector scale per portrait, preserving
+its proportions and authored pixels without raster resampling; side margins
+vary with aspect ratio. Keep source grids, palettes, faces and tile dimensions.
+Blinks, transports and exports retain this presentation fit. Portraits and
+foreground objects use separate transport layers so scene objects keep their
+existing size and corner anchor. Seed mapping and non-primary sprites are unchanged.
+
 After changing/regenerating pixel artwork, run `npm run build:pixel` to refresh
 the package's individual avatar definitions. Vite uses package source aliases
 for renderer, motion, generator and export edits. Fresh clones also need this

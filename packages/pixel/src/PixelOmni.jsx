@@ -5,6 +5,7 @@ import { bindPixelAction } from '../../../src/pixel-omni/motion.js';
 import { actionPixelFrame, PIXEL_ACTIONS, PIXEL_ACTION_COLORS } from '../../../src/pixel-omni/activities.js';
 import { pixelFramePaths } from '../../../src/pixel-omni/poses.js';
 import { pixelBackground } from '../../../src/pixel-omni/background.js';
+import { portraitTransform } from '../../../src/pixel-omni/placement.js';
 import { getArtwork } from './definition.js';
 
 /** The same canonical pixel artwork and motion used by the Studio. */
@@ -36,6 +37,7 @@ export const PixelOmni = forwardRef(function PixelOmni({
     svg.querySelector('[data-pixel-rest]').style.display = '';
     svg.querySelector('[data-pixel-blink]').style.display = 'none';
     svg.querySelector('[data-pixel-action]').style.display = scene === 'default' ? 'none' : '';
+    svg.querySelector('[data-pixel-transport-avatar]').style.display = 'none';
     for (const path of svg.querySelectorAll('[data-action-role]')) path.setAttribute('d', foreground[path.dataset.actionRole] || '');
     svg.dataset.pixelState = scene;
     svg.dataset.pixelBlink = 'open';
@@ -47,15 +49,19 @@ export const PixelOmni = forwardRef(function PixelOmni({
     role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : label ?? avatar.name} aria-hidden={decorative || undefined}>
     {background && <rect width={tile} height={tile} rx={tileStyle.radius} fill={tileStyle.color}
       fillOpacity={tileStyle.opacity} shapeRendering="geometricPrecision" />}
-    <g data-pixel-rest="">
+    <g data-pixel-rest="" transform={portraitTransform(artwork)}>
       {layers ? layers.map(layer => <g key={layer.id} data-pixel-part={layer.id}>
         {Object.entries(layer.paths).map(([role, d]) => <path key={role} data-pixel-role={role} d={d} fill={avatar.colors[role]} />)}
       </g>) : Object.entries(paths).map(([role, d]) => <path key={role} d={d} fill={avatar.colors[role]} />)}
     </g>
-    <g data-pixel-blink="" style={{ display: 'none' }}>
+    <g data-pixel-blink="" transform={portraitTransform(artwork)} style={{ display: 'none' }}>
       {Object.entries(avatar.colors).map(([role, color]) => <path key={role} data-blink-role={role} fill={color} d="" />)}
     </g>
     <g data-pixel-action="" style={{ display: scene === 'default' ? 'none' : '' }}>
+      <g data-pixel-transport-avatar="" transform={portraitTransform(artwork)} style={{ display: 'none' }}>
+        {Object.entries({ ...avatar.colors, ...PIXEL_ACTION_COLORS }).map(([role, color]) =>
+          <path key={role} data-transport-role={role} fill={color} d="" />)}
+      </g>
       {Object.entries({ ...avatar.colors, ...PIXEL_ACTION_COLORS }).map(([role, color]) =>
         <path key={role} data-action-role={role} fill={color} d={foreground[role] || ''} />)}
     </g>

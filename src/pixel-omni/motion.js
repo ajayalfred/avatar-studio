@@ -52,6 +52,8 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
   const plan = { ...goal, initial };
   const rest = svg.querySelector('[data-pixel-rest]'), blink = svg.querySelector('[data-pixel-blink]'), overlay = svg.querySelector('[data-pixel-action]');
   const paths = new Map([...overlay.querySelectorAll('[data-action-role]')].map(path => [path.dataset.actionRole, path]));
+  const transportPortrait = overlay.querySelector('[data-pixel-transport-avatar]');
+  const portraitPaths = new Map([...overlay.querySelectorAll('[data-transport-role]')].map(path => [path.dataset.transportRole, path]));
   const blinkPaths = new Map([...blink.querySelectorAll('[data-blink-role]')].map(path => [path.dataset.blinkRole, path]));
   const offset = blinkOffset(`${identity.seed}:${instance}`);
   let previous, previousBlink, elapsed = 0, baseElapsed = same ? retained.baseElapsed : 0;
@@ -74,7 +76,12 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
     svg.dataset.pixelTransition = transition;
     if (previous === key) return;
     previous = key;
-    const framePaths = pixelFramePaths(frame);
+    const portrait = frame.layers?.find(layer => layer.kind === 'portrait');
+    const foreground = frame.layers?.find(layer => layer.kind === 'foreground');
+    if (transportPortrait) transportPortrait.style.display = portrait ? '' : 'none';
+    const avatarPaths = portrait ? pixelFramePaths(portrait) : {};
+    for (const [role, path] of portraitPaths) path.setAttribute('d', avatarPaths[role] || '');
+    const framePaths = pixelFramePaths(frame.layers ? foreground || { tile: frame.tile, pixels: [] } : frame);
     for (const [role, path] of paths) path.setAttribute('d', framePaths[role] || '');
   }
   const entry = {
