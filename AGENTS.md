@@ -33,9 +33,11 @@ The archive workflow is available now; npm publication requires separate user
 authorization. Package builds need no Python or regeneration of approved art.
 Primary-group pixel portraits use optical sizing at all three details. Start
 from the64%-height fit, balance visible pixel area toward35% of the tile, and
-limit corrections to20% larger/12% smaller. Center the pixel mass so thin tips
-do not displace the main body, while keeping the complete silhouette inside
-a9% safety inset on every edge. Use one uniform vector scale per portrait,
+limit corrections to20% larger/12% smaller. Preserve the accepted optical
+scales from9d650ec; Stella(agent-52) alone is6% smaller. Center the complete
+visible silhouette with equal left/right and top/bottom insets, independently
+of the size calculation; do not center by pixel mass, which pulls tapered
+shapes like Dewey upward. Keep a9% safety inset on every edge. Use one uniform vector scale per portrait,
 preserving proportions and authored pixels without raster resampling. Keep
 source grids, palettes, faces and tile dimensions.
 Blinks, transports and exports retain this presentation fit. Portraits and

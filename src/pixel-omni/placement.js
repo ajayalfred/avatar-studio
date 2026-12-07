@@ -1,11 +1,11 @@
 // Start from the previous shared-height fit, then balance visible pixel area.
-// Thin tips should not make the entire body look small. Center the pixel mass,
-// preserve proportions, and leave room for every antenna, ear and arm.
+// Thin tips should not make the entire body look small. Sizing and centering
+// are independent: retain the optical scale, then balance silhouette insets.
 export const PRIMARY_PORTRAIT_HEIGHT = 0.64;
 const PRIMARY_PORTRAIT_AREA = 0.35;
 const PRIMARY_PORTRAIT_MARGIN = 0.09;
 
-export function fitPrimaryPortrait(artwork) {
+export function fitPrimaryPortrait(artwork, identity) {
   const pixels = artwork.cells.flatMap((role, i) => role === '.' ? [] : [{
     x: i % artwork.n + artwork.pad, y: Math.floor(i / artwork.n) + artwork.pad,
   }]).concat(artwork.overflow || []);
@@ -19,10 +19,13 @@ export function fitPrimaryPortrait(artwork) {
   // Keep corrections restrained: up to 20% larger or 12% smaller than before.
   const adjusted = Math.max(base * 0.88, Math.min(base * 1.2, optical));
   const extent = Math.max(centerX - left, right - centerX, centerY - top, bottom - centerY);
-  const scale = Math.min(adjusted, artwork.tile * (0.5 - PRIMARY_PORTRAIT_MARGIN) / extent);
+  // Preserve the accepted optical sizes, including their original safety cap.
+  // Stella alone receives the user's requested small (6%) reduction.
+  const correction = identity?.seed === 'agent-52' ? 0.94 : 1;
+  const scale = Math.min(adjusted, artwork.tile * (0.5 - PRIMARY_PORTRAIT_MARGIN) / extent) * correction;
   return { ...artwork, placement: {
-    scale, x: artwork.tile / 2 - centerX * scale,
-    y: artwork.tile / 2 - centerY * scale,
+    scale, x: (artwork.tile - (left + right) * scale) / 2,
+    y: (artwork.tile - (top + bottom) * scale) / 2,
   } };
 }
 

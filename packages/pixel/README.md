@@ -60,8 +60,10 @@ All 51 primary-group avatars use optical sizing at every detail. Starting from
 the shared 64%-height fit, portraits balance visible pixel area toward 35% of
 the tile, with corrections limited to 20% larger or 12% smaller. Narrow bodies
 get a modest boost, and thin antennae or tips no longer dictate their size.
-Portraits center their pixel mass and retain at least 9% clearance at every
-edge, including all appendages. One uniform scale preserves proportions,
+Centering is independent of sizing: portraits balance the opposing gaps around
+their complete visible outlines, so tapered heads like Dewey's sit centrally.
+Accepted optical scales are preserved; Stella alone is reduced by 6%.
+Every edge retains at least 9% clearance, including all appendages. One uniform scale preserves proportions,
 original vector pixels and faces without resampling. Blinks and transitions retain this fit;
 foreground scene objects keep their existing size and corner anchor.
 Import individual avatars to keep unrelated artwork and the seed atlas out of

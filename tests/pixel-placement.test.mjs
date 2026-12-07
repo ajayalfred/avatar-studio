@@ -4,6 +4,7 @@ import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
 import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
 import { createPixelIdentity, getPixelArtwork } from '../src/pixel-omni/generator.js';
 import { fitPrimaryPortrait } from '../src/pixel-omni/placement.js';
+import accepted from './fixtures/pixel-optical-scales.json' with { type: 'json' };
 
 const points = art => art.cells.flatMap((role, i) => role === '.' ? [] : [{
   x: i % art.n + art.pad, y: Math.floor(i / art.n) + art.pad,
@@ -13,7 +14,7 @@ const spread = values => {
   return Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length) / mean;
 };
 
-test('primary portraits balance visible mass while preserving pixels, proportions and safe framing', async () => {
+test('primary portraits retain accepted optical sizes and center their complete silhouettes', async () => {
   const avatars = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
     collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
   const corrections = new Map();
@@ -21,10 +22,12 @@ test('primary portraits balance visible mass while preserving pixels, proportion
     const before = [], after = [];
     for (const avatar of avatars) {
       const original = getPixelArtwork(avatar, detail), snapshot = structuredClone(original);
-      const fitted = fitPrimaryPortrait(original), { placement, ...art } = fitted;
+      const fitted = fitPrimaryPortrait(original, avatar), { placement, ...art } = fitted;
       assert.deepEqual(art, snapshot, 'sizing never changes grids, faces, paths, overflow or palette roles');
       assert.deepEqual(original, snapshot, 'canonical cached artwork is not mutated');
-      assert.deepEqual(fitPrimaryPortrait(fitted), fitted, 'reapplying optical sizing is idempotent');
+      assert.deepEqual(fitPrimaryPortrait(fitted, avatar), fitted, 'reapplying optical sizing is idempotent');
+      assert.equal(placement.scale, accepted.scales[avatar.seed][accepted.details.indexOf(detail)] *
+        (avatar.seed === 'agent-52' ? 0.94 : 1), `${avatar.name}/${detail}: only Stella changes size, by exactly 6%`);
       const pixels = points(art), ys = pixels.map(p => p.y);
       const oldScale = art.tile * 0.64 / (Math.max(...ys) + 1 - Math.min(...ys));
       if (detail === 16) corrections.set(avatar.name, placement.scale / oldScale);
@@ -32,8 +35,9 @@ test('primary portraits balance visible mass while preserving pixels, proportion
       before.push(pixels.length * oldScale ** 2 / art.tile ** 2);
       after.push(pixels.length * placement.scale ** 2 / art.tile ** 2);
       for (const axis of ['x', 'y']) {
-        const center = pixels.reduce((sum, p) => sum + p[axis] + 0.5, 0) / pixels.length;
-        assert(Math.abs(center * placement.scale + placement[axis] - art.tile / 2) < 1e-9, 'visible mass is centered');
+        const start = Math.min(...pixels.map(p => p[axis])) * placement.scale + placement[axis];
+        const end = (Math.max(...pixels.map(p => p[axis])) + 1) * placement.scale + placement[axis];
+        assert(Math.abs(start - (art.tile - end)) < 1e-9, `${avatar.name}/${detail}: visible outline has equal opposing insets`);
         for (const p of pixels) {
           const start = p[axis] * placement.scale + placement[axis];
           assert(start >= art.tile * 0.09 - 1e-9 && start + placement.scale <= art.tile * 0.91 + 1e-9,
@@ -47,7 +51,7 @@ test('primary portraits balance visible mass while preserving pixels, proportion
   assert(corrections.get('Pomme') > corrections.get('Hattie'), 'the apple body gains size despite its tall stem');
 });
 
-test('thin appendages have less influence on body size and do not displace the body center', () => {
+test('thin appendages have less influence on body size while the complete outline stays centered', () => {
   const make = antenna => ({ n: 16, pad: 2, tile: 20, cells: Array.from({ length: 256 }, (_, i) => {
     const x = i % 16, y = Math.floor(i / 16);
     return (x >= 3 && x < 13 && y >= 5 && y < 15) || (antenna && x === 8 && y >= 2 && y < 5) ? 'b' : '.';
@@ -55,8 +59,9 @@ test('thin appendages have less influence on body size and do not displace the b
   const body = fitPrimaryPortrait(make(false)), tipped = fitPrimaryPortrait(make(true));
   assert(tipped.placement.scale / body.placement.scale > 10 / 13 + 0.1,
     'a three-pixel antenna no longer shrinks the entire body to a common outer height');
-  const bodyCenter = 12 * tipped.placement.scale + tipped.placement.y;
-  assert(Math.abs(bodyCenter - tipped.tile / 2) < 0.5, 'the main body stays visually centered despite the antenna');
+  const top = 4 * tipped.placement.scale + tipped.placement.y;
+  const bottom = 17 * tipped.placement.scale + tipped.placement.y;
+  assert(Math.abs(top - (tipped.tile - bottom)) < 1e-9, 'antenna and body together have balanced top/bottom gaps');
   const empty = { n: 8, pad: 1, tile: 10, cells: Array(64).fill('.') };
   assert.equal(fitPrimaryPortrait(empty), empty, 'empty artwork needs no transform');
 });

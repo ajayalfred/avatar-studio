@@ -30,7 +30,7 @@ try {
     const name = identity.name.toLowerCase();
     if (!/^[a-z]+$/.test(name) || names.has(name)) throw new Error(`Invalid/duplicate pixel avatar import: ${name}`);
     names.add(name);
-    const definition = { ...identity, frames: Object.fromEntries(PIXEL_DETAILS.map(detail => [detail, fitPrimaryPortrait(getPixelArtwork(identity, detail))])) };
+    const definition = { ...identity, frames: Object.fromEntries(PIXEL_DETAILS.map(detail => [detail, fitPrimaryPortrait(getPixelArtwork(identity, detail), identity)])) };
     const source = path.join(scratch, `avatars/${name}.js`);
     await writeFile(source, `export const ${name} = ${JSON.stringify(definition)};\n`);
     entries[`avatars/${name}`] = source;

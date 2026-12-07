@@ -10,6 +10,6 @@ export async function createPixelIdentity(seed) {
   const identity = await createIdentity(seed);
   return { ...identity, frames: Object.fromEntries(PIXEL_DETAILS.map(detail => {
     const art = getSeededPixelArtwork(identity, detail);
-    return [detail, FLAT_GROUP_CRITTER_SEEDS.has(identity.seed) ? fitPrimaryPortrait(art) : art];
+    return [detail, FLAT_GROUP_CRITTER_SEEDS.has(identity.seed) ? fitPrimaryPortrait(art, identity) : art];
   })) };
 }
