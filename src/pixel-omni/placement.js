@@ -23,15 +23,20 @@ export function fitPrimaryPortrait(artwork, identity) {
   // Stella alone receives the user's requested small (6%) reduction.
   const correction = identity?.seed === 'agent-52' ? 0.94 : 1;
   const scale = Math.min(adjusted, artwork.tile * (0.5 - PRIMARY_PORTRAIT_MARGIN) / extent) * correction;
+  // Milo gets a small width-only adjustment; retain its accepted height.
+  const widthScale = identity?.seed === 'flat:capsule' ? 1.08 : 1;
   return { ...artwork, placement: {
-    scale, x: (artwork.tile - (left + right) * scale) / 2,
+    scale, ...(widthScale === 1 ? {} : { widthScale }),
+    x: (artwork.tile - (left + right) * scale * widthScale) / 2,
     y: (artwork.tile - (top + bottom) * scale) / 2,
   } };
 }
 
 export function portraitTransform(artwork) {
   const p = artwork.placement;
-  return p ? `translate(${p.x} ${p.y}) scale(${p.scale})` : undefined;
+  if (!p) return undefined;
+  const scale = p.widthScale ? `${p.scale * p.widthScale} ${p.scale}` : p.scale;
+  return `translate(${p.x} ${p.y}) scale(${scale})`;
 }
 
 // Retain integer native pixels for transports, and the portrait's independent

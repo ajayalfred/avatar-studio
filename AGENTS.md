@@ -37,7 +37,9 @@ limit corrections to20% larger/12% smaller. Preserve the accepted optical
 scales from9d650ec; Stella(agent-52) alone is6% smaller. Center the complete
 visible silhouette with equal left/right and top/bottom insets, independently
 of the size calculation; do not center by pixel mass, which pulls tapered
-shapes like Dewey upward. Keep a9% safety inset on every edge. Use one uniform vector scale per portrait,
+shapes like Dewey upward. Milo alone has an8% width-only presentation adjustment,
+with its accepted height unchanged. Apply it consistently to blink/transport
+layers and SVG/PNG exports. Keep a9% safety inset on every edge. Otherwise use one uniform vector scale per portrait,
 preserving proportions and authored pixels without raster resampling. Keep
 source grids, palettes, faces and tile dimensions.
 Blinks, transports and exports retain this presentation fit. Portraits and

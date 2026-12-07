@@ -27,7 +27,9 @@ test('primary portraits retain accepted optical sizes and center their complete 
       assert.deepEqual(original, snapshot, 'canonical cached artwork is not mutated');
       assert.deepEqual(fitPrimaryPortrait(fitted, avatar), fitted, 'reapplying optical sizing is idempotent');
       assert.equal(placement.scale, accepted.scales[avatar.seed][accepted.details.indexOf(detail)] *
-        (avatar.seed === 'agent-52' ? 0.94 : 1), `${avatar.name}/${detail}: only Stella changes size, by exactly 6%`);
+        (avatar.seed === 'agent-52' ? 0.94 : 1), `${avatar.name}/${detail}: accepted height is preserved, including Stella's 6% reduction`);
+      assert.equal(placement.widthScale, avatar.seed === 'flat:capsule' ? 1.08 : undefined,
+        'Milo alone is 8% wider, with its accepted height unchanged');
       const pixels = points(art), ys = pixels.map(p => p.y);
       const oldScale = art.tile * 0.64 / (Math.max(...ys) + 1 - Math.min(...ys));
       if (detail === 16) corrections.set(avatar.name, placement.scale / oldScale);
@@ -35,12 +37,13 @@ test('primary portraits retain accepted optical sizes and center their complete 
       before.push(pixels.length * oldScale ** 2 / art.tile ** 2);
       after.push(pixels.length * placement.scale ** 2 / art.tile ** 2);
       for (const axis of ['x', 'y']) {
-        const start = Math.min(...pixels.map(p => p[axis])) * placement.scale + placement[axis];
-        const end = (Math.max(...pixels.map(p => p[axis])) + 1) * placement.scale + placement[axis];
+        const axisScale = placement.scale * (axis === 'x' ? placement.widthScale ?? 1 : 1);
+        const start = Math.min(...pixels.map(p => p[axis])) * axisScale + placement[axis];
+        const end = (Math.max(...pixels.map(p => p[axis])) + 1) * axisScale + placement[axis];
         assert(Math.abs(start - (art.tile - end)) < 1e-9, `${avatar.name}/${detail}: visible outline has equal opposing insets`);
         for (const p of pixels) {
-          const start = p[axis] * placement.scale + placement[axis];
-          assert(start >= art.tile * 0.09 - 1e-9 && start + placement.scale <= art.tile * 0.91 + 1e-9,
+          const start = p[axis] * axisScale + placement[axis];
+          assert(start >= art.tile * 0.09 - 1e-9 && start + axisScale <= art.tile * 0.91 + 1e-9,
             `${avatar.name}/${detail}: complete pixels and extremities retain a safety margin`);
         }
       }

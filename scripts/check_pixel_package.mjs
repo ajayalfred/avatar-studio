@@ -57,13 +57,14 @@ try {
       const art = avatar.frames[detail], { placement, ...unchangedArtwork } = art;
       const original = getPixelArtwork(identity, detail);
       assert.deepEqual(unchangedArtwork, original, `${avatar.name}/${detail} exact canonical pixels, layers, anchors and rim`);
-      assert(placement.scale > 0 && Number.isFinite(placement.scale), 'portrait presentation has one uniform scale');
+      assert(placement.scale > 0 && Number.isFinite(placement.scale), 'portrait presentation has a finite positive optical scale');
       for (const closed of [false, true]) {
         const raw = blinkPixelFrame(identity, original, closed), placed = blinkPixelFrame(avatar, art, closed);
         assert.deepEqual(placed.pixels, raw.pixels, `${avatar.name}/${detail} keeps every open/blinking native pixel without resampling`);
         assert.deepEqual(placed.layers[0].placement, placement);
         const xs = placed.pixels.map(p => p.x), ys = placed.pixels.map(p => p.y);
-        const left = Math.min(...xs) * placement.scale + placement.x, right = (Math.max(...xs) + 1) * placement.scale + placement.x;
+        const scaleX = placement.scale * (placement.widthScale ?? 1);
+        const left = Math.min(...xs) * scaleX + placement.x, right = (Math.max(...xs) + 1) * scaleX + placement.x;
         const top = Math.min(...ys) * placement.scale + placement.y, bottom = (Math.max(...ys) + 1) * placement.scale + placement.y;
         assert(Math.abs(left - (art.tile - right)) < 1e-9 && Math.abs(top - (art.tile - bottom)) < 1e-9,
           `${avatar.name}/${detail} keeps the full visible outline centered in both blink poses`);
@@ -113,7 +114,7 @@ try {
   const oldDocument = Object.getOwnPropertyDescriptor(globalThis, 'document'), paints = [];
   const context = { globalAlpha: 1, beginPath() {}, roundRect(...args) { this.rounded = args; },
     fill() { paints.push({ color: this.fillStyle, alpha: this.globalAlpha, rounded: this.rounded }); },
-    fillRect() { paints.push({ alpha: this.globalAlpha }); } };
+    fillRect(x, y, width, height) { paints.push({ alpha: this.globalAlpha, x, y, width, height }); } };
   Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement() {
     return { getContext: () => context, toBlob: callback => callback(new Blob(['png'])) };
   } } });
@@ -121,6 +122,22 @@ try {
     await output.pixelPng(otto, { ...backgroundOptions, scale: 2 });
     assert.deepEqual(paints[0], { color: '#123456', alpha: 0.25, rounded: [0, 0, 44, 44, 0] });
     assert(paints.length > 1 && paints.slice(1).every(paint => paint.alpha === 1), 'PNG foreground pixels remain opaque');
+    const milo = avatars.find(avatar => avatar.name === 'Milo');
+    for (const detail of PIXEL_DETAILS) {
+      paints.length = 0;
+      await output.pixelPng(milo, { detail, background: false, scale: 64 });
+      const art = milo.frames[detail], pixels = blinkPixelFrame(milo, art, false).pixels;
+      const parsed = new JSDOM(output.pixelSvg(milo, { detail, background: false }), { contentType: 'image/svg+xml' });
+      const transform = parsed.window.document.querySelector('g[transform]').getAttribute('transform');
+      const [, translate, scale] = transform.match(/translate\(([^)]+)\) scale\(([^)]+)\)/);
+      const [tx, ty] = translate.split(' ').map(Number), [sx, sy] = scale.split(' ').map(Number);
+      assert.equal(sx, sy * 1.08, 'Milo SVG is precisely 8% wider with its accepted height');
+      assert.equal(Math.min(...paints.map(p => p.x)), Math.round((Math.min(...pixels.map(p => p.x)) * sx + tx) * 64));
+      assert.equal(Math.max(...paints.map(p => p.x + p.width)), Math.round(((Math.max(...pixels.map(p => p.x)) + 1) * sx + tx) * 64));
+      assert.equal(Math.min(...paints.map(p => p.y)), Math.round((Math.min(...pixels.map(p => p.y)) * sy + ty) * 64));
+      assert.equal(Math.max(...paints.map(p => p.y + p.height)), Math.round(((Math.max(...pixels.map(p => p.y)) + 1) * sy + ty) * 64));
+      parsed.window.close();
+    }
   } finally {
     if (oldDocument) Object.defineProperty(globalThis, 'document', oldDocument); else delete globalThis.document;
   }

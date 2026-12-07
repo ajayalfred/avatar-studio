@@ -51,8 +51,9 @@ export async function renderPixelPng(identity, art, { detail = 16, background = 
     const p = layer.placement || { x: 0, y: 0, scale: 1 };
     for (const {x, y, role} of layer.pixels) {
       ctx.fillStyle = layer.colors[role];
-      const left = Math.round((x * p.scale + p.x) * scale), top = Math.round((y * p.scale + p.y) * scale);
-      const right = Math.round(((x + 1) * p.scale + p.x) * scale), bottom = Math.round(((y + 1) * p.scale + p.y) * scale);
+      const scaleX = p.scale * (p.widthScale ?? 1);
+      const left = Math.round((x * scaleX + p.x) * scale), top = Math.round((y * p.scale + p.y) * scale);
+      const right = Math.round(((x + 1) * scaleX + p.x) * scale), bottom = Math.round(((y + 1) * p.scale + p.y) * scale);
       ctx.fillRect(left, top, right - left, bottom - top);
     }
   }

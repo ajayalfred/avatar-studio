@@ -62,9 +62,11 @@ the tile, with corrections limited to 20% larger or 12% smaller. Narrow bodies
 get a modest boost, and thin antennae or tips no longer dictate their size.
 Centering is independent of sizing: portraits balance the opposing gaps around
 their complete visible outlines, so tapered heads like Dewey's sit centrally.
-Accepted optical scales are preserved; Stella alone is reduced by 6%.
-Every edge retains at least 9% clearance, including all appendages. One uniform scale preserves proportions,
-original vector pixels and faces without resampling. Blinks and transitions retain this fit;
+Accepted optical scales are preserved; Stella is reduced by 6%, and Milo has
+an 8% width-only adjustment with its height unchanged.
+Every edge retains at least 9% clearance, including all appendages. Other
+portraits scale uniformly; source grids and face geometry stay unchanged.
+Blinks and transitions retain this fit;
 foreground scene objects keep their existing size and corner anchor.
 Import individual avatars to keep unrelated artwork and the seed atlas out of
 the application's bundle. The aggregate `@omnitar/pixel/avatars` entry exports

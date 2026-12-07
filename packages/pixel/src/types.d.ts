@@ -11,8 +11,8 @@ export interface PixelArtwork {
   readonly tile: number;
   readonly cells: readonly string[];
   readonly paths: Readonly<Record<string, string>>;
-  /** Uniform portrait fit within the common invisible box; foreground objects keep their own anchor. */
-  readonly placement?: { readonly x: number; readonly y: number; readonly scale: number };
+  /** Optical portrait fit; optional width-only correction. Foreground objects keep their own anchor. */
+  readonly placement?: { readonly x: number; readonly y: number; readonly scale: number; readonly widthScale?: number };
   readonly layers?: readonly { readonly id: string; readonly cells: readonly string[]; readonly paths: Readonly<Record<string, string>> }[];
   readonly anchors?: Readonly<Record<string, { readonly x: number; readonly y: number; readonly [key: string]: unknown }>>;
   readonly overflow?: readonly { readonly x: number; readonly y: number; readonly role: string }[];
