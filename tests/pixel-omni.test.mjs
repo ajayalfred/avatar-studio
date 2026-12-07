@@ -258,14 +258,16 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     await act(async () => document.querySelector('[aria-label="Other critters"] .pixel-omni-card').click());
     await settle(() => document.querySelector('h2').textContent === 'pink cat');
     assert.equal(document.querySelectorAll('[aria-label="Other critters"] svg').length, 50);
+    assert(document.querySelector('[aria-label="Other critters"] [data-pixel-rest]').getAttribute('transform'),
+      'Other critters render with their optical sizing and centering transform');
     const hero = document.querySelector('.pixel-omni-hero svg');
     await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
     assert.equal(document.querySelector('.pixel-omni-hero svg'), hero, 'detail changes retain the SVG');
     assert.equal(hero.getAttribute('viewBox'), '0 0 16 16');
-    await act(async () => document.querySelector('[aria-label="120 seed samples"]').click());
-    assert.equal(document.querySelectorAll('.pixel-omni-card').length, 120);
-    await act(async () => document.querySelector('.pixel-omni-card').click());
-    await settle(() => document.querySelector('h2').textContent === 'green owl');
+    assert.equal(document.querySelector('[aria-label="120 seed samples"]'), null, 'the sample study is removed');
+    assert.equal(document.querySelector('[aria-label="Pixel collection"]'), null, 'a single gallery needs no collection selector');
+    assert.equal(document.querySelectorAll('.pixel-omni-card').length, 101, 'both retained groups remain available');
+    assert.equal(document.querySelector('.pixel-omni-eyebrow').textContent, 'OTHER CRITTERS');
     const seed = document.querySelector('.pixel-omni-field input');
     const input = (element, value) => {
       Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(element, value);
@@ -297,9 +299,10 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
       assert.equal(download, 'hello-12.svg');
       assert((await blob.text()).includes('<title>yellow puffer</title>'));
-      await act(async () => document.querySelector('[aria-label="All 68 critters"]').click());
+      await act(async () => input(search, ''));
       assert.equal(document.querySelectorAll('.pixel-omni-card').length, 101);
-      assert.equal(document.querySelector('.pixel-omni-hero svg').getAttribute('viewBox'), '0 0 16 16', 'shared detail survives collection changes');
+      await act(async () => document.querySelector('[aria-label="Otto, pixel starfish"]').click());
+      assert.equal(document.querySelector('.pixel-omni-hero svg').getAttribute('viewBox'), '0 0 16 16', 'shared detail survives changing the selected group');
       await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
       assert.equal(download, 'pixel-otto-12.svg');
       assert((await blob.text()).includes('<title>Otto</title>'));

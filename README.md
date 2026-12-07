@@ -140,10 +140,12 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 
 ## Run the Studio locally
 
-**Pixel Omni** starts “All 68 critters” with a curated Flat 2D group: the25 named
+**Pixel Omni** shows one “All critters” gallery with a curated Flat 2D group: the25 named
 avatars plus26 user-selected critters in the requested order. A divider separates
-these51 cards from50 other critters, including both hedgehogs. The120-seed study
-remains available. `src/pixel-omni/collections.js` records group membership and
+these51 cards from50 other critters, including both hedgehogs. Both groups use
+the same optical sizing and centered framing. The120-seed sample collection
+has been removed; arbitrary seed generation remains available for Other critters.
+`src/pixel-omni/collections.js` records group membership and
 single-word character names; previous color/species names still work in search.
 Pixel Omni opens at 48px. Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their

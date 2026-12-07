@@ -21,7 +21,8 @@ or illustration packages.
    When enabled, customize the tile with `backgroundColor`, `backgroundOpacity`
    (0–1) and `backgroundRadius` (native grid units). These also work with exports.
 5. Use `@omnitar/pixel/generator` only when arbitrary seeds are needed. It returns
-   definitions accepted by the same component. Use `@omnitar/pixel/catalog` for
+   optically sized, centered definitions accepted by the same component, matching
+   the primary and Other critters groups. Use `@omnitar/pixel/catalog` for
    lists of names and scenes without loading the generator. SVG/PNG helpers are
    available from `@omnitar/pixel/export`.
 6. Run the target app's authorized build/checks. Include multiple instances,

@@ -11,10 +11,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
 import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
-import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
-import { createPixelIdentity, getPixelArtwork } from '../src/pixel-omni/generator.js';
+import { FLAT_GROUP_CRITTERS, FLAT_GROUP_CRITTER_SEEDS, OTHER_GROUP_CRITTER_SEEDS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
+import { createPixelIdentity, getPixelArtwork, REPRESENTATIVE_SEEDS } from '../src/pixel-omni/generator.js';
 import { renderPixelSvg } from '../src/pixel-omni/export-artwork.js';
 import { actionPixelFrame, blinkPixelFrame } from '../src/pixel-omni/activities.js';
+import { fitPrimaryPortrait } from '../src/pixel-omni/placement.js';
 
 const root = path.resolve('.'), fixture = await mkdtemp(path.join(tmpdir(), 'pixel-consumer-'));
 let dom, mounted;
@@ -82,7 +83,24 @@ try {
   }
   const cat = await generator.createPixelIdentity('agent-87');
   assert.equal(cat.name, 'pink cat');
-  for (const detail of PIXEL_DETAILS) assert.deepEqual(cat.frames[detail], getPixelArtwork(await createPixelIdentity('agent-87'), detail));
+  for (const detail of PIXEL_DETAILS) assert.deepEqual(cat.frames[detail],
+    fitPrimaryPortrait(getPixelArtwork(await createPixelIdentity('agent-87'), detail), cat), 'Other critters use the same optical sizing and centering');
+  const otherSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])]
+    .filter(seed => !FLAT_GROUP_CRITTER_SEEDS.has(seed));
+  assert.equal(otherSeeds.length, 50);
+  for (const seed of otherSeeds) {
+    const original = await createPixelIdentity(seed), generated = await generator.createPixelIdentity(seed);
+    for (const detail of PIXEL_DETAILS) {
+      const raw = getPixelArtwork(original, detail), art = generated.frames[detail];
+      assert.deepEqual(art, fitPrimaryPortrait(raw, original), `${seed}/${detail}: installed generator uses the shared optical fit`);
+      for (const closed of [false, true]) assert.deepEqual(blinkPixelFrame(generated, art, closed).pixels,
+        blinkPixelFrame(original, raw, closed).pixels, 'Other critters retain their exact native blink pixels');
+      assert.deepEqual(actionPixelFrame(generated, art, 'reading', 3), actionPixelFrame(original, raw, 'reading', 3),
+        'Other critter scene objects keep their independent geometry and corner anchor');
+      assert.equal(output.pixelSvg(generated, { detail, scene: 'reading' }),
+        renderPixelSvg(original, art, { detail, action: 'reading' }), 'installed still exports use the normalized portrait');
+    }
+  }
   for (const avatar of avatars.filter(avatar => avatar.kind !== 'flat')) assert.deepEqual(
     (await generator.createPixelIdentity(avatar.seed)).frames, avatar.frames, 'Studio seeded primary avatars match individual package imports');
   for (const scene of PIXEL_SCENES) {

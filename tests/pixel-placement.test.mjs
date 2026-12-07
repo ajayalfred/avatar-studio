@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
-import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
-import { createPixelIdentity, getPixelArtwork } from '../src/pixel-omni/generator.js';
+import { FLAT_GROUP_CRITTERS, FLAT_GROUP_CRITTER_SEEDS, OTHER_GROUP_CRITTER_SEEDS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
+import { createPixelIdentity, getPixelArtwork, REPRESENTATIVE_SEEDS } from '../src/pixel-omni/generator.js';
+import { createPixelIdentity as createPackagedIdentity } from '../packages/pixel/src/generator.js';
 import { fitPrimaryPortrait } from '../src/pixel-omni/placement.js';
 import accepted from './fixtures/pixel-optical-scales.json' with { type: 'json' };
 
@@ -67,4 +68,27 @@ test('thin appendages have less influence on body size while the complete outlin
   assert(Math.abs(top - (tipped.tile - bottom)) < 1e-9, 'antenna and body together have balanced top/bottom gaps');
   const empty = { n: 8, pad: 1, tile: 10, cells: Array(64).fill('.') };
   assert.equal(fitPrimaryPortrait(empty), empty, 'empty artwork needs no transform');
+});
+
+test('Other critters use the shared optical fit without changing their source artwork or seed mapping', async () => {
+  const seeds = [...new Set([...REPRESENTATIVE_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])]
+    .filter(seed => !FLAT_GROUP_CRITTER_SEEDS.has(seed));
+  assert.equal(seeds.length, 50);
+  for (const seed of [...seeds, 'hello']) {
+    const original = await createPixelIdentity(seed), { frames, ...identity } = await createPackagedIdentity(seed);
+    assert.deepEqual(identity, original, `${seed}: species, palette and seed identity remain exact`);
+    for (const detail of [16, 12, 8]) {
+      const { placement, ...raw } = frames[detail];
+      assert.deepEqual(raw, getPixelArtwork(original, detail), `${seed}/${detail}: pixels and padding remain exact`);
+      assert.deepEqual(frames[detail], fitPrimaryPortrait(raw, identity), 'both groups use the same optical sizing rule');
+      const pixels = points(raw);
+      for (const axis of ['x', 'y']) {
+        const start = Math.min(...pixels.map(p => p[axis])) * placement.scale + placement[axis];
+        const end = (Math.max(...pixels.map(p => p[axis])) + 1) * placement.scale + placement[axis];
+        assert(Math.abs(start - (raw.tile - end)) < 1e-9, `${seed}/${detail}: equal opposing insets`);
+        assert(start >= raw.tile * 0.09 - 1e-9 && end <= raw.tile * 0.91 + 1e-9,
+          `${seed}/${detail}: even long tails and antennae retain their safety margin`);
+      }
+    }
+  }
 });

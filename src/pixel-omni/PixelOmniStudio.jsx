@@ -8,8 +8,7 @@ import { FLAT_GROUP_CRITTERS, FLAT_GROUP_CRITTER_SEEDS, OTHER_GROUP_CRITTER_SEED
 import { downloadFile } from './export-artwork.js';
 import './pixel-omni.css';
 
-const samples = Array.from({ length: 120 }, (_, i) => `agent-${i}`);
-const allSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...samples, ...FLAT_GROUP_CRITTER_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])];
+const allSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...FLAT_GROUP_CRITTER_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])];
 const flatGroupSize = FLAT_PIXEL_AVATARS.length + FLAT_GROUP_CRITTERS.length;
 
 export function PixelOmniStudio() {
@@ -20,7 +19,6 @@ export function PixelOmniStudio() {
   const [background, setBackground] = useState(false);
   const [action, setAction] = useState('default');
   const [transition, setTransition] = useState('dissolve');
-  const [collection, setCollection] = useState('species');
   const [search, setSearch] = useState('');
   const [catalog, setCatalog] = useState(null);
   const [selected, setSelected] = useState(null);
@@ -43,7 +41,7 @@ export function PixelOmniStudio() {
   }, [seed]);
 
   const identity = flatId ? FLAT_PIXEL_AVATARS.find(avatar => avatar.id === flatId) : catalog?.get(seed) ?? (selected?.seed === seed ? selected : null);
-  const isFlatGroup = Boolean(flatId) || (collection === 'species' && FLAT_GROUP_CRITTER_SEEDS.has(seed));
+  const isFlatGroup = Boolean(flatId) || FLAT_GROUP_CRITTER_SEEDS.has(seed);
   const displayed = useMemo(() => {
     const query = search.trim().toLowerCase();
     const matches = icon => !query || `${icon.name} ${icon.originalName || ''} ${icon.seed} ${icon.shape || ''}`.toLowerCase().includes(query);
@@ -55,18 +53,10 @@ export function PixelOmniStudio() {
     }
     const otherSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])].filter(seed => !FLAT_GROUP_CRITTER_SEEDS.has(seed));
     return {
-      flat: collection === 'species' ? flat.filter(matches) : [],
-      critters: catalog ? (collection === 'species' ? otherSeeds : samples).map(s => catalog.get(s)).filter(matches) : [],
+      flat: flat.filter(matches),
+      critters: catalog ? otherSeeds.map(s => catalog.get(s)).filter(matches) : [],
     };
-  }, [catalog, collection, search]);
-
-  function selectCollection(value) {
-    if (value === collection) return;
-    setCollection(value);
-    setFlatId(value === 'species' ? FLAT_PIXEL_AVATARS[0].id : null);
-    setSearch('');
-    setError('');
-  }
+  }, [catalog, search]);
 
   async function exportIcon(format) {
     if (!identity) return;
@@ -96,7 +86,7 @@ export function PixelOmniStudio() {
         {identity && <PixelOmni avatar={identity} detail={detail} size={160} background={background} scene={action} transition={transition} />}
       </div>
       <div className="pixel-omni-settings">
-        <p className="pixel-omni-eyebrow">{isFlatGroup ? 'PRIMARY GROUP' : collection === 'samples' ? 'SEED SAMPLES' : 'OTHER CRITTERS'}</p>
+        <p className="pixel-omni-eyebrow">{isFlatGroup ? 'PRIMARY GROUP' : 'OTHER CRITTERS'}</p>
         <h2 aria-live="polite">{identity?.name || 'Finding your character…'}</h2>
         {!isFlatGroup && <div className="pixel-omni-seed-row">
           <label className="pixel-omni-field">Seed
@@ -134,10 +124,7 @@ export function PixelOmniStudio() {
 
     <section aria-label="Pixel avatar collection">
       <div className="pixel-omni-gallery-toolbar">
-        <SegmentedControl label="Pixel collection" value={collection} onChange={selectCollection} options={[
-          { value: 'species', label: 'All 68 critters', content: 'All 68 critters' },
-          { value: 'samples', label: '120 seed samples', content: '120 seed samples' },
-        ]} />
+        <h3 className="pixel-omni-collection-title">All critters</h3>
         <div className="pixel-omni-gallery-tools">
           <label className="pixel-omni-search"><span className="pixel-omni-visually-hidden">Find an avatar</span><input type="search" value={search} placeholder="Find an avatar, critter or color…" onChange={event => setSearch(event.target.value)} /></label>
           <div className="pixel-omni-option"><span>Size</span><SegmentedControl label="Pixel avatar display size" value={size} onChange={setSize}
@@ -145,9 +132,9 @@ export function PixelOmniStudio() {
         </div>
       </div>
       <div style={{ '--pixel-icon-size': `${size}px` }} aria-busy={!catalog}>
-        {collection === 'species' && gallery(displayed.flat, 'Flat 2D avatars')}
+        {gallery(displayed.flat, 'Flat 2D avatars')}
         {!!displayed.flat.length && (!!displayed.critters.length || !catalog) && <hr className="pixel-omni-collection-divider" />}
-        {gallery(displayed.critters, collection === 'species' ? 'Other critters' : '120 seed samples')}
+        {gallery(displayed.critters, 'Other critters')}
       </div>
       {catalog && !displayed.flat.length && !displayed.critters.length && <p className="pixel-omni-empty">No avatars match “{search}”. Try Otto, cat, or pink.</p>}
       {!catalog && !error && <p className="pixel-omni-empty" role="status">Gathering the critters…</p>}

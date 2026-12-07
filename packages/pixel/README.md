@@ -56,7 +56,7 @@ export function Assistant() {
 ```
 
 No stylesheet import is needed. Artwork is inline SVG with whole-pixel paths.
-All 51 primary-group avatars use optical sizing at every detail. Starting from
+All 51 primary-group avatars and generated critters use optical sizing at every detail. Starting from
 the shared 64%-height fit, portraits balance visible pixel area toward 35% of
 the tile, with corrections limited to 20% larger or 12% smaller. Narrow bodies
 get a modest boost, and thin antennae or tips no longer dictate their size.
@@ -144,6 +144,8 @@ results when the seed changes, and render once the definition is available. A
 server can also create the definition and pass it into the client component.
 The generator exports `PIXEL_SPECIES`, `PIXEL_COLORS`, `PIXEL_VERSION` and
 `REPRESENTATIVE_SEEDS`.
+Generated critters use the same optical sizing, safe framing and visual
+centering as the primary group, including in activity scenes and still exports.
 
 Metadata-only imports work without loading React, artwork or the generator:
 
