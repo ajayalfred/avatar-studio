@@ -1,0 +1,22 @@
+{
+  "name": "@omnitar/pixel",
+  "version": "0.1.0",
+  "description": "Independent pixel avatars and animated activity scenes for React",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./avatars": { "types": "./dist/avatars/index.d.ts", "import": "./dist/avatars/index.js" },
+    "./avatars/*": { "types": "./dist/avatars/*.d.ts", "import": "./dist/avatars/*.js" },
+    "./generator": { "types": "./dist/generator.d.ts", "import": "./dist/generator.js" },
+    "./catalog": { "types": "./dist/catalog.d.ts", "import": "./dist/catalog.js" },
+    "./export": { "types": "./dist/export.d.ts", "import": "./dist/export.js" }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "peerDependencies": { "react": "^19.0.0" },
+  "scripts": { "build": "node scripts/build.mjs" },
+  "engines": { "node": ">=22" },
+  "repository": { "type": "git", "url": "https://github.com/ajayalfred/avatar-studio.git", "directory": "packages/pixel" }
+}

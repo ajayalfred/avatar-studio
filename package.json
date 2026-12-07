@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "generate": "python3 scripts/generate_assets.py",
-    "dev": "npm run build:library && vite --host 127.0.0.1",
-    "build": "npm run build:library && vite build",
+    "dev": "npm run build:library && npm run build:pixel && vite --host 127.0.0.1",
+    "build": "npm run build:library && npm run build:pixel && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
     "check:animations": "node work/flat-avatar/check-mouth-look.cjs && node work/flat-avatar/check-mouth-look.cjs --reduced-motion && node work/flat-avatar/check-auto-faces.cjs",
@@ -17,8 +17,11 @@
     "build:illustrations": "npm run build --workspace=@omnitar/illustrations",
     "pack:illustrations": "npm run build:illustrations && node scripts/pack_illustrations.mjs",
     "check:illustrations": "node scripts/check_illustrations_package.mjs",
+    "build:pixel": "npm run build --workspace=@omnitar/pixel",
+    "pack:pixel": "npm run build:pixel && node scripts/pack_pixel.mjs",
+    "check:pixel": "node scripts/check_pixel_package.mjs",
     "check:package": "node scripts/check_package.mjs",
-    "pretest": "npm run build:library",
+    "pretest": "npm run build:library && npm run build:pixel",
     "setup:delivery": "node scripts/project-delivery.mjs --setup",
     "check:delivery": "node scripts/project-delivery.mjs",
     "check:delivery:vercel": "node scripts/project-delivery.mjs --vercel",
@@ -27,6 +30,7 @@
   },
   "dependencies": {
     "@omnitar/react": "file:packages/react",
+    "@omnitar/pixel": "file:packages/pixel",
     "@omnitar/scenes": "file:packages/scenes",
     "framer-motion": "^12.38.0",
     "react": "19.2.5",
@@ -46,6 +50,7 @@
   "workspaces": [
     "packages/react",
     "packages/scenes",
-    "packages/illustrations"
+    "packages/illustrations",
+    "packages/pixel"
   ]
 }

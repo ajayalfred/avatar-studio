@@ -1,0 +1,151 @@
+# @omnitar/pixel
+
+Standalone Pixel Omni avatars and activity scenes for React 19. Includes 52 named
+pixel avatars, the original 68-species/12-color seed generator, 16/12/8 detail,
+independent blinking and all 12 current activities. Requires no Studio CSS,
+fonts, image service, animation library or other Omnitar package.
+
+## Build and install
+
+This package is registry-ready but has not been published to npm. Build its
+installable archive from the repository using Node.js 22+ and npm:
+
+```sh
+git clone https://github.com/ajayalfred/avatar-studio.git
+cd avatar-studio
+npm ci
+npm run pack:pixel
+git rev-parse HEAD
+```
+
+Copy `outputs/omnitar-pixel-0.1.0.tgz` into the target app's `vendor/` directory.
+From that app, install it:
+
+```sh
+npm install ./vendor/omnitar-pixel-0.1.0.tgz
+```
+
+Keep the archive, manifest and lockfile in the consuming app's source control.
+Record the source SHA and whether the build contained local edits. No sibling
+clone or Python is required by the consumer. Building this workspace also needs
+no Python: approved pixel assets are already checked in. The repository root is
+the Studio app; installing its Git URL does not select this workspace package.
+
+After a separate npm publication, installation can use
+`npm install @omnitar/pixel`. That registry command is not available yet.
+
+## A named avatar
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { PixelOmni, type PixelScene } from '@omnitar/pixel';
+import { otto } from '@omnitar/pixel/avatars/otto';
+
+export function Assistant() {
+  const [scene, setScene] = useState<PixelScene>('default');
+  return <>
+    <PixelOmni avatar={otto} size={48} detail={16} scene={scene}
+      animated background aria-label="Your assistant" />
+    <button onClick={() => setScene('reading')}>Read</button>
+    <button onClick={() => setScene('thinking')}>Think</button>
+    <button onClick={() => setScene('default')}>Reset</button>
+  </>;
+}
+```
+
+No stylesheet import is needed. Artwork is inline SVG with whole-pixel paths.
+Import individual avatars to keep unrelated artwork and the seed atlas out of
+the application's bundle. The aggregate `@omnitar/pixel/avatars` entry exports
+each named definition plus `avatars` (all 52) and `originalAvatars` (the 25
+original named pixel counterparts). These contain pixel artwork only; they do
+not depend on the separate Flat 2D package.
+
+## Component props
+
+| Prop | Default | Behavior |
+| --- | --- | --- |
+| `avatar` | Required | A named definition or the result of `createPixelIdentity`. Treat definitions as immutable. |
+| `size` | `48` | Square display size, as a number or CSS length. |
+| `detail` | `16` | `16`, `12` or `8`; preserves the selected artwork's native padding. |
+| `scene` | `"default"` | Default portrait or one of the activities below. |
+| `animated` | `true` | Blinking, activity loops and scene transitions. False shows an open-eye still with no animation scheduler. |
+| `active` | `true` | False releases playback and shows a still; useful for app-controlled tabs. Re-enabling resumes the retained controller state. |
+| `background` | `true` | Show the avatar's pastel tile. False gives a transparent backdrop. |
+| `transition` | `"dissolve"` | `"dissolve"` or `"beam"`; existing 650ms pixel transport for every scene change. |
+| `decorative` | `false` | Hide the SVG from assistive technology. |
+| `aria-label` | Avatar name | Override the accessible name. Other SVG accessibility attributes are forwarded. |
+| `className`, `style` | — | Customize this SVG without styling the host application. |
+| `ref` | — | Access the SVG element; use props to select playback. |
+
+Scenes: `default`, `reading`, `searching`, `thinking`, `percolating`, `puzzling`,
+`working`, `cooking`, `crunching`, `brewing`, `noodling`, `checking`, `waiting`.
+`PixelScene` is the matching TypeScript union. `PIXEL_SCENES`, `PIXEL_DETAILS`
+and `PIXEL_SIZES` are exported from the root for client controls.
+
+Activities retain the blinking default avatar behind the foreground object.
+Changing scenes transports the complete composition with fully opaque pixels.
+Size/background changes retain the mounted SVG and playback. Reduced motion
+shows a still; hidden documents and offscreen instances stop advancing. All
+instances in a document share one animation clock and observer, with independent
+blink phases. The last unmount releases subscriptions and scheduled work.
+
+Static scenes render on the server, including their foreground objects.
+Importing the package does not access the DOM. In Next.js App Router, put
+interactive usage in a client component. With independent React roots, use
+distinct matching `identifierPrefix` values for server rendering and hydration.
+React is a peer dependency and is never bundled.
+
+## Seeded critters
+
+The optional generator entry loads the full original atlas. Arbitrary seeds keep
+the original stable SHA-256 mapping; the generator needs Web Crypto (HTTPS or
+localhost in browsers, or Node.js 22+).
+
+```tsx
+import { createPixelIdentity } from '@omnitar/pixel/generator';
+
+const cat = await createPixelIdentity('agent-87');
+// Pass cat as <PixelOmni avatar={cat} scene="searching" />.
+```
+
+In a client component, resolve the promise in an effect, guard against stale
+results when the seed changes, and render once the definition is available. A
+server can also create the definition and pass it into the client component.
+The generator exports `PIXEL_SPECIES`, `PIXEL_COLORS`, `PIXEL_VERSION` and
+`REPRESENTATIVE_SEEDS`.
+
+Metadata-only imports work without loading React, artwork or the generator:
+
+```ts
+import { avatars, scenes, details, sizes } from '@omnitar/pixel/catalog';
+// avatars: stable IDs, names, seeds, species and individual import paths.
+```
+
+## Still exports
+
+```ts
+import { pixelSvg, pixelPng } from '@omnitar/pixel/export';
+
+const svg = pixelSvg(otto, { scene: 'reading', detail: 16, size: 320, background: false });
+const png = await pixelPng(otto, { scene: 'reading', detail: 16, scale: 16 });
+```
+
+SVG export is DOM-free. PNG export needs a browser canvas and returns a Blob;
+`scale` multiplies each native tile pixel. Both capture the selected scene's
+canonical still pose, rather than a live transition. Downloads are owned by the
+host app. Export helpers do not import the avatar catalog or seed atlas.
+
+## Maintenance and checks
+
+From the repository, `npm run build:pixel` builds the workspace and
+`npm run pack:pixel` builds and packs the archive. When tests are authorized,
+`npm run check:pixel` checks the actual archive in an isolated React consumer,
+including canonical pixels, server rendering, types, bundle isolation and
+animation lifecycle. Follow the repository's local verification policy.
+
+Studio consumes this package. Builds use the canonical Pixel Omni artwork and
+motion sources without editing generated assets or carrying an alternate set
+of animation rules. The package has independent versioning and no dependency on
+`@omnitar/react`, `@omnitar/scenes` or `@omnitar/illustrations`.

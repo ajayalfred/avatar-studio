@@ -1,0 +1,42 @@
+import { pixelFramePaths } from './poses.js';
+import { scenePixelFrame } from './activities.js';
+
+const escapeXml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
+
+/** A standalone SVG, with the original pastel tile and whole-pixel outline. */
+export function renderPixelSvg(identity, art, { detail = 16, size = 320, background = true, action = 'default' } = {}) {
+  const { n, tile, paths, layers } = art;
+  const backdrop = background ? `<rect width="${tile}" height="${tile}" rx="${Math.floor(n / 4)}" fill="${identity.background}" shape-rendering="geometricPrecision"/>` : '';
+  const paint = paths => Object.entries(paths).map(([role, d]) => `<path d="${d}" fill="${identity.colors[role]}"/>`).join('');
+  const reading = action !== 'default' ? scenePixelFrame(identity, art, action, 3) : null;
+  const foreground = reading ? Object.entries(pixelFramePaths(reading)).map(([role, d]) => `<path d="${d}" fill="${reading.colors[role]}"/>`).join('') : layers ? layers.map(layer => `<g data-pixel-part="${layer.id}">${paint(layer.paths)}</g>`).join('') : paint(paths);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${tile} ${tile}" shape-rendering="crispEdges"><title>${escapeXml(identity.name)}</title>${backdrop}${foreground}</svg>`;
+}
+
+export function downloadFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+export async function renderPixelPng(identity, art, { detail = 16, background = true, scale = 16, action = 'default' } = {}) {
+  const { n, tile } = art;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = tile * scale;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('PNG export is unavailable in this browser.');
+  if (background) {
+    ctx.fillStyle = identity.background;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, canvas.width, canvas.height, Math.floor(n / 4) * scale);
+    ctx.fill();
+  }
+  const frame = scenePixelFrame(identity, art, action, 3);
+  for (const {x, y, role} of frame.pixels) { ctx.fillStyle = frame.colors[role]; ctx.fillRect(x * scale, y * scale, scale, scale); }
+  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not export the PNG.')), 'image/png'));
+}

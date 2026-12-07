@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
-import { PixelAvatar } from './PixelAvatar.jsx';
-import { FLAT_PIXEL_AVATARS } from './flat-cast.js';
+import { PixelOmni, PIXEL_SCENES as PIXEL_ACTIONS, PIXEL_DETAILS } from '@omnitar/pixel';
+import { originalAvatars as FLAT_PIXEL_AVATARS } from '@omnitar/pixel/avatars';
+import { createPixelIdentity, REPRESENTATIVE_SEEDS } from '@omnitar/pixel/generator';
+import { pixelPng, pixelSvg } from '@omnitar/pixel/export';
 import { FLAT_GROUP_CRITTERS, FLAT_GROUP_CRITTER_SEEDS, OTHER_GROUP_CRITTER_SEEDS, collectionPixelIdentity } from './collections.js';
-import { PIXEL_ACTIONS } from './activities.js';
-import { createPixelIdentity, downloadFile, pixelPng, pixelSvg, PIXEL_DETAILS, REPRESENTATIVE_SEEDS } from './generator.js';
+import { downloadFile } from './export-artwork.js';
 import './pixel-omni.css';
 
 const samples = Array.from({ length: 120 }, (_, i) => `agent-${i}`);
@@ -16,7 +17,7 @@ export function PixelOmniStudio() {
   const [detail, setDetail] = useState(16);
   const [flatId, setFlatId] = useState(FLAT_PIXEL_AVATARS[0].id);
   const [size, setSize] = useState(48);
-  const [background, setBackground] = useState(true);
+  const [background, setBackground] = useState(false);
   const [action, setAction] = useState('default');
   const [transition, setTransition] = useState('dissolve');
   const [collection, setCollection] = useState('species');
@@ -71,7 +72,7 @@ export function PixelOmniStudio() {
     if (!identity) return;
     setError(''); setExporting(true);
     try {
-      const options = { detail, background, action };
+      const options = { detail, background, scene: action };
       const blob = format === 'svg' ? new Blob([pixelSvg(identity, options)], { type: 'image/svg+xml' }) : await pixelPng(identity, options);
       const filename = identity.kind === 'flat' ? `pixel-${identity.name.toLowerCase()}` : seed.replace(/[^a-z0-9_-]+/gi, '-').slice(0, 80) || 'pixel-omni';
       downloadFile(blob, `${filename}${action !== 'default' ? `-${action}` : ''}-${detail}.${format}`);
@@ -83,7 +84,7 @@ export function PixelOmniStudio() {
     return <div className="pixel-omni-grid" aria-label={label}>
       {icons.map(icon => <button type="button" className="pixel-omni-card" key={icon.seed} aria-pressed={identity?.seed === icon.seed}
         aria-label={icon.kind === 'flat' ? `${icon.name}, pixel ${icon.shape}` : `${icon.name}, seed ${icon.seed}`} onClick={() => { setFlatId(icon.kind === 'flat' ? icon.id : null); if (icon.kind !== 'flat') setSeed(icon.seed); setError(''); }}>
-        <PixelAvatar identity={icon} detail={detail} size={size} background={background} action={action} transition={transition} decorative />
+        <PixelOmni avatar={icon} detail={detail} size={size} background={background} scene={action} transition={transition} decorative />
         <span className="pixel-omni-card-name">{icon.name}</span>
       </button>)}
     </div>;
@@ -92,7 +93,7 @@ export function PixelOmniStudio() {
   return <div className="pixel-omni-studio">
     <section className="pixel-omni-builder" aria-label="Pixel avatar generator">
       <div className="pixel-omni-hero" aria-busy={!identity}>
-        {identity && <PixelAvatar identity={identity} detail={detail} size={160} background={background} action={action} transition={transition} />}
+        {identity && <PixelOmni avatar={identity} detail={detail} size={160} background={background} scene={action} transition={transition} />}
       </div>
       <div className="pixel-omni-settings">
         <p className="pixel-omni-eyebrow">{isFlatGroup ? 'PRIMARY GROUP' : collection === 'samples' ? 'SEED SAMPLES' : 'OTHER CRITTERS'}</p>

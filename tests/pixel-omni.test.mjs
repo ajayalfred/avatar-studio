@@ -277,7 +277,11 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     assert.equal(document.querySelector('.pixel-omni-card svg').dataset.pixelAvatar, 'agent-87');
     const background = document.querySelector('[role="switch"][aria-label="Tile background"]');
     const backgroundHero = document.querySelector('.pixel-omni-hero svg');
-    assert.equal(background.getAttribute('aria-checked'),'true','tile background starts on');
+    assert.equal(background.getAttribute('aria-checked'),'false','tile background starts off');
+    assert.equal(backgroundHero.querySelector('rect'), null);
+    await act(async () => background.click());
+    assert.equal(background.getAttribute('aria-checked'),'true');
+    assert(backgroundHero.querySelector('rect'), 'the switch can enable the tile background');
     await act(async () => background.click());
     assert.equal(background.getAttribute('aria-checked'),'false');
     assert.equal(document.querySelector('.pixel-omni-hero svg'),backgroundHero,'background switch retains the live avatar');

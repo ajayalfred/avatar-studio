@@ -1,0 +1,163 @@
+// Explicit, opt-in package verification. Never invoked by build or pack.
+// Install the real archive in an independent consumer; no browser or network.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createElement as h, StrictMode, act } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { build } from 'esbuild';
+import { JSDOM } from 'jsdom';
+import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
+import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
+import { createPixelIdentity, getPixelArtwork, pixelSvg } from '../src/pixel-omni/generator.js';
+
+const root = path.resolve('.'), fixture = await mkdtemp(path.join(tmpdir(), 'pixel-consumer-'));
+let dom, mounted;
+const saved = new Map();
+try {
+  const manifest = JSON.parse(await readFile('packages/pixel/package.json', 'utf8'));
+  const archive = path.join(root, `outputs/omnitar-pixel-${manifest.version}.tgz`);
+  await writeFile(path.join(fixture, 'package.json'), JSON.stringify({ name: 'isolated-pixel-consumer',
+    type: 'module', private: true, dependencies: { '@omnitar/pixel': `file:${archive}`, react: `file:${root}/node_modules/react` } }));
+  execFileSync('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--cache', path.join(fixture, '.npm-cache')],
+    { cwd: fixture, stdio: 'pipe', timeout: 30000 });
+  const installed = path.join(fixture, 'node_modules/@omnitar/pixel');
+  const imported = entry => import(pathToFileURL(path.join(installed, 'dist', entry)));
+  const { PixelOmni, PIXEL_SCENES, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
+  const { avatars, originalAvatars, otto } = await imported('avatars/index.js');
+  const generator = await imported('generator.js'), output = await imported('export.js'), catalog = await imported('catalog.js');
+  assert.equal(avatars.length, 52);
+  assert.equal(originalAvatars.length, 25);
+  assert.equal(catalog.avatars.length, 52);
+  assert.equal(PIXEL_SCENES.length, 13);
+  assert.deepEqual(PIXEL_DETAILS, [16, 12, 8]);
+  assert.deepEqual(PIXEL_SIZES, [24, 32, 40, 48, 64, 96, 128]);
+  assert.deepEqual(Object.keys(manifest.peerDependencies), ['react']);
+  assert(!manifest.dependencies, 'the package has no runtime dependency beyond peer React');
+  const files = execFileSync('tar', ['-tf', archive], { encoding: 'utf8' }).trim().split('\n');
+  assert(files.every(file => /^package\/(dist\/|README\.md$|package\.json$)/.test(file)), 'only compiled output and package docs are shipped');
+
+  const canonical = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
+    collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
+  for (const [index, avatar] of avatars.entries()) {
+    const identity = canonical[index];
+    assert.equal(avatar.seed, identity.seed);
+    assert.equal(avatar.name, identity.name);
+    assert.deepEqual(avatar.colors, identity.colors);
+    const individual = await imported(`avatars/${avatar.name.toLowerCase()}.js`);
+    assert.equal(individual[avatar.name.toLowerCase()], avatar, 'individual and aggregate imports share definitions');
+    for (const detail of PIXEL_DETAILS) {
+      assert.deepEqual(avatar.frames[detail], getPixelArtwork(identity, detail), `${avatar.name}/${detail} exact canonical pixels, layers, anchors and rim`);
+      for (const scene of PIXEL_SCENES) assert.equal(output.pixelSvg(avatar, { detail, scene: scene.id }),
+        pixelSvg(identity, { detail, action: scene.id }), `${avatar.name}/${detail}/${scene.id} canonical still export`);
+      const markup = renderToStaticMarkup(h(PixelOmni, { avatar, detail, animated: false }));
+      assert(markup.includes(`viewBox="0 0 ${avatar.frames[detail].tile} ${avatar.frames[detail].tile}"`));
+    }
+  }
+  const cat = await generator.createPixelIdentity('agent-87');
+  assert.equal(cat.name, 'pink cat');
+  for (const detail of PIXEL_DETAILS) assert.deepEqual(cat.frames[detail], getPixelArtwork(await createPixelIdentity('agent-87'), detail));
+  for (const scene of PIXEL_SCENES) {
+    const markup = renderToStaticMarkup(h(PixelOmni, { avatar: otto, scene: scene.id, animated: false }));
+    const parsed = new JSDOM(markup, { contentType: 'image/svg+xml' });
+    const svg = parsed.window.document.documentElement;
+    assert.equal(svg.getAttribute('width'), '48');
+    assert.equal(svg.getAttribute('aria-label'), 'Otto');
+    if (scene.id !== 'default') assert(svg.querySelector('[data-pixel-action] path[d]:not([d=""])'), 'SSR includes scene objects');
+    parsed.window.close();
+  }
+
+  await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, type PixelScene } from '@omnitar/pixel';
+import { otto } from '@omnitar/pixel/avatars/otto';
+import { avatars } from '@omnitar/pixel/avatars';
+import { createPixelIdentity } from '@omnitar/pixel/generator';
+import { scenes } from '@omnitar/pixel/catalog';
+import { pixelSvg, pixelPng } from '@omnitar/pixel/export';
+const scene: PixelScene = 'reading';
+export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background aria-label="Reading" />;
+export const seeded = createPixelIdentity('agent-87');
+export const still = pixelSvg(avatars[0], {scene});
+export const png = () => pixelPng(otto, {detail: 8, scene});
+export const available = scenes;
+`);
+  await symlink(path.join(root, 'node_modules/@types'), path.join(fixture, 'node_modules/@types'), 'dir');
+  execFileSync(process.execPath, [path.join(root, 'node_modules/typescript/bin/tsc'), '--noEmit', '--strict',
+    '--jsx', 'react-jsx', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', '--target', 'ES2022',
+    '--lib', 'ES2022,DOM', '--skipLibCheck', 'false', 'entry.tsx'], { cwd: fixture, stdio: 'pipe', timeout: 30000 });
+  const bundle = await build({ stdin: { contents: "import {PixelOmni} from '@omnitar/pixel'; import {otto} from '@omnitar/pixel/avatars/otto'; export {PixelOmni,otto};",
+    resolveDir: fixture }, bundle: true, write: false, metafile: true, format: 'esm', packages: 'bundle',
+    external: ['react', 'react/jsx-runtime'], logLevel: 'silent' });
+  assert(Object.keys(bundle.metafile.inputs).every(file => !/generator\.js|atlas|@omnitar\/(react|illustrations|scenes)\//.test(file)),
+    'Otto-only consumers do not include the seed atlas or other Omnitar workspaces');
+  assert(!bundle.outputFiles[0].text.includes('flat:blob'), 'Otto-only bundles omit unrelated characters');
+
+  // A simulated DOM checks React ownership/cleanup without starting a browser.
+  dom = new JSDOM('<div id="root"></div>', { pretendToBeVisual: true });
+  const win = dom.window, doc = win.document, frames = new Map();
+  let next = 0, observer, hidden = false;
+  win.requestAnimationFrame = callback => { frames.set(++next, callback); return next; };
+  win.cancelAnimationFrame = id => frames.delete(id);
+  const media = new win.EventTarget(); media.matches = false; win.matchMedia = () => media;
+  Object.defineProperty(doc, 'hidden', { get: () => hidden });
+  win.IntersectionObserver = class {
+    constructor(callback) { this.callback = callback; this.observed = new Set(); observer = this; }
+    observe(svg) { this.observed.add(svg); }
+    unobserve(svg) { this.observed.delete(svg); }
+    disconnect() { this.disconnected = true; }
+  };
+  for (const [key, value] of Object.entries({ window: win, document: doc, navigator: win.navigator, IS_REACT_ACT_ENVIRONMENT: true })) {
+    saved.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
+    Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
+  }
+  const { createRoot } = await import('react-dom/client');
+  mounted = createRoot(doc.getElementById('root'));
+  const render = props => act(async () => mounted.render(h(StrictMode, null,
+    h(PixelOmni, { avatar: otto, ...props }), h(PixelOmni, { avatar: cat, ...props }))));
+  const tick = time => { const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(callback => callback(time)); };
+  await render({ animated: false, scene: 'reading' });
+  assert.equal(frames.size, 0, 'static mode never schedules animation work');
+  await render({ scene: 'reading' });
+  assert.equal(frames.size, 1, 'duplicate instances and StrictMode share one clock');
+  const svg = doc.querySelector('svg'), eyes = svg.querySelector('[data-pixel-part="eye-left"]');
+  tick(0); tick(700);
+  assert.equal(svg.dataset.pixelState, 'reading');
+  await render({ scene: 'working', size: 64, background: false });
+  assert.equal(doc.querySelector('svg'), svg);
+  assert.equal(svg.querySelector('[data-pixel-part="eye-left"]'), eyes);
+  tick(1400); tick(2100);
+  assert.equal(svg.dataset.pixelState, 'working');
+  hidden = true; doc.dispatchEvent(new win.Event('visibilitychange'));
+  assert.equal(frames.size, 0);
+  hidden = false; doc.dispatchEvent(new win.Event('visibilitychange'));
+  assert.equal(frames.size, 1);
+  observer.callback([...doc.querySelectorAll('svg')].map(target => ({ target, isIntersecting: false })));
+  assert.equal(frames.size, 0, 'offscreen instances stop scheduling');
+  observer.callback([...doc.querySelectorAll('svg')].map(target => ({ target, isIntersecting: true })));
+  assert.equal(frames.size, 1);
+  media.matches = true; media.dispatchEvent(new win.Event('change'));
+  assert.equal(frames.size, 0, 'reduced motion stops scheduling');
+  media.matches = false; media.dispatchEvent(new win.Event('change'));
+  await render({ scene: 'searching', animated: false });
+  assert.equal(frames.size, 0);
+  assert.equal(svg.dataset.pixelState, 'searching');
+  assert.equal(svg.querySelector('[data-pixel-rest]').style.display, '');
+  await render({ scene: 'reading', active: false });
+  assert.equal(frames.size, 0, 'inactive mode does not schedule');
+  await render({ scene: 'default' });
+  assert.equal(frames.size, 1);
+  await act(async () => mounted.unmount()); mounted = null;
+  assert.equal(frames.size, 0);
+  assert.equal(observer.observed.size, 0);
+  assert(observer.disconnected);
+  console.log('PASS @omnitar/pixel archive: 52 exact avatars, 156 detail frames, all scene exports, SSR, TypeScript, isolated bundles, static/animated switching and StrictMode lifecycle.');
+} finally {
+  if (mounted) await act(async () => mounted.unmount());
+  dom?.window.close();
+  for (const [key, descriptor] of saved) {
+    if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key];
+  }
+  await rm(fixture, { recursive: true, force: true });
+}

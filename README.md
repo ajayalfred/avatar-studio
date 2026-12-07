@@ -66,6 +66,44 @@ You can send this prompt along with the GitHub URL:
 
 > Integrate Omnitar avatars from https://github.com/ajayalfred/avatar-studio into this app. Start with the root README's installation steps and docs/INSTALL_FROM_GITHUB.md. Read AGENTS.md and packages/react/README.md. Build and verify the workspace package, copy its .tgz into this app's vendor folder, install it, and use the public Omnitar component with individual character imports. Preserve this app's existing layout, styles, and React version; check React 19 compatibility first. Include the package CSS once, verify the integration using this app's checks, and record the source commit SHA.
 
+## Install Pixel Omni in another app
+
+Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 52
+primary-group pixel avatars, 12 activity scenes, blinking and Dissolve/Beam
+transitions. The optional generator preserves arbitrary seeded critters. It has
+no dependency on the separate Flat 2D, Scenes or New Scenes packages, and needs
+no Studio CSS or fonts. The consuming app needs React 19.
+
+```sh
+npm ci
+npm run pack:pixel
+git rev-parse HEAD
+```
+
+Copy `outputs/omnitar-pixel-0.1.0.tgz` into the target app's `vendor/` folder:
+
+```sh
+npm install ./vendor/omnitar-pixel-0.1.0.tgz
+```
+
+```tsx
+'use client';
+import { PixelOmni } from '@omnitar/pixel';
+import { otto } from '@omnitar/pixel/avatars/otto';
+
+<PixelOmni avatar={otto} size={48} scene="reading" animated background />
+```
+
+Use individual avatar imports to avoid loading unrelated artwork. Change `scene`
+to select an activity or return to `"default"`; set `animated={false}` for a
+still. `@omnitar/pixel/generator`, `/catalog` and `/export` are separate optional
+entries. Node.js 22+ is required to build/pack; Python is not required. The package
+is ready for npm publication but currently installs from the archive. Keep the
+archive and lockfile in the target app and record the source SHA/local changes.
+See the [Pixel Omni integration guide](docs/INSTALL_PIXEL.md) and
+[complete package API](packages/pixel/README.md). When tests are authorized,
+`npm run check:pixel` verifies the actual archive in an isolated consumer.
+
 ## Install the illustrations in another app
 
 For installation and component examples, see [Use the illustrations in another React app](docs/INSTALL_ILLUSTRATIONS.md).
@@ -131,7 +169,7 @@ shows static poses. Flat 2D avatars and critters share identical scene object ge
 Size choices are 24, 32, 40, 48, 64, 96 and 128px. The seeded generator retains its
 12 colors, arbitrary seeds and 120-sample gallery. Search, backgrounds and
 SVG/PNG downloads work across collections; the labeled Tile background switch
-controls the pastel tiles. Avatar names use regular all-caps text and wrap
+controls the pastel tiles and defaults off on page load. Avatar names use regular all-caps text and wrap
 inside their cells; exports capture the selected scene
 as a still. Open `#/pixel-omni` from the page menu. See
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
