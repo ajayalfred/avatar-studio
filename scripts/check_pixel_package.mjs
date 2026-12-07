@@ -31,9 +31,11 @@ try {
   const { PixelOmni, PIXEL_SCENES, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
   const { avatars, originalAvatars, otto } = await imported('avatars/index.js');
   const generator = await imported('generator.js'), output = await imported('export.js'), catalog = await imported('catalog.js');
-  assert.equal(avatars.length, 52);
+  assert.equal(avatars.length, 51);
   assert.equal(originalAvatars.length, 25);
-  assert.equal(catalog.avatars.length, 52);
+  assert.equal(catalog.avatars.length, 51);
+  assert(!avatars.some(avatar => avatar.seed === 'agent-6'), 'Fizz is excluded from the primary catalog');
+  assert.equal((await imported('avatars/fizz.js')).fizz.name, 'Fizz', 'Fizz remains available through its existing individual import');
   assert.equal(PIXEL_SCENES.length, 13);
   assert.deepEqual(PIXEL_DETAILS, [16, 12, 8]);
   assert.deepEqual(PIXEL_SIZES, [24, 32, 40, 48, 64, 96, 128]);
@@ -219,7 +221,7 @@ export const available = scenes;
   assert.equal(frames.size, 0);
   assert.equal(observer.observed.size, 0);
   assert(observer.disconnected);
-  console.log('PASS @omnitar/pixel archive: 52 exact avatars, 156 detail frames, all scene exports, SSR, TypeScript, isolated bundles, static/animated switching and StrictMode lifecycle.');
+  console.log('PASS @omnitar/pixel archive: 51 primary avatars, 153 detail frames, preserved Fizz import, all scene exports, SSR, TypeScript, isolated bundles, static/animated switching and StrictMode lifecycle.');
 } finally {
   if (mounted) await act(async () => mounted.unmount());
   dom?.window.close();

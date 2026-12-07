@@ -5,7 +5,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { FLAT_PIXEL_AVATARS } from '../../../src/pixel-omni/flat-cast.js';
-import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../../../src/pixel-omni/collections.js';
+import { FLAT_GROUP_CRITTERS, OTHER_NAMED_CRITTERS, collectionPixelIdentity } from '../../../src/pixel-omni/collections.js';
 import { createPixelIdentity, getPixelArtwork } from '../../../src/pixel-omni/generator.js';
 import { PIXEL_ACTIONS } from '../../../src/pixel-omni/activities.js';
 import { PIXEL_DETAILS, PIXEL_SIZES } from '../src/definition.js';
@@ -18,7 +18,10 @@ const scratch = await mkdtemp(path.join(root, 'work/pixel-package-'));
 try {
   await rm(dist, { recursive: true, force: true });
   await mkdir(path.join(dist, 'avatars'), { recursive: true });
-  const identities = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
+  const primary = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
+    collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
+  const primarySeeds = new Set(primary.map(identity => identity.seed));
+  const identities = [...primary, ...await Promise.all(OTHER_NAMED_CRITTERS.map(async entry =>
     collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
   await mkdir(path.join(scratch, 'avatars'), { recursive: true });
   const entries = Object.fromEntries(['index', 'generator', 'export'].map(name => [name, path.join(pkg, `src/${name}.js`)]));
@@ -35,13 +38,13 @@ try {
     declarations.push(`export declare const ${name}: PixelAvatarDefinition;`);
     if (identity.kind === 'flat') originals.push(name);
     await writeFile(path.join(dist, `avatars/${name}.d.ts`), `import type { PixelAvatarDefinition } from '../types.js';\nexport declare const ${name}: PixelAvatarDefinition;\n`);
-    catalog.push({ id: identity.id ?? name, name: identity.name, seed: identity.seed,
+    if (primarySeeds.has(identity.seed)) catalog.push({ id: identity.id ?? name, name: identity.name, seed: identity.seed,
       species: identity.species ?? identity.shape, importPath: `@omnitar/pixel/avatars/${name}` });
   }
   // Separate aggregate entry: importing the renderer or one character never loads this list.
   const avatarEntry = path.join(scratch, 'avatars/index.js');
   await mkdir(path.dirname(avatarEntry), { recursive: true });
-  await writeFile(avatarEntry, `${imports.join('\n')}\nexport { ${[...names].join(', ')} };\nexport const avatars = [${[...names].join(', ')}];\nexport const originalAvatars = [${originals.join(', ')}];\n`);
+  await writeFile(avatarEntry, `${imports.join('\n')}\nexport { ${[...names].join(', ')} };\nexport const avatars = [${primary.map(identity => identity.name.toLowerCase()).join(', ')}];\nexport const originalAvatars = [${originals.join(', ')}];\n`);
   entries['avatars/index'] = avatarEntry;
   const catalogEntry = path.join(scratch, 'catalog.js');
   await writeFile(catalogEntry, `export const avatars = ${JSON.stringify(catalog)};\nexport const scenes = ${JSON.stringify(PIXEL_ACTIONS)};\nexport const details = ${JSON.stringify(PIXEL_DETAILS)};\nexport const sizes = ${JSON.stringify(PIXEL_SIZES)};\n`);
@@ -81,7 +84,7 @@ export type { PixelExportOptions } from './types.js';
 export declare function pixelSvg(avatar: PixelAvatarDefinition, options?: PixelExportOptions): string;
 export declare function pixelPng(avatar: PixelAvatarDefinition, options?: PixelExportOptions): Promise<Blob>;
 `);
-  console.log(`Built @omnitar/pixel: ${identities.length} individual avatars, ${PIXEL_ACTIONS.length - 1} scenes, optional seed generator and exports.`);
+  console.log(`Built @omnitar/pixel: ${primary.length} primary avatars, ${identities.length} individual imports, ${PIXEL_ACTIONS.length - 1} scenes, optional seed generator and exports.`);
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }

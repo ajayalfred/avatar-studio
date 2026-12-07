@@ -4,7 +4,6 @@ export const FLAT_GROUP_CRITTERS = Object.freeze([
   { seed: 'agent-3', name: 'Quill', originalName: 'gray puffer' },
   { seed: 'agent-2', name: 'Sundae', originalName: 'red icecream' },
   { seed: 'agent-4', name: 'Juno', originalName: 'purple jellyfish' },
-  { seed: 'agent-6', name: 'Fizz', originalName: 'sky potion' },
   { seed: 'agent-10', name: 'Amie', originalName: 'teal heart' },
   { seed: 'agent-14', name: 'Pogo', originalName: 'yellow pumpkin' },
   { seed: 'agent-23', name: 'Peep', originalName: 'gray chick' },
@@ -30,12 +29,18 @@ export const FLAT_GROUP_CRITTERS = Object.freeze([
   { seed: 'agent-100', name: 'Ruby', originalName: 'red gem' },
 ].map(Object.freeze));
 
+// Named critters outside the primary group retain their labels and public imports.
+export const OTHER_NAMED_CRITTERS = Object.freeze([
+  { seed: 'agent-6', name: 'Fizz', originalName: 'sky potion' },
+].map(Object.freeze));
+
 export const FLAT_GROUP_CRITTER_SEEDS = new Set(FLAT_GROUP_CRITTERS.map(icon => icon.seed));
 // Pink Hedgehog came from the seed study, so retain it in the lower gallery too.
 export const OTHER_GROUP_CRITTER_SEEDS = Object.freeze(['agent-81']);
 
 export function collectionPixelIdentity(identity) {
-  const entry = FLAT_GROUP_CRITTERS.find(icon => icon.seed === identity.seed);
+  const entry = FLAT_GROUP_CRITTERS.find(icon => icon.seed === identity.seed)
+    || OTHER_NAMED_CRITTERS.find(icon => icon.seed === identity.seed);
   if (!entry) return identity;
   return { ...identity, name: entry.name, originalName: entry.originalName };
 }

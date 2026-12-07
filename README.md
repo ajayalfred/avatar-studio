@@ -68,7 +68,7 @@ You can send this prompt along with the GitHub URL:
 
 ## Install Pixel Omni in another app
 
-Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 52
+Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 51
 primary-group pixel avatars, 12 activity scenes, blinking and Dissolve/Beam
 transitions. The optional generator preserves arbitrary seeded critters. It has
 no dependency on the separate Flat 2D, Scenes or New Scenes packages, and needs
@@ -141,8 +141,8 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 ## Run the Studio locally
 
 **Pixel Omni** starts “All 68 critters” with a curated Flat 2D group: the25 named
-avatars plus27 user-selected critters in the requested order. A divider separates
-these52 cards from49 other critters, including both hedgehogs. The120-seed study
+avatars plus26 user-selected critters in the requested order. A divider separates
+these51 cards from50 other critters, including both hedgehogs. The120-seed study
 remains available. `src/pixel-omni/collections.js` records group membership and
 single-word character names; previous color/species names still work in search.
 Pixel Omni opens at 48px. Sixteen pixel silhouettes have clearer shape-specific

@@ -187,8 +187,8 @@ test('PNG exports retain every source pixel including Otto’s wider arm rims', 
 });
 
 test('curated critters keep their seed artwork with single-word display names', async () => {
-  assert.equal(FLAT_GROUP_CRITTERS.length,27);
-  assert.equal(new Set(FLAT_GROUP_CRITTERS.map(icon=>icon.seed)).size,27);
+  assert.equal(FLAT_GROUP_CRITTERS.length,26);
+  assert.equal(new Set(FLAT_GROUP_CRITTERS.map(icon=>icon.seed)).size,26);
   for(const entry of FLAT_GROUP_CRITTERS){
     const original=await createPixelIdentity(entry.seed),icon=collectionPixelIdentity(original);
     assert.equal(icon.name,entry.name);
@@ -228,7 +228,9 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     assert.deepEqual(groupNames,[...FLAT_PIXEL_AVATARS.map(icon=>icon.name),...FLAT_GROUP_CRITTERS.map(icon=>icon.name)],'curated critters follow the original cast in order');
     assert.equal(document.querySelector('.pixel-omni-grid').getAttribute('aria-label'),'Flat 2D avatars');
     assert.equal(document.querySelector('.pixel-omni-grid').nextElementSibling.tagName,'HR');
-    assert.equal(document.querySelectorAll('[aria-label="Other critters"] .pixel-omni-card').length,49);
+    assert.equal(document.querySelectorAll('[aria-label="Other critters"] .pixel-omni-card').length,50);
+    assert(!groupNames.includes('Fizz'), 'Fizz is excluded from the primary group');
+    assert.equal(document.querySelector('[aria-label="Other critters"] [data-pixel-avatar="agent-6"]').closest('button').querySelector('.pixel-omni-card-name').textContent, 'Fizz');
     assert(!groupNames.some(name=>name.includes('hedgehog')),'no hedgehogs remain in the first group');
     for(const seed of ['agent-22','agent-81'])assert(document.querySelector(`[aria-label="Other critters"] [data-pixel-avatar="${seed}"]`),'both hedgehogs remain available below the divider');
     for(const {seed} of FLAT_GROUP_CRITTERS)assert.equal(document.querySelector(`[aria-label="Other critters"] [data-pixel-avatar="${seed}"]`),null,'curated critters have no duplicate in the lower group');
@@ -255,7 +257,7 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent==='DEFAULT').click());
     await act(async () => document.querySelector('[aria-label="Other critters"] .pixel-omni-card').click());
     await settle(() => document.querySelector('h2').textContent === 'pink cat');
-    assert.equal(document.querySelectorAll('[aria-label="Other critters"] svg').length, 49);
+    assert.equal(document.querySelectorAll('[aria-label="Other critters"] svg').length, 50);
     const hero = document.querySelector('.pixel-omni-hero svg');
     await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
     assert.equal(document.querySelector('.pixel-omni-hero svg'), hero, 'detail changes retain the SVG');

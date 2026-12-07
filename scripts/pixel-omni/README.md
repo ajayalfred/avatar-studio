@@ -43,11 +43,11 @@ implemented locally in `motion.js`.
 
 ## Flat 2D pixel cast
 
-The Flat 2D group in “All 68 critters” has52 cards: the25 named Omnitars
-and27 user-selected seeded critters from `src/pixel-omni/collections.js`, with
+The Flat 2D group in “All 68 critters” has51 cards: the25 named Omnitars
+and26 user-selected seeded critters from `src/pixel-omni/collections.js`, with
 the original cast first. Astra was removed after helping refine Otto. A divider
-separates this group from49 other critters, without duplicate seeds. Both yellow
-and pink hedgehogs belong below the divider. All27 additions use single-word
+separates this group from50 other critters, without duplicate seeds. Both yellow
+and pink hedgehogs belong below the divider. All26 additions use single-word
 character names, with original color/species names retained as search aliases.
 The120-sample collection and generator seed mapping remain intact.
 The page opens with Otto at 16-pixel detail and 48px display size. Detail controls

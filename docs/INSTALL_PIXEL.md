@@ -1,7 +1,7 @@
 # Use Pixel Omni in another React app
 
 Pixel Omni is the independent `@omnitar/pixel` workspace under `packages/pixel`.
-It includes the 52 primary-group pixel avatars, 12 activity scenes, blinking,
+It includes the 51 primary-group pixel avatars, 12 activity scenes, blinking,
 pixel transitions and optional seeded critters. It does not require the Flat 2D
 or illustration packages.
 

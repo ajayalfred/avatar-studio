@@ -1,6 +1,6 @@
 # @omnitar/pixel
 
-Standalone Pixel Omni avatars and activity scenes for React 19. Includes 52 named
+Standalone Pixel Omni avatars and activity scenes for React 19. Includes 51 primary-group
 pixel avatars, the original 68-species/12-color seed generator, 16/12/8 detail,
 independent blinking and all 12 current activities. Requires no Studio CSS,
 fonts, image service, animation library or other Omnitar package.
@@ -56,7 +56,7 @@ export function Assistant() {
 ```
 
 No stylesheet import is needed. Artwork is inline SVG with whole-pixel paths.
-All 52 primary-group avatars fit their visible silhouettes into the same invisible
+All 51 primary-group avatars fit their visible silhouettes into the same invisible
 box: 64% of tile height, with exactly 18% top and bottom insets at every detail.
 Portraits stay horizontally centered and scale uniformly, so their proportions
 remain intact while side gaps vary with the shape. Original vector pixels and
@@ -64,9 +64,11 @@ faces are preserved without resampling. Blinks and transitions retain this fit;
 foreground scene objects keep their existing size and corner anchor.
 Import individual avatars to keep unrelated artwork and the seed atlas out of
 the application's bundle. The aggregate `@omnitar/pixel/avatars` entry exports
-each named definition plus `avatars` (all 52) and `originalAvatars` (the 25
+each named definition plus `avatars` (all 51 primary avatars) and `originalAvatars` (the 25
 original named pixel counterparts). These contain pixel artwork only; they do
 not depend on the separate Flat 2D package.
+Fizz is in Other critters rather than the primary group; its existing individual
+`@omnitar/pixel/avatars/fizz` import remains available.
 
 ## Component props
 
