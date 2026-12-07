@@ -1,5 +1,12 @@
 # Project-only delivery rule
 
+Keep changes local until the user explicitly requests delivery. **CPD means
+commit, push and deploy for the current batch only.** Implementation completion,
+passing tests and review approval do not authorize publication. Do not commit,
+merge, push or deploy automatically. An explicit request for an individual
+action authorizes only that action. This supersedes earlier standing delivery
+authorization.
+
 Use these two identities separately:
 
 - **Git author/committer:** Ajay Alfred `<ajayalfred07@gmail.com>`, GitHub `ajayalfred`.
@@ -23,20 +30,22 @@ The verified workflow reference from 2026-11-29 is [deployment dpl_135SQXk2JH9iH
 
 The automatic webhook mapped Gmail to a personal Vercel account for `3bbe803`, causing `TEAM_ACCESS_REQUIRED`. Changing the Git author to the work email for `ca26a34` instead caused `COMMIT_AUTHOR_REQUIRED`. Do not repeat that email substitution or treat a correct CLI login as proof that the automatic webhook chose the right user.
 
-## Repeat this workflow for this project
+## Use this workflow when the user requests delivery
 
 ```sh
 # Once per checkout, or to repair an incorrect local project link:
 git config --local core.hooksPath /dev/null
 npm run setup:delivery
 
-# For delivery of completed work:
+# Only after an explicit commit/push request or CPD:
 npm run check:delivery
-# Commit and push main with this repository's Git hooks disabled.
+# Perform only the requested Git actions, with this repository's hooks disabled.
+
+# Only after an explicit deployment request or CPD:
 npm run deploy:production
 ```
 
-`deploy:production` includes the live account/project/team preflight; `npm run check:delivery:vercel` is also available when only a read-only check is needed. Existing user authorization covers this workflow for completed work; do not request the same permission again.
+`deploy:production` includes the live account/project/team preflight; `npm run check:delivery:vercel` is also available when only a read-only check is needed. Run Vercel checks/authentication as needed for an explicit deployment request; do not start deployment or login work automatically after edits. Once the user requests deployment or CPD for a batch, complete that authorized workflow without asking again.
 
 Git hooks are disabled by explicit user instruction: keep the repository-local `core.hooksPath=/dev/null`. Do not re-enable hooks or manually run their replacements unless the user requests it. Leave global Git configuration and other repositories unchanged.
 
@@ -44,7 +53,7 @@ Setup pins only this checkout's proven Git identity and ignored `.vercel/project
 
 Production deployment uses the authenticated work account and the existing Vercel Git integration to fetch the immutable, already-pushed `main` SHA. It uploads no local source. It verifies creator ID, project/team, production target and exact Git SHA, then waits for READY. Re-running resumes an existing valid deployment of the same SHA instead of duplicating it.
 
-Follow the same deployment ID until READY. A successful push alone, a blocked automatic webhook entry, or a READY deployment for another project/commit is not the delivery receipt. If interrupted or an API request fails, inspect that deployment before retrying creation and report the actual redacted error. Verify the work creator, project/team, production target and exact Git SHA before reporting success.
+For an explicitly authorized deployment, follow the same deployment ID until READY. A successful push alone, a blocked automatic webhook entry, or a READY deployment for another project/commit is not its receipt. For a commit/push-only request, report the Git SHA and stop; do not initiate a deployment. If interrupted or an API request fails, inspect that deployment before retrying creation and report the actual redacted error. Verify the work creator, project/team, production target and exact Git SHA before reporting success.
 
 Use the [always-applied project rule](../.cursor/rules/project-delivery.mdc) in future sessions. Keep delivery verification proportional: retain valid artwork/package evidence when only delivery rules or documentation change, and leave unrelated suites, dev-server restarts and browser checks out of that work.
 

@@ -12,7 +12,7 @@ spec.loader.exec_module(geometry)
 DETAILS = [16, 12, 8]
 INK = '#261e30'
 PORTRAITS = {
-    'starfish': ('calm', 'crown', False), 'circle': ('curious', 'belly', False),
+    'starfish': ('calm', 'none', False), 'circle': ('curious', 'belly', False),
     'blob': ('attentive', 'crown', True), 'squircle': ('focused', 'crown', False),
     'mochi': ('calm', 'belly', True), 'rounded-diamond': ('curious', 'facet', False),
     'teardrop': ('bright', 'crown', False), 'bean': ('happy', 'belly', False),
@@ -28,7 +28,7 @@ PORTRAITS = {
 }
 PARTS = ['body', 'cheeks', 'eye-left', 'eye-right', 'mouth']
 BACKDROPS = [
-    '#C7E9D8', '#D9DDE3', '#FAEBC4', '#FAD9C4', '#DCD0F6',
+    '#C0E7E4', '#D9DDE3', '#FAEBC4', '#FAD9C4', '#DCD0F6',
     '#CFE7F8', '#FAD9C4', '#DCD0F6', '#FAEBC4', '#CFE7F8',
     '#C3E8E7', '#C7E9D8', '#F8D3E4', '#C7E9D8', '#FAD9C4',
     '#FAEBC4', '#DCD0F6', '#C3E8E7', '#F8D3E4', '#DCD0F6',
@@ -41,8 +41,8 @@ BACKDROPS = [
 # The nine user-selected keepers deliberately stay on their original geometry.
 SILHOUETTES = {
     'starfish': [
-        None, (7, 8), (6, 9), (6, 9), [(2, 3), (5, 10), (12, 13)], (1, 14), (1, 14), (2, 13),
-        (3, 12), (4, 11), (4, 11), (3, 12), (2, 13), [(2, 6), (9, 13)], [(3, 5), (10, 12)], None,
+        None, (7, 8), (7, 8), (6, 9), (5, 10), (0, 15), (1, 14), (2, 13),
+        (3, 12), (4, 11), (4, 11), (3, 12), [(3, 6), (9, 12)], [(2, 4), (11, 13)], [(3, 3), (12, 12)], None,
     ],
     'circle': [
         None, None, (5, 10), (3, 12), (2, 13), (2, 13), (1, 14), (1, 14),
@@ -109,7 +109,7 @@ SILHOUETTES = {
 # At eight cells, independently preserve the few turns that identify each
 # small body. Every span stays inside the outline's one-cell margin.
 COARSE_SILHOUETTES = {
-    'starfish': [None, (3, 4), (1, 6), (2, 5), (2, 5), (1, 6), [(1, 2), (5, 6)], None],
+    'starfish': [None, (3, 4), (1, 6), (2, 5), (2, 5), (1, 6), [(1, 1), (6, 6)], None],
     'circle': [None, (2, 5), (1, 6), (1, 6), (1, 6), (1, 6), (2, 5), None],
     'blob': [None, [(2, 2), (5, 5)], (1, 6), (1, 6), (1, 6), (1, 6), (2, 5), None],
     'rounded-diamond': [None, (3, 4), (2, 5), (1, 6), (1, 6), (2, 5), (3, 4), None],
@@ -231,7 +231,7 @@ def sprite(shape, points, n):
 
     # Each portrait gets one quiet body accent. The face carries the emotion.
     style, motif, blush = PORTRAITS[shape]
-    eye_style = 'curious' if shape == 'starfish' else style
+    eye_style = 'big' if shape == 'starfish' else style
     mouth_style = style
     if motif == 'crown':
         rect('l', 5, 4, 6, 4)
@@ -259,7 +259,12 @@ def sprite(shape, points, n):
     owner = 'eyes'
     if n == 16:
         eye_x = 5 if shape == 'rounded-triangle' else 4
-        if eye_style == 'attentive':
+        if eye_style == 'big':
+            # Sky cow (agent-56): mirrored 2x2 ink eyes, outer-top white glints.
+            # Retain Otto's existing inner columns and vertical placement.
+            rect('i', 4, eye_y, 5, eye_y + 1)
+            put('w', 4, eye_y)
+        elif eye_style == 'attentive':
             rect('i', eye_x, eye_y, eye_x + 1, eye_y + 1)
             put('w', eye_x, eye_y)
         elif eye_style == 'bright':
@@ -296,9 +301,13 @@ def sprite(shape, points, n):
             top -= 1
         if shape == 'asymmetric-triangle' and n == 8:
             top += 1
-        height = 2 if n == 12 and eye_style in ['curious', 'focused', 'attentive', 'bright'] else 1
+        height = 2 if n == 12 and eye_style in ['curious', 'focused', 'attentive', 'bright', 'big'] else 1
         for y in range(top, top + height):
             paint('i', left, y)
+            if n == 12 and eye_style == 'big':
+                paint('i', left - 1, y)
+        if n == 12 and eye_style == 'big':
+            paint('w', left - 1, top)
         owner = 'mouth'
         mouth_y = n // 2 + 2 if n == 12 else n // 2 + 1
         if shape == 'starfish':
@@ -318,8 +327,15 @@ def sprite(shape, points, n):
         right, bottom = max(x for x, _ in pixels) + 1, max(y for _, y in pixels) + 1
         return {'x': (left + right) / 2, 'y': (top + bottom) / 2, 'bounds': [left, top, right - left, bottom - top]}
 
+    # Wide arm tips can use the existing transparent tile margin for their rim,
+    # retaining the same grid, pixel pitch, face coordinates and canvas size.
+    overflow = []
+    for y in range(n):
+        for x, neighbor in [(-1, 0), (n, n - 1)]:
+            if body(neighbor, y):
+                overflow.append({'x': x, 'y': y, 'role': 'o'})
     return {'cells': flatten(cells), 'layers': {part: flatten(layers[part]) for part in PARTS},
-            'anchors': {part: anchor(part) for part in ['eye-left', 'eye-right', 'mouth']}}
+            'anchors': {part: anchor(part) for part in ['eye-left', 'eye-right', 'mouth']}, 'overflow': overflow}
 
 
 catalog = json.loads((ROOT / 'src/avatar/catalog.generated.json').read_text())
@@ -333,7 +349,7 @@ for index, (shape, name, color, points) in enumerate(geometry.shape_catalog()):
         'shape': shape.replace('-', ' '),
         'sourceSvgSha256': hashlib.sha256(canonical[shape]['svg'].encode()).hexdigest(),
         'portrait': PORTRAITS[shape][0],
-        'eyeStyle': 'curious' if shape == 'starfish' else PORTRAITS[shape][0],
+        'eyeStyle': 'big' if shape == 'starfish' else PORTRAITS[shape][0],
         'mouthStyle': PORTRAITS[shape][0],
         'colors': {'o': mix(color, '#1e142d', .68), 'i': INK, 'b': color,
                    'l': mix(color, '#ffffff', .72), 'd': mix(color, '#000000', .25),
@@ -343,6 +359,9 @@ for index, (shape, name, color, points) in enumerate(geometry.shape_catalog()):
         'layers': {n: art['layers'] for n, art in artwork.items()},
         'anchors': {n: art['anchors'] for n, art in artwork.items()},
     })
+    overflow = {n: art['overflow'] for n, art in artwork.items() if art['overflow']}
+    if overflow:
+        avatars[-1]['overflow'] = overflow
 result = {'version': 'flat-pixels-v5', 'details': DETAILS, 'avatars': avatars}
 destination = ROOT / 'src/pixel-omni/flat-cast.generated.json'
 destination.write_text(json.dumps(result, separators=(',', ':')) + '\n')

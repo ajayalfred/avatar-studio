@@ -9,7 +9,7 @@ export const FLAT_PIXEL_AVATARS = Object.freeze(atlas.avatars.map(avatar => Obje
 const sources = new Map(atlas.avatars.map(avatar => [avatar.id, avatar]));
 const decoded = new Map();
 
-function pathsFor(cells, n, pad) {
+function pathsFor(cells, n, pad, overflow = []) {
   const paths = {};
   for (let y = 0; y < n; y++) {
     for (let x = 0; x < n;) {
@@ -18,6 +18,7 @@ function pathsFor(cells, n, pad) {
       if (role !== '.') paths[role] = (paths[role] || '') + `M${start + pad} ${y + pad}h${x - start}v1h-${x - start}Z`;
     }
   }
+  for (const {x, y, role} of overflow) paths[role] = (paths[role] || '') + `M${x + pad} ${y + pad}h1v1h-1Z`;
   return paths;
 }
 
@@ -27,9 +28,10 @@ export function getFlatPixelArtwork(identity, detail = 16) {
   if (!decoded.has(key)) {
     const source = sources.get(identity.id);
     if (!source) throw new RangeError('Unknown Flat 2D avatar.');
-    const n = detail, pad = Math.floor(n / 8), cells = [...source.grids[detail]];
-    const layers = Object.entries(source.layers[detail]).map(([id, grid]) => ({ id, cells: [...grid], paths: pathsFor([...grid], n, pad) }));
-    decoded.set(key, { n, pad, tile: n + pad * 2, cells, paths: pathsFor(cells, n, pad), layers, anchors: source.anchors[detail] });
+    const n = detail, pad = Math.floor(n / 8) + 1, cells = [...source.grids[detail]];
+    const overflow = source.overflow?.[detail] || [];
+    const layers = Object.entries(source.layers[detail]).map(([id, grid]) => ({ id, cells: [...grid], paths: pathsFor([...grid], n, pad, id === 'body' ? overflow : []) }));
+    decoded.set(key, { n, pad, tile: n + pad * 2, cells, paths: pathsFor(cells, n, pad, overflow), layers, anchors: source.anchors[detail], overflow: overflow.map(p => ({ ...p, x: p.x + pad, y: p.y + pad })) });
   }
   return decoded.get(key);
 }

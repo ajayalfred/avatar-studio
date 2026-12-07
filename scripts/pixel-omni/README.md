@@ -48,16 +48,25 @@ original order and primary colors. A divider separates them from the original
 68 critters. The page opens with Otto at 16-pixel detail and 64px display size. Detail controls
 offer 16, 12 and 8. The current design was informed by inspecting every one of
 the 68 representative critters at actual 48px and enlarged 160px. At default
-detail, both collections use a 16×16 sprite and a 20×20 padded tile: a pixel
-occupies 2.4 display pixels at 48px. The latest refinement also studied all120
+detail, both collections use a16×16 sprite. Flat 2D tiles add one native pixel
+of padding on every side (22×22,16×16,12×12 tiles at16/12/8 detail); seeded
+critters retain their original20×20,14×14,10×10 tiles. The latest refinement also studied all120
 actual seed samples at48px and enlarged144px. It favors a clear expression over
 decoration: tall curious eyes, happy arches, calm closed eyes, attentive glints
 or bright eyes, with a small expressive mouth. Each avatar has at most one quiet
 body accent; large face panels and most blush have been removed. Otto uses
-Pip's eye glyphs and Nimbus's upward-curving smile at all three detail levels.
+Sky Cow's mirrored2×2 highlighted eye glyphs at16/12, dot eyes at8, and
+Nimbus's upward-curving smile at all three details. Its blue background
+is pink cat agent-87's exact #C0E7E4.
 Following the latest starfish and OG Omnigent logo references, Otto has fuller
-symmetric arms with gently upturned tips, and
-its eyes/mouth sit one native pixel higher, clear of the lower-leg gap. The v5
+symmetric arms, and
+its eyes/mouth sit one native pixel higher, clear of the lower-leg gap. The
+latest Otto-only pass uses Dewey’s stepped taper for the top point, flat
+upper edges on the side arms and tapered lower-leg tips. It removes the paired
+pale forehead marks; eyes and smile keep their raised positions. The accepted side arms move up one native row and outward one column, with
+a gradual head-to-body taper. Two outline pixels occupy the existing tile
+padding; the authored grids stay unchanged inside the larger tiles. Blinking,
+transitions and PNG/SVG exports all retain the complete outline. The v5
 body refinement uses stronger shape-specific
 contours for sixteen avatars, informed by all68 animal/object silhouettes and
 120 seed samples. Broad turns, deliberate notches and clear proportions help
@@ -93,8 +102,10 @@ librsvg renderer without a browser or extra packages. The current output is
 Body, cheeks, left eye, right eye and mouth are separate stable SVG groups in
 React and standalone exports, with per-detail facial anchors. Hiding a facial
 group reveals a clean body underneath. The PNG export composites the same
-layers to identical pixels. The runtime retains these groups while an overlay renders scene transitions
-and blinking. PNG and SVG downloads are still images of the selected scene.
+layers to identical pixels. The runtime retains the default avatar behind every
+scene, blinking independently. Foreground objects use up to60% of each tile
+dimension at the padded bottom-right corner, with one fit for the whole loop.
+They morph between activities and fade in/out when entering/leaving Default. PNG and SVG downloads are still images of the selected scene.
 
 Run `node scripts/render-pixel-study.mjs samples` to reproduce all120 actual
 seed samples at48/144px; use `species` for the68-critter collection.

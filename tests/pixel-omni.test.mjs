@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
 import references from './fixtures/pixel-reference.json' with { type: 'json' };
 import atlas from '../src/pixel-omni/atlas.generated.json' with { type: 'json' };
-import { createPixelIdentity, getPixelArtwork, pixelSvg, PIXEL_SPECIES, REPRESENTATIVE_SEEDS } from '../src/pixel-omni/generator.js';
+import { createPixelIdentity, getPixelArtwork, pixelSvg, pixelPng, PIXEL_SPECIES, REPRESENTATIVE_SEEDS } from '../src/pixel-omni/generator.js';
 import { FLAT_PIXEL_AVATARS, FLAT_PIXEL_DETAILS } from '../src/pixel-omni/flat-cast.js';
 import flatPixels from '../src/pixel-omni/flat-cast.generated.json' with { type: 'json' };
 import { PIXEL_ACTIONS } from '../src/pixel-omni/activities.js';
@@ -53,9 +53,10 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
       assert(art.cells.includes('i') && art.cells.includes('b') && art.cells.includes('o'));
       assert(art.cells.every(role => ['.', 'b', 'o', 'i', 'l', 'd', 'w', 'p'].includes(role)), 'art uses whole-pixel palette roles');
       if (detail === 16) {
-        assert.equal(art.tile, 20, '48px sprites match the 68 critters’ pixel pitch');
+        assert.equal(art.tile, 22, 'Flat 2D avatars reserve one extra grid pixel of padding on every side');
         assert(art.layers[0].cells.filter(role => role === 'l').length <= 8, `${icon.name} keeps body accents quiet`);
       }
+      if (icon.id === 'starfish') assert(!art.layers[0].cells.includes('l'), 'Otto has no eyebrow-like crown highlight bars');
       assert.deepEqual(art.layers.map(layer => layer.id), ['body', 'cheeks', 'eye-left', 'eye-right', 'mouth']);
       const composed = Array(detail * detail).fill('.');
       for (const layer of art.layers) layer.cells.forEach((role, index) => {
@@ -80,14 +81,20 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
         assert.equal(xml.window.document.querySelector('rect, image, filter, script, foreignObject'), null);
         for (const p of xml.window.document.querySelectorAll('path')) assert(/^(M\d+ \d+h\d+v1h-\d+Z)+$/.test(p.getAttribute('d')));
         assert.deepEqual([...xml.window.document.querySelectorAll('[data-pixel-part]')].map(node => node.dataset.pixelPart), art.layers.map(layer => layer.id));
-        const painted = Array(detail * detail).fill(null);
+        const painted = Array(art.tile * art.tile).fill(null);
         for (const p of xml.window.document.querySelectorAll('path')) {
           for (const match of p.getAttribute('d').matchAll(/M(\d+) (\d+)h(\d+)v1h-\d+Z/g)) {
             const [, x, y, width] = match.map(Number);
-            for (let dx = 0; dx < width; dx++) painted[(y - art.pad) * detail + x - art.pad + dx] = p.getAttribute('fill');
+            for (let dx = 0; dx < width; dx++) {
+              assert(x + dx >= 0 && x + dx < art.tile && y >= 0 && y < art.tile, 'every complete outline pixel fits the padded tile');
+              painted[y * art.tile + x + dx] = p.getAttribute('fill');
+            }
           }
         }
-        assert.deepEqual(painted, art.cells.map(role => role === '.' ? null : icon.colors[role]), 'layered SVG and flattened PNG exports paint identical pixels');
+        const expected = Array(art.tile * art.tile).fill(null);
+        art.cells.forEach((role, i) => { if (role !== '.') expected[(Math.floor(i / art.n) + art.pad) * art.tile + i % art.n + art.pad] = icon.colors[role]; });
+        for (const p of flatPixels.avatars[i].overflow?.[detail] || []) expected[(p.y + art.pad) * art.tile + p.x + art.pad] = icon.colors[p.role];
+        assert.deepEqual(painted, expected, 'layered SVG paints the whole source grid plus its padded rim pixels');
       } finally { xml.window.close(); }
     }
   }
@@ -101,7 +108,11 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
       return points.map(p => ({ x: p.x - left, y: p.y - top, role: p.role }));
     };
     for (const part of ['eye-left', 'eye-right']) {
-      assert.deepEqual(glyph(otto, part), glyph(pip, part), 'Otto keeps Pip’s eye glyphs');
+      const expected=detail===8?[{x:0,y:0,role:'i'}]:[
+        {x:0,y:0,role:part==='eye-left'?'w':'i'}, {x:1,y:0,role:part==='eye-left'?'i':'w'},
+        {x:0,y:1,role:'i'}, {x:1,y:1,role:'i'},
+      ];
+      assert.deepEqual(glyph(otto,part),expected,'Otto uses Sky Cow’s eye glyphs');
       assert.equal(otto.anchors[part].y, pip.anchors[part].y - 1, 'Otto’s eyes sit higher above the lower-leg notch');
     }
     assert.deepEqual(glyph(otto, 'mouth'), glyph(nimbus, 'mouth'), 'Otto keeps Nimbus’s upward-curving smile');
@@ -110,6 +121,7 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
     const holeY = Math.round(detail / 2 - 75 / (360 / detail) - .5);
     assert.equal(art.cells[holeY * detail + detail / 2], '.', `Orbit retains its transparent opening at ${detail}px`);
   }
+  assert.equal(FLAT_PIXEL_AVATARS[0].background,(await createPixelIdentity('agent-87')).background,'Otto uses pink cat’s exact blue background');
 });
 
 test('browser generator exactly matches the imported Python pixels and colors at all three detail levels', async () => {
@@ -155,6 +167,24 @@ test('browser generator exactly matches the imported Python pixels and colors at
   assert.equal((await createPixelIdentity('hello')).name, 'yellow puffer');
 });
 
+test('PNG exports retain every source pixel including Otto’s wider arm rims', async () => {
+  const previous=Object.getOwnPropertyDescriptor(globalThis,'document');
+  const painted=new Map();
+  const ctx={fillStyle:'',fillRect(x,y,w,h){assert.equal(w,1);assert.equal(h,1);painted.set(`${x}:${y}`,this.fillStyle);}};
+  globalThis.document={createElement(){return {getContext:()=>ctx,toBlob:callback=>callback(new Blob())};}};
+  try{
+    for(const icon of [FLAT_PIXEL_AVATARS[0],FLAT_PIXEL_AVATARS[1],await createPixelIdentity('agent-87')])for(const detail of[16,12,8]){
+      painted.clear();
+      await pixelPng(icon,{detail,scale:1,background:false});
+      const art=getPixelArtwork(icon,detail);
+      const expected=new Map();
+      art.cells.forEach((role,i)=>{if(role!=='.')expected.set(`${i%art.n+art.pad}:${Math.floor(i/art.n)+art.pad}`,icon.colors[role]);});
+      for(const p of (icon.kind==='flat'?flatPixels.avatars.find(a=>a.id===icon.id).overflow?.[detail]:[])||[])expected.set(`${p.x+art.pad}:${p.y+art.pad}`,icon.colors[p.role]);
+      assert.deepEqual(painted,expected,'default PNG uses the same complete silhouette as SVG and playback');
+    }
+  }finally{if(previous)Object.defineProperty(globalThis,'document',previous);else delete globalThis.document;}
+});
+
 test('Pixel Omni displays all species and supports seed input, selection, detail, search and exports', async () => {
   const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost:5173/#/pixel-omni' });
   const previous = Object.fromEntries(['window', 'document', 'IS_REACT_ACT_ENVIRONMENT'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
@@ -188,7 +218,7 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
     assert.equal(document.querySelector('.pixel-omni-hero svg'), flatHero);
     assert.equal(flatHero.querySelector('[data-pixel-part="eye-left"]'), eye, 'future animation owners remain mounted across detail changes');
-    assert.equal(flatHero.getAttribute('viewBox'), '0 0 14 14');
+    assert.equal(flatHero.getAttribute('viewBox'), '0 0 16 16');
     await act(async () => document.querySelector('[aria-label="Orbit, pixel ring"]').click());
     assert.equal(document.querySelector('h2').textContent, 'Orbit');
     assert.equal(flatHero.dataset.pixelAvatar, 'flat:ring');
@@ -219,8 +249,12 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     await act(async () => input(search, 'pink cat'));
     assert.equal(document.querySelectorAll('.pixel-omni-card').length, 1);
     assert.equal(document.querySelector('.pixel-omni-card svg').dataset.pixelAvatar, 'agent-87');
-    const background = [...document.querySelectorAll('button')].find(button => button.textContent === 'Tile background');
+    const background = document.querySelector('[role="switch"][aria-label="Tile background"]');
+    const backgroundHero = document.querySelector('.pixel-omni-hero svg');
+    assert.equal(background.getAttribute('aria-checked'),'true','tile background starts on');
     await act(async () => background.click());
+    assert.equal(background.getAttribute('aria-checked'),'false');
+    assert.equal(document.querySelector('.pixel-omni-hero svg'),backgroundHero,'background switch retains the live avatar');
     assert.equal(document.querySelector('.pixel-omni-hero svg rect'), null);
     const oldUrl = URL.createObjectURL, oldRevoke = URL.revokeObjectURL, oldClick = window.HTMLAnchorElement.prototype.click;
     let download, blob;
@@ -233,7 +267,7 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       assert((await blob.text()).includes('<title>yellow puffer</title>'));
       await act(async () => document.querySelector('[aria-label="All 68 critters"]').click());
       assert.equal(document.querySelectorAll('.pixel-omni-card').length, 93);
-      assert.equal(document.querySelector('.pixel-omni-hero svg').getAttribute('viewBox'), '0 0 14 14', 'shared detail survives collection changes');
+      assert.equal(document.querySelector('.pixel-omni-hero svg').getAttribute('viewBox'), '0 0 16 16', 'shared detail survives collection changes');
       await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
       assert.equal(download, 'pixel-otto-12.svg');
       assert((await blob.text()).includes('<title>Otto</title>'));

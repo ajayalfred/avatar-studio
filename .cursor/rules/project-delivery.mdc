@@ -1,10 +1,11 @@
 ---
-description: Project-only Vercel target, identities, and verified production delivery
+description: Explicit CPD authorization, project-only Vercel target, and verified delivery
 alwaysApply: true
 ---
 
 # Project delivery
 
+- Keep work local until the user explicitly requests delivery. **CPD means commit, push and deploy for the current batch only.** Do not commit, merge, push or deploy merely because implementation, tests or review are complete. An explicit request for one action authorizes only that action. This replaces all previous standing publication/deployment permission.
 - Applies only to this repository. Read `delivery.config.json` for the pinned account, project, team, Git repository and branch; read `docs/PROJECT_DELIVERY.md` for the workflow and successful deployment receipt.
 - Every Vercel command targets **databricks-design/agentic-coding-ajay**, project `prj_b1fM7Q77ZITlt1iSk15lZYIcBrTH`, team `team_fkuMyULuv5RGwxS4cfnG38sv`. The user deleted the old `omnitar-studio` Vercel project; never recreate it or use it as a fallback. This is the only authorized deployment target: https://vercel.com/databricks-design/agentic-coding-ajay/deployments . An alias or app title does not identify the Vercel project.
 - Vercel deployer: **ajayalfred-data**, `ajay.alfred@databricks.com`, stable user ID `I38ohASOvwc9xnaWQF7efLrm`. Verify the stable ID and email through the authenticated API.
@@ -12,13 +13,13 @@ alwaysApply: true
 - Keep Git identity and `.vercel/project.json` local to this checkout. Preserve global settings, other projects, provider connections and memberships.
 - Git hooks are disabled by explicit user instruction: retain local `core.hooksPath=/dev/null`. Do not re-enable hooks or manually run their replacements.
 
-## Execute the proven workflow
+## Execute the proven workflow only when authorized
 
 1. On a fresh or incorrectly linked checkout, run `git config --local core.hooksPath /dev/null` and `npm run setup:delivery`.
-2. Run `npm run check:delivery`, then commit and push completed work to `origin/main`, preserving history. Existing user delivery authorization covers this workflow; do not ask again for permission already granted.
-3. Run **`npm run deploy:production`**. It verifies the live work account and explicit project/team, then uses the existing Git integration to deploy the immutable pushed SHA. It uploads no local artifacts.
-4. Follow the same deployment ID through READY. After an interrupted request, inspect/resume the existing deployment before creating another. The command reuses a suitable work-created deployment for the same SHA.
-5. Confirm READY, work creator ID, production target, correct project/team/repository, and exact pushed Git SHA. Report the actual deployment URL and SHA; a successful push or a green deployment for another project/commit is insufficient.
+2. When the user explicitly requests commit/push or CPD, run `npm run check:delivery`, then perform the authorized Git actions on `origin/main`, preserving history. Otherwise keep the changes local.
+3. Only when the user explicitly requests deployment or CPD, run **`npm run deploy:production`**. A commit/push request alone does not authorize this step. It verifies the live work account and explicit project/team, then uses the existing Git integration to deploy the immutable pushed SHA. It uploads no local artifacts.
+4. For an authorized deployment, follow the same deployment ID through READY. After an interrupted request, inspect/resume the existing deployment before creating another. The command reuses a suitable work-created deployment for the same SHA.
+5. For an authorized deployment, confirm READY, work creator ID, production target, correct project/team/repository, and exact pushed Git SHA. Report the actual deployment URL and SHA. For authorized Git-only delivery, report the commit SHA and stop after the requested actions.
 
 ## Avoid the previous failure loop
 

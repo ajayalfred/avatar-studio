@@ -40,8 +40,8 @@
   },
   "facialOverrides": {
     "starfish": {
-      "reason": "User requested Otto eyes and smile one native pixel higher on the symmetric starfish body.",
-      "sha256": "8a1e87437be9edea95d1edab35c2ec76b5b409d8086933f4b3c47f3b9c8fd302"
+      "reason": "User requested Sky Cow highlighted eyes; raised Nimbus-style smile stays unchanged.",
+      "sha256": "a350cf5d3979826d09867bcec051b775fb0759a83bf7b8899cbf00c014d04415"
     }
   }
 }

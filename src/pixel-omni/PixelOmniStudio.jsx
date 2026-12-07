@@ -96,7 +96,10 @@ export function PixelOmniStudio() {
         <div className="pixel-omni-options">
           <div className="pixel-omni-option"><span>Detail</span><SegmentedControl label="Pixel detail" value={detail} onChange={setDetail}
             options={PIXEL_DETAILS.map(value => ({ value, label: `${value} × ${value}`, content: `${value} × ${value}` }))} /></div>
-          <button type="button" className="pixel-omni-button" aria-pressed={background} onClick={() => setBackground(value => !value)}>Tile background</button>
+          <button type="button" className="pixel-omni-background-switch" role="switch" aria-label="Tile background" aria-checked={background} onClick={() => setBackground(value => !value)}>
+            <span>Tile background</span>
+            <span className="pixel-omni-switch-track" aria-hidden="true"><span className="pixel-omni-switch-thumb" /></span>
+          </button>
         </div>
         <div className="pixel-omni-action-row"><span className="pixel-omni-action-label">Scene</span>
         <div className="pixel-omni-action-buttons" role="group" aria-label="Scene">

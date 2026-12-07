@@ -4,7 +4,7 @@ export const READING_COLORS = Object.freeze({ _paper: '#FFF5DF', _crease: '#DFCF
 
 export function defaultPixelFrame(identity, art) {
   return { tile: art.tile, colors: { ...identity.colors, ...READING_COLORS }, pixels: art.cells.flatMap((role, index) =>
-    role === '.' ? [] : [{ x: index % art.n + art.pad, y: Math.floor(index / art.n) + art.pad, role }]) };
+    role === '.' ? [] : [{ x: index % art.n + art.pad, y: Math.floor(index / art.n) + art.pad, role }]).concat(art.overflow || []) };
 }
 
 export function readingPixelFrame(identity, art) {

@@ -96,6 +96,8 @@ To delegate integration to another agent, send this prompt with the repository U
 
 ## Deploy the Studio
 
+Keep changes local until the user explicitly requests delivery. **CPD** authorizes commit, push and deploy for the current batch; a request for one action authorizes only that action. Do not publish automatically after completing work.
+
 All Vercel commands for this repository target [databricks-design/agentic-coding-ajay](https://vercel.com/databricks-design/agentic-coding-ajay/) using the work account `ajayalfred-data`. `delivery.config.json` pins the project and team; `npm run setup:delivery` writes the local Vercel link, and `npm run deploy:production` deploys the exact pushed `main` commit through the existing Git integration. Follow [the project delivery rule](docs/PROJECT_DELIVERY.md).
 
 ## Run the Studio locally
@@ -105,23 +107,26 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 names, colors and silhouettes stay recognizable on expressive 16/12/8 grids.
 Pixel Omni opens at 64px. Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
-previous pixels. Otto’s rounder starfish outline has a higher-set face; the
-other 24 avatars keep their original faces.
+previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
+eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
+keep their original faces. Flat 2D tiles add one native pixel of padding per side.
 Default avatars blink independently every 2.5 seconds and otherwise stay still.
-The **Scene** row under Detail switches to 21 looping object-only activities:
+The **Scene** row under Detail switches to21 looping activities in front of the default avatar:
 Reading, Searching, Thinking, Percolating, Finagling, Whirring, Puzzling,
 Working, Cooking, Generating, Crunching, Tinkering, Pondering, Brewing,
 Noodling, Wrangling, Conjuring, Assembling, Untangling, Checking and Waiting
-for you. Whole-pixel transitions morph between the avatar and centered scene
-objects. Tinkering turns a classic eight-tooth cog with an open center; Searching
+for you. Foreground objects occupy up to60% of each tile dimension at its
+padded bottom-right corner, while the avatar remains visible and blinking. Tinkering turns a classic eight-tooth cog with an open center; Searching
 uses a round lens and a solid handle angled down-right, following 🔎. Both use
-the owning avatar’s colors. Returning to the avatar uses the same whole-pixel
-morph as switching between scenes. Pondering uses a brain-shaped
+the owning avatar’s colors. Objects morph between activities and fade out
+when returning to Default. Pondering uses a brain-shaped
 thought bubble. Reduced motion shows static poses.
 
 Size choices are 24, 32, 48, 64, 96 and 128px. The seeded generator retains its
 12 colors, arbitrary seeds and 120-sample gallery. Search, backgrounds and
-SVG/PNG downloads work across collections; exports capture the selected scene
+SVG/PNG downloads work across collections; the labeled Tile background switch
+controls the pastel tiles. Avatar names use regular all-caps text and wrap
+inside their cells; exports capture the selected scene
 as a still. Open `#/pixel-omni` from the page menu. See
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
 regeneration; the React studio and runtime live in `src/pixel-omni/`.

@@ -20,6 +20,9 @@ export function PixelAvatar({ identity, detail = 16, size = 96, background = tru
       {Object.entries(layer.paths).map(([role, d]) => <path key={role} data-pixel-role={role} d={d} fill={identity.colors[role]} />)}
     </g>) : Object.entries(paths).map(([role, d]) => <path key={role} d={d} fill={identity.colors[role]} />)}
     </g>
+    <g data-pixel-blink="" style={{ display: 'none' }}>
+      {Object.entries(identity.colors).map(([role, color]) => <path key={role} data-blink-role={role} fill={color} d="" />)}
+    </g>
     <g data-pixel-action="" style={{ display: 'none' }}>
       {Object.entries({ ...identity.colors, ...PIXEL_ACTION_COLORS }).map(([role, color]) => <path key={role} data-action-role={role} fill={color} d="" />)}
     </g>

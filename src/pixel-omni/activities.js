@@ -83,26 +83,38 @@ function rawActionPixelFrame(identity, art, action = 'default', phase = 0) {
   });
 }
 
+function fitActionPixels(frame, bounds) {
+  const source = new Map(frame.pixels.map(p => [`${p.x}:${p.y}`, p.role])), pixels = [];
+  for (let y = 0; y < bounds.h; y++) for (let x = 0; x < bounds.w; x++) {
+    const sx = bounds.left + Math.floor((x + .5) * bounds.width / bounds.w);
+    const sy = bounds.top + Math.floor((y + .5) * bounds.height / bounds.h);
+    const role = source.get(`${sx}:${sy}`);
+    if (role) pixels.push({ x: (bounds.x || 0) + x, y: (bounds.y || 0) + y, role });
+  }
+  return pixels;
+}
+
 export function actionPixelFrame(identity, art, action = 'default', phase = 0) {
   if(action==='default')return rawActionPixelFrame(identity,art);
   const step=(Math.floor(phase)%8+8)%8;
   return cached(art,identity.colors,`${action}:fit:${step}`,()=>{
     const bounds=cached(art,identity.colors,`${action}:bounds`,()=>{
-      const points=Array.from({length:8},(_,i)=>rawActionPixelFrame(identity,art,action,i).pixels).flat();
+      const samples=Array.from({length:8},(_,i)=>rawActionPixelFrame(identity,art,action,i));
+      const points=samples.flatMap(frame=>frame.pixels);
       const left=Math.min(...points.map(p=>p.x)),top=Math.min(...points.map(p=>p.y));
       const width=Math.max(...points.map(p=>p.x))-left+1,height=Math.max(...points.map(p=>p.y))-top+1;
-      const scale=Math.min(art.n/width,art.n/height);
-      const w=Math.max(2,Math.min(art.n,Math.round(width*scale/2)*2));
-      const h=Math.max(2,Math.min(art.n,Math.round(height*scale/2)*2));
-      return{left,top,width,height,w,h,x:art.pad+(art.n-w)/2,y:art.pad+(art.n-h)/2};
+      const limit=Math.min(art.n,Math.floor(art.tile*.6));
+      const scale=Math.min(limit/width,limit/height);
+      const w=Math.max(1,Math.min(limit,Math.round(width*scale)));
+      const h=Math.max(1,Math.min(limit,Math.round(height*scale)));
+      const fit={left,top,width,height,w,h};
+      const fitted=samples.flatMap(frame=>fitActionPixels(frame,fit));
+      const right=Math.max(...fitted.map(p=>p.x))+1,bottom=Math.max(...fitted.map(p=>p.y))+1;
+      return{...fit,x:art.tile-art.pad-right,y:art.tile-art.pad-bottom};
     });
-    const frame=rawActionPixelFrame(identity,art,action,step),source=new Map(frame.pixels.map(p=>[`${p.x}:${p.y}`,p.role])),pixels=[];
+    const frame=rawActionPixelFrame(identity,art,action,step);
     // One fit for the entire loop prevents pumping as moving parts change bounds.
-    for(let y=0;y<bounds.h;y++)for(let x=0;x<bounds.w;x++){
-      const sx=bounds.left+Math.floor((x+.5)*bounds.width/bounds.w),sy=bounds.top+Math.floor((y+.5)*bounds.height/bounds.h);
-      const role=source.get(`${sx}:${sy}`);if(role)pixels.push({x:bounds.x+x,y:bounds.y+y,role});
-    }
-    return{...frame,pixels};
+    return{...frame,pixels:fitActionPixels(frame,bounds)};
   });
 }
 
@@ -138,8 +150,18 @@ export function blinkPixelFrame(identity,art,closed=false){
       const squeeze=top===bottom, start=squeeze?(left<art.n/2?right:left):left,end=squeeze?start:right;
       for(let x=start;x<=end;x++)if(art.cells[bottom*art.n+x]!=='.')grid[bottom*art.n+x]=ink;
     }
-    return {...frame,pixels:grid.flatMap((role,index)=>role==='.'?[]:[{x:index%art.n+art.pad,y:Math.floor(index/art.n)+art.pad,role}])};
+    return {...frame,pixels:grid.flatMap((role,index)=>role==='.'?[]:[{x:index%art.n+art.pad,y:Math.floor(index/art.n)+art.pad,role}]).concat(art.overflow||[])};
   });
 }
 
 export function blinkOffset(seed){let hash=2166136261;for(const letter of String(seed))hash=Math.imul(hash^letter.charCodeAt(0),16777619);return(hash>>>0)%2500;}
+
+// Scene objects sit in front of the same avatar used by the live controller.
+export function scenePixelFrame(identity, art, action = 'default', step = 3, closed = false) {
+  const base = blinkPixelFrame(identity, art, closed);
+  if (action === 'default') return base;
+  const foreground = actionPixelFrame(identity, art, action, step);
+  const pixels = new Map(base.pixels.map(p => [`${p.x}:${p.y}`, p]));
+  for (const p of foreground.pixels) pixels.set(`${p.x}:${p.y}`, p);
+  return { tile: art.tile, colors: { ...base.colors, ...foreground.colors }, pixels: [...pixels.values()] };
+}
