@@ -22,6 +22,7 @@
     "setup:delivery": "node scripts/project-delivery.mjs --setup",
     "check:delivery": "node scripts/project-delivery.mjs",
     "check:delivery:vercel": "node scripts/project-delivery.mjs --vercel",
+    "login:vercel": "node scripts/project-delivery.mjs --login",
     "deploy:production": "node scripts/project-delivery.mjs --deploy"
   },
   "dependencies": {

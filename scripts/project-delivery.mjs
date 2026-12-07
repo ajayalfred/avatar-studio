@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { vercelToken } from './vercel-auth.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const config = JSON.parse(await readFile(new URL('../delivery.config.json', import.meta.url), 'utf8'));
@@ -42,7 +42,7 @@ export async function setup() {
   await writeFile(destination, JSON.stringify({ ...previous, projectId: config.projectId, orgId: config.teamId, projectName: config.projectName }, null, 2) + '\n');
   console.log('Configured only this checkout: proven GitHub author identity and the work-team Vercel project link.');
 }
-export async function check({ vercel = false } = {}) {
+export async function check({ vercel = false, reauth = false } = {}) {
   checkRepository();
   let localEmail = '';
   try { localEmail = git('config', '--local', '--get', 'user.email'); } catch { /* Explicit setup required for a fresh delivery checkout. */ }
@@ -51,18 +51,12 @@ export async function check({ vercel = false } = {}) {
   if (projectLink.projectId !== config.projectId || projectLink.projectName !== config.projectName || projectLink.orgId !== config.teamId) throw new Error('Incorrect checkout-local Vercel link; run npm run setup:delivery.');
   console.log(`PASS: effective Git author/committer use ${config.gitEmail}; checkout project/team link is correct.`);
   if (!vercel) return;
-  let token = process.env.VERCEL_TOKEN;
-  if (!token) {
-    const dataHome = process.platform === 'darwin' ? path.join(os.homedir(), 'Library/Application Support') : process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local/share');
-    try { token = JSON.parse(await readFile(path.join(dataHome, 'com.vercel.cli/auth.json'), 'utf8')).token; } catch { /* Give a safe error without credential contents. */ }
-  }
-  if (!token) throw new Error('Vercel credential unavailable. Use the existing work-account CLI credential or VERCEL_TOKEN; never switch global accounts for this project.');
+  const token = await vercelToken({ root, verifyUser: assertVercelUser, allowLogin: reauth });
   const request = async (route, body) => {
     const response = await fetch('https://api.vercel.com' + route, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + token, ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error(`Vercel request HTTP ${response.status}; inspect this project’s deployment status before retrying a creation request.`);
     return response.json();
   };
-  assertVercelUser((await request('/v2/user')).user);
   assertProject(await request(`/v9/projects/${config.projectId}?teamId=${config.teamId}`));
   console.log(`PASS: Vercel user ${config.vercelUsername}, project ${config.projectName}, team ${config.teamSlug}, production branch main.`);
   return request;
@@ -109,7 +103,10 @@ export async function deploy(request) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv.includes('--setup')) await setup();
-    const request = await check({ vercel: process.argv.includes('--vercel') || process.argv.includes('--deploy') });
+    const request = await check({
+      vercel: ['--vercel', '--deploy', '--login'].some(flag => process.argv.includes(flag)),
+      reauth: ['--deploy', '--login'].some(flag => process.argv.includes(flag)),
+    });
     if (process.argv.includes('--deploy')) await deploy(request);
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

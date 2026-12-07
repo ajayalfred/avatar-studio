@@ -58,3 +58,36 @@ For an explicitly authorized deployment, follow the same deployment ID until REA
 Use the [always-applied project rule](../.cursor/rules/project-delivery.mdc) in future sessions. Keep delivery verification proportional: retain valid artwork/package evidence when only delivery rules or documentation change, and leave unrelated suites, dev-server restarts and browser checks out of that work.
 
 Do not change global Git identity, Vercel login/default-team settings, account-wide GitHub connections, team membership or other projects. Preserve Git history. No delivery setup runs when another app builds the React illustration package.
+
+## Durable authentication after session restart
+
+`npm run deploy:production` is the complete authorized workflow. Its tracked
+`scripts/vercel-auth.mjs` first checks an explicit `VERCEL_TOKEN`, then the saved
+project login in `.vercel/local-auth/com.vercel.cli/auth.json`, then the existing
+CLI login. The project credential is discovered without environment setup.
+Expired or rejected OAuth access tokens refresh automatically. Rotated credentials
+are saved atomically to the ignored project file with private permissions, after
+verifying the pinned work user. Global credential files remain unchanged.
+
+If the refresh token has been revoked or no saved login exists, an authorized
+deployment offers the official Vercel device-login URL and resumes after account
+approval. `npm run login:vercel` also reconnects without deploying. Manual access
+token creation is unnecessary. Read-only `check:delivery:vercel` can refresh saved
+credentials but never starts interactive login itself.
+
+## Why main and a SHA-valued source can show different results
+
+On 2026-12-07, both `origin/main` and verified production used
+`a5e4f697c6d072e957e2f07153172b2c46c7b7a4`:
+
+- Automatic Git deployment `dpl_5UfyQHpLffZVCrG1qfiQgxPugUAq` was BLOCKED: the
+  commit author lacked permission to create project deployments.
+- Explicit work-account GitSource deployment `dpl_GuAZ18FwnJnNSjJtSJommKvpLFH9`
+  was READY for that identical SHA in the pinned project/team. URL:
+  https://agentic-coding-ajay-kvin8fg3w-databricks-design.vercel.app .
+
+The successful source label is the full commit SHA because the command passes an
+immutable SHA, rather than the moving branch name, to the existing Git integration.
+The commit remains on main. Creating another branch or rewriting history is not
+required. Preserve this workflow across sessions and verify the actual work-account
+READY receipt; a blocked automatic entry can coexist with it.

@@ -98,7 +98,7 @@ To delegate integration to another agent, send this prompt with the repository U
 
 Keep changes local until the user explicitly requests delivery. **CPD** authorizes commit, push and deploy for the current batch; a request for one action authorizes only that action. Do not publish automatically after completing work.
 
-All Vercel commands for this repository target [databricks-design/agentic-coding-ajay](https://vercel.com/databricks-design/agentic-coding-ajay/) using the work account `ajayalfred-data`. `delivery.config.json` pins the project and team; `npm run setup:delivery` writes the local Vercel link, and `npm run deploy:production` deploys the exact pushed `main` commit through the existing Git integration. Follow [the project delivery rule](docs/PROJECT_DELIVERY.md).
+All Vercel commands for this repository target [databricks-design/agentic-coding-ajay](https://vercel.com/databricks-design/agentic-coding-ajay/) using the work account `ajayalfred-data`. `delivery.config.json` pins the project and team; `npm run setup:delivery` writes the local Vercel link, and `npm run deploy:production` deploys the exact pushed `main` commit through the existing Git integration. The command automatically loads and refreshes the saved project-local work login; if reconnection is needed, it uses official device login and resumes. `npm run login:vercel` reconnects separately. Keep code on `main`: a SHA-valued Vercel source is the same immutable main commit. Follow [the project delivery rule](docs/PROJECT_DELIVERY.md).
 
 ## Run the Studio locally
 

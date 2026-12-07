@@ -17,7 +17,7 @@ alwaysApply: true
 
 1. On a fresh or incorrectly linked checkout, run `git config --local core.hooksPath /dev/null` and `npm run setup:delivery`.
 2. When the user explicitly requests commit/push or CPD, run `npm run check:delivery`, then perform the authorized Git actions on `origin/main`, preserving history. Otherwise keep the changes local.
-3. Only when the user explicitly requests deployment or CPD, run **`npm run deploy:production`**. A commit/push request alone does not authorize this step. It verifies the live work account and explicit project/team, then uses the existing Git integration to deploy the immutable pushed SHA. It uploads no local artifacts.
+3. Only when the user explicitly requests deployment or CPD, run **`npm run deploy:production`**. This command automatically discovers the ignored project-local login and refreshes expired OAuth credentials. When refresh is unavailable/revoked it offers official Vercel device login and resumes the same operation; `npm run login:vercel` performs login alone. No XDG_DATA_HOME override, scratch script or manual access-token creation is needed. A commit/push request alone does not authorize this step. It verifies the live work account and explicit project/team, then uses the existing Git integration to deploy the immutable pushed SHA. It uploads no local artifacts.
 4. For an authorized deployment, follow the same deployment ID through READY. After an interrupted request, inspect/resume the existing deployment before creating another. The command reuses a suitable work-created deployment for the same SHA.
 5. For an authorized deployment, confirm READY, work creator ID, production target, correct project/team/repository, and exact pushed Git SHA. Report the actual deployment URL and SHA. For authorized Git-only delivery, report the commit SHA and stop after the requested actions.
 
@@ -27,3 +27,10 @@ alwaysApply: true
 - Use the authenticated work-account GitSource command above. A blocked webhook entry can coexist with a successful work-created deployment; inspect their actual IDs and metadata separately.
 - If the command fails, report the actual redacted API error and deployment ID. Do not guess at attribution, switch global accounts, relink GitHub providers, or repeatedly retry deployment creation.
 - Keep verification proportional. Reuse valid artwork/package evidence for delivery-rule or documentation changes; do not rerun unrelated suites, restart the dev server, or use a browser without a new user request.
+
+## Startup and main-branch deployment
+
+- Read this rule on every fresh session before delivery. The tracked `scripts/vercel-auth.mjs` owns credential discovery, refresh and device reconnection; do not recreate the old manual flow in scratch files.
+- Keep code on `main`, push it, then use the authorized deployment command. It sends that exact SHA as `gitSource.ref`, verifies `gitSource.sha`, and waits for READY under the pinned work account/project/team. A SHA-valued source in Vercel's UI is not a separate Git branch.
+- The automatic Git webhook can remain BLOCKED for the same SHA because of commit-author deployment permissions. Its blocked entry does not invalidate an independently verified work-account READY deployment. Do not change Git author, reset main, force-push or create a feature branch as an authentication workaround.
+- Credential files remain ignored under `.vercel/local-auth/`, with private permissions. Refresh and device login write only this project's credential copy and verify the intended work user before saving. Preserve all global login settings.
