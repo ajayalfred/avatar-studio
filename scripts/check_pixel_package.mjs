@@ -65,10 +65,15 @@ try {
         const xs = placed.pixels.map(p => p.x), ys = placed.pixels.map(p => p.y);
         const left = Math.min(...xs) * placement.scale + placement.x, right = (Math.max(...xs) + 1) * placement.scale + placement.x;
         const top = Math.min(...ys) * placement.scale + placement.y, bottom = (Math.max(...ys) + 1) * placement.scale + placement.y;
-        assert(Math.abs(left - (art.tile - right)) < 1e-9, `${avatar.name}/${detail} is horizontally centered`);
-        assert(Math.abs(top / art.tile - 0.18) < 1e-9 && Math.abs((art.tile - bottom) / art.tile - 0.18) < 1e-9,
-          `${avatar.name}/${detail} shares the exact 18% top and bottom inset`);
-        assert(left >= 0 && top >= 0 && right <= art.tile && bottom <= art.tile, 'the complete silhouette remains inside its tile');
+        assert(left >= art.tile * 0.09 - 1e-9 && top >= art.tile * 0.09 - 1e-9 &&
+          right <= art.tile * 0.91 + 1e-9 && bottom <= art.tile * 0.91 + 1e-9,
+          `${avatar.name}/${detail} keeps its complete open/blinking silhouette inside the 9% safety inset`);
+      }
+      const pixels = blinkPixelFrame(identity, original, false).pixels;
+      for (const axis of ['x', 'y']) {
+        const center = pixels.reduce((sum, p) => sum + p[axis] + 0.5, 0) / pixels.length;
+        assert(Math.abs(center * placement.scale + placement[axis] - art.tile / 2) < 1e-9,
+          `${avatar.name}/${detail} centers its visual mass rather than thin extremities`);
       }
       for (const scene of PIXEL_SCENES.filter(scene => scene.id !== 'default')) assert.deepEqual(
         actionPixelFrame(avatar, art, scene.id, 3), actionPixelFrame(identity, original, scene.id, 3), 'scene object geometry and corner anchors are unchanged');

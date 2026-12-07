@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
+import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
+import { createPixelIdentity, getPixelArtwork } from '../src/pixel-omni/generator.js';
+import { fitPrimaryPortrait } from '../src/pixel-omni/placement.js';
+
+const points = art => art.cells.flatMap((role, i) => role === '.' ? [] : [{
+  x: i % art.n + art.pad, y: Math.floor(i / art.n) + art.pad,
+}]).concat(art.overflow || []);
+const spread = values => {
+  const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  return Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length) / mean;
+};
+
+test('primary portraits balance visible mass while preserving pixels, proportions and safe framing', async () => {
+  const avatars = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
+    collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
+  const corrections = new Map();
+  for (const detail of [16, 12, 8]) {
+    const before = [], after = [];
+    for (const avatar of avatars) {
+      const original = getPixelArtwork(avatar, detail), snapshot = structuredClone(original);
+      const fitted = fitPrimaryPortrait(original), { placement, ...art } = fitted;
+      assert.deepEqual(art, snapshot, 'sizing never changes grids, faces, paths, overflow or palette roles');
+      assert.deepEqual(original, snapshot, 'canonical cached artwork is not mutated');
+      assert.deepEqual(fitPrimaryPortrait(fitted), fitted, 'reapplying optical sizing is idempotent');
+      const pixels = points(art), ys = pixels.map(p => p.y);
+      const oldScale = art.tile * 0.64 / (Math.max(...ys) + 1 - Math.min(...ys));
+      if (detail === 16) corrections.set(avatar.name, placement.scale / oldScale);
+      assert(placement.scale <= oldScale * 1.2 + 1e-9, 'optical corrections remain modest');
+      before.push(pixels.length * oldScale ** 2 / art.tile ** 2);
+      after.push(pixels.length * placement.scale ** 2 / art.tile ** 2);
+      for (const axis of ['x', 'y']) {
+        const center = pixels.reduce((sum, p) => sum + p[axis] + 0.5, 0) / pixels.length;
+        assert(Math.abs(center * placement.scale + placement[axis] - art.tile / 2) < 1e-9, 'visible mass is centered');
+        for (const p of pixels) {
+          const start = p[axis] * placement.scale + placement[axis];
+          assert(start >= art.tile * 0.09 - 1e-9 && start + placement.scale <= art.tile * 0.91 + 1e-9,
+            `${avatar.name}/${detail}: complete pixels and extremities retain a safety margin`);
+        }
+      }
+    }
+    assert(spread(after) < spread(before) * 0.6, `${detail}: visible area variation drops by at least 40%`);
+  }
+  assert(corrections.get('Rivet') > corrections.get('Hattie'), 'the narrow robot gains more size than the broad hippo');
+  assert(corrections.get('Pomme') > corrections.get('Hattie'), 'the apple body gains size despite its tall stem');
+});
+
+test('thin appendages have less influence on body size and do not displace the body center', () => {
+  const make = antenna => ({ n: 16, pad: 2, tile: 20, cells: Array.from({ length: 256 }, (_, i) => {
+    const x = i % 16, y = Math.floor(i / 16);
+    return (x >= 3 && x < 13 && y >= 5 && y < 15) || (antenna && x === 8 && y >= 2 && y < 5) ? 'b' : '.';
+  }) });
+  const body = fitPrimaryPortrait(make(false)), tipped = fitPrimaryPortrait(make(true));
+  assert(tipped.placement.scale / body.placement.scale > 10 / 13 + 0.1,
+    'a three-pixel antenna no longer shrinks the entire body to a common outer height');
+  const bodyCenter = 12 * tipped.placement.scale + tipped.placement.y;
+  assert(Math.abs(bodyCenter - tipped.tile / 2) < 0.5, 'the main body stays visually centered despite the antenna');
+  const empty = { n: 8, pad: 1, tile: 10, cells: Array(64).fill('.') };
+  assert.equal(fitPrimaryPortrait(empty), empty, 'empty artwork needs no transform');
+});

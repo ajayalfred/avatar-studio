@@ -56,11 +56,13 @@ export function Assistant() {
 ```
 
 No stylesheet import is needed. Artwork is inline SVG with whole-pixel paths.
-All 51 primary-group avatars fit their visible silhouettes into the same invisible
-box: 64% of tile height, with exactly 18% top and bottom insets at every detail.
-Portraits stay horizontally centered and scale uniformly, so their proportions
-remain intact while side gaps vary with the shape. Original vector pixels and
-faces are preserved without resampling. Blinks and transitions retain this fit;
+All 51 primary-group avatars use optical sizing at every detail. Starting from
+the shared 64%-height fit, portraits balance visible pixel area toward 35% of
+the tile, with corrections limited to 20% larger or 12% smaller. Narrow bodies
+get a modest boost, and thin antennae or tips no longer dictate their size.
+Portraits center their pixel mass and retain at least 9% clearance at every
+edge, including all appendages. One uniform scale preserves proportions,
+original vector pixels and faces without resampling. Blinks and transitions retain this fit;
 foreground scene objects keep their existing size and corner anchor.
 Import individual avatars to keep unrelated artwork and the seed atlas out of
 the application's bundle. The aggregate `@omnitar/pixel/avatars` entry exports

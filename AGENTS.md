@@ -31,11 +31,13 @@ React peer dependency, DOM-free server imports and per-document animation cleanu
 Do not add a dependency on the Flat 2D, Hairline or ink illustration packages.
 The archive workflow is available now; npm publication requires separate user
 authorization. Package builds need no Python or regeneration of approved art.
-Primary-group pixel portraits fit their visible silhouettes into one invisible
-box at all three details: 64% of tile height, with exact18% top/bottom insets
-and horizontal centering. Use one uniform vector scale per portrait, preserving
-its proportions and authored pixels without raster resampling; side margins
-vary with aspect ratio. Keep source grids, palettes, faces and tile dimensions.
+Primary-group pixel portraits use optical sizing at all three details. Start
+from the64%-height fit, balance visible pixel area toward35% of the tile, and
+limit corrections to20% larger/12% smaller. Center the pixel mass so thin tips
+do not displace the main body, while keeping the complete silhouette inside
+a9% safety inset on every edge. Use one uniform vector scale per portrait,
+preserving proportions and authored pixels without raster resampling. Keep
+source grids, palettes, faces and tile dimensions.
 Blinks, transports and exports retain this presentation fit. Portraits and
 foreground objects use separate transport layers so scene objects keep their
 existing size and corner anchor. Seed mapping and non-primary sprites are unchanged.
