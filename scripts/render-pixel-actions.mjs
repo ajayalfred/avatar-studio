@@ -4,19 +4,21 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {FLAT_PIXEL_AVATARS} from '../src/pixel-omni/flat-cast.js';
 import {getPixelArtwork} from '../src/pixel-omni/generator.js';
-import {PIXEL_ACTIONS,actionPixelFrame,blinkPixelFrame,blinkOffset,pixelActionStepDuration} from '../src/pixel-omni/activities.js';
+import {PIXEL_ACTIONS,actionPixelFrame,scenePixelFrame,blinkPixelFrame,blinkOffset,pixelActionStepDuration} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
+import {PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
 
-const output='outputs/pixel-omni/actions-v12';
-const focusActions=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8).split(',')||[];
+const output='outputs/pixel-omni/actions-v13';
+const transitionStyle=process.argv.includes('--transition=beam')?'beam':'dissolve';
+const focusActions=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8).split(',')||['working','searching'];
 const focusIndices=focusActions.map(id=>{
   const index=PIXEL_ACTIONS.findIndex(action=>action.id===id);
   if(index<0)throw new Error(`Unknown action: ${id}`);
   return index;
 });
-const focusName=focusActions.length?`${focusActions.join('-')}.gif`:'tinkering-pondering.gif';
+const focusName=focusActions.length?`${focusActions.join('-')}.gif`:'working-searching.gif';
 await mkdir(`${output}/frames`,{recursive:true});
-const icons=PIXEL_ACTIONS.map((action,index)=>FLAT_PIXEL_AVATARS[['searching','tinkering'].includes(action.id)?0:(index*3)%25]);
+const icons=PIXEL_ACTIONS.map((action,index)=>FLAT_PIXEL_AVATARS[['searching','working'].includes(action.id)?0:(index*3)%25]);
 function artwork(icon,frame,size,x,y){
   const art=getPixelArtwork(icon);
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 ${art.tile} ${art.tile}" shape-rendering="crispEdges"><rect width="${art.tile}" height="${art.tile}" rx="4" fill="${icon.background}" shape-rendering="geometricPrecision"/>${Object.entries(pixelFramePaths(frame)).map(([role,d])=>`<path d="${d}" fill="${frame.colors[role]}"/>`).join('')}</svg>`;
@@ -30,19 +32,20 @@ async function raster(file,svg){
   const result=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',file+'.svg','-frames:v','1','-update','1',file+'.png'],{encoding:'utf8'});
   if(result.status)throw new Error(result.stderr);
 }
-for(const size of[24,32,48,96])await raster(`${output}/actions-${size}`,sheet(size,PIXEL_ACTIONS.map((action,i)=>actionPixelFrame(icons[i],getPixelArtwork(icons[i]),action.id,3)),`Agent actions · actual ${size}px`));
+for(const size of[24,32,48,96])await raster(`${output}/actions-${size}`,sheet(size,PIXEL_ACTIONS.map((action,i)=>scenePixelFrame(icons[i],getPixelArtwork(icons[i]),action.id,3)),`Agent actions · actual ${size}px`));
 if(!process.argv.includes('--stills')){
   for(let frame=0;frame<90;frame++){
     const time=frame*1000/12;
     const poses=PIXEL_ACTIONS.map((action,i)=>{
       const icon=icons[i],art=getPixelArtwork(icon),rest=actionPixelFrame(icon,art);
-      if(action.id==='default'||time<500||time>=6300)return blinkPixelFrame(icon,art,(time+blinkOffset(icon.seed))%2500<140);
-      const goal=actionPixelFrame(icon,art,action.id,3);
-      if(time<1400)return transitionPixelFrame({...goal,initial:rest},(time-500)/900);
-      if(time<5400)return actionPixelFrame(icon,art,action.id,3+Math.floor((time-1400)/pixelActionStepDuration(action.id)));
-      return transitionPixelFrame({...rest,initial:goal},(time-5400)/900);
+      if(action.id==='default'||time<500||time>=5400+PIXEL_TRANSITION_DURATION)return blinkPixelFrame(icon,art,(time+blinkOffset(icon.seed))%2500<140);
+      const goal=scenePixelFrame(icon,art,action.id,3);
+      if(time<500+PIXEL_TRANSITION_DURATION)return transitionPixelFrame({...goal,initial:rest},(time-500)/PIXEL_TRANSITION_DURATION,transitionStyle);
+      if(time<5400)return scenePixelFrame(icon,art,action.id,3+Math.floor((time-500-PIXEL_TRANSITION_DURATION)/pixelActionStepDuration(action.id)));
+      const outgoing=scenePixelFrame(icon,art,action.id,3+Math.floor((5400-500-PIXEL_TRANSITION_DURATION)/pixelActionStepDuration(action.id)));
+      return transitionPixelFrame({...rest,initial:outgoing},(time-5400)/PIXEL_TRANSITION_DURATION,transitionStyle);
     });
-    await raster(`${output}/frames/frame-${String(frame).padStart(3,'0')}`,sheet(96,poses,'Default blink → pixel morph → agent action → default'));
+    await raster(`${output}/frames/frame-${String(frame).padStart(3,'0')}`,sheet(96,poses,`Default → ${transitionStyle} → agent action → default`));
   }
   const gif=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-framerate','12','-i',`${output}/frames/frame-%03d.png`,'-filter_complex','[0:v]split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none','-loop','0',`${output}/actions.gif`],{encoding:'utf8'});
   if(gif.status)throw new Error(gif.stderr);
@@ -52,7 +55,7 @@ if(!process.argv.includes('--stills')){
   if(focus.status)throw new Error(focus.stderr);
 }
 const hash=value=>createHash('sha256').update(value).digest('hex');
-const manifest={version:'pixel-actions-v12',sources:{},actions:[],previews:{}};
+const manifest={version:'pixel-actions-v13',transitionStyle,transitionDuration:PIXEL_TRANSITION_DURATION,sources:{},actions:[],previews:{}};
 for(const file of['src/pixel-omni/activities.js','src/pixel-omni/prompt-scenes.js','src/pixel-omni/poses.js','src/pixel-omni/motion.js','src/pixel-omni/generator.js','src/pixel-omni/flat-cast.js','src/pixel-omni/flat-cast.generated.json','src/pixel-omni/PixelAvatar.jsx','src/pixel-omni/PixelOmniStudio.jsx','src/pixel-omni/pixel-omni.css','scripts/render-pixel-actions.mjs'])manifest.sources[file]=hash(await readFile(file));
 for(const[actionIndex,action]of PIXEL_ACTIONS.entries())for(const detail of[16,12,8]){
   const icon=icons[actionIndex],art=getPixelArtwork(icon,detail);

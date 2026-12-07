@@ -5,7 +5,7 @@ import {FLAT_PIXEL_AVATARS} from '../src/pixel-omni/flat-cast.js';
 import {createPixelIdentity,getPixelArtwork,REPRESENTATIVE_SEEDS} from '../src/pixel-omni/generator.js';
 import {PIXEL_ACTIONS,PIXEL_ACTION_COLORS,actionPixelFrame,blinkPixelFrame,scenePixelFrame} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
-import {bindPixelAction} from '../src/pixel-omni/motion.js';
+import {bindPixelAction,PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
 
 test('every scene preserves palettes and square pixels at all details, including interrupted transitions',async()=>{
   const seeds=[...new Set([...REPRESENTATIVE_SEEDS,...Array.from({length:120},(_,i)=>`agent-${i}`)])];
@@ -23,6 +23,7 @@ test('every scene preserves palettes and square pixels at all details, including
     const art=getPixelArtwork(icon,detail),rest=actionPixelFrame(icon,art);
     for(const action of PIXEL_ACTIONS){
       const samples=Array.from({length:8},(_,phase)=>actionPixelFrame(icon,art,action.id,phase));samples.forEach(valid);
+      if(action.id==='working')assert(samples.every(frame=>frame.pixels.some(p=>p.role==='_paper')),'every spinner pose retains its opaque warm-white circle');
       assert.equal(samples[0].colors[icon.kind==='flat'?'b':'B'],icon.colors[icon.kind==='flat'?'b':'B']);
       if(action.id!=='default')assert(new Set(samples.map(frame=>JSON.stringify(frame.pixels))).size>1,`${action.id} has purposeful motion`);
     }
@@ -31,7 +32,7 @@ test('every scene preserves palettes and square pixels at all details, including
       assert.notDeepEqual(blinkPixelFrame(icon,art,true).pixels,rest.pixels,`${icon.name} visibly blinks`);
       const target=actionPixelFrame(icon,art,'reading',3),plan={...target,initial:rest};
       for(const progress of[0,.2,.5,.8,1])valid(transitionPixelFrame(plan,progress));
-      const middle=transitionPixelFrame(plan,.5),next=actionPixelFrame(icon,art,'tinkering',3);
+      const middle=transitionPixelFrame(plan,.5),next=actionPixelFrame(icon,art,'working',3);
       assert.deepEqual(transitionPixelFrame({...next,initial:middle},0),middle);
       const paper=target.pixels.filter(p=>p.role==='_paper');
       assert(paper.every(p=>p.x>=art.tile-art.pad-Math.floor(art.tile*.6)&&p.y>=art.tile-art.pad-Math.floor(art.tile*.6)),'reading page sits in the bottom-right object region');
@@ -39,16 +40,88 @@ test('every scene preserves palettes and square pixels at all details, including
   }
 });
 
-test('gear and search use avatar colors, and all returns preserve their source and destination colors',async()=>{
+test('Flat 2D and critters share identical scene geometry and motion at each detail',async()=>{
+  const critter=await createPixelIdentity('agent-87');
+  const roles={b:'B',o:'O',d:'D',i:'E',l:'L',w:'W',p:'P'};
+  const shape=(frame,art,action)=>frame.pixels.map(p=>({
+    x:p.x-(art.tile-art.pad),y:p.y-(action==='thinking'?art.pad:art.tile-art.pad),role:roles[p.role]||p.role,
+  }));
+  for(const detail of [16,12,8])for(const {id} of PIXEL_ACTIONS.filter(a=>a.id!=='default'))for(let phase=0;phase<8;phase++){
+    const referenceArt=getPixelArtwork(critter,detail);
+    const reference=shape(actionPixelFrame(critter,referenceArt,id,phase),referenceArt,id);
+    for(const icon of FLAT_PIXEL_AVATARS){
+      const art=getPixelArtwork(icon,detail);
+      assert.deepEqual(shape(actionPixelFrame(icon,art,id,phase),art,id),reference,`${icon.name}/${detail}/${id}/${phase} uses the critter object and motion`);
+    }
+  }
+});
+
+test('scene transport beams up, clears, and beams down without matching avatar pixels to objects',()=>{
+  const colors={b:'#f094b7',_paper:'#fff5df'};
+  const source={tile:22,colors,pixels:[{x:3,y:15,role:'b'},{x:4,y:16,role:'b'}]};
+  const target={tile:22,colors,pixels:[{x:17,y:16,role:'_paper'},{x:18,y:17,role:'_paper'}],initial:source};
+  const beam=progress=>transitionPixelFrame(target,progress,'beam');
+  assert.equal(beam(0),source);
+  assert.equal(beam(1),target);
+  const outgoing=[],incoming=[];
+  for(let step=1;step<100;step++){
+    const progress=step/100,frame=beam(progress);
+    if(progress<.46){
+      outgoing.push(...frame.pixels);
+      assert(frame.pixels.every(p=>(p.x===3||p.x===4)&&p.role==='b'),'departing pixels stay in their own columns and colors');
+      assert.deepEqual(frame,transitionPixelFrame({...target,pixels:[]},progress,'beam'),'departure never depends on the next object shape');
+    }else if(progress<=.54)assert.equal(frame.pixels.length,0,'the old scene fully clears before the next forms');
+    else{
+      incoming.push(...frame.pixels);
+      assert(frame.pixels.every(p=>(p.x===17||p.x===18)&&p.role==='_paper'),'incoming pixels belong only to the new scene');
+      assert.deepEqual(frame,transitionPixelFrame({...target,initial:{...source,pixels:[]}},progress,'beam'),'arrival never depends on the old avatar outline');
+    }
+    assert(frame.pixels.every(p=>Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.y>=0&&p.y<22));
+    assert.equal(new Set(frame.pixels.map(p=>`${p.x}:${p.y}`)).size,frame.pixels.length);
+  }
+  assert(outgoing.some(p=>p.y<15),'the outgoing scene lifts into vertical pixel streaks');
+  assert(incoming.some(p=>p.y<16),'the incoming scene descends from above');
+  assert.deepEqual(beam(.99).pixels,target.pixels,'the destination settles exactly before transport ends');
+});
+
+test('dissolve scatters the complete scene into separate pixels before rebuilding a new one',()=>{
+  const icon=FLAT_PIXEL_AVATARS[0],art=getPixelArtwork(icon);
+  const source=scenePixelFrame(icon,art),target=scenePixelFrame(icon,art,'reading');
+  const plan={...target,initial:source},alternative={...scenePixelFrame(icon,art,'working'),initial:source};
+  const middle=transitionPixelFrame(plan,.3);
+  assert(middle.pixels.length>0&&middle.pixels.length<source.pixels.length,'evaporation removes individual pixels rather than fading an intact shape');
+  assert.notDeepEqual(middle.pixels,transitionPixelFrame(plan,.3,'beam').pixels,'scatter and vertical beam have visibly different movement');
+  assert.deepEqual(middle.pixels,transitionPixelFrame(alternative,.3).pixels,'outgoing avatar pixels never chase the incoming object');
+  assert.equal(transitionPixelFrame(plan,.5).pixels.length,0);
+  assert.deepEqual(transitionPixelFrame(plan,.8).pixels,transitionPixelFrame({...target,initial:{...source,pixels:[]}},.8).pixels,'reforming pixels start independently from the new scene');
+  assert.deepEqual(transitionPixelFrame(plan,1).pixels,target.pixels);
+  for(const style of['beam','dissolve'])for(const detail of[16,12,8]){
+    const artwork=getPixelArtwork(icon,detail);
+    for(const {id} of PIXEL_ACTIONS){
+      const goal={...scenePixelFrame(icon,artwork,id),initial:scenePixelFrame(icon,artwork)};
+      for(let step=0;step<=24;step++){
+        const frame=transitionPixelFrame(goal,step/24,style);
+        assert(frame.pixels.every(p=>Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.x<frame.tile&&p.y>=0&&p.y<frame.tile));
+        assert.equal(new Set(frame.pixels.map(p=>`${p.x}:${p.y}`)).size,frame.pixels.length);
+      }
+    }
+  }
+});
+
+test('search uses avatar colors, and all returns preserve their source and destination colors',async()=>{
   const icons=[...FLAT_PIXEL_AVATARS,await createPixelIdentity('agent-87')];
   for(const icon of icons)for(const detail of[16,12,8]){
     const art=getPixelArtwork(icon,detail),rest=actionPixelFrame(icon,art);
     const base=art.layers?'b':'B',outline=art.layers?'o':'O';
-    for(const action of['searching','tinkering'])for(let phase=0;phase<8;phase++){
+    for(const action of['searching'])for(let phase=0;phase<8;phase++){
       const frame=actionPixelFrame(icon,art,action,phase);
       assert(frame.pixels.some(p=>p.role===base),`${icon.name}/${detail}/${action} keeps its primary color`);
       assert(frame.pixels.some(p=>p.role===outline));
-      assert(frame.pixels.every(p=>icon.colors[p.role]),'objects use only the owning avatar palette');
+      assert(frame.pixels.every(p=>icon.colors[p.role]||(action==='searching'&&p.role==='_glass')),'objects use the avatar palette with an opaque white search lens');
+      if(action==='searching'){
+        assert.equal(frame.colors._glass,'#FFFFFF');
+        assert(frame.pixels.some(p=>p.role==='_glass'),'the lens remains opaque at every detail and scan position');
+      }
     }
     for(const {id:action} of PIXEL_ACTIONS.filter(action=>action.id!=='default')){
       const source=actionPixelFrame(icon,art,action,3),plan={...rest,initial:source};
@@ -98,9 +171,10 @@ test('every action export keeps the default avatar underneath its foreground obj
         const all=Array.from({length:8},(_,phase)=>actionPixelFrame(icon,art,id,phase).pixels).flat();
         const left=Math.min(...all.map(p=>p.x)),top=Math.min(...all.map(p=>p.y));
         const right=Math.max(...all.map(p=>p.x))+1,bottom=Math.max(...all.map(p=>p.y))+1;
-        assert(right-left<=Math.floor(art.tile*.6)&&bottom-top<=Math.floor(art.tile*.6),'objects occupy at most 60% of each tile dimension');
+        assert(right-left<=Math.floor(art.tile*(id==='thinking'?.85:.6))&&bottom-top<=Math.floor(art.tile*.6),'objects fit their scene region; the wider thought cloud may use 85% width');
         assert.equal(right,art.tile-art.pad,'objects align to the padded right edge');
-        assert.equal(bottom,art.tile-art.pad,'objects align to the padded bottom edge');
+        if(id==='thinking')assert.equal(top,art.pad,'thought bubbles align to the padded top edge');
+        else assert.equal(bottom,art.tile-art.pad,'objects align to the padded bottom edge');
       }
     }
   }
@@ -129,45 +203,93 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     for(let time=0;time<=10000;time+=10){tick(time);[first,second].forEach((svg,i)=>{const closed=svg.dataset.pixelBlink==='closed';if(time>0&&closed&&!previous[i])starts[i].push(time);previous[i]=closed;});}
     for(const times of starts){assert(times.length>=3);for(let i=1;i<times.length;i++)assert.equal(times[i]-times[i-1],2500);}
     assert.notEqual(starts[0][0],starts[1][0],'instances have different blink phases');
-    disposeFirst=bindPixelAction(first,art,icon,'reading','first');tick(10010);tick(10450);
+    let now=10000;
+    const advance=delta=>tick(now+=delta);
+    const duration=PIXEL_TRANSITION_DURATION;
+    disposeFirst=bindPixelAction(first,art,icon,'reading','first');advance(duration/2);
     assert.equal(first.dataset.pixelState,'transition');
+    assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1','Default-to-action transport uses opaque pixels');
+    const entrance=pixelFramePaths(transitionPixelFrame({
+      ...scenePixelFrame(icon,art,'reading',3),initial:actionPixelFrame(icon,art),
+    },.5));
+    for(const path of first.querySelectorAll('[data-action-role]')){
+      assert.equal(path.getAttribute('d'),entrance[path.dataset.actionRole]||'','Default-to-action clears between beam up and down');
+    }
+    assert.equal(first.querySelector('[data-pixel-rest]').style.display,'none','the original avatar cannot show behind its dissolving pixels');
+    assert.equal(first.querySelector('[data-pixel-blink]').style.display,'none');
+    advance(duration/4);
     const before=first.querySelector('[data-pixel-action]').innerHTML;
     const beforeOpacity=first.querySelector('[data-pixel-action]').style.opacity;
     const body=first.querySelector('[data-pixel-rest]').innerHTML;
-    disposeFirst=bindPixelAction(first,art,icon,'tinkering','first');
+    disposeFirst=bindPixelAction(first,art,icon,'working','first');
     assert.equal(first.querySelector('[data-pixel-action]').innerHTML,before,'interrupted transitions start at the current pixel frame');
     assert.equal(first.querySelector('[data-pixel-action]').style.opacity,beforeOpacity,'interrupted object entrances preserve opacity');
-    tick(11450);assert.equal(first.dataset.pixelState,'tinkering');assert.equal(frames.size,1);
-    const gear=first.querySelector('[data-pixel-action]').innerHTML;
-    tick(11474);assert.equal(first.querySelector('[data-pixel-action]').innerHTML,gear,'cog holds its sampled rotation until the next turn step');
-    tick(11475);assert.notEqual(first.querySelector('[data-pixel-action]').innerHTML,gear,'cog advances every125ms without speeding up other scenes');
+    advance(duration);assert.equal(first.dataset.pixelState,'working');assert.equal(frames.size,1);
+    const spinner=first.querySelector('[data-pixel-action]').innerHTML;
+    advance(499);assert.equal(first.querySelector('[data-pixel-action]').innerHTML,spinner,'spinner holds its sampled rotation until the next turn step');
+    advance(1);assert.notEqual(first.querySelector('[data-pixel-action]').innerHTML,spinner,'spinner advances every500ms');
     const held=first.querySelector('[data-pixel-action]').innerHTML;
     hidden=true;doc.dispatchEvent(new win.Event('visibilitychange'));assert.equal(frames.size,0);
-    tick(20000);hidden=false;doc.dispatchEvent(new win.Event('visibilitychange'));tick(20010);
+    advance(5000);hidden=false;doc.dispatchEvent(new win.Event('visibilitychange'));advance(10);
     assert.equal(first.querySelector('[data-pixel-action]').innerHTML,held,'hidden time is not added to the action');
     observer.callback([{target:first,isIntersecting:false},{target:second,isIntersecting:false}]);assert.equal(frames.size,0);
     observer.callback([{target:first,isIntersecting:true}]);assert.equal(frames.size,1);
     media.matches=true;media.dispatchEvent(new win.Event('change'));assert.equal(frames.size,0);assert.equal(second.querySelector('[data-pixel-rest]').style.display,'');
     media.matches=false;media.dispatchEvent(new win.Event('change'));assert.equal(frames.size,1);
-    disposeFirst=bindPixelAction(first,art,icon,'default','first');tick(20020);tick(20470);
+    disposeFirst=bindPixelAction(first,art,icon,'default','first');advance(10);advance(duration/2);
     assert.equal(first.dataset.pixelState,'transition');
-    const expected=pixelFramePaths(actionPixelFrame(icon,art,'tinkering',3));
+    const expected=pixelFramePaths(transitionPixelFrame({
+      ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,'working',3),
+    },.5));
     for(const path of first.querySelectorAll('[data-action-role]')){
-      assert.equal(path.getAttribute('d'),expected[path.dataset.actionRole]||'','only the foreground object fades when returning to default');
+      assert.equal(path.getAttribute('d'),expected[path.dataset.actionRole]||'','return to default uses the shared beam transport');
     }
-    assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'0.5');
-    assert(first.querySelector('[data-pixel-rest]').style.display!=='none'||first.querySelector('[data-pixel-blink]').style.display!=='none','avatar is present behind the outgoing object');
-    tick(21020);assert.equal(first.dataset.pixelState,'default');
+    assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1','returning pixels stay fully visible through the morph');
+    assert.equal(first.querySelector('[data-pixel-rest]').style.display,'none','the whole scene briefly dematerializes');
+    assert.equal(first.querySelector('[data-pixel-blink]').style.display,'none');
+    advance(duration/2);assert.equal(first.dataset.pixelState,'default');
     assert.equal(first.querySelector('[data-pixel-action]').style.display,'none');
-    let now=21020;
     for(const {id} of PIXEL_ACTIONS.filter(item=>item.id!=='default')){
       disposeFirst=bindPixelAction(first,art,icon,id,'first');
-      tick(now+=10);
-      tick(now+=1000);
+      advance(10); // Rebinding the sole visible entry restarts the shared clock.
+      advance(duration/2);
+      assert.equal(first.dataset.pixelState,'transition');
+      assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1',`${id} enters with opaque moving pixels`);
+      const arriving=pixelFramePaths(transitionPixelFrame({
+        ...scenePixelFrame(icon,art,id,3),initial:actionPixelFrame(icon,art),
+      },.5));
+      for(const path of first.querySelectorAll('[data-action-role]')){
+        assert.equal(path.getAttribute('d'),arriving[path.dataset.actionRole]||'',`${id} uses the same clear beat after Default`);
+      }
+      advance(duration/4);
+      const beamingDown=pixelFramePaths(transitionPixelFrame({
+        ...scenePixelFrame(icon,art,id,3),initial:actionPixelFrame(icon,art),
+      },.75));
+      for(const path of first.querySelectorAll('[data-action-role]')){
+        assert.equal(path.getAttribute('d'),beamingDown[path.dataset.actionRole]||'',`${id} beams down the complete destination scene`);
+      }
+      advance(duration/4);
       assert.equal(first.dataset.pixelState,id);
       assert.equal(first.querySelector('[data-pixel-rest]').innerHTML,body,'scene changes never morph or replace avatar artwork');
       assert(first.querySelector('[data-pixel-rest]').style.display!=='none'||first.querySelector('[data-pixel-blink]').style.display!=='none',`${id} retains its avatar backdrop`);
+      disposeFirst=bindPixelAction(first,art,icon,'default','first');
+      advance(10);
+      advance(duration/2);
+      const returning=pixelFramePaths(transitionPixelFrame({
+        ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,id,3),
+      },.5));
+      assert.equal(first.dataset.pixelState,'transition');
+      for(const path of first.querySelectorAll('[data-action-role]')){
+        assert.equal(path.getAttribute('d'),returning[path.dataset.actionRole]||'',`${id} beams back to Default using the same transport`);
+      }
+      assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1');
+      advance(duration/2);
+      assert.equal(first.dataset.pixelState,'default');
+      assert.equal(first.querySelector('[data-pixel-action]').style.display,'none');
     }
+    disposeFirst=bindPixelAction(first,art,icon,'reading','first');
+    advance(10);
+    advance(duration);
     const activeBlinks=[];let wasClosed=first.dataset.pixelBlink==='closed';
     for(let i=0;i<520;i++){
       tick(now+=10);const closed=first.dataset.pixelBlink==='closed';

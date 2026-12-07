@@ -102,27 +102,33 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 
 ## Run the Studio locally
 
-**Pixel Omni** puts pixel counterparts of all 25 Flat 2D avatars first in
-“All 68 critters,” followed by a divider and the original 68 critters. Their
-names, colors and silhouettes stay recognizable on expressive 16/12/8 grids.
-Pixel Omni opens at 64px. Sixteen pixel silhouettes have clearer shape-specific
+**Pixel Omni** starts “All 68 critters” with a curated Flat 2D group: the25 named
+avatars plus27 user-selected critters in the requested order. A divider separates
+these52 cards from49 other critters, including both hedgehogs. The120-seed study
+remains available. `src/pixel-omni/collections.js` records group membership and
+single-word character names; previous color/species names still work in search.
+Pixel Omni opens at 48px. Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
 previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
 keep their original faces. Flat 2D tiles add one native pixel of padding per side.
 Default avatars blink independently every 2.5 seconds and otherwise stay still.
-The **Scene** row under Detail switches to21 looping activities in front of the default avatar:
-Reading, Searching, Thinking, Percolating, Finagling, Whirring, Puzzling,
-Working, Cooking, Generating, Crunching, Tinkering, Pondering, Brewing,
-Noodling, Wrangling, Conjuring, Assembling, Untangling, Checking and Waiting
-for you. Foreground objects occupy up to60% of each tile dimension at its
-padded bottom-right corner, while the avatar remains visible and blinking. Tinkering turns a classic eight-tooth cog with an open center; Searching
-uses a round lens and a solid handle angled down-right, following 🔎. Both use
-the owning avatar’s colors. Objects morph between activities and fade out
-when returning to Default. Pondering uses a brain-shaped
-thought bubble. Reduced motion shows static poses.
+The **Scene** row under Detail has12 looping activities in front of the default avatar:
+Reading, Searching, Thinking, Percolating, Puzzling, Working, Cooking, Crunching,
+Brewing, Noodling, Checking and Waiting for you. Foreground objects occupy up to60%
+of each tile dimension at the padded bottom-right corner; the avatar remains visible
+and blinking. Searching has a larger opaque white lens, an avatar-colored rim and
+a two-pixel diagonal handle. Thinking uses a larger, wider cloud-shaped thought bubble with animated
+dots in the top-right corner, using up to85% of the tile width. Working uses a smaller circular spinner inside an opaque warm-white circle.
+Puzzling uses the former Finagling slider panel. Reading uses a broad rectangular
+page without folded corners. Every scene change uses a650ms pixel dissolve: the complete scene scatters,
+clears, then reforms independently. The Transition control also offers a vertical
+Beam style. Both apply from Default, back to Default and between activities,
+with fully opaque pixels and no fades. Avatar layers stay mounted and briefly
+hide while the complete scene transports. Reduced motion
+shows static poses. Flat 2D avatars and critters share identical scene object geometry and motion; only their colors and portrait padding differ.
 
-Size choices are 24, 32, 48, 64, 96 and 128px. The seeded generator retains its
+Size choices are 24, 32, 40, 48, 64, 96 and 128px. The seeded generator retains its
 12 colors, arbitrary seeds and 120-sample gallery. Search, backgrounds and
 SVG/PNG downloads work across collections; the labeled Tile background switch
 controls the pastel tiles. Avatar names use regular all-caps text and wrap

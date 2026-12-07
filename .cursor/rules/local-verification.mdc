@@ -1,0 +1,9 @@
+---
+description: Run tests only for encountered errors or explicitly authorized Git delivery
+alwaysApply: true
+---
+
+- Do not run tests automatically for routine local edits or previews.
+- Run relevant tests only after encountering an actual error, when the user explicitly asks for tests, or when preparing a user-requested commit/push (including CPD).
+- Source inspection is allowed; do not substitute broad verification suites for the stopped tests.
+- Keep edits local until the user explicitly authorizes delivery.

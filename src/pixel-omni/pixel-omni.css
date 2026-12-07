@@ -4,7 +4,7 @@
 .pixel-omni-studio svg { display: block; flex-shrink: 0; image-rendering: pixelated; }
 .pixel-omni-settings { min-width: 0; width: 720px; }
 .pixel-omni-eyebrow { margin: 0 0 10px; color: var(--muted-text); font: 10px/1.4 ui-monospace, monospace; letter-spacing: 1px; }
-.pixel-omni-settings h2 { margin: 0 0 18px; font: 400 20px/1.3 'Minecraft', monospace; text-transform: uppercase; letter-spacing: 1px; }
+.pixel-omni-settings h2 { margin: 0 0 18px; font: 400 32px/1.3 'Minecraft', monospace; text-transform: uppercase; letter-spacing: 1px; }
 .pixel-omni-seed-row, .pixel-omni-options, .pixel-omni-exports, .pixel-omni-gallery-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .pixel-omni-seed-row { align-items: flex-end; }
 .pixel-omni-field { display: flex; flex: 1; flex-direction: column; gap: 6px; color: var(--muted-text); }

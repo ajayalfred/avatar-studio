@@ -43,9 +43,14 @@ implemented locally in `motion.js`.
 
 ## Flat 2D pixel cast
 
-The first 25 cards in “All 68 critters” are the named Omnitars in their
-original order and primary colors. A divider separates them from the original
-68 critters. The page opens with Otto at 16-pixel detail and 64px display size. Detail controls
+The Flat 2D group in “All 68 critters” has52 cards: the25 named Omnitars
+and27 user-selected seeded critters from `src/pixel-omni/collections.js`, with
+the original cast first. Astra was removed after helping refine Otto. A divider
+separates this group from49 other critters, without duplicate seeds. Both yellow
+and pink hedgehogs belong below the divider. All27 additions use single-word
+character names, with original color/species names retained as search aliases.
+The120-sample collection and generator seed mapping remain intact.
+The page opens with Otto at 16-pixel detail and 48px display size. Detail controls
 offer 16, 12 and 8. The current design was informed by inspecting every one of
 the 68 representative critters at actual 48px and enlarged 160px. At default
 detail, both collections use a16×16 sprite. Flat 2D tiles add one native pixel
@@ -105,7 +110,12 @@ group reveals a clean body underneath. The PNG export composites the same
 layers to identical pixels. The runtime retains the default avatar behind every
 scene, blinking independently. Foreground objects use up to60% of each tile
 dimension at the padded bottom-right corner, with one fit for the whole loop.
-They morph between activities and fade in/out when entering/leaving Default. PNG and SVG downloads are still images of the selected scene.
+Thinking’s larger cloud-shaped bubble uses up to85% of the tile width and
+anchors to the padded top-right corner.
+Every transition from Default, back to Default and between activities uses
+a650ms transport with fully opaque pixels: scattered Dissolve (default) or
+vertical Beam. The complete scene disappears before the next forms. Avatar
+layers remain mounted but briefly hide behind the transported composition. PNG and SVG downloads are still images of the selected scene.
 
 Run `node scripts/render-pixel-study.mjs samples` to reproduce all120 actual
 seed samples at48/144px; use `species` for the68-critter collection.
@@ -115,36 +125,42 @@ seed samples at48/144px; use `species` for the68-critter collection.
 
 The Scene row sits under Detail. Default keeps the original avatar still apart
 from paired-eye blinks every 2.5 seconds, independently phased per instance.
-All 21 other scenes remove the avatar entirely and animate a dominant object.
+All12 activity scenes keep the default avatar present behind the animated object.
+Both collections use the same critter scene drawing grids (16/14/10 at the three
+detail settings), object geometry and motion phases. Portrait padding only
+translates finished objects; it never resamples their shape. Avatar colors remain
+individual.
 `activities.js` lists the controls and common scenes; `prompt-scenes.js` draws
-the whimsical activities. Pondering is a brain-shaped thought bubble with a
-thought moving through its folds. Tinkering turns a classic eight-tooth cog with a transparent center hole
-and a continuous dark border, following ⚙️. Its 125ms steps keep the turn legible;
-other scenes retain 500ms steps. Searching follows 🔎 with a round lens
-and a solid lower-right handle without inner marks. Both objects use only the
-owning avatar’s primary fill and dark outline colors, retaining visible primary
-pixels even on the smallest detail grids. Wrangling corrals four scattered tiles between large brackets; Conjuring raises
-a star out of a hat. Analyzing, Writing, Using tools and Done are removed.
+additional activities. Thinking is a rounded thought bubble with small trailing
+bubbles and animated dots. Working uses a smaller circular spinner inside an opaque
+warm-white circle. Searching has an opaque white lens, avatar-colored rim and a
+two-pixel diagonal lower-right handle. Whirring, Generating, Tinkering, Pondering,
+Wrangling, Conjuring, Assembling, Untangling, Finagling, Analyzing, Writing, Using
+tools and Done are removed.
 
-`poses.js` samples whole-pixel correspondence during 900ms transitions.
+`poses.js` samples650ms whole-pixel dissolves and vertical beam transports.
+Outgoing and incoming pixels animate independently, separated by a brief clear
+beat; no avatar-to-object pixel matching occurs.
 `motion.js` owns one RAF per document, resumes from the current frame during
 interruptions, pauses offscreen and while hidden, and releases listeners and
 RAF on teardown. Reduced motion shows a representative still. Each scene uses
 the union of its eight animation phases to fit the sprite area, keeping framing
-stable while parts move. Display sizes are 24/32/48/64/96/128px.
+stable while parts move. Display sizes are 24/32/40/48/64/96/128px.
 
 Run `node scripts/render-pixel-actions.mjs` for versioned 24/32/48/96px sheets,
 a moving GIF, focused GIF and a source/frame-hash manifest
-under `outputs/pixel-omni/actions-v12/`. It renders the actual sampler locally
-using FFmpeg/librsvg without a browser. Add `--stills` to omit GIF rendering, or `--focus=wrangling` for a
-Wrangling-only moving preview. Use `--focus=searching,tinkering` to compare
+under `outputs/pixel-omni/actions-v13/`. Use `--transition=beam` to render that alternative. It renders the actual sampler locally
+using FFmpeg/librsvg without a browser. Add `--stills` to omit GIF rendering, or `--focus=puzzling` for a
+Puzzling-only moving preview. Use `--focus=searching,working` to compare
 multiple actions side by side.
 Run `node --test tests/pixel-motion.test.mjs tests/pixel-omni.test.mjs tests/app.test.mjs`
 for lifecycle, blink, interrupted-transition, geometry, palette and UI checks.
 
 
-Object-to-avatar returns use the same 900ms whole-pixel morph as every other
-scene transition. Pixels retain their source and destination colors during
-the shared handoff, with no return-specific recoloring or delayed ink. Exact
+Returns to Default use the same650ms dissolve or beam transport as every other
+scene transition. Departing pixels vanish before incoming pixels assemble,
+retaining their own colors without point correspondence or opacity fades. Exact
 starting/ending artwork, interruption continuity and independent blinking are
 preserved. Both palettes remain available throughout the handoff.
+
+Working uses a smaller circular spinner with a rotating gap inside a warm-white circle. Puzzling uses the animated three-slider panel; Finagling is removed from the scene list. Reading uses a wider, slightly shorter rectangular page without folded corners in the same bottom-right region.

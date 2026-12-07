@@ -1,5 +1,5 @@
 // Pure, whole-pixel action artwork shared by live transitions and exports.
-const readings = new WeakMap(), routes = new WeakMap();
+const readings = new WeakMap();
 export const READING_COLORS = Object.freeze({ _paper: '#FFF5DF', _crease: '#DFCFB1', _line: '#97836A', _gold: '#EAAF3D', _success: '#64B987' });
 
 export function defaultPixelFrame(identity, art) {
@@ -7,29 +7,32 @@ export function defaultPixelFrame(identity, art) {
     role === '.' ? [] : [{ x: index % art.n + art.pad, y: Math.floor(index / art.n) + art.pad, role }]).concat(art.overflow || []) };
 }
 
-export function readingPixelFrame(identity, art) {
+export function readingPixelFrame(identity, art, phase = 0) {
   let palettes = readings.get(art);
   if (!palettes) readings.set(art, palettes = new WeakMap());
-  if (palettes.has(identity.colors)) return palettes.get(identity.colors);
+  let frames = palettes.get(identity.colors);
+  if (!frames) palettes.set(identity.colors, frames = new Map());
+  const step = (Math.floor(phase) % 8 + 8) % 8;
+  if (frames.has(step)) return frames.get(step);
   const initial = defaultPixelFrame(identity, art), pixels = new Map();
-  const flat = Boolean(art.layers), base = flat ? 'b' : 'B', outline = flat ? 'o' : 'O';
-  const shade = flat ? 'd' : 'D', ink = flat ? 'i' : 'E';
-  const put = (x, y, role) => {
-    if (x >= 0 && x < art.tile && y >= 0 && y < art.tile) pixels.set(`${x}:${y}`, { x, y, role });
-  };
-  const rect = (role, x0, y0, x1, y1) => {
-    const left = art.pad + Math.round(x0 * art.n / 16), top = art.pad + Math.round(y0 * art.n / 16);
-    const right = Math.max(left + 1, art.pad + Math.round((x1 + 1) * art.n / 16));
-    const bottom = Math.max(top + 1, art.pad + Math.round((y1 + 1) * art.n / 16));
-    for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) put(x, y, role);
-  };
-  // Center the upright page. Action scenes contain only their working objects.
-  rect(outline,4,1,8,1);rect(outline,4,2,9,2);rect(outline,4,3,10,3);rect(outline,4,4,11,14);
-  rect('_paper',5,2,7,3);rect('_paper',5,4,10,13);
-  rect('_crease',8,2,8,2);rect('_crease',8,3,9,3);rect('_crease',8,4,10,4);
-  rect(outline,6,6,9,6);rect('_line',6,9,9,9);rect('_line',6,12,8,12);
+  const outline = art.layers ? 'o' : 'O';
+  const limit = Math.min(art.n, Math.floor(art.tile * .6));
+  const height = limit - 1, width = Math.round(height * 12 / 13);
+  const left = art.tile - art.pad - width, top = art.tile - art.pad - height;
+  const put = (x, y, role) => pixels.set(`${x}:${y}`, { x, y, role });
+  // Draw at the final pixel pitch: resampling must not merge or shift text rows.
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const border = x === 0 || x === width - 1 || y === 0 || y === height - 1;
+    put(left + x, top + y, border ? outline : '_paper');
+  }
+  const count = height >= 8 ? 3 : 2, spacing = 2;
+  const first = Math.round((height - 1 - (count - 1) * spacing) / 2);
+  const active = Math.floor(step * count / 8), inset = width >= 8 ? 2 : 1;
+  for (let line = 0; line < count; line++) for (let x = inset; x < width - inset; x++) {
+    put(left + x, top + first + line * spacing, line === active ? outline : '_line');
+  }
   const reading = { tile: art.tile, colors: initial.colors, pixels: [...pixels.values()], initial };
-  palettes.set(identity.colors, reading);
+  frames.set(step, reading);
   return reading;
 }
 
@@ -44,43 +47,33 @@ export function pixelFramePaths(frame) {
   return paths;
 }
 
-function readingRoutes(reading) {
-  if (routes.has(reading)) return routes.get(reading);
-  const source = reading.initial.pixels, target = reading.pixels;
-  const available = new Set(source.map((_, i) => i)), result = [];
-  function closest(point, points, candidates) {
-    let best = 0, distance = Infinity;
-    for (const index of candidates) {
-      const other = points[index];
-      const score = Math.abs(point.x - other.x) + Math.abs(point.y - other.y) + (point.role === other.role ? 0 : 3);
-      if (score < distance) { best = index; distance = score; }
-    }
-    return best;
-  }
-  const allSource = source.map((_, i) => i), allTarget = target.map((_, i) => i);
-  for (const to of target) {
-    const index = closest(to, source, available.size ? available : allSource);
-    available.delete(index); result.push({ from: source[index], to });
-  }
-  for (const index of available) result.push({ from: source[index], to: target[closest(source[index], target, allTarget)] });
-  routes.set(reading, result);
-  return result;
-}
-
-export function transitionPixelFrame(reading, progress) {
-  if (progress <= 0) return reading.initial;
-  if (progress >= 1) return reading;
+export function transitionPixelFrame(scene, progress, style = 'dissolve') {
+  if (progress <= 0) return scene.initial;
+  if (progress >= 1) return scene;
   const pixels = new Map();
-  // Source roles can still be visible before a handoff, including on return.
-  const colors = { ...reading.initial.colors, ...reading.colors };
-  for (const { from, to } of readingRoutes(reading)) {
-    const delay = from.y / reading.tile * .14;
-    const local = Math.max(0, Math.min(1, (progress - delay) / (1 - delay)));
-    const ease = local * local * (3 - 2 * local);
-    const x = Math.round(from.x + (to.x - from.x) * ease);
-    const y = Math.max(0, Math.min(reading.tile - 1, Math.round(from.y + (to.y - from.y) * ease - .7 * Math.sin(Math.PI * local))));
-    const role = local < .5 ? from.role : to.role;
-    pixels.set(`${x}:${y}`, { x, y, role });
+  const colors = { ...scene.initial.colors, ...scene.colors };
+  // Separate departures and arrivals, with a clear beat between them. There is
+  // no pixel correspondence between an avatar silhouette and an incoming prop.
+  const beam = style === 'beam';
+  const arriving = progress > .54;
+  if (progress >= .46 && !arriving) return { tile: scene.tile, colors, pixels: [] };
+  const frame = arriving ? scene : scene.initial;
+  const time = arriving ? (progress - .54) / .46 : progress / .46;
+  const put = (x, y, role) => {
+    if (x >= 0 && x < scene.tile && y >= 0 && y < scene.tile) pixels.set(`${x}:${y}`, { x, y, role });
+  };
+  for (const { x, y, role } of frame.pixels) {
+    const noise = ((Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263)) >>> 0) / 4294967296;
+    const row = y / Math.max(1, scene.tile - 1);
+    const delay = beam ? (arriving ? row : 1 - row) * .5 + noise * .16 : noise * .66;
+    const local = Math.max(0, Math.min(1, (time - delay) / .34));
+    if (arriving ? local === 0 || local < noise * .75 : local >= 1 || local > .25 + noise * .75) continue;
+    const movement = arriving ? 1 - local : local;
+    const travel = Math.round(movement * (beam ? Math.max(3, scene.tile * .35) : Math.max(2, scene.tile * .14)));
+    const scatter = beam ? 0 : Math.round(movement * (1 + noise * 2)) * ((x + y) % 2 ? 1 : -1);
+    put(x + scatter, y - travel, role);
+    // Sparse two-cell streaks, rather than translucent ghosts or a solid scanline.
+    if (beam && local > 0 && local < 1 && noise < .18) put(x, y - travel - 1, role);
   }
-  return { tile: reading.tile, colors, pixels: [...pixels.values()] };
+  return { tile: scene.tile, colors, pixels: [...pixels.values()] };
 }

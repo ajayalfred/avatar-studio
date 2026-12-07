@@ -42,7 +42,7 @@ BACKDROPS = [
 SILHOUETTES = {
     'starfish': [
         None, (7, 8), (7, 8), (6, 9), (5, 10), (0, 15), (1, 14), (2, 13),
-        (3, 12), (4, 11), (4, 11), (3, 12), [(3, 6), (9, 12)], [(2, 4), (11, 13)], [(3, 3), (12, 12)], None,
+        (3, 12), (4, 11), (4, 11), (3, 12), [(3, 6), (9, 12)], [(2, 4), (11, 13)], [(2, 3), (12, 13)], None,
     ],
     'circle': [
         None, None, (5, 10), (3, 12), (2, 13), (2, 13), (1, 14), (1, 14),
@@ -206,7 +206,9 @@ def sprite(shape, points, n):
                 cells[y][x] = 'o'
             elif body(x, y) and any(0 <= a < n and 0 <= b < n and aperture(a, b) for a, b in neighbors):
                 cells[y][x] = 'o'
-            elif body(x, y) and y >= n * .65 and not body(x, y + 1):
+            # Otto uses Astra's solid body-colored leg pixels, without a dark
+            # inset that makes the same leg contour look shorter and thinner.
+            elif shape != 'starfish' and body(x, y) and y >= n * .65 and not body(x, y + 1):
                 cells[y][x] = 'd'
 
     layers = {part: [['.'] * n for _ in range(n)] for part in PARTS}

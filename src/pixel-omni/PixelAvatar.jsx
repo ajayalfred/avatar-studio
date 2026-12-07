@@ -3,14 +3,14 @@ import { getPixelArtwork } from './generator.js';
 import { bindPixelAction } from './motion.js';
 import { PIXEL_ACTION_COLORS } from './activities.js';
 
-export function PixelAvatar({ identity, detail = 16, size = 96, background = true, decorative = false, action = 'default' }) {
+export function PixelAvatar({ identity, detail = 16, size = 96, background = true, decorative = false, action = 'default', transition = 'dissolve' }) {
   const artwork = getPixelArtwork(identity, detail);
   const { n, tile, paths, layers } = artwork;
   const ref = useRef(null), instance = useId();
   useEffect(() => {
-    const cleanup = bindPixelAction(ref.current, artwork, identity, action, instance);
+    const cleanup = bindPixelAction(ref.current, artwork, identity, action, instance, transition);
     return () => cleanup(true);
-  }, [action, artwork, identity.seed, instance]);
+  }, [action, artwork, identity.seed, instance, transition]);
   return <svg ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${tile} ${tile}`}
     width={size} height={size} shapeRendering="crispEdges" data-pixel-avatar={identity.seed}
     role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : identity.name} aria-hidden={decorative || undefined}>

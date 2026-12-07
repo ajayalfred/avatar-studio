@@ -9,6 +9,7 @@ import references from './fixtures/pixel-reference.json' with { type: 'json' };
 import atlas from '../src/pixel-omni/atlas.generated.json' with { type: 'json' };
 import { createPixelIdentity, getPixelArtwork, pixelSvg, pixelPng, PIXEL_SPECIES, REPRESENTATIVE_SEEDS } from '../src/pixel-omni/generator.js';
 import { FLAT_PIXEL_AVATARS, FLAT_PIXEL_DETAILS } from '../src/pixel-omni/flat-cast.js';
+import { FLAT_GROUP_CRITTERS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
 import flatPixels from '../src/pixel-omni/flat-cast.generated.json' with { type: 'json' };
 import { PIXEL_ACTIONS } from '../src/pixel-omni/activities.js';
 import preserved from './fixtures/pixel-cast-v4-preserved.json' with { type: 'json' };
@@ -185,6 +186,20 @@ test('PNG exports retain every source pixel including Otto’s wider arm rims', 
   }finally{if(previous)Object.defineProperty(globalThis,'document',previous);else delete globalThis.document;}
 });
 
+test('curated critters keep their seed artwork with single-word display names', async () => {
+  assert.equal(FLAT_GROUP_CRITTERS.length,27);
+  assert.equal(new Set(FLAT_GROUP_CRITTERS.map(icon=>icon.seed)).size,27);
+  for(const entry of FLAT_GROUP_CRITTERS){
+    const original=await createPixelIdentity(entry.seed),icon=collectionPixelIdentity(original);
+    assert.equal(icon.name,entry.name);
+    assert.equal(icon.originalName,original.name);
+    assert.equal(icon.seed,original.seed);
+    for(const detail of [16,12,8])assert.equal(getPixelArtwork(icon,detail),getPixelArtwork(original,detail),'curated names retain the original sprite pixels');
+    const {name,originalName,...rest}=icon;
+    assert.deepEqual({...rest,name:originalName},original,'curated critters only change their display name');
+  }
+});
+
 test('Pixel Omni displays all species and supports seed input, selection, detail, search and exports', async () => {
   const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost:5173/#/pixel-omni' });
   const previous = Object.fromEntries(['window', 'document', 'IS_REACT_ACT_ENVIRONMENT'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
@@ -205,15 +220,26 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       }
       assert.fail('Pixel view did not settle');
     };
-    await settle(() => document.querySelectorAll('.pixel-omni-card').length === 93 && document.querySelector('h2').textContent === 'Otto');
-    assert.equal(document.querySelector('[aria-label="64 pixels"]').getAttribute('aria-checked'), 'true', 'Pixel Omni starts at 64px');
-    assert([...document.querySelectorAll('.pixel-omni-card svg')].every(svg => svg.getAttribute('width') === '64'), 'all gallery avatars use the 64px default');
-    assert.deepEqual([...document.querySelectorAll('.pixel-omni-card-name')].slice(0,25).map(node => node.textContent), FLAT_PIXEL_AVATARS.map(icon => icon.name));
+    await settle(() => document.querySelectorAll('.pixel-omni-card').length === 101 && document.querySelector('h2').textContent === 'Otto');
+    assert.equal(document.querySelector('[aria-label="48 pixels"]').getAttribute('aria-checked'), 'true', 'Pixel Omni starts at 48px');
+    assert([...document.querySelectorAll('.pixel-omni-card svg')].every(svg => svg.getAttribute('width') === '48'), 'all gallery avatars use the 48px default');
+    const flatGroup=document.querySelector('[aria-label="Flat 2D avatars"]');
+    const groupNames=[...flatGroup.querySelectorAll('.pixel-omni-card-name')].map(node=>node.textContent);
+    assert.deepEqual(groupNames,[...FLAT_PIXEL_AVATARS.map(icon=>icon.name),...FLAT_GROUP_CRITTERS.map(icon=>icon.name)],'curated critters follow the original cast in order');
     assert.equal(document.querySelector('.pixel-omni-grid').getAttribute('aria-label'),'Flat 2D avatars');
     assert.equal(document.querySelector('.pixel-omni-grid').nextElementSibling.tagName,'HR');
-    assert.equal(document.querySelectorAll('[aria-label="68 critters"] .pixel-omni-card').length,68);
+    assert.equal(document.querySelectorAll('[aria-label="Other critters"] .pixel-omni-card').length,49);
+    assert(!groupNames.some(name=>name.includes('hedgehog')),'no hedgehogs remain in the first group');
+    for(const seed of ['agent-22','agent-81'])assert(document.querySelector(`[aria-label="Other critters"] [data-pixel-avatar="${seed}"]`),'both hedgehogs remain available below the divider');
+    for(const {seed} of FLAT_GROUP_CRITTERS)assert.equal(document.querySelector(`[aria-label="Other critters"] [data-pixel-avatar="${seed}"]`),null,'curated critters have no duplicate in the lower group');
     assert.equal(document.querySelector('[aria-label="All 25 Flat 2D avatars"]'),null);
     const flatHero = document.querySelector('.pixel-omni-hero svg');
+    assert.equal(document.querySelector('[aria-label="Dissolve"]').getAttribute('aria-checked'),'true','scattered-pixel dissolve is the initial transition');
+    assert.equal(flatHero.dataset.pixelTransition,'dissolve');
+    await act(async()=>document.querySelector('[aria-label="Beam"]').click());
+    assert.equal(document.querySelector('.pixel-omni-hero svg'),flatHero,'switching transition styles retains the live avatar');
+    assert([...document.querySelectorAll('[data-pixel-avatar]')].every(svg=>svg.dataset.pixelTransition==='beam'),'the transition style applies to both collections and the hero');
+    await act(async()=>document.querySelector('[aria-label="Dissolve"]').click());
     const eye = flatHero.querySelector('[data-pixel-part="eye-left"]');
     await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
     assert.equal(document.querySelector('.pixel-omni-hero svg'), flatHero);
@@ -224,12 +250,12 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     assert.equal(flatHero.dataset.pixelAvatar, 'flat:ring');
     for(const item of PIXEL_ACTIONS){
       await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent===item.label).click());
-      assert.equal(document.querySelectorAll(`[data-pixel-state="${item.id}"]`).length,94,`${item.label} applies to the selected avatar and all93 gallery avatars`);
+      assert.equal(document.querySelectorAll(`[data-pixel-state="${item.id}"]`).length,102,`${item.label} applies to the selected avatar and all101 gallery avatars`);
     }
     await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent==='DEFAULT').click());
-    await act(async () => document.querySelector('[aria-label="68 critters"] .pixel-omni-card').click());
+    await act(async () => document.querySelector('[aria-label="Other critters"] .pixel-omni-card').click());
     await settle(() => document.querySelector('h2').textContent === 'pink cat');
-    assert.equal(document.querySelectorAll('[aria-label="68 critters"] svg').length, 68);
+    assert.equal(document.querySelectorAll('[aria-label="Other critters"] svg').length, 49);
     const hero = document.querySelector('.pixel-omni-hero svg');
     await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
     assert.equal(document.querySelector('.pixel-omni-hero svg'), hero, 'detail changes retain the SVG');
@@ -266,7 +292,7 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       assert.equal(download, 'hello-12.svg');
       assert((await blob.text()).includes('<title>yellow puffer</title>'));
       await act(async () => document.querySelector('[aria-label="All 68 critters"]').click());
-      assert.equal(document.querySelectorAll('.pixel-omni-card').length, 93);
+      assert.equal(document.querySelectorAll('.pixel-omni-card').length, 101);
       assert.equal(document.querySelector('.pixel-omni-hero svg').getAttribute('viewBox'), '0 0 16 16', 'shared detail survives collection changes');
       await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
       assert.equal(download, 'pixel-otto-12.svg');
@@ -275,7 +301,7 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
       assert.equal(download,'pixel-otto-reading-12.svg');
       assert((await blob.text()).includes('#FFF5DF'),'action export includes the prominent document');
-      for(const size of [24,32]){await act(async()=>document.querySelector(`[aria-label="${size} pixels"]`).click());assert.equal(document.querySelector('.pixel-omni-card svg').getAttribute('width'),String(size));}
+      for(const size of [24,32,40]){await act(async()=>document.querySelector(`[aria-label="${size} pixels"]`).click());assert.equal(document.querySelector('.pixel-omni-card svg').getAttribute('width'),String(size));}
     } finally { URL.createObjectURL = oldUrl; URL.revokeObjectURL = oldRevoke; window.HTMLAnchorElement.prototype.click = oldClick; }
   } finally {
     if (root) await act(async () => root.unmount());
