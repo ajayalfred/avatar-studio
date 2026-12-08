@@ -8,11 +8,13 @@ import { ScenesStudio } from './components/ScenesStudio.jsx';
 import { PageMenu } from './components/PageMenu.jsx';
 
 const PixelOmniStudio = lazy(() => import('./pixel-omni/PixelOmniStudio.jsx').then(module => ({ default: module.PixelOmniStudio })));
+const FeltStudio = lazy(() => import('./felt/FeltStudio.jsx').then(module => ({ default: module.FeltStudio })));
 
 const tabs = [
   { id: 'images', label: 'Images' },
   { id: 'rotations', label: '360° rotation' },
   { id: 'flat', label: 'Flat 2D' },
+  { id: 'felt', label: 'Felt' },
   { id: 'pixel-omni', label: 'Pixel Omni' },
   { id: 'orbs', label: 'Glowing orb agent' },
   { id: 'scenes', label: 'Scenes' },
@@ -83,6 +85,9 @@ export default function App() {
         </section>
         <section id="panel-rotations" role="region" aria-labelledby="tab-rotations" hidden={tab !== 'rotations'}><RotationGallery active={tab === 'rotations'} /></section>
         <section id="panel-flat" role="region" aria-labelledby="tab-flat" hidden={tab !== 'flat'}><FlatStudio active={tab === 'flat'} theme={theme} /></section>
+        <section id="panel-felt" role="region" aria-labelledby="tab-felt" hidden={tab !== 'felt'}>
+          {tab === 'felt' && <Suspense fallback={null}><FeltStudio /></Suspense>}
+        </section>
         <section id="panel-pixel-omni" role="region" aria-labelledby="tab-pixel-omni" hidden={tab !== 'pixel-omni'}>
           {tab === 'pixel-omni' && <Suspense fallback={null}><PixelOmniStudio /></Suspense>}
         </section>

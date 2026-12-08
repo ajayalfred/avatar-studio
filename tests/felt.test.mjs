@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFile, writeFile, unlink } from 'node:fs/promises';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { build } from 'esbuild';
+import { JSDOM } from 'jsdom';
+import catalog from '../src/avatar/catalog.generated.json' with { type: 'json' };
+import { feltGeometry } from '../src/felt/geometry.js';
+import { FELT_EXPRESSIONS, feltEyePose } from '../src/felt/eyes.js';
+import { bindFeltGallery } from '../src/felt/controller.js';
+import { FELT_CAST } from '../src/felt/cast.js';
+
+function inside([x, y], polygon) {
+  let hit = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const a = polygon[i], b = polygon[j];
+    if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
+  }
+  return hit;
+}
+
+test('Felt renders 24 distinct eyes-only avatars, excluding Orbit and preserving the canonical cast', async () => {
+  const original = JSON.stringify(catalog);
+  const paths = FELT_CAST.map(({ avatar }) => {
+    const shape = feltGeometry(avatar);
+    assert.equal(shape.openings.length, 0);
+    assert(!/NaN|Infinity/.test(shape.path));
+    assert(shape.bounds.right - shape.bounds.left > 200 && shape.bounds.bottom - shape.bounds.top > 180);
+    for (const [x, y] of shape.points) assert(Math.abs(x) < 170 && Math.abs(y) < 170, 'all rounded tips fit within the canvas');
+    return shape.path;
+  });
+  assert.equal(new Set(paths).size, 24, 'all softened bodies retain distinct outlines');
+  assert.equal(JSON.stringify(catalog), original, 'the Flat 2D catalog remains untouched');
+  const bundle = await build({ entryPoints: ['src/felt/FeltStudio.jsx'], bundle: true, write: false,
+    platform: 'node', format: 'esm', jsx: 'automatic', packages: 'external', outdir: 'work',
+    loader: { '.css': 'empty', '.png': 'file' } });
+  const file = new URL(`../work/felt-render-${process.pid}.mjs`, import.meta.url);
+  try {
+    await writeFile(file, bundle.outputFiles.find(output => output.path.endsWith('.js')).text);
+    const { FeltStudio } = await import(file.href);
+    const dom = new JSDOM(renderToStaticMarkup(h(FeltStudio)));
+    const document = dom.window.document;
+    assert.equal(document.querySelectorAll('[data-felt-avatar]').length, 24);
+    assert.equal(document.querySelector('[data-felt-avatar="ring"]'), null);
+    assert.deepEqual([...document.querySelectorAll('.felt-label')].map(node => node.textContent), FELT_CAST.map(({ avatar }) => avatar.name));
+    assert.equal(document.querySelectorAll('[data-felt-eye]').length, 48);
+    assert.equal(document.querySelectorAll('button,[data-part="smile"],[data-part^="brow"]').length, 0);
+    const ids = [...document.querySelectorAll('[id]')].map(node => node.id);
+    assert.equal(new Set(ids).size, ids.length, 'every material and clip has an independent SVG ID');
+    for (const use of document.querySelectorAll('use')) {
+      const target = use.getAttribute('href');
+      assert(document.getElementById(target.slice(1)), 'every shape reference resolves');
+      assert.equal(use.getAttribute('xlink:href'), target, 'offline SVG rasterizers receive compatible shape references');
+    }
+    dom.window.close();
+  } finally { await unlink(file).catch(() => {}); }
+});
+
+test('all Flat 2D expressions survive through eye shapes, spherical gaze and independent paired blinks', () => {
+  assert.deepEqual(FELT_EXPRESSIONS, catalog.expressions.map(expression => expression.id));
+  const open = name => feltEyePose({ expression: name, strength: 1, gaze: [0, 0], blink: 0 }).eyes;
+  assert.equal(new Set(FELT_EXPRESSIONS.filter(name => name !== 'look').map(name => JSON.stringify(open(name)))).size, 8);
+  const bounds = path => {
+    const numbers = path.match(/-?\d+(?:\.\d+)?/g).map(Number);
+    const xs = numbers.filter((_, i) => i % 2 === 0), ys = numbers.filter((_, i) => i % 2 === 1);
+    return { width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+  };
+  const sideways = feltEyePose({ gaze: [0.2, 0.1], expression: 'default', strength: 1, blink: 0 });
+  assert.notEqual(bounds(sideways.eyes[0]).width, bounds(sideways.eyes[1]).width, 'the farther eye foreshortens on the sphere');
+  const closed = feltEyePose({ expression: 'default', strength: 1, gaze: [0, 0], blink: 1 });
+  closed.eyes.forEach(eye => assert(bounds(eye).height < 3, 'both eyes close together'));
+  for (const [index, avatar] of catalog.avatars.entries()) {
+    const geometry = feltGeometry(avatar), [dx, dy] = geometry.faceOffset;
+    for (let time = 0; time <= 72; time += 0.25) {
+      const pose = feltEyePose({ time, index });
+      assert(pose.eyes.every(eye => !/NaN|Infinity/.test(eye)));
+      for (const eye of pose.eyes) {
+        const values = eye.match(/-?\d+(?:\.\d+)?/g).map(Number);
+        for (let point = 0; point < values.length; point += 16) {
+          const xy = [values[point] + dx, values[point + 1] + dy];
+          assert(inside(xy, geometry.points) && !geometry.openings.some(hole => inside(xy, hole)),
+            `${avatar.name}: eye contours stay on the body throughout every gaze and expression`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(feltEyePose({ time: 0, reduced: true }).eyes, feltEyePose({ time: 85, index: 17, reduced: true }).eyes);
+});
+
+test('the Felt gallery owns one clock and pauses for hidden, offscreen and reduced-motion states', () => {
+  const dom = new JSDOM('<div id="gallery">' + [0, 1].map(index =>
+    `<svg data-felt-avatar="${index}" data-felt-index="${index}"><path data-felt-eye="0"/><path data-felt-eye="1"/></svg>`).join('') + '</div>');
+  const { window } = dom, { document } = window, frames = new Map();
+  let serial = 0, hidden = false, observer;
+  window.requestAnimationFrame = fn => { frames.set(++serial, fn); return serial; };
+  window.cancelAnimationFrame = id => frames.delete(id);
+  Object.defineProperty(document, 'hidden', { get: () => hidden });
+  const media = new window.EventTarget(); media.matches = false;
+  window.matchMedia = () => media;
+  window.IntersectionObserver = class {
+    constructor(callback) { this.callback = callback; observer = this; this.targets = new Set(); }
+    observe(target) { this.targets.add(target); }
+    disconnect() { this.targets.clear(); }
+  };
+  const root = document.getElementById('gallery');
+  const tick = time => { const due = [...frames.values()]; frames.clear(); due.forEach(fn => fn(time)); };
+  const stop = bindFeltGallery(root);
+  assert.equal(frames.size, 1);
+  tick(0); tick(16); assert.equal(frames.size, 1);
+  hidden = true; document.dispatchEvent(new window.Event('visibilitychange')); assert.equal(frames.size, 0);
+  const before = root.innerHTML;
+  hidden = false; document.dispatchEvent(new window.Event('visibilitychange')); tick(100000);
+  assert.equal(root.innerHTML, before, 'hidden time does not advance playback');
+  media.matches = true; media.dispatchEvent(new window.Event('change')); assert.equal(frames.size, 0);
+  media.matches = false; media.dispatchEvent(new window.Event('change')); assert.equal(frames.size, 1);
+  observer.callback([...observer.targets].map(target => ({ target, isIntersecting: false })));
+  assert.equal(frames.size, 0, 'no frame remains queued when every avatar is offscreen');
+  observer.callback([...observer.targets].map(target => ({ target, isIntersecting: true })));
+  assert.equal(frames.size, 1);
+  stop(); assert.equal(frames.size, 0); assert.equal(observer.targets.size, 0);
+  document.dispatchEvent(new window.Event('visibilitychange'));
+  media.dispatchEvent(new window.Event('change')); assert.equal(frames.size, 0);
+  const cleanup = bindFeltGallery(root); assert.equal(frames.size, 1);
+  cleanup(); assert.equal(frames.size, 0, 'StrictMode setup/cleanup leaves no orphan clock');
+  dom.window.close();
+});

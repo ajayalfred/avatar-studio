@@ -20,7 +20,7 @@ test('page menu supports hover, keyboard, routing and remembering the last page'
       entryPoints: ['src/App.jsx'], bundle: true, write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic',
       define: { 'import.meta.env.BASE_URL': JSON.stringify('/') },
       plugins: [{ name: 'unrelated-studios', setup(builder) {
-        builder.onLoad({ filter: /\/(FlatStudio|RotationGallery|GlowingOrbStudio|ScenesStudio|PixelOmniStudio)\.jsx$/ }, ({ path }) => ({ contents: `export function ${path.match(/([^/]+)\.jsx$/)[1]}() { return null; }`, loader: 'jsx' }));
+        builder.onLoad({ filter: /\/(FlatStudio|FeltStudio|RotationGallery|GlowingOrbStudio|ScenesStudio|PixelOmniStudio)\.jsx$/ }, ({ path }) => ({ contents: `export function ${path.match(/([^/]+)\.jsx$/)[1]}() { return null; }`, loader: 'jsx' }));
       } }],
     });
     writeFileSync(file, bundle.outputFiles[0].text);
@@ -63,6 +63,10 @@ test('page menu supports hover, keyboard, routing and remembering the last page'
     assert(menu.hidden, 'outside clicks close it');
     await select('flat');
     assert.equal(window.localStorage.getItem('omnitar-studio:last-page'), 'flat');
+    await select('felt');
+    assert.equal(window.location.hash, '#/felt');
+    assert.equal(window.localStorage.getItem('omnitar-studio:last-page'), 'felt');
+    assert.equal(document.getElementById('panel-felt').hidden, false);
     await select('pixel-omni');
     await act(async () => new Promise(resolve => setTimeout(resolve, 0)));
     assertPixel();
@@ -103,8 +107,8 @@ test('page menu supports hover, keyboard, routing and remembering the last page'
 test('React renders the current studio, accessible controls and all historical media', async () => {
   const file = new URL(`../work/react-ssr-${process.pid}.mjs`, import.meta.url);
   try {
-    const bundle = await build({ entryPoints: ['src/App.jsx'], bundle: true, write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', loader: { '.css': 'empty' }, define: { 'import.meta.env.BASE_URL': JSON.stringify('/') } });
-    writeFileSync(file, bundle.outputFiles[0].text);
+    const bundle = await build({ entryPoints: ['src/App.jsx'], bundle: true, write: false, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', outdir: 'work', loader: { '.css': 'empty', '.png': 'file' }, define: { 'import.meta.env.BASE_URL': JSON.stringify('/') } });
+    writeFileSync(file, bundle.outputFiles.find(output => output.path.endsWith('.js')).text);
     const { default: App } = await import(file.href);
     const html = renderToString(createElement(App));
     assert(html.includes('<h1 class="app-title">OMNI <span class="app-title-studio">STUDIO</span></h1>'));
@@ -118,7 +122,7 @@ test('React renders the current studio, accessible controls and all historical m
     assert.equal([...html.matchAll(/data-orb-agent="/g)].length, 11, 'the orb study has a hero, four variants and six state previews');
     assert(html.includes('id="tab-scenes" role="menuitemradio" aria-checked="false" aria-controls="panel-scenes"'), 'the scene library has its own header tab');
     assert(html.includes('>Scenes</button>'));
-    assert.deepEqual([...html.matchAll(/role="menuitemradio"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]), ['Images', '360° rotation', 'Flat 2D', 'Pixel Omni', 'Glowing orb agent', 'Scenes', 'New Scenes', 'New Scenes Animated'], 'Pixel Omni sits immediately right of Flat 2D and the animated study follows New Scenes');
+    assert.deepEqual([...html.matchAll(/role="menuitemradio"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]), ['Images', '360° rotation', 'Flat 2D', 'Felt', 'Pixel Omni', 'Glowing orb agent', 'Scenes', 'New Scenes', 'New Scenes Animated'], 'Felt follows Flat 2D, with the rest of the menu order preserved');
     assert(html.includes('id="panel-scenes" role="region" aria-labelledby="tab-scenes" hidden=""'));
     assert(!html.includes('data-scenes-gallery'), 'scenes load only when their tab opens');
     assert.equal([...html.matchAll(/data-flat-avatar="/g)].length, 25);

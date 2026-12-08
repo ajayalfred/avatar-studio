@@ -1,0 +1,64 @@
+// Eyes-only reinterpretations of every Flat 2D facial expression. Each eye is
+// projected onto an invisible sphere; turning changes its contour, not just x/y.
+export const FELT_EXPRESSIONS = ['look', 'happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure'];
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const ease = value => value * value * (3 - 2 * value);
+const mix = (a, b, t) => a + (b - a) * t;
+const TAU = Math.PI * 2;
+const POSES = {
+  default: [[18.5, 21.5, 0, 0, 0], [18.5, 21.5, 0, 0, 0]],
+  look: [[18.5, 21.5, 0, 0, 0], [18.5, 21.5, 0, 0, 0]],
+  happy: [[20, 5.2, -10, 0, 0], [20, 5.2, -10, 0, 0]],
+  curious: [[18, 22, 0, -0.08, -1], [20.5, 25, 0, 0.08, -5]],
+  focused: [[19.5, 12.5, 0, 0.10, 2], [19.5, 12.5, 0, -0.10, 2]],
+  thinking: [[18, 18, 0, -0.06, 0], [18, 22, 0, 0.06, -3]],
+  wink: [[18.5, 21.5, 0, 0, 0], [20, 4.2, -3, -0.08, 1]],
+  aha: [[20.5, 25, 0, 0, -2], [20.5, 25, 0, 0, -2]],
+  listening: [[18, 23, 0, -0.04, -1], [18, 23, 0, -0.04, -1]],
+  reassure: [[19.5, 7.2, -5, 0, 0], [19.5, 7.2, -5, 0, 0]],
+};
+
+function targetGaze(expression, t, phase) {
+  if (expression === 'thinking') return [0.10 + 0.06 * Math.sin(t * 0.8), 0.10];
+  if (expression === 'focused') return [0.10 * Math.sin(t * 1.1), -0.05];
+  if (expression === 'listening') return [-0.08, 0.018 * Math.sin(t * 2)];
+  if (expression === 'aha') return [0, 0.035];
+  // Slow glance, pause, then another direction, with soft spherical travel.
+  const stops = [[0, 0], [0.17, -0.04], [0.02, 0.08], [-0.16, -0.05], [0, 0]];
+  const progress = (t / 3.3 + phase) % stops.length;
+  const index = Math.floor(progress), fraction = ease(clamp((progress % 1) / 0.32, 0, 1));
+  return stops[index].map((value, axis) => mix(value, stops[(index + 1) % stops.length][axis], fraction));
+}
+
+function project(x, y, yaw, pitch) {
+  const radius = 164, z = Math.sqrt(Math.max(0, radius * radius - x * x - y * y));
+  const turnedX = x * Math.cos(yaw) + z * Math.sin(yaw);
+  const turnedZ = z * Math.cos(yaw) - x * Math.sin(yaw);
+  return [turnedX, y * Math.cos(pitch) - turnedZ * Math.sin(pitch)];
+}
+
+export function feltEyePose({ time = 0, index = 0, expression, strength, gaze, blink, reduced = false } = {}) {
+  const phase = (index * 0.61803398875) % 1;
+  const local = time + phase * 8;
+  const progress = local % 8;
+  const current = expression || FELT_EXPRESSIONS[(Math.floor(local / 8) + index * 4) % FELT_EXPRESSIONS.length];
+  const weight = strength ?? (reduced ? 0 : ease(clamp((progress - 0.9) / 0.75, 0, 1)) * (1 - ease(clamp((progress - 5.6) / 0.9, 0, 1))));
+  const restGaze = targetGaze('look', time, phase);
+  const moodGaze = targetGaze(current, time, phase);
+  const [yaw, pitch] = reduced ? [0, 0] : gaze || restGaze.map((value, axis) => mix(value, moodGaze[axis], weight));
+  const blinkPhase = (time + phase * 2.8) % (2.55 + phase * 0.8);
+  const close = blink ?? (reduced || blinkPhase > 0.15 ? 0 : Math.sin(blinkPhase / 0.15 * Math.PI) ** 2);
+  const eyes = POSES.default.map((neutral, eye) => {
+    const pose = neutral.map((value, i) => mix(value, (POSES[current] || POSES.default)[eye][i], weight));
+    const [rx, ry, bend, tilt, lift] = pose;
+    const points = Array.from({ length: 64 }, (_, i) => {
+      const angle = i / 64 * TAU, u = Math.cos(angle), v = Math.sin(angle);
+      const px = rx * u, py = ry * v + bend * (1 - u * u);
+      const x = (eye === 0 ? -33 : 33) + px * Math.cos(tilt) - py * Math.sin(tilt);
+      const y = (lift + px * Math.sin(tilt) + py * Math.cos(tilt)) * (1 - close * 0.94);
+      return project(x, y, yaw, pitch);
+    });
+    return points.map((point, i) => `${i ? 'L' : 'M'}${point.map(value => value.toFixed(3)).join(' ')}`).join('') + 'Z';
+  });
+  return { eyes, expression: weight < 0.02 ? 'default' : current, yaw, pitch };
+}

@@ -1,0 +1,21 @@
+{
+  "asset": "ambientCG Fabric084",
+  "source": "https://ambientcg.com/view?id=Fabric084",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://docs.ambientcg.com/license/",
+  "archive": "Fabric084_1K-PNG.zip",
+  "archiveSha256": "5866ecc7bf47b0b1c97796df7e5ad5e4975df906db1e0812a1c3aaf792ed23ca",
+  "inputSha256": {
+    "Fabric084_1K-PNG_Color.png": "787191290c33e5c3fca5423bbc6d8896214ecb1622c88e05f5a5cf74d6325282",
+    "Fabric084_1K-PNG_NormalGL.png": "585aff7e7c16aa918f835765d2fde83ed6d4071f2f2328c8047b3859f74d26b5",
+    "Fabric084_1K-PNG_AmbientOcclusion.png": "615df4fc129dd952e5030b820466e590e80280017e3ca14fc51bff769b9f47ca"
+  },
+  "recipe": "Neutral black/white alpha overlay from albedo luminance, NormalGL relief and ambient occlusion; no blue pigment or sphere silhouette.",
+  "generator": "scripts/prepare-felt-texture.py",
+  "output": "fabric084-fleece.png",
+  "outputSha256": "ed30abb1e48b66331bb69a37fefe4e58af791984ac99e82073d9f9fedde13f58",
+  "dimensions": [
+    1024,
+    1024
+  ]
+}

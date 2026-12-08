@@ -186,6 +186,22 @@ npm run dev
 
 Open the local URL printed by Vite. The top-left page menu opens on hover or click and remembers the last page in local storage; an explicit hash route takes priority. Pixel Omni opens on a first visit. Flat 2D uses 96px avatars, light mode, Satin material, and independent automatic facial cycles. Clicking any named face synchronizes the cast and stops automatic faces until reload. Body motions and rotation videos play only on click.
 
+**Felt** sits directly below Flat 2D in the page menu at `#/felt`. Its separate
+24-avatar study (Orbit omitted) softens the original outlines with rounded brush-like corners,
+slightly brighter pastel colors, a user-supplied long-pile fur PNG and softly blended plush shading, with fuzzy
+edges. It uses Flat 2D's gallery spacing and names, with no local controls.
+Two round black eyes at the original size, with slight vertical elongation carry all nine expressions,
+independent blinks and gaze that curves around an invisible sphere. Playback
+pauses offscreen or on hidden pages and becomes still for reduced motion.
+Sources live in `src/felt/`; the original Flat 2D artwork and material remain
+independent of this study.
+
+Its locally bundled white-fur PNG is tinted so each avatar retains its
+pastel hue and the swatch's top-left light/bottom-right shading. Longer curved
+fibers soften the silhouettes; SVG geometry clips the body while the eyes
+animate independently. The supplied Pngtree watermarks remain in this local study.
+See [texture provenance and regeneration](src/felt/textures/README.md).
+
 The **Glowing orb agent** header tab has four luminous variations—Azure, Mint, Lilac, and Ember—with soft halos and expressive dark eyes. Choose a glow and a state, or leave Auto selected to cycle through Idle, Listening, Thinking, Done, Needs you, and Paused. The six small previews loop independently. Playback freezes on tab/visibility exit; reduced motion shows static poses. This study belongs to Studio and is separate from the reusable avatar package and historical standalone gallery.
 
 The **Scenes** header tab shows the Hairline motion library: isometric line-art loops starring Omnitar avatars, opening in a centered single-column thread up to 1200px wide. Switch to the 3-column grid for an overview; both layouts use 10:7 tiles, with backgrounds and strokes that follow the Studio theme. **Playground** has seven scenes (Factory, Seesaw, Trampoline, Reading, Garden, Elevator, Planning) and **Empty states** has five (Automations, Workflows ×2, Inbox, Canvas). Factory cycles six distinctly colored avatars, with matching Satin input blobs, a fast chute fall, and a longer output conveyor. Scenes load only when the tab opens, pause while scrolled out of view or when the page is hidden, and pin to a rest frame under reduced motion. They live in the `@omnitar/scenes` workspace (`packages/scenes`); its `docs/` holds the motion-language spec, reviewer rubric and polish brief. For frame-by-frame review, open `/?view=scene-review&scene=Factory&frames=12&at=0.5` on the dev server.

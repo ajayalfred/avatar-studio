@@ -1,0 +1,14 @@
+{
+  "asset": "User-supplied white long-pile fur cushion swatch",
+  "sourceFile": "pngtree-fluffy-white-fur-cushion-with-soft-and-cozy-texture-png-image_20587417.png",
+  "sourceSha256": "7d52595bb484ee0c58ef6cf00e066b6fb8baad8a6cd4920cc1e2e195340cbbb4",
+  "rights": "User-supplied Pngtree watermarked reference; no CC0 or other license asserted.",
+  "processing": "Whole-image resize only. Original alpha, top-left illumination, bottom-right shading and visible watermarks retained. No cropping, inpainting or lighting normalization.",
+  "generator": "scripts/prepare-fur-swatch.py",
+  "output": "long-white-fur.png",
+  "outputSha256": "c2e7a29bd08d91d5efd6a3c35f78aedb53cb7875f2a674503c1bc1a2deb98d9a",
+  "dimensions": [
+    1024,
+    1024
+  ]
+}

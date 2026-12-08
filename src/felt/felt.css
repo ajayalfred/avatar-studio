@@ -1,0 +1,9 @@
+/* Keep Flat 2D's 96px canvas, seven-column limit, 80px rhythm and quiet labels. */
+#panel-felt { flex: 1; display: flex; min-width: 0; }
+.felt-studio { --felt-avatar-size: 96px; flex: 1; min-width: 0; padding: 24px 0 12px; display: flex; flex-direction: column; }
+.felt-avatar-viewport { display: flex; flex: 1; min-width: 0; }
+.felt-avatars { display: grid; width: 100%; max-width: calc(7 * var(--felt-avatar-size) + 480px); min-width: 0; grid-template-columns: repeat(auto-fit, var(--felt-avatar-size)); justify-content: center; gap: 80px; margin: auto; }
+.felt-avatar { width: var(--felt-avatar-size); }
+.felt-stage { width: var(--felt-avatar-size); height: var(--felt-avatar-size); margin: 0 auto 4px; }
+.felt-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.felt-label { text-align: center; color: var(--muted-text); font-size: 11px; }
