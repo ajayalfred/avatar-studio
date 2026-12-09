@@ -264,10 +264,11 @@ def sprite(shape, points, n):
     if n == 16:
         eye_x = 5 if shape == 'rounded-triangle' else 4
         if eye_style == 'big':
-            # Sky cow (agent-56): mirrored 2x2 ink eyes, outer-top white glints.
+            # Sky cow (agent-56) 2x2 eyes, with both glints facing upper-right.
             # Retain Otto's existing inner columns and vertical placement.
             rect('i', 4, eye_y, 5, eye_y + 1)
-            put('w', 4, eye_y)
+            put('w', 5, eye_y, mirror=False)
+            put('w', 11, eye_y, mirror=False)
         elif eye_style == 'attentive':
             rect('i', eye_x, eye_y, eye_x + 1, eye_y + 1)
             put('w', eye_x, eye_y)
@@ -311,7 +312,8 @@ def sprite(shape, points, n):
             if n == 12 and eye_style == 'big':
                 paint('i', left - 1, y)
         if n == 12 and eye_style == 'big':
-            paint('w', left - 1, top)
+            paint('w', left, top, mirror=False)
+            paint('w', n - left, top, mirror=False)
         owner = 'mouth'
         mouth_y = n // 2 + 2 if n == 12 else n // 2 + 1
         if shape == 'starfish':

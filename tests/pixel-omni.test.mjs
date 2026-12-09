@@ -70,8 +70,10 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
       assert.equal(art.anchors['eye-left'].y, art.anchors['eye-right'].y);
       assert(art.layers[0].cells.every(role => !['i', 'w', 'p'].includes(role)), 'hiding the eyes/mouth reveals a clean underlying body');
       if (!['bean', 'asymmetric-triangle'].includes(icon.id)) {
+        // Otto's eye shapes stay mirrored; both specular glints face right.
+        const symmetricRole = role => icon.id === 'starfish' && role === 'w' ? 'i' : role;
         for (let y = 0; y < detail; y++) for (let x = 0; x < detail / 2; x++) {
-          assert.equal(art.cells[y * detail + x], art.cells[y * detail + detail - 1 - x], `${icon.name}/${detail}: bilateral symmetry`);
+          assert.equal(symmetricRole(art.cells[y * detail + x]), symmetricRole(art.cells[y * detail + detail - 1 - x]), `${icon.name}/${detail}: bilateral symmetry`);
         }
       }
       assert(art.cells.every(role => role === '.' || /^#[0-9a-f]{6}$/i.test(icon.colors[role])));
@@ -110,10 +112,10 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
     };
     for (const part of ['eye-left', 'eye-right']) {
       const expected=detail===8?[{x:0,y:0,role:'i'}]:[
-        {x:0,y:0,role:part==='eye-left'?'w':'i'}, {x:1,y:0,role:part==='eye-left'?'i':'w'},
+        {x:0,y:0,role:'i'}, {x:1,y:0,role:'w'},
         {x:0,y:1,role:'i'}, {x:1,y:1,role:'i'},
       ];
-      assert.deepEqual(glyph(otto,part),expected,'Otto uses Sky Cow’s eye glyphs');
+      assert.deepEqual(glyph(otto,part),expected,'Otto’s eye highlights both face upper-right');
       assert.equal(otto.anchors[part].y, pip.anchors[part].y - 1, 'Otto’s eyes sit higher above the lower-leg notch');
     }
     assert.deepEqual(glyph(otto, 'mouth'), glyph(nimbus, 'mouth'), 'Otto keeps Nimbus’s upward-curving smile');
