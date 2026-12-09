@@ -52,6 +52,15 @@ function drawing(art, action, step) {
     for (let i = 0; i < 3; i++) rect(i === Math.floor(step / 2) % 3 ? ink : base,
       start + i * spacing, row, start + i * spacing + 1, row + 1);
     put(3, bodyH + 1, outline); put(1, bodyH + 2, outline);
+  } else if (action === 'waiting') {
+    // Restore the original compact question panel from fe76f1b. Only its
+    // alternate ink tone changes, to retain contrast across every palette.
+    rect(outline, 0, 0, w - 1, h - 3);
+    rect('_paper', 1, 1, w - 2, h - 4);
+    put(2, h - 2, outline); put(1, h - 1, outline);
+    const x = Math.floor(cx) - 1, y = Math.max(1, Math.floor((h - 7) / 2));
+    for (const [dx, dy] of [[0,0],[1,0],[2,1],[1,2],[1,4]])
+      put(x + dx, y + dy, step < 4 ? ink : outline);
   } else if (action === 'processing') {
     const radius = Math.min(cx, cy) + .2;
     circle('_paper', cx, cy, radius);

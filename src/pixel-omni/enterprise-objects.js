@@ -5,7 +5,7 @@ import atlas from './lucide-scenes.generated.json' with {type:'json'};
 export const ENTERPRISE_OBJECTS = Object.freeze([
   'planning', 'fetching-data', 'analyzing', 'writing', 'designing',
   'testing', 'evaluating', 'connecting',
-  'waiting', 'paused', 'stopped',
+  'paused', 'stopped',
 ]);
 export const ENTERPRISE_ICONS = Object.freeze(Object.fromEntries(
   ENTERPRISE_OBJECTS.map(action => [action, atlas.scenes[action].icon])));

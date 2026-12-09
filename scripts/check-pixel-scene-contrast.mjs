@@ -22,10 +22,11 @@ const ratio = (a, b) => {
 };
 const seeds = [...new Set([...REPRESENTATIVE_SEEDS, ...FLAT_GROUP_CRITTERS.map(item => item.seed), ...OTHER_GROUP_CRITTER_SEEDS])];
 const identities = [...FLAT_PIXEL_AVATARS, ...await Promise.all(seeds.map(createPixelIdentity))];
-const failures = [], counts = {avatars:identities.length, scenes:ENTERPRISE_OBJECTS.length, details:3, phases:8, frames:0};
+const actions = [...ENTERPRISE_OBJECTS, 'waiting'];
+const failures = [], counts = {avatars:identities.length, scenes:actions.length, details:3, phases:8, frames:0};
 let minimumMark = Infinity, minimumSeparation = Infinity, minimumPaperFraction = Infinity;
 const check = (condition, context, message) => { if (!condition) failures.push(`${context}: ${message}`); };
-for (const identity of identities) for (const detail of [16,12,8]) for (const action of ENTERPRISE_OBJECTS) {
+for (const identity of identities) for (const detail of [16,12,8]) for (const action of actions) {
   const art = getPixelArtwork(identity, detail), outline = art.layers ? 'i' : 'E', ink = art.layers ? 'o' : 'O';
   for (let phase = 0; phase < 8; phase++) {
     const frame = actionPixelFrame(identity, art, action, phase), context = `${identity.name}/${detail}/${action}/${phase}`;
@@ -77,7 +78,7 @@ for (const file of ['src/pixel-omni/enterprise-objects.js','src/pixel-omni/lucid
 const report = {pass:!failures.length, ...counts, sources,
   limits:{markOnPaper:4.5, twoToneSilhouetteAgainstAvatar:3, minimumOpaquePaperFraction:.1},
   observed:{minimumMarkContrast:minimumMark, minimumSilhouetteSeparation:minimumSeparation, minimumOpaquePaperFraction:minimumPaperFraction},
-  scope:'Current Lucide enterprise objects only. Reading, Searching, Thinking and Processing retain their established artwork. Graphic contrast checks do not establish semantic recognition or browser behavior.',
+  scope:'Current Lucide enterprise objects and the restored native Waiting question panel. Reading, Searching, Thinking and Processing retain their established artwork. Graphic contrast checks do not establish semantic recognition or browser behavior.',
   failures};
 const output = process.argv.find(arg => arg.startsWith('--output='))?.slice(9);
 if (output) { await mkdir(output, {recursive:true}); await writeFile(`${output}/contrast.json`, JSON.stringify(report,null,2)+'\n'); }

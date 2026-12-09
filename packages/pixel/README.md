@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.3.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.6.4.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.3.tgz
+npm install ./vendor/omnitar-pixel-0.6.4.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -35,12 +35,13 @@ the Studio app; installing its Git URL does not select this workspace package.
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
 
-## Changes in 0.6.3
+## Changes in 0.6.4
 
-Waiting for You restores a prominent standalone question mark on its opaque
-paper backing. Its separated dot alternates dark ink tones; the surrounding
-message-circle outline is removed. The `waiting` scene ID and all props stay
-the same.
+Waiting for You restores the original compact pixel question panel from the
+first enterprise scene set. Its shape is unchanged; both animated ink tones
+retain contrast. The `waiting` scene ID and all props stay the same. Studio's
+selected-avatar and gallery speech previews now both start off on page load.
+The reusable speech component still shows caller-supplied messages.
 
 ## Changes in 0.6.2
 
@@ -226,7 +227,7 @@ Scenes: `default`, `reading`, `searching`, `thinking`, `planning`, `fetching-dat
 `waiting`. Paused and Stopped use steady symbols while the avatar still blinks.
 Thinking uses a wide rounded cloud against the top-right tile edges, with
 centered dots; other objects stay within their bottom-right 60% region.
-The11 Lucide enterprise scenes use pixel versions of Lucide icons on opaque,
+The10 Lucide enterprise scenes use pixel versions of Lucide icons on opaque,
 borderless paper backings, including `database-arrow-up` for Fetching Data.
 Each active icon has a short part animation; Paused/Stopped remain steady.
 Connecting uses Lucide’s `link`: the two chain halves approach, join and hold
