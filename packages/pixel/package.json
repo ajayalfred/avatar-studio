@@ -1,6 +1,6 @@
 {
   "name": "@omnitar/pixel",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Independent pixel avatars and animated activity scenes for React",
   "type": "module",
   "main": "./dist/index.js",
@@ -38,7 +38,8 @@
   ],
   "sideEffects": false,
   "peerDependencies": {
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs"

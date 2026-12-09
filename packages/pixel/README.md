@@ -2,7 +2,8 @@
 
 Standalone Pixel Omni avatars and activity scenes for React 19. Includes 51 primary-group
 pixel avatars, the original 68-species/12-color seed generator, 16/12/8 detail,
-independent blinking and all 18 current activities. Requires no Studio CSS,
+independent blinking, all 18 current activities and optional floating speech bubbles.
+Use React19 and ReactDOM19 as peer dependencies. Requires no Studio CSS,
 fonts, image service, animation library or other Omnitar package.
 
 ## Build and install
@@ -18,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.4.0.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.5.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.4.0.tgz
+npm install ./vendor/omnitar-pixel-0.5.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -92,9 +93,24 @@ uses the complete visible avatar/scene bounds and stays fixed through its loop.
 updates and bubble toggles preserve the mounted avatar, its blink phase and its
 scene. Long words wrap, line breaks survive and caller text is escaped.
 
-Messages stream in one word every160ms, reserving the complete text footprint
-so the bubble and avatar stay still. Appending to a message continues the reveal;
-a new message or avatar starts again. `messageStream={false}`, `animated={false}`,
+Speech is a fixed-position ReactDOM portal into the avatar's owner document body.
+It floats above surrounding cards, labels and controls, escaping ancestor
+clipping and stacking contexts. It occupies no layout space: the avatar wrapper,
+gallery density and settings stay unchanged when a message appears. Scroll and
+resize tracking share document subscriptions and schedule layout work only when
+needed. Bubbles shift inside the viewport and flip to the opposite side when
+the preferred side lacks room. The triangle stays aimed at the avatar's visible
+silhouette and scene bounds. Hovering/focusing an avatar raises its bubble over
+other bubbles. Bubbles do not intercept pointer input. Nothing is portaled on
+the server; the out-of-flow SSR fallback remains safe to import without a DOM.
+
+Messages stream append-only: each new word gets a brief120ms opacity reveal,
+with roughly110–170ms between words and short pauses after punctuation. Existing
+words keep their DOM nodes and never replay. Server chunks extending `message`
+continue from the revealed prefix, including partial words; replacements and
+avatar changes start a fresh message. The full message footprint is measured
+inside the floating bubble, so its wrapping stays steady without reserving space
+in the host layout. `messageStream={false}`, `animated={false}`,
 `active={false}` and reduced motion show the full message immediately. Hidden
 pages and offscreen bubbles pause streaming. One timeout is shared per document
 and released on unmount, including StrictMode. Screen readers receive the whole
@@ -109,12 +125,25 @@ pause the effect. It uses native Web Animations with shared document listeners
 and no extra JavaScript RAF; browsers without it get static text.
 
 The bubble uses14px regular UI text,20px lines,12px padding and12px corners.
-`messageMaxWidth` defaults to280 CSS pixels and is capped by available space.
+`messageMaxWidth` defaults to280 CSS pixels and is capped by the viewport.
 Use `containerClassName`/`containerStyle` for the speaker's surrounding layout;
 the inherited `className`/`style` still apply to the avatar SVG. Optional
 container CSS variables are `--omni-speech-background`, `--omni-speech-color`
 and `--omni-speech-shimmer-base`. Keep those colors contrasting if overriding.
-No external CSS, font download or Studio runtime is required.
+CSS variables supplied through `containerStyle` are also copied to the portaled
+bubble. Style the avatar wrapper with `containerClassName`/`containerStyle`;
+ancestor selectors cannot reach the portaled bubble. No external CSS, font
+download or Studio runtime is required.
+
+| Speech prop | Default | Behavior |
+| --- | --- | --- |
+| `message` | `""` | Caller-owned text; empty/whitespace hides the bubble. Append server output to this string. |
+| `speechPosition` | `"top"` | `"top"`, `"right"`, `"bottom"`, `"left"`; automatic centered triangle and viewport handling. |
+| `speechTheme` | `"light"` | White/dark-text bubble, or `"dark"` for black/white-text. Pass the host app's theme. |
+| `messageStream` | `true` | Append-only word reveal; false shows complete text immediately. |
+| `messageShimmer` | `true` | Workflow-style shimmer, independently configurable. |
+| `messageMaxWidth` | `280` | Maximum bubble width in CSS pixels or a CSS length. |
+| `containerClassName`, `containerStyle` | — | Avatar wrapper styling; speech CSS color variables also reach the portal. |
 
 ## Portrait presentation
 
@@ -152,7 +181,7 @@ Fizz is in Other critters rather than the primary group; its existing individual
 | `backgroundColor` | Avatar's background | Override the tile fill color. |
 | `backgroundOpacity` | `1` | Tile-only opacity, clamped to `0`–`1`. Avatar and scene objects remain opaque. |
 | `backgroundRadius` | `floor(native sprite width / 4)` | Corner radius in native SVG grid units, clamped to `0`–half the tile width. Use `0` for square corners. |
-| `transition` | `"dissolve"` | `"dissolve"` or `"beam"`; existing 650ms pixel transport for every scene change. |
+| `transition` | `"dissolve"` | `"dissolve"` or `"beam"`;650ms transport for foreground objects only. The avatar stays visible and blinking. |
 | `decorative` | `false` | Hide the SVG from assistive technology. |
 | `aria-label` | Avatar name | Override the accessible name. Other SVG accessibility attributes are forwarded. |
 | `className`, `style` | — | Customize this SVG without styling the host application. |
@@ -189,7 +218,9 @@ Version 0.2 replaces the playful scene IDs. Use `processing` in place of `workin
 and `PIXEL_SIZES` are exported from the root for client controls.
 
 Activities retain the blinking default avatar behind the foreground object.
-Changing scenes transports the complete composition with fully opaque pixels.
+Changing scenes transports only the foreground objects with fully opaque pixels.
+The avatar stays visible and blinking through Default, scene-to-scene switches,
+interruptions and returns to Default; it never dissolves or gets recreated.
 Size/background changes retain the mounted SVG and playback. Reduced motion
 shows a still; hidden documents and offscreen instances stop advancing. All
 instances in a document share one animation clock and observer, with independent

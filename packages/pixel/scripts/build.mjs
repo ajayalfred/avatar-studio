@@ -50,7 +50,7 @@ try {
   await writeFile(catalogEntry, `export const avatars = ${JSON.stringify(catalog)};\nexport const scenes = ${JSON.stringify(PIXEL_ACTIONS)};\nexport const details = ${JSON.stringify(PIXEL_DETAILS)};\nexport const sizes = ${JSON.stringify(PIXEL_SIZES)};\n`);
   entries.catalog = catalogEntry;
   await build({ entryPoints: entries, outdir: dist, bundle: true, splitting: true, format: 'esm',
-    platform: 'browser', target: 'es2020', jsx: 'automatic', external: ['react', 'react/jsx-runtime'],
+    platform: 'browser', target: 'es2020', jsx: 'automatic', external: ['react', 'react-dom', 'react/jsx-runtime'],
     chunkNames: 'chunks/[name]-[hash]', logLevel: 'silent',
   });
   // The renderer is the only client boundary; data/generator can run on the server.

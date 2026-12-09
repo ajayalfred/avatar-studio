@@ -235,17 +235,20 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     let now=10000;
     const advance=delta=>tick(now+=delta);
     const duration=PIXEL_TRANSITION_DURATION;
+    const empty={tile:art.tile,colors:icon.colors,pixels:[]};
+    const assertPortrait=()=>assert.notEqual(
+      first.querySelector('[data-pixel-rest]').style.display==='none' && first.querySelector('[data-pixel-blink]').style.display==='none',
+      true,'the avatar remains visible through every foreground transport');
     disposeFirst=bindPixelAction(first,art,icon,'reading','first');advance(duration/2);
-    assert.equal(first.dataset.pixelState,'transition');
+    assert.equal(first.dataset.pixelState,'transition');assertPortrait();
     assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1','Default-to-action transport uses opaque pixels');
     const entrance=pixelFramePaths(transitionPixelFrame({
-      ...scenePixelFrame(icon,art,'reading',3),initial:actionPixelFrame(icon,art),
+      ...actionPixelFrame(icon,art,'reading',3),initial:empty,
     },.5));
     for(const path of first.querySelectorAll('[data-action-role]')){
       assert.equal(path.getAttribute('d'),entrance[path.dataset.actionRole]||'','Default-to-action clears between beam up and down');
     }
-    assert.equal(first.querySelector('[data-pixel-rest]').style.display,'none','the original avatar cannot show behind its dissolving pixels');
-    assert.equal(first.querySelector('[data-pixel-blink]').style.display,'none');
+    assertPortrait();
     advance(duration/4);
     const before=first.querySelector('[data-pixel-action]').innerHTML;
     const beforeOpacity=first.querySelector('[data-pixel-action]').style.opacity;
@@ -266,16 +269,15 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     media.matches=true;media.dispatchEvent(new win.Event('change'));assert.equal(frames.size,0);assert.equal(second.querySelector('[data-pixel-rest]').style.display,'');
     media.matches=false;media.dispatchEvent(new win.Event('change'));assert.equal(frames.size,1);
     disposeFirst=bindPixelAction(first,art,icon,'default','first');advance(10);advance(duration/2);
-    assert.equal(first.dataset.pixelState,'transition');
+    assert.equal(first.dataset.pixelState,'transition');assertPortrait();
     const expected=pixelFramePaths(transitionPixelFrame({
-      ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,'processing',3),
+      ...empty,initial:actionPixelFrame(icon,art,'processing',3),
     },.5));
     for(const path of first.querySelectorAll('[data-action-role]')){
       assert.equal(path.getAttribute('d'),expected[path.dataset.actionRole]||'','return to default uses the shared beam transport');
     }
     assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1','returning pixels stay fully visible through the morph');
-    assert.equal(first.querySelector('[data-pixel-rest]').style.display,'none','the whole scene briefly dematerializes');
-    assert.equal(first.querySelector('[data-pixel-blink]').style.display,'none');
+    assertPortrait();
     advance(duration/2);assert.equal(first.dataset.pixelState,'default');
     assert.equal(first.querySelector('[data-pixel-action]').style.display,'none');
     for(const {id} of PIXEL_ACTIONS.filter(item=>item.id!=='default')){
@@ -283,20 +285,20 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
       disposeFirst=bindPixelAction(first,art,icon,id,'first');
       advance(10); // Rebinding the sole visible entry restarts the shared clock.
       advance(duration/2);
-      assert.equal(first.dataset.pixelState,'transition');
+      assert.equal(first.dataset.pixelState,'transition');assertPortrait();
       assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1',`${id} enters with opaque moving pixels`);
       const arriving=pixelFramePaths(transitionPixelFrame({
-        ...scenePixelFrame(icon,art,id,initialStep),initial:actionPixelFrame(icon,art),
+        ...actionPixelFrame(icon,art,id,initialStep),initial:empty,
       },.5));
       for(const path of first.querySelectorAll('[data-action-role]')){
         assert.equal(path.getAttribute('d'),arriving[path.dataset.actionRole]||'',`${id} uses the same clear beat after Default`);
       }
       advance(duration/4);
       const beamingDown=pixelFramePaths(transitionPixelFrame({
-        ...scenePixelFrame(icon,art,id,initialStep),initial:actionPixelFrame(icon,art),
+        ...actionPixelFrame(icon,art,id,initialStep),initial:empty,
       },.75));
       for(const path of first.querySelectorAll('[data-action-role]')){
-        assert.equal(path.getAttribute('d'),beamingDown[path.dataset.actionRole]||'',`${id} beams down the complete destination scene`);
+        assert.equal(path.getAttribute('d'),beamingDown[path.dataset.actionRole]||'',`${id} beams down only the destination foreground`);
       }
       advance(duration/4);
       assert.equal(first.dataset.pixelState,id);
@@ -309,9 +311,9 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
       advance(10);
       advance(duration/2);
       const returning=pixelFramePaths(transitionPixelFrame({
-        ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,id,initialStep),
+        ...empty,initial:actionPixelFrame(icon,art,id,initialStep),
       },.5));
-      assert.equal(first.dataset.pixelState,'transition');
+      assert.equal(first.dataset.pixelState,'transition');assertPortrait();
       for(const path of first.querySelectorAll('[data-action-role]')){
         assert.equal(path.getAttribute('d'),returning[path.dataset.actionRole]||'',`${id} beams back to Default using the same transport`);
       }
@@ -319,6 +321,17 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
       advance(duration/2);
       assert.equal(first.dataset.pixelState,'default');
       assert.equal(first.querySelector('[data-pixel-action]').style.display,'none');
+    }
+    // Sample both transition styles through interrupted object changes and the
+    // clear midpoint. At least one original portrait layer must always show.
+    for(const style of ['dissolve','beam'])for(const id of ['reading','thinking','fetching-data','default']){
+      disposeFirst=bindPixelAction(first,art,icon,id,'first',style);
+      advance(10);
+      for(let sample=0;sample<13;sample++) {advance(duration/24);assertPortrait();}
+      const interrupted=first.querySelector('[data-pixel-action]').innerHTML;
+      disposeFirst=bindPixelAction(first,art,icon,id==='default'?'searching':'default','first',style);
+      assert.equal(first.querySelector('[data-pixel-action]').innerHTML,interrupted,'switching mid-transport preserves the current object');
+      assertPortrait();advance(10);advance(duration);assertPortrait();
     }
     disposeFirst=bindPixelAction(first,art,icon,'reading','first');
     advance(10);

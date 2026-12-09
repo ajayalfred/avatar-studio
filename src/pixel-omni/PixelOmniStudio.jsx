@@ -76,7 +76,7 @@ export function PixelOmniStudio({theme = 'light'}) {
   }
 
   function gallery(icons, label) {
-    return <div className={`pixel-omni-grid${gallerySpeech ? ' pixel-omni-grid--speech' : ''}`} data-speech-position={speechPosition} aria-label={label}>
+    return <div className="pixel-omni-grid" aria-label={label}>
       {icons.map(icon => <button type="button" className="pixel-omni-card" key={icon.seed} aria-pressed={identity?.seed === icon.seed}
         aria-label={icon.kind === 'flat' ? `${icon.name}, pixel ${icon.shape}` : `${icon.name}, seed ${icon.seed}`} onClick={() => { setFlatId(icon.kind === 'flat' ? icon.id : null); if (icon.kind !== 'flat') setSeed(icon.seed); setError(''); }}>
         <PixelOmniSpeech avatar={icon} detail={detail} size={size} background={background} scene={action} transition={transition}
@@ -89,7 +89,7 @@ export function PixelOmniStudio({theme = 'light'}) {
 
   return <div className="pixel-omni-studio">
     <section className="pixel-omni-builder" aria-label="Pixel avatar generator">
-      <div className={`pixel-omni-hero${speech ? ' pixel-omni-hero--speech' : ''}`} aria-busy={!identity}>
+      <div className="pixel-omni-hero" aria-busy={!identity}>
         {identity && <PixelOmniSpeech avatar={identity} detail={detail} size={160} background={background} scene={action} transition={transition}
           message={speech ? message : ''} messageShimmer={speechShimmer} speechPosition={speechPosition} speechTheme={theme} />}
       </div>

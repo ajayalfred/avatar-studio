@@ -175,12 +175,14 @@ license are documented in `scripts/pixel-omni/lucide/README.md`. Regenerate with
 `npm run generate:pixel:scenes`; no Lucide runtime or network requests are needed.
 Run `npm run check:pixel:contrast` after changing scene objects; it checks all
 gallery palettes, detail grids and eight motion phases.
-Every scene change uses a650ms pixel dissolve: the complete scene scatters,
-clears, then reforms independently. The Transition control also offers a vertical
-Beam style. Both apply from Default, back to Default and between activities,
-with fully opaque pixels and no fades. Avatar layers stay mounted and briefly
-hide while the complete scene transports. Reduced motion
-shows static poses. Flat 2D avatars and critters share identical scene object geometry and motion; only their colors and portrait padding differ.
+Every scene change uses a650ms pixel dissolve for foreground objects only:
+the outgoing object scatters and clears before the next reforms. The avatar
+stays visible and blinking throughout. The Transition control also offers a
+vertical Beam style. Both apply from Default, back to Default and between
+activities, with opaque object pixels and no object fades. Avatar layers retain
+their optical size and never dissolve or remount. Reduced motion shows static
+poses. Flat 2D avatars and critters share identical scene object geometry and
+motion; only their colors and portrait padding differ.
 
 Size choices are 24, 32, 40, 48, 64, 96 and 128px. The seeded generator retains its
 12 colors and arbitrary seeds. Search, backgrounds and
@@ -191,15 +193,24 @@ as a still. Open `#/pixel-omni` from the page menu. See
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
 regeneration; the React studio and runtime live in `src/pixel-omni/`.
 
-The selected avatar also previews an optional smooth speech bubble, with a
-standard tooltip triangle, editable message and text-shimmer switch. Arrow
-controls select any edge and its center or either corner. The reusable
-`PixelOmniSpeech` export accepts caller-owned `message`, `messageShimmer` and
-`messageMaxWidth`, plus `arrowEdge` and `arrowPosition`. The default preview uses
-the bottom edge's left corner. It uses the workflow card's1800ms/28px shimmer; text
-updates preserve the live avatar. See [the speech API](packages/pixel/README.md#speech-bubbles).
-SVG/PNG downloads continue to capture the avatar and scene; speech is an HTML
-composition for embedding in the caller's layout.
+The selected avatar also previews an optional floating speech bubble. One
+Speech bubble position control selects Top, Right, Bottom or Left, with an
+automatic tooltip triangle. Light theme uses a white bubble and dark text;
+dark theme uses black with white text. A Speech bubble button in the Scene row
+previews messages across both critter groups without changing card layout.
+
+The reusable `PixelOmniSpeech` export accepts caller-owned `message`,
+`messageStream`, `messageShimmer`, `messageMaxWidth`, `speechPosition` and
+`speechTheme`. ReactDOM portals keep messages above surrounding content without
+moving avatars, cards or controls. Bubbles track scrolling/resizing and stay
+within the viewport. Words append with brief reveals and punctuation pauses;
+previously revealed text never restarts. The optional workflow-card shimmer
+retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
+phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
+SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
+composition. Install the independently packaged `@omnitar/pixel`0.5.0 archive
+using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
+remain external peers. npm registry publication has not been performed.
 
 Requires Node.js 22+ and npm. The generated SVG catalog is included.
 

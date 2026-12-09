@@ -26,16 +26,16 @@ function createShimmerDocument(doc) {
   doc.addEventListener('visibilitychange',sync);
   if (media?.addEventListener) media.addEventListener('change',sync); else media?.addListener?.(sync);
   return {
-    add(node) {
+    add(node,visibilityTarget) {
       const animation = typeof node.animate === 'function' ? node.animate(
         [{backgroundPosition:'100% 0'}, {backgroundPosition:'0 0'}],
         {duration:1800,iterations:Infinity,easing:'linear'}) : null;
       animation?.pause();
       const entry = {node,animation,visible:!observer,enabled:undefined};
-      entries.add(entry); targets.set(node,entry); observer?.observe(node); paint(entry);
+      entries.add(entry); targets.set(visibilityTarget,entry); observer?.observe(visibilityTarget); paint(entry);
       return () => {
         if (!entries.delete(entry)) return;
-        observer?.unobserve(node); targets.delete(node); animation?.cancel();
+        observer?.unobserve(visibilityTarget); targets.delete(visibilityTarget); animation?.cancel();
         node.style.backgroundImage = 'none'; node.style.webkitTextFillColor = 'currentColor';
         node.dataset.speechShimmer = 'static';
         if (entries.size) return;
@@ -47,9 +47,9 @@ function createShimmerDocument(doc) {
   };
 }
 
-export function bindSpeechShimmer(node) {
+export function bindSpeechShimmer(node,{visibilityTarget=node}={}) {
   const doc = node.ownerDocument;
   let shared = documents.get(doc);
   if (!shared) documents.set(doc,shared=createShimmerDocument(doc));
-  return shared.add(node);
+  return shared.add(node,visibilityTarget);
 }

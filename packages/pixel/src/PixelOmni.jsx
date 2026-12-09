@@ -37,7 +37,6 @@ export const PixelOmni = forwardRef(function PixelOmni({
     svg.querySelector('[data-pixel-rest]').style.display = '';
     svg.querySelector('[data-pixel-blink]').style.display = 'none';
     svg.querySelector('[data-pixel-action]').style.display = scene === 'default' ? 'none' : '';
-    svg.querySelector('[data-pixel-transport-avatar]').style.display = 'none';
     for (const path of svg.querySelectorAll('[data-action-role]')) path.setAttribute('d', foreground[path.dataset.actionRole] || '');
     svg.dataset.pixelState = scene;
     svg.dataset.pixelBlink = 'open';
@@ -58,10 +57,6 @@ export const PixelOmni = forwardRef(function PixelOmni({
       {Object.entries(avatar.colors).map(([role, color]) => <path key={role} data-blink-role={role} fill={color} d="" />)}
     </g>
     <g data-pixel-action="" style={{ display: scene === 'default' ? 'none' : '' }}>
-      <g data-pixel-transport-avatar="" transform={portraitTransform(artwork)} style={{ display: 'none' }}>
-        {Object.entries({ ...avatar.colors, ...PIXEL_ACTION_COLORS }).map(([role, color]) =>
-          <path key={role} data-transport-role={role} fill={color} d="" />)}
-      </g>
       {Object.entries({ ...avatar.colors, ...PIXEL_ACTION_COLORS }).map(([role, color]) =>
         <path key={role} data-action-role={role} fill={color} d={foreground[role] || ''} />)}
     </g>

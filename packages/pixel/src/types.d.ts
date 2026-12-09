@@ -66,9 +66,9 @@ export interface PixelOmniSpeechProps extends PixelOmniProps {
   message?: string;
   /** Defaults true; shares the workflow card's 1800ms text shimmer. Honors active/animated/reduced motion. */
   messageShimmer?: boolean;
-  /** Reveal one word every 160ms. Default true; respects visibility and reduced motion. */
+  /** Append words at a readable cadence with brief reveals and punctuation pauses. Default true. Respects visibility/reduced motion. */
   messageStream?: boolean;
-  /** Bubble width in CSS pixels or a CSS length, capped by its containing width. Default 280. */
+  /** Floating bubble width in CSS pixels or a CSS length, capped by the viewport. Default 280. Never changes avatar layout. */
   messageMaxWidth?: number | string;
   /** Position of the bubble relative to the avatar; the triangle is automatic. Default top. */
   speechPosition?: PixelSpeechPosition;

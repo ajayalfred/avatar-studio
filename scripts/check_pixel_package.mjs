@@ -24,7 +24,7 @@ try {
   const manifest = JSON.parse(await readFile('packages/pixel/package.json', 'utf8'));
   const archive = path.join(root, `outputs/omnitar-pixel-${manifest.version}.tgz`);
   await writeFile(path.join(fixture, 'package.json'), JSON.stringify({ name: 'isolated-pixel-consumer',
-    type: 'module', private: true, dependencies: { '@omnitar/pixel': `file:${archive}`, react: `file:${root}/node_modules/react` } }));
+    type: 'module', private: true, dependencies: { '@omnitar/pixel': `file:${archive}`, react: `file:${root}/node_modules/react`, 'react-dom': `file:${root}/node_modules/react-dom` } }));
   execFileSync('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--cache', path.join(fixture, '.npm-cache')],
     { cwd: fixture, stdio: 'pipe', timeout: 30000 });
   const installed = path.join(fixture, 'node_modules/@omnitar/pixel');
@@ -40,8 +40,8 @@ try {
   assert.equal(PIXEL_SCENES.length, 19);
   assert.deepEqual(PIXEL_DETAILS, [16, 12, 8]);
   assert.deepEqual(PIXEL_SIZES, [24, 32, 40, 48, 64, 96, 128]);
-  assert.deepEqual(Object.keys(manifest.peerDependencies), ['react']);
-  assert(!manifest.dependencies, 'the package has no runtime dependency beyond peer React');
+  assert.deepEqual(Object.keys(manifest.peerDependencies), ['react','react-dom']);
+  assert(!manifest.dependencies, 'the package uses only peer React/ReactDOM');
   const files = execFileSync('tar', ['-tf', archive], { encoding: 'utf8' }).trim().split('\n');
   assert(files.every(file => /^package\/(dist\/|README\.md$|THIRD_PARTY_NOTICES\.txt$|package\.json$)/.test(file)), 'only compiled output, package docs and required license notices are shipped');
   assert(files.includes('package/THIRD_PARTY_NOTICES.txt'),'Lucide license ships in the archive');
@@ -188,7 +188,7 @@ export const available = scenes;
     '--lib', 'ES2022,DOM', '--skipLibCheck', 'false', 'entry.tsx'], { cwd: fixture, stdio: 'pipe', timeout: 30000 });
   const bundle = await build({ stdin: { contents: "import {PixelOmni} from '@omnitar/pixel'; import {otto} from '@omnitar/pixel/avatars/otto'; export {PixelOmni,otto};",
     resolveDir: fixture }, bundle: true, write: false, metafile: true, format: 'esm', packages: 'bundle',
-    external: ['react', 'react/jsx-runtime'], logLevel: 'silent' });
+    external: ['react', 'react-dom', 'react/jsx-runtime'], logLevel: 'silent' });
   assert(Object.keys(bundle.metafile.inputs).every(file => !/generator\.js|atlas|@omnitar\/(react|illustrations|scenes)\//.test(file)),
     'Otto-only consumers do not include the seed atlas or other Omnitar workspaces');
   assert(!bundle.outputFiles[0].text.includes('flat:blob'), 'Otto-only bundles omit unrelated characters');
@@ -221,13 +221,13 @@ export const available = scenes;
   await render({ scene: 'reading' });
   assert.equal(frames.size, 1, 'duplicate instances and StrictMode share one clock');
   const svg = doc.querySelector('svg'), eyes = svg.querySelector('[data-pixel-part="eye-left"]');
-  assert.equal(svg.querySelector('[data-pixel-transport-avatar]').getAttribute('transform'), svg.querySelector('[data-pixel-rest]').getAttribute('transform'),
-    'the transport portrait retains its normalized fit');
+  assert.equal(svg.querySelector('[data-pixel-blink]').getAttribute('transform'), svg.querySelector('[data-pixel-rest]').getAttribute('transform'),
+    'blinking retains the normalized portrait fit');
   tick(0); tick(325);
   assert([...svg.querySelectorAll('[data-pixel-action] path')].every(path => !path.getAttribute('d')), 'layered transports keep the clear midpoint');
   tick(700);
   assert.equal(svg.dataset.pixelState, 'reading');
-  assert.equal(svg.querySelector('[data-pixel-transport-avatar]').style.display, 'none', 'transport artwork hides after the scene arrives');
+  assert.equal(svg.querySelector('[data-pixel-transport-avatar]'),null,'the avatar never enters a transport layer');
   const foregroundBefore = svg.querySelector('[data-pixel-action]').innerHTML, clockBefore = [...frames.keys()];
   await render({ scene: 'reading', ...backgroundOptions });
   assert.equal(doc.querySelector('svg'), svg);
