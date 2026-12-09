@@ -1,6 +1,6 @@
 # Lucide icons for Pixel Omni scenes
 
-The user requested matching Lucide icons for the14 newer enterprise scenes.
+The user requested matching Lucide icons for the11 current Lucide enterprise scenes.
 Reading, Searching, Thinking and Processing retain their established artwork.
 
 | Scene | Official Lucide icon | Animation |
@@ -8,14 +8,11 @@ Reading, Searching, Thinking and Processing retain their established artwork.
 | Planning | `calendar-days` | Select dates in sequence. |
 | Fetching Data | `database-arrow-up` | Enlarge and raise the connected arrow; keep the cylinder fixed. |
 | Analyzing | `chart-column-increasing` | Grow bars from left to right, then hold. |
-| Summarizing | `list-filter` | Contract the three rows in sequence. |
 | Writing | `file-pen-line` | Move the pen and extend the writing line. |
 | Designing | `pen-tool` | Pivot the nib around its point. |
-| Building | `blocks` | Lower the detached block and hold its position. |
 | Testing | `list-checks` | Reveal the two checks sequentially. |
 | Evaluating | `gauge` | Sweep the needle toward a result, then hold. |
-| Using Tools | `wrench` | Turn, pause, then return. |
-| Coordinating | `network` | Activate the top node followed by its two peers. |
+| Connecting | `link` | Bring the chain halves together, reveal the connecting bridge, hold, then separate. |
 | Paused | `pause` | Steady filled bars; compact vertical layout. |
 | Stopped | `square` | Steady filled square. |
 | Waiting for You | `message-circle-question-mark` | Keep the question visible; pulse its dot. |

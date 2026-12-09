@@ -16,10 +16,6 @@
       "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/chart-column-increasing.svg",
       "sha256": "3c20178ab3fd13fa06176f1e391b50d68bdca07f8116913eb7918fb8d028d524"
     },
-    "list-filter": {
-      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/list-filter.svg",
-      "sha256": "36b94082bd7f161244c06a27cdeea647cb99ee5b805183cbeaf7ac3155a7103b"
-    },
     "file-pen-line": {
       "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-pen-line.svg",
       "sha256": "a5eb2fceab005296a3d2240396869db01c86292e95207eeef65bb11166ec9a3e"
@@ -28,10 +24,6 @@
       "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/pen-tool.svg",
       "sha256": "b97f3d3575fc2e5c1f1015324627c54c40b123f79485741d541ca766dc5f8961"
     },
-    "blocks": {
-      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/blocks.svg",
-      "sha256": "2bab1f7d783686678219b8f38667025d81a536430271214db73684647a53a2d8"
-    },
     "list-checks": {
       "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/list-checks.svg",
       "sha256": "08d26ab05aaf724222c4c0cd5a19d5eae753b2a5fff0eb2d81759dde11bac6b6"
@@ -39,14 +31,6 @@
     "gauge": {
       "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/gauge.svg",
       "sha256": "d7710543a5085c5a61d0bbac1da8b89ef28e541b38ed739357991dff33d475b5"
-    },
-    "wrench": {
-      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/wrench.svg",
-      "sha256": "b5f3bf792743edb9e81b543dd1b13ccc26d3afe1d33500a1cd8dee2e052d6197"
-    },
-    "network": {
-      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/network.svg",
-      "sha256": "626be730feea1e5ea7539fbf78b4a3fcb927ce5d7dc43364f2216908672ac792"
     },
     "pause": {
       "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/pause.svg",
@@ -59,6 +43,11 @@
     "square": {
       "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/square.svg",
       "sha256": "bd979354f0ab184b95cecf03eedefe40c2dc65830ac6d7e60017b2b25a354acb"
+    },
+    "link": {
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/link.svg",
+      "sha256": "604dce535fd3ee991fbb0444c22f9c0ae7f41b8b035c83cc34455fd3894f7198",
+      "retrieved": "2026-12-09T04:43:03.547579+00:00"
     }
   }
 }

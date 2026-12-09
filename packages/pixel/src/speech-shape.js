@@ -4,11 +4,11 @@ export const SPEECH_ARROW_PATHS = {
   left:'M6 0 0 6 6 12Z', right:'M0 0 6 6 0 12Z',
 };
 export const SPEECH_ARROW_SIZE = 6;
-export const SPEECH_FONT = 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+export const SPEECH_FONT = 'system-ui, sans-serif';
 export const SPEECH_RADIUS = 12;
-export const SPEECH_PADDING = 12;
-export const SPEECH_FONT_SIZE = 14;
-export const SPEECH_LINE_HEIGHT = 20;
+export const SPEECH_PADDING = 8;
+export const SPEECH_FONT_SIZE = 13;
+export const SPEECH_LINE_HEIGHT = 18;
 
 // Find the visible avatar/scene boundary. A fixed fractional canvas inset can
 // leave the arrow floating, or overlap a broader portrait. Include every scene

@@ -13,14 +13,11 @@ const definitions = {
   planning: ['calendar-days', 'Dates are selected in sequence.'],
   'fetching-data': ['database-arrow-up', 'The arrow rises from the database and resets.'],
   analyzing: ['chart-column-increasing', 'The three bars grow from left to right, then hold.'],
-  summarizing: ['list-filter', 'The rows contract in sequence into a concise list.'],
   writing: ['file-pen-line', 'The pen writes while its short line extends.'],
   designing: ['pen-tool', 'The pen nib pivots gently around its point.'],
-  building: ['blocks', 'The detached block lowers into alignment and holds.'],
   testing: ['list-checks', 'The checks appear in sequence.'],
   evaluating: ['gauge', 'The needle sweeps toward a result and holds.'],
-  'using-tools': ['wrench', 'The wrench turns, pauses, then returns.'],
-  coordinating: ['network', 'The top node activates, followed by the two peers.'],
+  connecting: ['link', 'The two chain halves approach, join, hold the connection, then separate.'],
   paused: ['pause', 'Steady filled pause bars.'],
   stopped: ['square', 'A steady filled stop square.'],
   waiting: ['message-circle-question-mark', 'The question stays visible; its dot gently pulses.'],
@@ -55,28 +52,27 @@ function element(action, part, phase, size) {
     const order = {3:0,0:1,1:2}[part];
     const grow = Math.max(.2, Math.min(1, (phase - order + 1) / 3));
     transform = `translate(0 17) scale(1 ${grow}) translate(0 -17)`; accent();
-  } else if (action === 'summarizing') {
-    const shrink = 1 - .3 * Math.max(0, Math.min(1, (phase - part + 1) / 3));
-    transform = `translate(12 0) scale(${shrink} 1) translate(-12 0)`;
-    if (part === Math.min(2, Math.floor(phase / 2))) accent();
   } else if (action === 'writing') {
     if (part === 0) { transform = `translate(${[-1,-1,1,1,2,2,0,0][phase]} ${[1,1,0,0,-1,-1,0,0][phase]})`; accent(); }
     if (part === 3) transform = `translate(8 0) scale(${1 + Math.min(phase,5)} 1) translate(-8 0)`;
   } else if (action === 'designing') {
     transform = rotate([-4,-4,0,6,6,0,-4,-4][phase],3,3);
     if (part === 3) accent();
-  } else if (action === 'building' && part === 1) {
-    transform = `translate(0 ${[-1,-1,0,1,2,2,2,2][phase]})`; accent();
   } else if (action === 'testing' && part >= 3) {
     if (part === 3 && phase < 4) return '';
     if (part === 4 && phase < 1) return '';
     accent();
   } else if (action === 'evaluating' && part === 0) {
     transform = rotate([-100,-80,-55,-30,-10,0,0,0][phase],12,14); accent();
-  } else if (action === 'using-tools') {
-    transform = rotate([-6,-6,0,8,8,0,-6,-6][phase]); accent();
-  } else if (action === 'coordinating' && part < 3) {
-    if (part === [2,2,0,0,1,1,2,2][phase]) { fill = '#f00'; accent(); }
+  } else if (action === 'connecting') {
+    const separation=[2,2,1,0,0,0,0,1][phase];
+    if(part===2) {
+      if(separation) return '';
+      accent(); extra='stroke-width="3"';
+    } else {
+      const offset=part===0 ? separation : -separation;
+      transform=`translate(${offset} ${-offset})`;
+    }
   } else if (action === 'paused') {
     // Keep the Lucide bars solid and compact, with a full paper moat.
     transform = 'translate(0 12) scale(1 .67) translate(0 -12)';

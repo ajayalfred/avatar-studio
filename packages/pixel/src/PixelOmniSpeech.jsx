@@ -64,7 +64,7 @@ export const PixelOmniSpeech = /* @__PURE__ */ forwardRef(function PixelOmniSpee
       style={{position:portalHost?'fixed':'absolute',display:'block',pointerEvents:'none',zIndex:2147483000,
         ...(portalHost ? {left:0,top:0} : fallbackPosition),...variables,
         maxWidth:`min(${maxWidth}, calc(100vw - 16px))`,minWidth:0,width:'max-content',
-        filter:`drop-shadow(0 3px 10px rgb(0 0 0 / ${speechTheme === 'light' ? '.12' : '.16'}))`,
+        filter:`drop-shadow(0 2px 6px rgb(0 0 0 / ${speechTheme === 'light' ? '.07' : '.10'}))`,
         color:'var(--omni-speech-color)'}}>
       <svg data-speech-arrow="" xmlns="http://www.w3.org/2000/svg" viewBox={vertical ? '0 0 12 6' : '0 0 6 12'} aria-hidden="true" focusable="false"
         shapeRendering="geometricPrecision" style={{position:'absolute',...arrowStyle,
@@ -73,7 +73,7 @@ export const PixelOmniSpeech = /* @__PURE__ */ forwardRef(function PixelOmniSpee
       </svg>
       <span data-speech-body="" style={{display:'block',position:'relative',boxSizing:'border-box',
         padding:SPEECH_PADDING,borderRadius:SPEECH_RADIUS,background:'var(--omni-speech-background)',
-        fontFamily:SPEECH_FONT,fontSize:SPEECH_FONT_SIZE,fontWeight:500,lineHeight:`${SPEECH_LINE_HEIGHT}px`,
+        fontFamily:SPEECH_FONT,fontSize:SPEECH_FONT_SIZE,fontWeight:400,lineHeight:`${SPEECH_LINE_HEIGHT}px`,
         textAlign:'start',textTransform:'none',letterSpacing:'normal',whiteSpace:'pre-wrap',overflowWrap:'anywhere',
         maxHeight:'calc(100dvh - 24px)',overflow:'hidden'}}>
         <span data-speech-announcement="" style={hiddenText}>{message}</span>

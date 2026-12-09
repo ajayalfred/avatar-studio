@@ -9,8 +9,8 @@ import {bindPixelAction,PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motio
 
 test('enterprise scenes replace playful activities, with steady paused/stopped states and a centered corner cloud',async()=>{
   assert.deepEqual(PIXEL_ACTIONS.map(action=>action.id),[
-    'default','reading','searching','thinking','planning','fetching-data','analyzing','summarizing','writing',
-    'designing','building','testing','evaluating','using-tools','coordinating','processing','paused','stopped','waiting',
+    'default','reading','searching','thinking','planning','fetching-data','analyzing','writing',
+    'designing','testing','evaluating','connecting','processing','paused','stopped','waiting',
   ]);
   for(const icon of[FLAT_PIXEL_AVATARS[0],await createPixelIdentity('agent-87')])for(const detail of[16,12,8]){
     const art=getPixelArtwork(icon,detail),base=art.layers?'b':'B',ink=art.layers?'i':'E';

@@ -3,8 +3,8 @@ import atlas from './lucide-scenes.generated.json' with {type:'json'};
 // Actual Lucide geometry, compiled offline to each final native grid. The
 // borderless paper plate supplies contrast without adding another icon frame.
 export const ENTERPRISE_OBJECTS = Object.freeze([
-  'planning', 'fetching-data', 'analyzing', 'summarizing', 'writing', 'designing',
-  'building', 'testing', 'evaluating', 'using-tools', 'coordinating',
+  'planning', 'fetching-data', 'analyzing', 'writing', 'designing',
+  'testing', 'evaluating', 'connecting',
   'waiting', 'paused', 'stopped',
 ]);
 export const ENTERPRISE_ICONS = Object.freeze(Object.fromEntries(

@@ -69,7 +69,7 @@ You can send this prompt along with the GitHub URL:
 ## Install Pixel Omni in another app
 
 Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 51
-primary-group pixel avatars, 18 activity scenes, blinking and Dissolve/Beam
+primary-group pixel avatars, 15 activity scenes, blinking and Dissolve/Beam
 transitions. The optional generator preserves arbitrary seeded critters. It has
 no dependency on the separate Flat 2D, Scenes or New Scenes packages, and needs
 no Studio CSS or fonts. The consuming app needs React 19.
@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.3.0.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.6.0.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.3.0.tgz
+npm install ./vendor/omnitar-pixel-0.6.0.tgz
 ```
 
 ```tsx
@@ -153,10 +153,10 @@ previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highli
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
 keep their original faces. Flat 2D tiles add one native pixel of padding per side.
 Default avatars blink independently every 2.5 seconds and otherwise stay still.
-The **Scene** row under Detail has18 enterprise activities in front of the default avatar:
-Reading, Searching, Thinking, Planning, Fetching Data, Analyzing, Summarizing,
-Writing, Designing, Building, Testing, Evaluating, Using Tools, Coordinating,
-Processing, Paused, Stopped and Waiting for You. Paused and Stopped have steady
+The **Scene** row under Detail has15 enterprise activities in front of the default avatar:
+Reading, Searching, Thinking, Planning, Fetching Data, Analyzing, Writing,
+Designing, Testing, Evaluating, Connecting, Processing, Paused, Stopped and Waiting
+for You. Paused and Stopped have steady
 symbols; the other activities animate. The avatar stays visible and blinking.
 Objects occupy up to60% of each tile dimension at the padded bottom-right corner.
 Thinking is the exception: a simpler, wider rounded cloud reaches the top and
@@ -165,10 +165,10 @@ are centered inside the main cloud, excluding the trailing bubbles.
 Searching retains its white lens, avatar-colored rim and two-pixel diagonal
 handle. Processing uses the smaller spinner inside a warm-white circle.
 Reading retains its broad rectangular page without folded corners.
-The14 newer enterprise activities use matching Lucide icons converted to the
+The11 Lucide enterprise activities use matching Lucide icons converted to the
 native pixel grid, with dark strokes and borderless opaque paper backings.
 Fetching Data uses `database-arrow-up`, with a rising arrow; other icons select
-dates, grow chart bars, write, assemble, check, coordinate and evaluate. Paused
+dates, grow chart bars, write, link, check and evaluate. Paused
 and Stopped have steady, filled symbols centered on their backings. Sequences
 start at their first beat. The vendored SVGs, icon-to-scene mapping, motion and
 license are documented in `scripts/pixel-omni/lucide/README.md`. Regenerate with
@@ -204,11 +204,12 @@ The reusable `PixelOmniSpeech` export accepts caller-owned `message`,
 `speechTheme`. ReactDOM portals keep messages above surrounding content without
 moving avatars, cards or controls. Bubbles track scrolling/resizing and stay
 within the viewport. Words append with brief reveals and punctuation pauses;
-previously revealed text never restarts. The optional workflow-card shimmer
+previously revealed text never restarts. Speech uses regular 13px body text with
+8px internal padding and a softer shadow. The optional workflow-card shimmer
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.5.1 archive
+composition. Install the independently packaged `@omnitar/pixel`0.6.0 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

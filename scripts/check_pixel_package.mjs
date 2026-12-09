@@ -37,7 +37,7 @@ try {
   assert.equal(catalog.avatars.length, 51);
   assert(!avatars.some(avatar => avatar.seed === 'agent-6'), 'Fizz is excluded from the primary catalog');
   assert.equal((await imported('avatars/fizz.js')).fizz.name, 'Fizz', 'Fizz remains available through its existing individual import');
-  assert.equal(PIXEL_SCENES.length, 19);
+  assert.equal(PIXEL_SCENES.length, 16);
   assert.deepEqual(PIXEL_DETAILS, [16, 12, 8]);
   assert.deepEqual(PIXEL_SIZES, [24, 32, 40, 48, 64, 96, 128]);
   assert.deepEqual(Object.keys(manifest.peerDependencies), ['react','react-dom']);
@@ -172,7 +172,7 @@ import { createPixelIdentity } from '@omnitar/pixel/generator';
 import { scenes } from '@omnitar/pixel/catalog';
 import { pixelSvg, pixelPng } from '@omnitar/pixel/export';
 const scene: PixelScene = 'reading';
-export const enterprise: PixelScene[] = ['planning', 'fetching-data', 'analyzing', 'summarizing', 'writing', 'designing', 'building', 'testing', 'evaluating', 'using-tools', 'coordinating', 'processing', 'paused', 'stopped', 'waiting'];
+export const enterprise: PixelScene[] = ['planning', 'fetching-data', 'analyzing', 'writing', 'designing', 'testing', 'evaluating', 'connecting', 'processing', 'paused', 'stopped', 'waiting'];
 export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background
   backgroundColor="#123456" backgroundOpacity={0.5} backgroundRadius={3} aria-label="Reading" />;
 export const speaking: PixelOmniSpeechProps = { avatar: otto, message: 'Fetching account records', messageShimmer: true, messageStream: true, messageMaxWidth: 280, speechPosition: 'top', speechTheme: 'light' };

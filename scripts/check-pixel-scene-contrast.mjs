@@ -77,7 +77,7 @@ for (const file of ['src/pixel-omni/enterprise-objects.js','src/pixel-omni/lucid
 const report = {pass:!failures.length, ...counts, sources,
   limits:{markOnPaper:4.5, twoToneSilhouetteAgainstAvatar:3, minimumOpaquePaperFraction:.1},
   observed:{minimumMarkContrast:minimumMark, minimumSilhouetteSeparation:minimumSeparation, minimumOpaquePaperFraction:minimumPaperFraction},
-  scope:'Fourteen revised enterprise objects only. Reading, Searching, Thinking and Processing remain unchanged. Graphic contrast checks do not establish semantic recognition or browser behavior.',
+  scope:'Current Lucide enterprise objects only. Reading, Searching, Thinking and Processing retain their established artwork. Graphic contrast checks do not establish semantic recognition or browser behavior.',
   failures};
 const output = process.argv.find(arg => arg.startsWith('--output='))?.slice(9);
 if (output) { await mkdir(output, {recursive:true}); await writeFile(`${output}/contrast.json`, JSON.stringify(report,null,2)+'\n'); }

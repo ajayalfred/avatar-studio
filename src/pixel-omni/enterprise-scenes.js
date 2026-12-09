@@ -4,8 +4,8 @@ import { ENTERPRISE_OBJECTS, drawEnterpriseObject } from './enterprise-objects.j
 // collections; owning-avatar palettes are applied by the activity sampler.
 const geometry = new Map();
 export const ENTERPRISE_SCENES = Object.freeze([
-  'thinking', 'planning', 'fetching-data', 'analyzing', 'summarizing', 'writing',
-  'designing', 'building', 'testing', 'evaluating', 'using-tools', 'coordinating',
+  'thinking', 'planning', 'fetching-data', 'analyzing', 'writing',
+  'designing', 'testing', 'evaluating', 'connecting',
   'waiting', 'paused', 'stopped', 'processing',
 ]);
 

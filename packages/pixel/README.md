@@ -2,7 +2,7 @@
 
 Standalone Pixel Omni avatars and activity scenes for React 19. Includes 51 primary-group
 pixel avatars, the original 68-species/12-color seed generator, 16/12/8 detail,
-independent blinking, all 18 current activities and optional floating speech bubbles.
+independent blinking, all 15 current activities and optional floating speech bubbles.
 Use React19 and ReactDOM19 as peer dependencies. Requires no Studio CSS,
 fonts, image service, animation library or other Omnitar package.
 
@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.5.1.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.6.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.5.1.tgz
+npm install ./vendor/omnitar-pixel-0.6.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,13 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Upgrading to 0.6.0
+
+Connecting replaces Coordinating. Using Tools, Building and Summarizing are also
+removed; update any `scene` values using those IDs. Speech bubbles now use regular
+13px system body text, 8px padding and a lighter shadow. All other props remain
+unchanged.
 
 ## A named avatar
 
@@ -124,7 +131,8 @@ shows steady text. Reduced motion, hidden documents and offscreen speakers
 pause the effect. It uses native Web Animations with shared document listeners
 and no extra JavaScript RAF; browsers without it get static text.
 
-The bubble uses14px regular UI text,20px lines,12px padding and12px corners.
+The bubble uses the system body font at13px/18px, regular weight,8px padding
+and12px corners, with a soft low-opacity shadow.
 `messageMaxWidth` defaults to280 CSS pixels and is capped by the viewport.
 Use `containerClassName`/`containerStyle` for the speaker's surrounding layout;
 the inherited `className`/`style` still apply to the avatar SVG. Optional
@@ -200,14 +208,17 @@ changing them preserves the mounted avatar and animation playback. The Studio's
 Tile background switch still starts off on page load.
 
 Scenes: `default`, `reading`, `searching`, `thinking`, `planning`, `fetching-data`,
-`analyzing`, `summarizing`, `writing`, `designing`, `building`, `testing`,
-`evaluating`, `using-tools`, `coordinating`, `processing`, `paused`, `stopped`,
+`analyzing`, `writing`, `designing`, `testing`,
+`evaluating`, `connecting`, `processing`, `paused`, `stopped`,
 `waiting`. Paused and Stopped use steady symbols while the avatar still blinks.
 Thinking uses a wide rounded cloud against the top-right tile edges, with
 centered dots; other objects stay within their bottom-right 60% region.
-The14 newer enterprise scenes use pixel versions of Lucide icons on opaque,
+The11 Lucide enterprise scenes use pixel versions of Lucide icons on opaque,
 borderless paper backings, including `database-arrow-up` for Fetching Data.
 Each active icon has a short part animation; Paused/Stopped remain steady.
+Connecting uses Lucide’s `link`: the two chain halves approach, join and hold
+before separating for the next loop. Coordinating, Using Tools, Building and
+Summarizing are removed from the current scene catalogue and `PixelScene` union.
 Their precompiled frames work offline and add no Lucide runtime dependency.
 Lucide/Feather license notices ship in `THIRD_PARTY_NOTICES.txt`.
 

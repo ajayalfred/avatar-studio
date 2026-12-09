@@ -6,9 +6,9 @@ import { portraitFrame } from './placement.js';
 export const PIXEL_ACTIONS = Object.freeze([
   ['default', 'DEFAULT'], ['reading', 'READING'], ['searching', 'SEARCHING'],
   ['thinking', 'THINKING'], ['planning', 'PLANNING'], ['fetching-data', 'FETCHING DATA'],
-  ['analyzing', 'ANALYZING'], ['summarizing', 'SUMMARIZING'], ['writing', 'WRITING'],
-  ['designing', 'DESIGNING'], ['building', 'BUILDING'], ['testing', 'TESTING'],
-  ['evaluating', 'EVALUATING'], ['using-tools', 'USING TOOLS'], ['coordinating', 'COORDINATING'],
+  ['analyzing', 'ANALYZING'], ['writing', 'WRITING'],
+  ['designing', 'DESIGNING'], ['testing', 'TESTING'],
+  ['evaluating', 'EVALUATING'], ['connecting', 'CONNECTING'],
   ['processing', 'PROCESSING'], ['paused', 'PAUSED'], ['stopped', 'STOPPED'],
   ['waiting', 'WAITING FOR YOU'],
 ].map(([id, label]) => ({ id, label })));
