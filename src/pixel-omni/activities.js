@@ -1,17 +1,18 @@
 import { defaultPixelFrame, readingPixelFrame, READING_COLORS } from './poses.js';
-import { drawPromptScene } from './prompt-scenes.js';
+import { enterpriseScenePixels } from './enterprise-scenes.js';
 import { portraitFrame } from './placement.js';
 
 export const PIXEL_ACTIONS = Object.freeze([
   ['default', 'DEFAULT'], ['reading', 'READING'], ['searching', 'SEARCHING'],
-  ['thinking', 'THINKING'], ['percolating','PERCOLATING'],
-  ['puzzling','PUZZLING'], ['working','WORKING'], ['cooking','COOKING'],
-  ['crunching','CRUNCHING'],
-  ['brewing','BREWING'], ['noodling','NOODLING'],
-  ['checking', 'CHECKING'], ['waiting', 'WAITING FOR YOU'],
+  ['thinking', 'THINKING'], ['planning', 'PLANNING'], ['fetching-data', 'FETCHING DATA'],
+  ['analyzing', 'ANALYZING'], ['summarizing', 'SUMMARIZING'], ['writing', 'WRITING'],
+  ['designing', 'DESIGNING'], ['building', 'BUILDING'], ['testing', 'TESTING'],
+  ['evaluating', 'EVALUATING'], ['using-tools', 'USING TOOLS'], ['coordinating', 'COORDINATING'],
+  ['processing', 'PROCESSING'], ['paused', 'PAUSED'], ['stopped', 'STOPPED'],
+  ['waiting', 'WAITING FOR YOU'],
 ].map(([id, label]) => ({ id, label })));
 export const PIXEL_ACTION_COLORS = Object.freeze({ ...READING_COLORS, _gold: '#EAAF3D', _success: '#64B987', _glass: '#FFFFFF' });
-export const pixelActionStepDuration = () => 500;
+export const pixelActionStepDuration = action => ['paused', 'stopped'].includes(action) ? Infinity : 500;
 const cache = new WeakMap();
 const sceneGrids = new Map();
 
@@ -27,60 +28,6 @@ function cached(art, palette, key, create) {
   return frames.get(key);
 }
 
-function canvas(identity, art) {
-  const pixels = new Map();
-  const flat = Boolean(art.layers), base = flat ? 'b' : 'B', outline = flat ? 'o' : 'O';
-  const shade = flat ? 'd' : 'D', ink = flat ? 'i' : 'E', light = flat ? 'l' : 'L';
-  const put = (x, y, role) => {
-    if (x >= 0 && x < art.tile && y >= 0 && y < art.tile) pixels.set(`${x}:${y}`, {x, y, role});
-  };
-  const rect = (role, x0, y0, x1, y1) => {
-    const x = art.pad + Math.round(x0 * art.n / 16), y = art.pad + Math.round(y0 * art.n / 16);
-    const right = Math.max(x + 1, art.pad + Math.round((x1 + 1) * art.n / 16));
-    const bottom = Math.max(y + 1, art.pad + Math.round((y1 + 1) * art.n / 16));
-    for (let py = y; py < bottom; py++) for (let px = x; px < right; px++) put(px,py,role);
-  };
-  const dot = (role,x,y) => rect(role,x,y,x,y);
-  const circle = (role,cx,cy,radius) => {
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if ((x-cx)**2+(y-cy)**2 <= radius**2) dot(role,x,y);
-  };
-  return { pixels, put, rect, dot, circle, n:art.n, pad:art.pad, base, outline, shade, ink, light,
-    frame: () => ({tile:art.tile, colors:{...identity.colors,...PIXEL_ACTION_COLORS}, pixels:[...pixels.values()]}) };
-}
-
-function rawActionPixelFrame(identity, art, action = 'default', phase = 0) {
-  const step = (Math.floor(phase) % 8 + 8) % 8;
-  return cached(art, identity.colors, `${action}:${step}`, () => {
-    if (action === 'default') return defaultPixelFrame(identity,art);
-    if (action === 'reading') return readingPixelFrame(identity,art,step);
-    const c = canvas(identity,art);
-    if(drawPromptScene(c,action,step))return c.frame();
-    const {rect,dot,outline,shade,ink} = c;
-    const grow = step < 4 ? step : 7-step;
-    if (action === 'thinking') {
-      const lobes=[[4,3.5,3],[8.5,3,3],[12,6,3],[8.5,7,3],[3,6,3]];
-      const inside=(x,y)=>{
-        const px=(x+.5)*16/art.n-.5,py=(y+.5)*16/art.n-.5;
-        return lobes.some(([cx,cy,r])=>Math.hypot(px-cx,py-cy)<=r);
-      };
-      for(let y=0;y<art.n;y++)for(let x=0;x<art.n;x++)if(inside(x,y)){
-        const rim=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>!inside(x+dx,y+dy));
-        c.put(art.pad+x,art.pad+y,rim?outline:'_paper');
-      }
-      c.circle(outline,2,10,1);dot('_paper',2,10);dot(outline,0,12);
-      for (let i=0;i<3;i++) { const x=4+i*4; rect(i===Math.floor(step/2)%3?ink:shade,x,5,x+1,6); }
-    } else if (action === 'checking') {
-      rect(outline,3,3,12,14);rect('_paper',4,4,11,13);rect('_gold',6,1,9,3);
-      rect('_line',5,5,10,5);
-      const check=[[5,9],[6,10],[7,11],[8,10],[9,9],[10,8]];
-      for(const [x,y] of check.slice(0,Math.min(7,2+grow*2)))dot(ink,x,y);
-    } else if (action === 'waiting') {
-      rect(outline,3,2,13,12);rect('_paper',4,3,12,11);dot(outline,2,13);
-      for(const [x,y]of[[7,5],[8,4],[9,4],[10,5],[10,6],[9,7],[8,8],[8,10]])dot(step<4?ink:'_gold',x,y);
-    }
-    return c.frame();
-  });
-}
 
 // Draw at the final pixel pitch so fitting cannot break the rim or thicken the handle.
 function searchPixelFrame(identity, art, step) {
@@ -105,60 +52,28 @@ function searchPixelFrame(identity, art, step) {
   return{tile:art.tile,colors:{...identity.colors,...PIXEL_ACTION_COLORS},pixels};
 }
 
-function fitActionPixels(frame, bounds) {
-  const source = new Map(frame.pixels.map(p => [`${p.x}:${p.y}`, p.role])), pixels = [];
-  for (let y = 0; y < bounds.h; y++) for (let x = 0; x < bounds.w; x++) {
-    const sx = bounds.left + Math.floor((x + .5) * bounds.width / bounds.w);
-    const sy = bounds.top + Math.floor((y + .5) * bounds.height / bounds.h);
-    const role = source.get(`${sx}:${sy}`);
-    if (role) pixels.push({ x: (bounds.x || 0) + x, y: (bounds.y || 0) + y, role });
-  }
-  return pixels;
-}
 
 export function actionPixelFrame(identity, art, action = 'default', phase = 0) {
-  if(action==='default')return rawActionPixelFrame(identity,art);
-  const step=(Math.floor(phase)%8+8)%8;
-  // Both collections draw objects on the critter grid; portrait padding only
-  // translates the finished object, never resamples its shape or its motion.
-  const flat=Boolean(art.layers),n=flat?({16:16,12:14,8:10}[art.n]):art.n;
-  const key=`${n}:${flat}`;
-  if(!sceneGrids.has(key)){
-    const pad=Math.floor(n/8);
-    sceneGrids.set(key,{n,pad,tile:n+pad*2,cells:[],layers:flat?[]:undefined});
+  if (action === 'default') return cached(art, identity.colors, 'default', () => defaultPixelFrame(identity, art));
+  const step = (Math.floor(phase) % 8 + 8) % 8;
+  // A single critter grid gives both collections identical object pixels.
+  const flat = Boolean(art.layers), n = flat ? ({16:16, 12:14, 8:10}[art.n]) : art.n;
+  const key = `${n}:${flat}`;
+  if (!sceneGrids.has(key)) {
+    const pad = Math.floor(n / 8);
+    sceneGrids.set(key, {n, pad, tile:n + pad * 2, cells:[], layers:flat ? [] : undefined});
   }
-  const grid=sceneGrids.get(key);
-  return cached(art,identity.colors,`${action}:shared:${step}`,()=>{
-    const frame=fittedActionPixelFrame(identity,grid,action,step);
-    const offset=art.tile-art.pad-(grid.tile-grid.pad);
-    const offsetY=action==='thinking'?art.pad-grid.pad:offset;
-    return{...frame,tile:art.tile,pixels:frame.pixels.map(p=>({...p,x:p.x+offset,y:p.y+offsetY}))};
-  });
-}
-
-function fittedActionPixelFrame(identity, art, action, step) {
-  if(action==='reading')return rawActionPixelFrame(identity,art,action,step);
-  if(action==='searching')return cached(art,identity.colors,`${action}:fit:${step}`,()=>searchPixelFrame(identity,art,step));
-  return cached(art,identity.colors,`${action}:fit:${step}`,()=>{
-    const bounds=cached(art,identity.colors,`${action}:bounds`,()=>{
-      const samples=Array.from({length:8},(_,i)=>rawActionPixelFrame(identity,art,action,i));
-      const points=samples.flatMap(frame=>frame.pixels);
-      const left=Math.min(...points.map(p=>p.x)),top=Math.min(...points.map(p=>p.y));
-      const width=Math.max(...points.map(p=>p.x))-left+1,height=Math.max(...points.map(p=>p.y))-top+1;
-      const limit=action==='thinking'?Math.floor(art.tile*.85):Math.max(1,Math.min(art.n,Math.floor(art.tile*.6))-(action==='working'?2:0));
-      const heightLimit=action==='thinking'?Math.floor(art.tile*.6):action==='reading'?Math.max(1,limit-1):limit;
-      const scale=Math.min(limit/width,heightLimit/height);
-      const w=action==='thinking'?limit:Math.max(1,Math.min(limit,Math.round(width*scale)));
-      const h=Math.max(1,Math.min(heightLimit,Math.round(height*scale)));
-      const fit={left,top,width,height,w,h};
-      const fitted=samples.flatMap(frame=>fitActionPixels(frame,fit));
-      const right=Math.max(...fitted.map(p=>p.x))+1,bottom=Math.max(...fitted.map(p=>p.y))+1;
-      const topEdge=Math.min(...fitted.map(p=>p.y));
-      return{...fit,x:art.tile-art.pad-right,y:action==='thinking'?art.pad-topEdge:art.tile-art.pad-bottom};
-    });
-    const frame=rawActionPixelFrame(identity,art,action,step);
-    // One fit for the entire loop prevents pumping as moving parts change bounds.
-    return{...frame,pixels:fitActionPixels(frame,bounds)};
+  const grid = sceneGrids.get(key);
+  return cached(art, identity.colors, `${action}:shared:${step}`, () => {
+    let frame;
+    if (action === 'reading') frame = readingPixelFrame(identity, grid, step);
+    else if (action === 'searching') frame = searchPixelFrame(identity, grid, step);
+    else frame = {tile:grid.tile, colors:{...identity.colors, ...PIXEL_ACTION_COLORS},
+      pixels:enterpriseScenePixels(grid, action, step)};
+    const offset = art.tile - art.pad - (grid.tile - grid.pad);
+    const dx = action === 'thinking' ? art.tile - grid.tile : offset;
+    const dy = action === 'thinking' ? 0 : offset;
+    return {...frame, tile:art.tile, pixels:frame.pixels.map(p => ({...p, x:p.x + dx, y:p.y + dy}))};
   });
 }
 

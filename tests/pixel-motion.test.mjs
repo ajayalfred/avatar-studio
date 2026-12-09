@@ -3,9 +3,38 @@ import test from 'node:test';
 import {JSDOM} from 'jsdom';
 import {FLAT_PIXEL_AVATARS} from '../src/pixel-omni/flat-cast.js';
 import {createPixelIdentity,getPixelArtwork,REPRESENTATIVE_SEEDS} from '../src/pixel-omni/generator.js';
-import {PIXEL_ACTIONS,PIXEL_ACTION_COLORS,actionPixelFrame,blinkPixelFrame,scenePixelFrame} from '../src/pixel-omni/activities.js';
+import {PIXEL_ACTIONS,PIXEL_ACTION_COLORS,actionPixelFrame,blinkPixelFrame,scenePixelFrame,pixelActionStepDuration} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
 import {bindPixelAction,PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
+
+test('enterprise scenes replace playful activities, with steady paused/stopped states and a centered corner cloud',async()=>{
+  assert.deepEqual(PIXEL_ACTIONS.map(action=>action.id),[
+    'default','reading','searching','thinking','planning','fetching-data','analyzing','summarizing','writing',
+    'designing','building','testing','evaluating','using-tools','coordinating','processing','paused','stopped','waiting',
+  ]);
+  for(const icon of[FLAT_PIXEL_AVATARS[0],await createPixelIdentity('agent-87')])for(const detail of[16,12,8]){
+    const art=getPixelArtwork(icon,detail),base=art.layers?'b':'B',ink=art.layers?'i':'E';
+    for(const state of['paused','stopped']){
+      assert.equal(pixelActionStepDuration(state),Infinity,'resting statuses do not run a busy animation');
+      const first=actionPixelFrame(icon,art,state,0);
+      for(let phase=1;phase<8;phase++)assert.deepEqual(actionPixelFrame(icon,art,state,phase).pixels,first.pixels);
+    }
+    for(let phase=0;phase<8;phase++){
+      const cloud=actionPixelFrame(icon,art,'thinking',phase),rows=new Map();
+      for(const pixel of cloud.pixels){if(!rows.has(pixel.y))rows.set(pixel.y,[]);rows.get(pixel.y).push(pixel);}
+      const body=[...rows.values()].filter(row=>row.length>=6).flat();
+      const dots=cloud.pixels.filter(p=>p.role===base||p.role===ink);
+      assert.equal(dots.length,12,'three distinct 2×2 dots survive every detail');
+      const centerX=(Math.min(...body.map(p=>p.x))+Math.max(...body.map(p=>p.x))+1)/2;
+      const centerY=(Math.min(...body.map(p=>p.y))+Math.max(...body.map(p=>p.y))+1)/2;
+      assert(Math.abs(dots.reduce((s,p)=>s+p.x+.5,0)/dots.length-centerX)<1e-9,'dots are horizontally centered');
+      assert(Math.abs(dots.reduce((s,p)=>s+p.y+.5,0)/dots.length-centerY)<1e-9,'dots are vertically centered in the cloud, excluding its tail');
+      assert.equal(Math.min(...cloud.pixels.map(p=>p.y)),0);
+      assert.equal(Math.max(...cloud.pixels.map(p=>p.x)),art.tile-1);
+      if(detail===16)assert(cloud.pixels.some(p=>p.x===art.tile-2&&p.y===2),'solid cloud covers the formerly noisy upper-right avatar corner');
+    }
+  }
+});
 
 test('every scene preserves palettes and square pixels at all details, including interrupted transitions',async()=>{
   const seeds=[...new Set([...REPRESENTATIVE_SEEDS,...Array.from({length:120},(_,i)=>`agent-${i}`)])];
@@ -23,16 +52,16 @@ test('every scene preserves palettes and square pixels at all details, including
     const art=getPixelArtwork(icon,detail),rest=actionPixelFrame(icon,art);
     for(const action of PIXEL_ACTIONS){
       const samples=Array.from({length:8},(_,phase)=>actionPixelFrame(icon,art,action.id,phase));samples.forEach(valid);
-      if(action.id==='working')assert(samples.every(frame=>frame.pixels.some(p=>p.role==='_paper')),'every spinner pose retains its opaque warm-white circle');
+      if(action.id==='processing')assert(samples.every(frame=>frame.pixels.some(p=>p.role==='_paper')),'every spinner pose retains its opaque warm-white circle');
       assert.equal(samples[0].colors[icon.kind==='flat'?'b':'B'],icon.colors[icon.kind==='flat'?'b':'B']);
-      if(action.id!=='default')assert(new Set(samples.map(frame=>JSON.stringify(frame.pixels))).size>1,`${action.id} has purposeful motion`);
+      if(!['default','paused','stopped'].includes(action.id))assert(new Set(samples.map(frame=>JSON.stringify(frame.pixels))).size>1,`${action.id} has purposeful motion`);
     }
     valid(blinkPixelFrame(icon,art,true));
     if(icon.kind==='flat'&&detail===16){
       assert.notDeepEqual(blinkPixelFrame(icon,art,true).pixels,rest.pixels,`${icon.name} visibly blinks`);
       const target=actionPixelFrame(icon,art,'reading',3),plan={...target,initial:rest};
       for(const progress of[0,.2,.5,.8,1])valid(transitionPixelFrame(plan,progress));
-      const middle=transitionPixelFrame(plan,.5),next=actionPixelFrame(icon,art,'working',3);
+      const middle=transitionPixelFrame(plan,.5),next=actionPixelFrame(icon,art,'processing',3);
       assert.deepEqual(transitionPixelFrame({...next,initial:middle},0),middle);
       const paper=target.pixels.filter(p=>p.role==='_paper');
       assert(paper.every(p=>p.x>=art.tile-art.pad-Math.floor(art.tile*.6)&&p.y>=art.tile-art.pad-Math.floor(art.tile*.6)),'reading page sits in the bottom-right object region');
@@ -44,7 +73,7 @@ test('Flat 2D and critters share identical scene geometry and motion at each det
   const critter=await createPixelIdentity('agent-87');
   const roles={b:'B',o:'O',d:'D',i:'E',l:'L',w:'W',p:'P'};
   const shape=(frame,art,action)=>frame.pixels.map(p=>({
-    x:p.x-(art.tile-art.pad),y:p.y-(action==='thinking'?art.pad:art.tile-art.pad),role:roles[p.role]||p.role,
+    x:p.x-(action==='thinking'?art.tile:art.tile-art.pad),y:p.y-(action==='thinking'?0:art.tile-art.pad),role:roles[p.role]||p.role,
   }));
   for(const detail of [16,12,8])for(const {id} of PIXEL_ACTIONS.filter(a=>a.id!=='default'))for(let phase=0;phase<8;phase++){
     const referenceArt=getPixelArtwork(critter,detail);
@@ -87,7 +116,7 @@ test('scene transport beams up, clears, and beams down without matching avatar p
 test('dissolve scatters the complete scene into separate pixels before rebuilding a new one',()=>{
   const icon=FLAT_PIXEL_AVATARS[0],art=getPixelArtwork(icon);
   const source=scenePixelFrame(icon,art),target=scenePixelFrame(icon,art,'reading');
-  const plan={...target,initial:source},alternative={...scenePixelFrame(icon,art,'working'),initial:source};
+  const plan={...target,initial:source},alternative={...scenePixelFrame(icon,art,'processing'),initial:source};
   const middle=transitionPixelFrame(plan,.3);
   assert(middle.pixels.length>0&&middle.pixels.length<source.pixels.length,'evaporation removes individual pixels rather than fading an intact shape');
   assert.notDeepEqual(middle.pixels,transitionPixelFrame(plan,.3,'beam').pixels,'scatter and vertical beam have visibly different movement');
@@ -171,9 +200,9 @@ test('every action export keeps the default avatar underneath its foreground obj
         const all=Array.from({length:8},(_,phase)=>actionPixelFrame(icon,art,id,phase).pixels).flat();
         const left=Math.min(...all.map(p=>p.x)),top=Math.min(...all.map(p=>p.y));
         const right=Math.max(...all.map(p=>p.x))+1,bottom=Math.max(...all.map(p=>p.y))+1;
-        assert(right-left<=Math.floor(art.tile*(id==='thinking'?.85:.6))&&bottom-top<=Math.floor(art.tile*.6),'objects fit their scene region; the wider thought cloud may use 85% width');
-        assert.equal(right,art.tile-art.pad,'objects align to the padded right edge');
-        if(id==='thinking')assert.equal(top,art.pad,'thought bubbles align to the padded top edge');
+        assert(right-left<=Math.floor(art.tile*(id==='thinking'?1:.6))&&bottom-top<=Math.floor(art.tile*.6),'objects fit their scene region; the wider thought cloud may reach the tile edges');
+        assert.equal(right,id==='thinking'?art.tile:art.tile-art.pad,'objects retain their fixed corner anchor');
+        if(id==='thinking')assert.equal(top,0,'thought clouds cover the upper-right corner');
         else assert.equal(bottom,art.tile-art.pad,'objects align to the padded bottom edge');
       }
     }
@@ -221,10 +250,10 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     const before=first.querySelector('[data-pixel-action]').innerHTML;
     const beforeOpacity=first.querySelector('[data-pixel-action]').style.opacity;
     const body=first.querySelector('[data-pixel-rest]').innerHTML;
-    disposeFirst=bindPixelAction(first,art,icon,'working','first');
+    disposeFirst=bindPixelAction(first,art,icon,'processing','first');
     assert.equal(first.querySelector('[data-pixel-action]').innerHTML,before,'interrupted transitions start at the current pixel frame');
     assert.equal(first.querySelector('[data-pixel-action]').style.opacity,beforeOpacity,'interrupted object entrances preserve opacity');
-    advance(duration);assert.equal(first.dataset.pixelState,'working');assert.equal(frames.size,1);
+    advance(duration);assert.equal(first.dataset.pixelState,'processing');assert.equal(frames.size,1);
     const spinner=first.querySelector('[data-pixel-action]').innerHTML;
     advance(499);assert.equal(first.querySelector('[data-pixel-action]').innerHTML,spinner,'spinner holds its sampled rotation until the next turn step');
     advance(1);assert.notEqual(first.querySelector('[data-pixel-action]').innerHTML,spinner,'spinner advances every500ms');
@@ -239,7 +268,7 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     disposeFirst=bindPixelAction(first,art,icon,'default','first');advance(10);advance(duration/2);
     assert.equal(first.dataset.pixelState,'transition');
     const expected=pixelFramePaths(transitionPixelFrame({
-      ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,'working',3),
+      ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,'processing',3),
     },.5));
     for(const path of first.querySelectorAll('[data-action-role]')){
       assert.equal(path.getAttribute('d'),expected[path.dataset.actionRole]||'','return to default uses the shared beam transport');

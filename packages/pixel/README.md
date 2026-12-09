@@ -18,11 +18,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.1.0.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.2.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.1.0.tgz
+npm install ./vendor/omnitar-pixel-0.2.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -108,8 +108,16 @@ and radius accept finite numbers. These props affect only the background tile;
 changing them preserves the mounted avatar and animation playback. The Studio's
 Tile background switch still starts off on page load.
 
-Scenes: `default`, `reading`, `searching`, `thinking`, `percolating`, `puzzling`,
-`working`, `cooking`, `crunching`, `brewing`, `noodling`, `checking`, `waiting`.
+Scenes: `default`, `reading`, `searching`, `thinking`, `planning`, `fetching-data`,
+`analyzing`, `summarizing`, `writing`, `designing`, `building`, `testing`,
+`evaluating`, `using-tools`, `coordinating`, `processing`, `paused`, `stopped`,
+`waiting`. Paused and Stopped use steady symbols while the avatar still blinks.
+Thinking uses a wide rounded cloud against the top-right tile edges, with
+centered dots; other objects stay within their bottom-right 60% region.
+
+Version 0.2 replaces the playful scene IDs. Use `processing` in place of `working`;
+`percolating`, `puzzling`, `cooking`, `crunching`, `brewing`, `noodling` and
+`checking` are removed. Choose the corresponding enterprise activity above.
 `PixelScene` is the matching TypeScript union. `PIXEL_SCENES`, `PIXEL_DETAILS`
 and `PIXEL_SIZES` are exported from the root for client controls.
 

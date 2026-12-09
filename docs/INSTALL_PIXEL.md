@@ -1,7 +1,7 @@
 # Use Pixel Omni in another React app
 
 Pixel Omni is the independent `@omnitar/pixel` workspace under `packages/pixel`.
-It includes the 51 primary-group pixel avatars, 12 activity scenes, blinking,
+It includes the 51 primary-group pixel avatars, 18 activity scenes, blinking,
 pixel transitions and optional seeded critters. It does not require the Flat 2D
 or illustration packages.
 
@@ -10,8 +10,8 @@ or illustration packages.
    layout and dependencies.
 2. Clone `https://github.com/ajayalfred/avatar-studio`, select the intended commit,
    then run `npm ci` and `npm run pack:pixel` with Node.js 22+. No Python is needed.
-3. Copy `outputs/omnitar-pixel-0.1.0.tgz` into the target app's `vendor/` directory
-   and run `npm install ./vendor/omnitar-pixel-0.1.0.tgz` there. Keep the archive,
+3. Copy `outputs/omnitar-pixel-0.2.0.tgz` into the target app's `vendor/` directory
+   and run `npm install ./vendor/omnitar-pixel-0.2.0.tgz` there. Keep the archive,
    package manifest and lockfile together; record the full source SHA, package
    version and any uncommitted source changes in the integration notes.
 4. Import `PixelOmni` from `@omnitar/pixel` and individual definitions such as

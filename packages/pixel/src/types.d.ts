@@ -1,8 +1,9 @@
 import type { CSSProperties, ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
 
 export type PixelDetail = 16 | 12 | 8;
-export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'percolating' |
-  'puzzling' | 'working' | 'cooking' | 'crunching' | 'brewing' | 'noodling' | 'checking' | 'waiting';
+export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'planning' |
+  'fetching-data' | 'analyzing' | 'summarizing' | 'writing' | 'designing' | 'building' |
+  'testing' | 'evaluating' | 'using-tools' | 'coordinating' | 'processing' | 'paused' | 'stopped' | 'waiting';
 export type PixelTransition = 'dissolve' | 'beam';
 
 export interface PixelArtwork {

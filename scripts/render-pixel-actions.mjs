@@ -8,24 +8,24 @@ import {PIXEL_ACTIONS,actionPixelFrame,scenePixelFrame,blinkPixelFrame,blinkOffs
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
 import {PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
 
-const output='outputs/pixel-omni/actions-v13';
+const output=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)||'outputs/pixel-omni/actions-v14-enterprise';
 const transitionStyle=process.argv.includes('--transition=beam')?'beam':'dissolve';
-const focusActions=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8).split(',')||['working','searching'];
+const focusActions=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8).split(',')||['thinking','building','processing'];
 const focusIndices=focusActions.map(id=>{
   const index=PIXEL_ACTIONS.findIndex(action=>action.id===id);
   if(index<0)throw new Error(`Unknown action: ${id}`);
   return index;
 });
-const focusName=focusActions.length?`${focusActions.join('-')}.gif`:'working-searching.gif';
+const focusName=focusActions.length?`${focusActions.join('-')}.gif`:'enterprise-scenes.gif';
 await mkdir(`${output}/frames`,{recursive:true});
-const icons=PIXEL_ACTIONS.map((action,index)=>FLAT_PIXEL_AVATARS[['searching','working'].includes(action.id)?0:(index*3)%25]);
-function artwork(icon,frame,size,x,y){
-  const art=getPixelArtwork(icon);
-  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 ${art.tile} ${art.tile}" shape-rendering="crispEdges"><rect width="${art.tile}" height="${art.tile}" rx="4" fill="${icon.background}" shape-rendering="geometricPrecision"/>${Object.entries(pixelFramePaths(frame)).map(([role,d])=>`<path d="${d}" fill="${frame.colors[role]}"/>`).join('')}</svg>`;
+const icons=PIXEL_ACTIONS.map((action,index)=>FLAT_PIXEL_AVATARS[['searching','thinking','processing'].includes(action.id)?0:(index*3)%25]);
+function artwork(icon,frame,size,x,y,detail=16){
+  const art=getPixelArtwork(icon,detail);
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 ${art.tile} ${art.tile}" shape-rendering="crispEdges"><rect width="${art.tile}" height="${art.tile}" rx="${Math.floor(art.n/4)}" fill="${icon.background}" shape-rendering="geometricPrecision"/>${Object.entries(pixelFramePaths(frame)).map(([role,d])=>`<path d="${d}" fill="${frame.colors[role]}"/>`).join('')}</svg>`;
 }
-function sheet(size,frames,title){
+function sheet(size,frames,title,detail=16){
   const cell=150,row=size+48;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="750" height="${row*Math.ceil(PIXEL_ACTIONS.length/5)+42}"><rect width="100%" height="100%" fill="#1c1c1c"/><text x="16" y="25" fill="#eee" font-family="monospace" font-size="13">${title}</text>${frames.map((frame,index)=>artwork(icons[index],frame,size,index%5*cell+(cell-size)/2,Math.floor(index/5)*row+42)+`<text x="${index%5*cell+cell/2}" y="${Math.floor(index/5)*row+size+62}" fill="#eee" text-anchor="middle" font-family="monospace" font-size="10">${PIXEL_ACTIONS[index].label}</text>`).join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="750" height="${row*Math.ceil(PIXEL_ACTIONS.length/5)+42}"><rect width="100%" height="100%" fill="#1c1c1c"/><text x="16" y="25" fill="#eee" font-family="monospace" font-size="13">${title}</text>${frames.map((frame,index)=>artwork(icons[index],frame,size,index%5*cell+(cell-size)/2,Math.floor(index/5)*row+42,detail)+`<text x="${index%5*cell+cell/2}" y="${Math.floor(index/5)*row+size+62}" fill="#eee" text-anchor="middle" font-family="monospace" font-size="10">${PIXEL_ACTIONS[index].label}</text>`).join('')}</svg>`;
 }
 async function raster(file,svg){
   await writeFile(file+'.svg',svg);
@@ -33,6 +33,8 @@ async function raster(file,svg){
   if(result.status)throw new Error(result.stderr);
 }
 for(const size of[24,32,48,96])await raster(`${output}/actions-${size}`,sheet(size,PIXEL_ACTIONS.map((action,i)=>scenePixelFrame(icons[i],getPixelArtwork(icons[i]),action.id,3)),`Agent actions · actual ${size}px`));
+for(const detail of[12,8])await raster(`${output}/actions-detail-${detail}-48`,sheet(48,PIXEL_ACTIONS.map((action,i)=>scenePixelFrame(icons[i],getPixelArtwork(icons[i],detail),action.id,3)),`Agent actions · detail ${detail} · actual 48px`,detail));
+await raster(`${output}/objects-96`,sheet(96,PIXEL_ACTIONS.map((action,i)=>actionPixelFrame(icons[i],getPixelArtwork(icons[i]),action.id,3)),`Enterprise scene objects · actual 96px`));
 if(!process.argv.includes('--stills')){
   for(let frame=0;frame<90;frame++){
     const time=frame*1000/12;
@@ -55,12 +57,12 @@ if(!process.argv.includes('--stills')){
   if(focus.status)throw new Error(focus.stderr);
 }
 const hash=value=>createHash('sha256').update(value).digest('hex');
-const manifest={version:'pixel-actions-v13',transitionStyle,transitionDuration:PIXEL_TRANSITION_DURATION,sources:{},actions:[],previews:{}};
-for(const file of['src/pixel-omni/activities.js','src/pixel-omni/prompt-scenes.js','src/pixel-omni/poses.js','src/pixel-omni/motion.js','src/pixel-omni/generator.js','src/pixel-omni/flat-cast.js','src/pixel-omni/flat-cast.generated.json','src/pixel-omni/PixelAvatar.jsx','src/pixel-omni/PixelOmniStudio.jsx','src/pixel-omni/pixel-omni.css','scripts/render-pixel-actions.mjs'])manifest.sources[file]=hash(await readFile(file));
+const manifest={version:'pixel-actions-v14-enterprise',transitionStyle,transitionDuration:PIXEL_TRANSITION_DURATION,sources:{},actions:[],previews:{}};
+for(const file of['src/pixel-omni/activities.js','src/pixel-omni/enterprise-scenes.js','src/pixel-omni/poses.js','src/pixel-omni/motion.js','src/pixel-omni/generator.js','src/pixel-omni/flat-cast.js','src/pixel-omni/flat-cast.generated.json','src/pixel-omni/PixelAvatar.jsx','src/pixel-omni/PixelOmniStudio.jsx','src/pixel-omni/pixel-omni.css','scripts/render-pixel-actions.mjs'])manifest.sources[file]=hash(await readFile(file));
 for(const[actionIndex,action]of PIXEL_ACTIONS.entries())for(const detail of[16,12,8]){
   const icon=icons[actionIndex],art=getPixelArtwork(icon,detail);
   manifest.actions.push({id:action.id,seed:icon.seed,detail,frames:Array.from({length:8},(_,phase)=>hash(JSON.stringify(actionPixelFrame(icon,art,action.id,phase))))});
 }
-for(const file of['actions-24.png','actions-32.png','actions-48.png','actions-96.png',...process.argv.includes('--stills')?[]:['actions.gif',focusName]])manifest.previews[file]=hash(await readFile(`${output}/${file}`));
+for(const file of['actions-24.png','actions-32.png','actions-48.png','actions-96.png','objects-96.png','actions-detail-12-48.png','actions-detail-8-48.png',...process.argv.includes('--stills')?[]:['actions.gif',focusName]])manifest.previews[file]=hash(await readFile(`${output}/${file}`));
 await writeFile(`${output}/manifest.json`,JSON.stringify(manifest,null,2)+'\n');
 console.log(`Rendered action sheets${process.argv.includes('--stills')?'':' and GIF'} in ${output}`);

@@ -69,7 +69,7 @@ You can send this prompt along with the GitHub URL:
 ## Install Pixel Omni in another app
 
 Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 51
-primary-group pixel avatars, 12 activity scenes, blinking and Dissolve/Beam
+primary-group pixel avatars, 18 activity scenes, blinking and Dissolve/Beam
 transitions. The optional generator preserves arbitrary seeded critters. It has
 no dependency on the separate Flat 2D, Scenes or New Scenes packages, and needs
 no Studio CSS or fonts. The consuming app needs React 19.
@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.1.0.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.2.0.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.1.0.tgz
+npm install ./vendor/omnitar-pixel-0.2.0.tgz
 ```
 
 ```tsx
@@ -153,15 +153,19 @@ previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highli
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
 keep their original faces. Flat 2D tiles add one native pixel of padding per side.
 Default avatars blink independently every 2.5 seconds and otherwise stay still.
-The **Scene** row under Detail has12 looping activities in front of the default avatar:
-Reading, Searching, Thinking, Percolating, Puzzling, Working, Cooking, Crunching,
-Brewing, Noodling, Checking and Waiting for you. Foreground objects occupy up to60%
-of each tile dimension at the padded bottom-right corner; the avatar remains visible
-and blinking. Searching has a larger opaque white lens, an avatar-colored rim and
-a two-pixel diagonal handle. Thinking uses a larger, wider cloud-shaped thought bubble with animated
-dots in the top-right corner, using up to85% of the tile width. Working uses a smaller circular spinner inside an opaque warm-white circle.
-Puzzling uses the former Finagling slider panel. Reading uses a broad rectangular
-page without folded corners. Every scene change uses a650ms pixel dissolve: the complete scene scatters,
+The **Scene** row under Detail has18 enterprise activities in front of the default avatar:
+Reading, Searching, Thinking, Planning, Fetching Data, Analyzing, Summarizing,
+Writing, Designing, Building, Testing, Evaluating, Using Tools, Coordinating,
+Processing, Paused, Stopped and Waiting for You. Paused and Stopped have steady
+symbols; the other activities animate. The avatar stays visible and blinking.
+Objects occupy up to60% of each tile dimension at the padded bottom-right corner.
+Thinking is the exception: a simpler, wider rounded cloud reaches the top and
+right tile edges to cover the avatar's upper-right silhouette. Its three dots
+are centered inside the main cloud, excluding the trailing bubbles.
+Searching retains its white lens, avatar-colored rim and two-pixel diagonal
+handle. Processing uses the smaller spinner inside a warm-white circle.
+Reading retains its broad rectangular page without folded corners.
+Every scene change uses a650ms pixel dissolve: the complete scene scatters,
 clears, then reforms independently. The Transition control also offers a vertical
 Beam style. Both apply from Default, back to Default and between activities,
 with fully opaque pixels and no fades. Avatar layers stay mounted and briefly
@@ -169,7 +173,7 @@ hide while the complete scene transports. Reduced motion
 shows static poses. Flat 2D avatars and critters share identical scene object geometry and motion; only their colors and portrait padding differ.
 
 Size choices are 24, 32, 40, 48, 64, 96 and 128px. The seeded generator retains its
-12 colors, arbitrary seeds and 120-sample gallery. Search, backgrounds and
+12 colors and arbitrary seeds. Search, backgrounds and
 SVG/PNG downloads work across collections; the labeled Tile background switch
 controls the pastel tiles and defaults off on page load. Avatar names use regular all-caps text and wrap
 inside their cells; exports capture the selected scene
