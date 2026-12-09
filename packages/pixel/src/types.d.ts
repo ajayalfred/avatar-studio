@@ -5,9 +5,8 @@ export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'pla
   'fetching-data' | 'analyzing' | 'summarizing' | 'writing' | 'designing' | 'building' |
   'testing' | 'evaluating' | 'using-tools' | 'coordinating' | 'processing' | 'paused' | 'stopped' | 'waiting';
 export type PixelTransition = 'dissolve' | 'beam';
-export type PixelSpeechArrowEdge = 'top' | 'right' | 'bottom' | 'left';
-/** For top/bottom edges: left/center/right; for left/right edges: top/center/bottom. */
-export type PixelSpeechArrowPosition = 'start' | 'center' | 'end';
+export type PixelSpeechPosition = 'top' | 'right' | 'bottom' | 'left';
+export type PixelSpeechTheme = 'light' | 'dark';
 
 export interface PixelArtwork {
   readonly n: number;
@@ -67,12 +66,14 @@ export interface PixelOmniSpeechProps extends PixelOmniProps {
   message?: string;
   /** Defaults true; shares the workflow card's 1800ms text shimmer. Honors active/animated/reduced motion. */
   messageShimmer?: boolean;
+  /** Reveal one word every 160ms. Default true; respects visibility and reduced motion. */
+  messageStream?: boolean;
   /** Bubble width in CSS pixels or a CSS length, capped by its containing width. Default 280. */
   messageMaxWidth?: number | string;
-  /** Bubble edge bearing the triangle. Default bottom places the bubble above the avatar. */
-  arrowEdge?: PixelSpeechArrowEdge;
-  /** Default start: left corner for top/bottom edges, top corner for left/right edges. */
-  arrowPosition?: PixelSpeechArrowPosition;
+  /** Position of the bubble relative to the avatar; the triangle is automatic. Default top. */
+  speechPosition?: PixelSpeechPosition;
+  /** Light = white bubble/dark text; dark = black bubble/white text. Default light. */
+  speechTheme?: PixelSpeechTheme;
   containerClassName?: string;
   containerStyle?: CSSProperties & {
     '--omni-speech-background'?: string;

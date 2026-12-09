@@ -7,13 +7,59 @@ import {JSDOM} from 'jsdom';
 import {PixelOmniSpeech} from '../packages/pixel/dist/index.js';
 import {otto} from '../packages/pixel/dist/avatars/otto.js';
 import {bindSpeechShimmer} from '../packages/pixel/src/speech-motion.js';
+import {bindSpeechStream, SPEECH_WORD_INTERVAL} from '../packages/pixel/src/speech-stream.js';
+
+test('speech reveals whole words with one shared timeout, pauses, appends and cleans up',()=>{
+  const dom=new JSDOM('<span id="a"></span><span id="b"></span>',{pretendToBeVisual:true});
+  const win=dom.window,doc=win.document,timers=new Map(),observers=[],state={};
+  let hidden=false,next=0;
+  Object.defineProperty(doc,'hidden',{get:()=>hidden});
+  const media=new win.EventTarget();media.matches=false;win.matchMedia=()=>media;
+  win.setTimeout=(callback,delay)=>{assert.equal(delay,SPEECH_WORD_INTERVAL);timers.set(++next,callback);return next;};
+  win.clearTimeout=id=>timers.delete(id);
+  win.IntersectionObserver=class {
+    constructor(callback){this.callback=callback;observers.push(this);}
+    observe(){} unobserve(){} disconnect(){this.disconnected=true;}
+  };
+  const tick=()=>{const [id,callback]=timers.entries().next().value;timers.delete(id);callback();};
+  const [a,b]=doc.querySelectorAll('span');
+  let disposeA=bindSpeechStream(a,'One two three',{state}),disposeB=bindSpeechStream(b,'Four five six');
+  try {
+    assert.equal(a.textContent,'One ');assert.equal(timers.size,0,'offscreen streams wait');
+    assert.equal(observers.length,1);
+    observers[0].callback([{target:a,isIntersecting:true},{target:b,isIntersecting:true}]);
+    assert.equal(timers.size,1,'all visible speakers share a timer');
+    tick();assert.equal(a.textContent,'One two ');assert.equal(b.textContent,'Four five ');
+    hidden=true;doc.dispatchEvent(new win.Event('visibilitychange'));assert.equal(timers.size,0);
+    hidden=false;doc.dispatchEvent(new win.Event('visibilitychange'));assert.equal(timers.size,1);
+    observers[0].callback([{target:b,isIntersecting:false}]);
+    tick();assert.equal(a.textContent,'One two three');assert.equal(b.textContent,'Four five ');
+    assert.equal(a.dataset.speechStream,'complete');assert.equal(timers.size,0);
+    disposeA();disposeA=bindSpeechStream(a,'One two three four',{state});
+    assert.equal(a.textContent,'One two three ','appended messages keep their revealed words');
+    observers[0].callback([{target:a,isIntersecting:true}]);
+    tick();assert.equal(a.textContent,'One two three four');
+    media.matches=true;media.dispatchEvent(new win.Event('change'));
+    assert.equal(b.textContent,'Four five six','reduced motion reveals full messages');
+    assert.equal(timers.size,0);
+    disposeA();disposeB();assert(observers[0].disconnected);
+    media.matches=false;
+    disposeA=bindSpeechStream(a,'A fresh message',{state});
+    assert.equal(a.textContent,'A ','a replacement starts from its first word');
+    assert.equal(observers.length,2,'last cleanup releases the document registry');
+    observers[1].callback([{target:a,isIntersecting:true}]);assert.equal(timers.size,1);
+    disposeA();assert.equal(timers.size,0,'unmount cancels the pending timeout');
+    bindSpeechStream(b,'Immediate message',{enabled:false});assert.equal(b.textContent,'Immediate message');
+  } finally {disposeA();disposeB();dom.window.close();}
+});
 
 test('speech SSR escapes caller text, keeps the SVG ref contract and supplies a tooltip triangle',()=>{
   const message='Checking the records.\n<not executable> & still readable.';
   const html=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message,animated:false,messageMaxWidth:220}));
   const dom=new JSDOM(html),doc=dom.window.document;
   try {
-    assert.equal(doc.querySelector('[role="status"]').textContent,message);
+    assert.equal(doc.querySelector('[role="status"] [data-speech-announcement]').textContent,message);
+    assert.equal(doc.querySelector('[data-speech-measure]').style.visibility,'hidden');
     assert.equal(doc.querySelector('script, not'),null);
     assert.equal(doc.querySelector('[aria-live]').getAttribute('aria-live'),'polite');
     assert.equal(doc.querySelector('[data-speech-shimmer]').textContent,message);
@@ -26,19 +72,27 @@ test('speech SSR escapes caller text, keeps the SVG ref contract and supplies a 
   } finally {dom.window.close();}
 });
 
-test('all twelve tooltip arrow placements keep the avatar on the pointed-to side',()=>{
-  for(const [edge,direction] of [['top','column'],['bottom','column-reverse'],['left','row'],['right','row-reverse']])
-    for(const position of ['start','center','end']){
-      const html=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message:'Current task',animated:false,arrowEdge:edge,arrowPosition:position}));
+test('all four speech positions automatically point at the avatar in both themes',()=>{
+  for(const [position,direction,path] of [
+    ['top','column-reverse','M0 0 6 6 12 0Z'],['bottom','column','M0 6 6 0 12 6Z'],
+    ['left','row-reverse','M0 0 6 6 0 12Z'],['right','row','M6 0 0 6 6 12Z'],
+  ])
+    for(const theme of ['light','dark']){
+      const html=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message:'Current task',animated:false,speechPosition:position,speechTheme:theme}));
       const dom=new JSDOM(html),doc=dom.window.document;
       try{
         const root=doc.querySelector('[data-pixel-speaker]'),arrow=doc.querySelector('[data-speech-arrow]');
-        assert.equal(root.dataset.arrowEdge,edge);assert.equal(root.dataset.arrowPosition,position);
+        assert.equal(root.dataset.speechPosition,position);assert.equal(root.dataset.speechTheme,theme);
         assert.equal(root.style.flexDirection,direction);
-        const axis=['top','bottom'].includes(edge)?'left':'top';
-        assert.equal(arrow.style[axis],position==='start'?'20px':position==='center'?'50%':'calc(100% - 20px)');
+        const axis=['top','bottom'].includes(position)?'left':'top';
+        assert.equal(arrow.style[axis],'50%');
+        assert.equal(arrow.querySelector('path').getAttribute('d'),path);
+        assert.equal(root.style.getPropertyValue('--omni-speech-background'),theme==='light'?'#fff':'#000');
+        assert.equal(root.style.getPropertyValue('--omni-speech-color'),theme==='light'?'#171717':'#fff');
         assert(!/[CQ]/.test(arrow.querySelector('path').getAttribute('d')),'the rejected curved tail cannot return');
-        assert(!doc.querySelector('[data-pixel-avatar]').hasAttribute('arrowEdge'));
+        assert(!doc.querySelector('[data-pixel-avatar]').hasAttribute('speechPosition'));
+        assert(!doc.querySelector('[data-pixel-avatar]').hasAttribute('speechTheme'));
+        assert(!doc.querySelector('[data-pixel-avatar]').hasAttribute('messageStream'));
       }finally{dom.window.close();}
     }
 });
@@ -104,7 +158,7 @@ test('message updates and toggles preserve the live avatar and StrictMode leaves
     await render('');assert.equal(actualRef,svg);assert(liveAnimation.cancelled);
     await render('Done',{messageShimmer:false});assert.equal(actualRef,svg);
     assert.equal(win.document.querySelector('[data-speech-shimmer]').dataset.speechShimmer,'static');
-    await render('New request',{arrowEdge:'right',arrowPosition:'end'});assert.equal(actualRef,svg);
+    await render('New request',{speechPosition:'right',speechTheme:'dark'});assert.equal(actualRef,svg);
     await act(()=>root.unmount());assert.equal(rafs.size,0);assert(animations.every(a=>a.cancelled));
   } finally {
     await act(()=>root.unmount());dom.window.close();

@@ -89,7 +89,7 @@ export default function App() {
           {tab === 'felt' && <Suspense fallback={null}><FeltStudio /></Suspense>}
         </section>
         <section id="panel-pixel-omni" role="region" aria-labelledby="tab-pixel-omni" hidden={tab !== 'pixel-omni'}>
-          {tab === 'pixel-omni' && <Suspense fallback={null}><PixelOmniStudio /></Suspense>}
+          {tab === 'pixel-omni' && <Suspense fallback={null}><PixelOmniStudio theme={theme} /></Suspense>}
         </section>
         <section id="panel-orbs" role="region" aria-labelledby="tab-orbs" hidden={tab !== 'orbs'}><GlowingOrbStudio active={tab === 'orbs'} /></section>
         <section id="panel-scenes" role="region" aria-labelledby="tab-scenes" hidden={tab !== 'scenes'}><ScenesStudio active={tab === 'scenes'} /></section>

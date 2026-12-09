@@ -18,11 +18,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.3.0.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.4.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.3.0.tgz
+npm install ./vendor/omnitar-pixel-0.4.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -59,8 +59,8 @@ No stylesheet import is needed. Artwork is inline SVG with whole-pixel paths.
 
 ## Speech bubbles
 
-`PixelOmniSpeech` adds a smooth black bubble with a standard tooltip triangle.
-Choose any edge and either corner or center. The message stays caller-owned:
+`PixelOmniSpeech` adds a smooth, themed bubble with an automatic tooltip triangle.
+Choose the bubble's position around the avatar. The message stays caller-owned:
 
 ```tsx
 import { PixelOmniSpeech } from '@omnitar/pixel';
@@ -74,26 +74,36 @@ import { otto } from '@omnitar/pixel/avatars/otto';
   message={agent.statusText}
   messageShimmer={agent.running}
   messageMaxWidth={280}
-  arrowEdge="bottom"
-  arrowPosition="start"
+  speechPosition="top"
+  speechTheme="light"
+  messageStream
 />
 ```
 
 It accepts all `PixelOmni` props and forwards its ref to the avatar SVG.
-`arrowEdge` is `top`, `right`, `bottom` or `left`; the bubble moves to the
-corresponding side of the avatar so the arrow points toward it. `arrowPosition`
-is `start`, `center` or `end`: start/end mean left/right corners on horizontal
-edges, and top/bottom corners on vertical edges. The default example above is
-**bottom edge, left corner**, with the bubble above the avatar. Arrow placement
+`speechPosition` is `top` (default), `right`, `bottom` or `left`, relative to the
+avatar. The triangle automatically centers on the edge facing the avatar.
+`speechTheme="light"` (default) uses a white surface and dark primary text;
+`speechTheme="dark"` uses a black surface and white text. Pass your app's theme.
+These replace the earlier `arrowEdge` / `arrowPosition` controls. Arrow placement
 uses the complete visible avatar/scene bounds and stays fixed through its loop.
 `PixelOmni` itself retains its original SVG-only DOM contract. Pass a different
 `message` to each speaker; empty or whitespace text hides the bubble. Text
 updates and bubble toggles preserve the mounted avatar, its blink phase and its
 scene. Long words wrap, line breaks survive and caller text is escaped.
 
+Messages stream in one word every160ms, reserving the complete text footprint
+so the bubble and avatar stay still. Appending to a message continues the reveal;
+a new message or avatar starts again. `messageStream={false}`, `animated={false}`,
+`active={false}` and reduced motion show the full message immediately. Hidden
+pages and offscreen bubbles pause streaming. One timeout is shared per document
+and released on unmount, including StrictMode. Screen readers receive the whole
+message once instead of announcements for each word; decorative gallery previews
+remain silent.
+
 Shimmer defaults on and matches the workflow canvas running-step sweep:
-1800ms,28px spread,20° tilt. White text sweeps over a readable gray base on the
-black surface. `messageShimmer={false}`, `animated={false}` or `active={false}`
+1800ms,28px spread,20° tilt. The text and readable base adapt to the surface.
+`messageShimmer={false}`, `animated={false}` or `active={false}`
 shows steady text. Reduced motion, hidden documents and offscreen speakers
 pause the effect. It uses native Web Animations with shared document listeners
 and no extra JavaScript RAF; browsers without it get static text.

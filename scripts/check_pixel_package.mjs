@@ -175,7 +175,7 @@ const scene: PixelScene = 'reading';
 export const enterprise: PixelScene[] = ['planning', 'fetching-data', 'analyzing', 'summarizing', 'writing', 'designing', 'building', 'testing', 'evaluating', 'using-tools', 'coordinating', 'processing', 'paused', 'stopped', 'waiting'];
 export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background
   backgroundColor="#123456" backgroundOpacity={0.5} backgroundRadius={3} aria-label="Reading" />;
-export const speaking: PixelOmniSpeechProps = { avatar: otto, message: 'Fetching account records', messageShimmer: true, messageMaxWidth: 280, arrowEdge: 'bottom', arrowPosition: 'start' };
+export const speaking: PixelOmniSpeechProps = { avatar: otto, message: 'Fetching account records', messageShimmer: true, messageStream: true, messageMaxWidth: 280, speechPosition: 'top', speechTheme: 'light' };
 export const speaker = <PixelOmniSpeech {...speaking} containerStyle={{ '--omni-speech-background': '#000' }} />;
 export const seeded = createPixelIdentity('agent-87');
 export const still = pixelSvg(avatars[0], {scene, backgroundColor: '#123456', backgroundOpacity: 0.5, backgroundRadius: 3});

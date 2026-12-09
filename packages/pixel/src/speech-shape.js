@@ -4,7 +4,6 @@ export const SPEECH_ARROW_PATHS = {
   left:'M6 0 0 6 6 12Z', right:'M0 0 6 6 0 12Z',
 };
 export const SPEECH_ARROW_SIZE = 6;
-export const SPEECH_ARROW_INSET = 20;
 export const SPEECH_FONT = 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 export const SPEECH_RADIUS = 12;
 export const SPEECH_PADDING = 12;

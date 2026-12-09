@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
-import { PixelOmni, PixelOmniSpeech, PIXEL_SCENES as PIXEL_ACTIONS, PIXEL_DETAILS } from '@omnitar/pixel';
+import { PixelOmniSpeech, PIXEL_SCENES as PIXEL_ACTIONS, PIXEL_DETAILS } from '@omnitar/pixel';
 import { originalAvatars as FLAT_PIXEL_AVATARS } from '@omnitar/pixel/avatars';
 import { createPixelIdentity, REPRESENTATIVE_SEEDS } from '@omnitar/pixel/generator';
 import { pixelPng, pixelSvg } from '@omnitar/pixel/export';
@@ -11,7 +11,7 @@ import './pixel-omni.css';
 const allSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...FLAT_GROUP_CRITTER_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])];
 const flatGroupSize = FLAT_PIXEL_AVATARS.length + FLAT_GROUP_CRITTERS.length;
 
-export function PixelOmniStudio() {
+export function PixelOmniStudio({theme = 'light'}) {
   const [seed, setSeed] = useState('agent-87');
   const [detail, setDetail] = useState(16);
   const [flatId, setFlatId] = useState(FLAT_PIXEL_AVATARS[0].id);
@@ -21,8 +21,8 @@ export function PixelOmniStudio() {
   const [transition, setTransition] = useState('dissolve');
   const [speech, setSpeech] = useState(true);
   const [speechShimmer, setSpeechShimmer] = useState(true);
-  const [arrowEdge, setArrowEdge] = useState('bottom');
-  const [arrowPosition, setArrowPosition] = useState('start');
+  const [speechPosition, setSpeechPosition] = useState('top');
+  const [gallerySpeech, setGallerySpeech] = useState(false);
   const [message, setMessage] = useState('Let’s polish the workflow canvas. Engineer, check the interactions. Research, flag anything confusing.');
   const [search, setSearch] = useState('');
   const [catalog, setCatalog] = useState(null);
@@ -76,10 +76,12 @@ export function PixelOmniStudio() {
   }
 
   function gallery(icons, label) {
-    return <div className="pixel-omni-grid" aria-label={label}>
+    return <div className={`pixel-omni-grid${gallerySpeech ? ' pixel-omni-grid--speech' : ''}`} data-speech-position={speechPosition} aria-label={label}>
       {icons.map(icon => <button type="button" className="pixel-omni-card" key={icon.seed} aria-pressed={identity?.seed === icon.seed}
         aria-label={icon.kind === 'flat' ? `${icon.name}, pixel ${icon.shape}` : `${icon.name}, seed ${icon.seed}`} onClick={() => { setFlatId(icon.kind === 'flat' ? icon.id : null); if (icon.kind !== 'flat') setSeed(icon.seed); setError(''); }}>
-        <PixelOmni avatar={icon} detail={detail} size={size} background={background} scene={action} transition={transition} decorative />
+        <PixelOmniSpeech avatar={icon} detail={detail} size={size} background={background} scene={action} transition={transition}
+          message={gallerySpeech ? message : ''} messageShimmer={speechShimmer} messageMaxWidth={220}
+          speechPosition={speechPosition} speechTheme={theme} decorative />
         <span className="pixel-omni-card-name">{icon.name}</span>
       </button>)}
     </div>;
@@ -89,7 +91,7 @@ export function PixelOmniStudio() {
     <section className="pixel-omni-builder" aria-label="Pixel avatar generator">
       <div className={`pixel-omni-hero${speech ? ' pixel-omni-hero--speech' : ''}`} aria-busy={!identity}>
         {identity && <PixelOmniSpeech avatar={identity} detail={detail} size={160} background={background} scene={action} transition={transition}
-          message={speech ? message : ''} messageShimmer={speechShimmer} arrowEdge={arrowEdge} arrowPosition={arrowPosition} />}
+          message={speech ? message : ''} messageShimmer={speechShimmer} speechPosition={speechPosition} speechTheme={theme} />}
       </div>
       <div className="pixel-omni-settings">
         <p className="pixel-omni-eyebrow">{isFlatGroup ? 'PRIMARY GROUP' : 'OTHER CRITTERS'}</p>
@@ -112,6 +114,8 @@ export function PixelOmniStudio() {
         <div className="pixel-omni-action-buttons" role="group" aria-label="Scene">
           {PIXEL_ACTIONS.map(item => <button type="button" key={item.id} className="pixel-omni-button" aria-pressed={action === item.id}
             onClick={() => setAction(value => value === item.id ? 'default' : item.id)}>{item.label}</button>)}
+          <button type="button" className="pixel-omni-button" aria-pressed={gallerySpeech}
+            onClick={() => setGallerySpeech(value => !value)}>Speech bubble</button>
         </div></div>
         <div className="pixel-omni-options"><div className="pixel-omni-option"><span>Transition</span>
           <SegmentedControl label="Scene transition" value={transition} onChange={setTransition} options={[
@@ -124,22 +128,15 @@ export function PixelOmniStudio() {
             <button type="button" className="pixel-omni-background-switch" role="switch" aria-label="Speech bubble" aria-checked={speech} onClick={() => setSpeech(value => !value)}>
               <span>Speech bubble</span><span className="pixel-omni-switch-track" aria-hidden="true"><span className="pixel-omni-switch-thumb" /></span>
             </button>
-            <button type="button" className="pixel-omni-background-switch" role="switch" aria-label="Text shimmer" aria-checked={speechShimmer} disabled={!speech} onClick={() => setSpeechShimmer(value => !value)}>
+            <button type="button" className="pixel-omni-background-switch" role="switch" aria-label="Text shimmer" aria-checked={speechShimmer} disabled={!speech && !gallerySpeech} onClick={() => setSpeechShimmer(value => !value)}>
               <span>Text shimmer</span><span className="pixel-omni-switch-track" aria-hidden="true"><span className="pixel-omni-switch-thumb" /></span>
             </button>
           </div>
-          {speech && <>
+          {(speech || gallerySpeech) && <>
             <div className="pixel-omni-options">
-              <div className="pixel-omni-option"><span>Arrow edge</span>
-                <SegmentedControl label="Speech arrow edge" value={arrowEdge} onChange={setArrowEdge}
+              <div className="pixel-omni-option"><span>Speech bubble position</span>
+                <SegmentedControl label="Speech bubble position" value={speechPosition} onChange={setSpeechPosition}
                   options={['top','right','bottom','left'].map(value=>({value,label:value[0].toUpperCase()+value.slice(1)}))} />
-              </div>
-              <div className="pixel-omni-option"><span>Position</span>
-                <SegmentedControl label="Speech arrow position" value={arrowPosition} onChange={setArrowPosition} options={[
-                  {value:'start',label:['top','bottom'].includes(arrowEdge)?'Left corner':'Top corner'},
-                  {value:'center',label:'Center'},
-                  {value:'end',label:['top','bottom'].includes(arrowEdge)?'Right corner':'Bottom corner'},
-                ]} />
               </div>
             </div>
             <label className="pixel-omni-field pixel-omni-message-field">Message
