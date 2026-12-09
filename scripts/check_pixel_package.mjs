@@ -29,7 +29,7 @@ try {
     { cwd: fixture, stdio: 'pipe', timeout: 30000 });
   const installed = path.join(fixture, 'node_modules/@omnitar/pixel');
   const imported = entry => import(pathToFileURL(path.join(installed, 'dist', entry)));
-  const { PixelOmni, PIXEL_SCENES, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
+  const { PixelOmni, PixelOmniSpeech, PIXEL_SCENES, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
   const { avatars, originalAvatars, otto } = await imported('avatars/index.js');
   const generator = await imported('generator.js'), output = await imported('export.js'), catalog = await imported('catalog.js');
   assert.equal(avatars.length, 51);
@@ -43,7 +43,12 @@ try {
   assert.deepEqual(Object.keys(manifest.peerDependencies), ['react']);
   assert(!manifest.dependencies, 'the package has no runtime dependency beyond peer React');
   const files = execFileSync('tar', ['-tf', archive], { encoding: 'utf8' }).trim().split('\n');
-  assert(files.every(file => /^package\/(dist\/|README\.md$|package\.json$)/.test(file)), 'only compiled output and package docs are shipped');
+  assert(files.every(file => /^package\/(dist\/|README\.md$|THIRD_PARTY_NOTICES\.txt$|package\.json$)/.test(file)), 'only compiled output, package docs and required license notices are shipped');
+  assert(files.includes('package/THIRD_PARTY_NOTICES.txt'),'Lucide license ships in the archive');
+  const notices=await readFile(path.join(installed,'THIRD_PARTY_NOTICES.txt'),'utf8');
+  assert(notices.includes('ISC License')&&notices.includes('Cole Bemis'),'Lucide and Feather notices remain intact');
+  const speech=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message:'Fetching <account> records',animated:false}));
+  assert(speech.includes('Fetching &lt;account&gt; records')&&speech.includes('data-speech-arrow='),'installed speech composition renders safely on the server');
 
   const canonical = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
     collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
@@ -160,7 +165,7 @@ try {
     if (oldDocument) Object.defineProperty(globalThis, 'document', oldDocument); else delete globalThis.document;
   }
 
-  await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, type PixelScene } from '@omnitar/pixel';
+  await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, PixelOmniSpeech, type PixelScene, type PixelOmniSpeechProps } from '@omnitar/pixel';
 import { otto } from '@omnitar/pixel/avatars/otto';
 import { avatars } from '@omnitar/pixel/avatars';
 import { createPixelIdentity } from '@omnitar/pixel/generator';
@@ -170,6 +175,8 @@ const scene: PixelScene = 'reading';
 export const enterprise: PixelScene[] = ['planning', 'fetching-data', 'analyzing', 'summarizing', 'writing', 'designing', 'building', 'testing', 'evaluating', 'using-tools', 'coordinating', 'processing', 'paused', 'stopped', 'waiting'];
 export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background
   backgroundColor="#123456" backgroundOpacity={0.5} backgroundRadius={3} aria-label="Reading" />;
+export const speaking: PixelOmniSpeechProps = { avatar: otto, message: 'Fetching account records', messageShimmer: true, messageMaxWidth: 280, arrowEdge: 'bottom', arrowPosition: 'start' };
+export const speaker = <PixelOmniSpeech {...speaking} containerStyle={{ '--omni-speech-background': '#000' }} />;
 export const seeded = createPixelIdentity('agent-87');
 export const still = pixelSvg(avatars[0], {scene, backgroundColor: '#123456', backgroundOpacity: 0.5, backgroundRadius: 3});
 export const png = () => pixelPng(otto, {detail: 8, scene});

@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.2.0.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.3.0.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.2.0.tgz
+npm install ./vendor/omnitar-pixel-0.3.0.tgz
 ```
 
 ```tsx
@@ -165,6 +165,16 @@ are centered inside the main cloud, excluding the trailing bubbles.
 Searching retains its white lens, avatar-colored rim and two-pixel diagonal
 handle. Processing uses the smaller spinner inside a warm-white circle.
 Reading retains its broad rectangular page without folded corners.
+The14 newer enterprise activities use matching Lucide icons converted to the
+native pixel grid, with dark strokes and borderless opaque paper backings.
+Fetching Data uses `database-arrow-up`, with a rising arrow; other icons select
+dates, grow chart bars, write, assemble, check, coordinate and evaluate. Paused
+and Stopped have steady, filled symbols centered on their backings. Sequences
+start at their first beat. The vendored SVGs, icon-to-scene mapping, motion and
+license are documented in `scripts/pixel-omni/lucide/README.md`. Regenerate with
+`npm run generate:pixel:scenes`; no Lucide runtime or network requests are needed.
+Run `npm run check:pixel:contrast` after changing scene objects; it checks all
+gallery palettes, detail grids and eight motion phases.
 Every scene change uses a650ms pixel dissolve: the complete scene scatters,
 clears, then reforms independently. The Transition control also offers a vertical
 Beam style. Both apply from Default, back to Default and between activities,
@@ -180,6 +190,16 @@ inside their cells; exports capture the selected scene
 as a still. Open `#/pixel-omni` from the page menu. See
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
 regeneration; the React studio and runtime live in `src/pixel-omni/`.
+
+The selected avatar also previews an optional smooth speech bubble, with a
+standard tooltip triangle, editable message and text-shimmer switch. Arrow
+controls select any edge and its center or either corner. The reusable
+`PixelOmniSpeech` export accepts caller-owned `message`, `messageShimmer` and
+`messageMaxWidth`, plus `arrowEdge` and `arrowPosition`. The default preview uses
+the bottom edge's left corner. It uses the workflow card's1800ms/28px shimmer; text
+updates preserve the live avatar. See [the speech API](packages/pixel/README.md#speech-bubbles).
+SVG/PNG downloads continue to capture the avatar and scene; speech is an HTML
+composition for embedding in the caller's layout.
 
 Requires Node.js 22+ and npm. The generated SVG catalog is included.
 

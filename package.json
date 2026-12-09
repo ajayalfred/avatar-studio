@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "generate": "python3 scripts/generate_assets.py",
+    "generate:pixel:scenes": "node scripts/generate-pixel-scene-icons.mjs",
     "dev": "npm run build:library && npm run build:pixel && vite --host 127.0.0.1",
     "build": "npm run build:library && npm run build:pixel && vite build",
     "preview": "vite preview --host 127.0.0.1",
@@ -20,6 +21,7 @@
     "build:pixel": "npm run build --workspace=@omnitar/pixel",
     "pack:pixel": "npm run build:pixel && node scripts/pack_pixel.mjs",
     "check:pixel": "node scripts/check_pixel_package.mjs",
+    "check:pixel:contrast": "node scripts/check-pixel-scene-contrast.mjs",
     "check:package": "node scripts/check_package.mjs",
     "pretest": "npm run build:library && npm run build:pixel",
     "setup:delivery": "node scripts/project-delivery.mjs --setup",

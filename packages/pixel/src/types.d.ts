@@ -5,6 +5,9 @@ export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'pla
   'fetching-data' | 'analyzing' | 'summarizing' | 'writing' | 'designing' | 'building' |
   'testing' | 'evaluating' | 'using-tools' | 'coordinating' | 'processing' | 'paused' | 'stopped' | 'waiting';
 export type PixelTransition = 'dissolve' | 'beam';
+export type PixelSpeechArrowEdge = 'top' | 'right' | 'bottom' | 'left';
+/** For top/bottom edges: left/center/right; for left/right edges: top/center/bottom. */
+export type PixelSpeechArrowPosition = 'start' | 'center' | 'end';
 
 export interface PixelArtwork {
   readonly n: number;
@@ -58,6 +61,26 @@ export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children'
 }
 
 export type PixelOmniComponent = ForwardRefExoticComponent<PixelOmniProps & RefAttributes<SVGSVGElement>>;
+
+export interface PixelOmniSpeechProps extends PixelOmniProps {
+  /** Caller-owned message; empty/whitespace hides the bubble without remounting the avatar. */
+  message?: string;
+  /** Defaults true; shares the workflow card's 1800ms text shimmer. Honors active/animated/reduced motion. */
+  messageShimmer?: boolean;
+  /** Bubble width in CSS pixels or a CSS length, capped by its containing width. Default 280. */
+  messageMaxWidth?: number | string;
+  /** Bubble edge bearing the triangle. Default bottom places the bubble above the avatar. */
+  arrowEdge?: PixelSpeechArrowEdge;
+  /** Default start: left corner for top/bottom edges, top corner for left/right edges. */
+  arrowPosition?: PixelSpeechArrowPosition;
+  containerClassName?: string;
+  containerStyle?: CSSProperties & {
+    '--omni-speech-background'?: string;
+    '--omni-speech-color'?: string;
+    '--omni-speech-shimmer-base'?: string;
+  };
+}
+export type PixelOmniSpeechComponent = ForwardRefExoticComponent<PixelOmniSpeechProps & RefAttributes<SVGSVGElement>>;
 
 export interface PixelExportOptions extends PixelBackgroundOptions {
   detail?: PixelDetail;

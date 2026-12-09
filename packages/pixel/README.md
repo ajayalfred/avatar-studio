@@ -2,7 +2,7 @@
 
 Standalone Pixel Omni avatars and activity scenes for React 19. Includes 51 primary-group
 pixel avatars, the original 68-species/12-color seed generator, 16/12/8 detail,
-independent blinking and all 12 current activities. Requires no Studio CSS,
+independent blinking and all 18 current activities. Requires no Studio CSS,
 fonts, image service, animation library or other Omnitar package.
 
 ## Build and install
@@ -18,11 +18,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.2.0.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.3.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.2.0.tgz
+npm install ./vendor/omnitar-pixel-0.3.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -56,6 +56,58 @@ export function Assistant() {
 ```
 
 No stylesheet import is needed. Artwork is inline SVG with whole-pixel paths.
+
+## Speech bubbles
+
+`PixelOmniSpeech` adds a smooth black bubble with a standard tooltip triangle.
+Choose any edge and either corner or center. The message stays caller-owned:
+
+```tsx
+import { PixelOmniSpeech } from '@omnitar/pixel';
+import { otto } from '@omnitar/pixel/avatars/otto';
+
+<PixelOmniSpeech
+  avatar={otto}
+  size={48}
+  scene="fetching-data"
+  background={false}
+  message={agent.statusText}
+  messageShimmer={agent.running}
+  messageMaxWidth={280}
+  arrowEdge="bottom"
+  arrowPosition="start"
+/>
+```
+
+It accepts all `PixelOmni` props and forwards its ref to the avatar SVG.
+`arrowEdge` is `top`, `right`, `bottom` or `left`; the bubble moves to the
+corresponding side of the avatar so the arrow points toward it. `arrowPosition`
+is `start`, `center` or `end`: start/end mean left/right corners on horizontal
+edges, and top/bottom corners on vertical edges. The default example above is
+**bottom edge, left corner**, with the bubble above the avatar. Arrow placement
+uses the complete visible avatar/scene bounds and stays fixed through its loop.
+`PixelOmni` itself retains its original SVG-only DOM contract. Pass a different
+`message` to each speaker; empty or whitespace text hides the bubble. Text
+updates and bubble toggles preserve the mounted avatar, its blink phase and its
+scene. Long words wrap, line breaks survive and caller text is escaped.
+
+Shimmer defaults on and matches the workflow canvas running-step sweep:
+1800ms,28px spread,20° tilt. White text sweeps over a readable gray base on the
+black surface. `messageShimmer={false}`, `animated={false}` or `active={false}`
+shows steady text. Reduced motion, hidden documents and offscreen speakers
+pause the effect. It uses native Web Animations with shared document listeners
+and no extra JavaScript RAF; browsers without it get static text.
+
+The bubble uses14px regular UI text,20px lines,12px padding and12px corners.
+`messageMaxWidth` defaults to280 CSS pixels and is capped by available space.
+Use `containerClassName`/`containerStyle` for the speaker's surrounding layout;
+the inherited `className`/`style` still apply to the avatar SVG. Optional
+container CSS variables are `--omni-speech-background`, `--omni-speech-color`
+and `--omni-speech-shimmer-base`. Keep those colors contrasting if overriding.
+No external CSS, font download or Studio runtime is required.
+
+## Portrait presentation
+
 All 51 primary-group avatars and generated critters use optical sizing at every detail. Starting from
 the shared 64%-height fit, portraits balance visible pixel area toward 35% of
 the tile, with corrections limited to 20% larger or 12% smaller. Narrow bodies
@@ -114,6 +166,11 @@ Scenes: `default`, `reading`, `searching`, `thinking`, `planning`, `fetching-dat
 `waiting`. Paused and Stopped use steady symbols while the avatar still blinks.
 Thinking uses a wide rounded cloud against the top-right tile edges, with
 centered dots; other objects stay within their bottom-right 60% region.
+The14 newer enterprise scenes use pixel versions of Lucide icons on opaque,
+borderless paper backings, including `database-arrow-up` for Fetching Data.
+Each active icon has a short part animation; Paused/Stopped remain steady.
+Their precompiled frames work offline and add no Lucide runtime dependency.
+Lucide/Feather license notices ship in `THIRD_PARTY_NOTICES.txt`.
 
 Version 0.2 replaces the playful scene IDs. Use `processing` in place of `working`;
 `percolating`, `puzzling`, `cooking`, `crunching`, `brewing`, `noodling` and

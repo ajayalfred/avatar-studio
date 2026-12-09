@@ -2,7 +2,7 @@
 
 Source repository: https://github.com/ajayalfred/avatar-studio
 
-For **Pixel Omni**, use the independent [`@omnitar/pixel` package](../packages/pixel/README.md) and [Pixel Omni installation guide](INSTALL_PIXEL.md): `npm run pack:pixel` produces `outputs/omnitar-pixel-0.2.0.tgz`. It includes the pixel avatars, scenes and transitions without the Flat 2D runtime or Studio CSS. Install the archive in the consuming app; this package is not yet published to npm.
+For **Pixel Omni**, use the independent [`@omnitar/pixel` package](../packages/pixel/README.md) and [Pixel Omni installation guide](INSTALL_PIXEL.md): `npm run pack:pixel` produces `outputs/omnitar-pixel-0.3.0.tgz`. It includes the pixel avatars, scenes and transitions without the Flat 2D runtime or Studio CSS. Install the archive in the consuming app; this package is not yet published to npm.
 
 For the **New Scenes illustrations**, use the separate [`@omnitar/illustrations` package](../packages/illustrations/README.md): `npm run pack:illustrations` and `npm run check:illustrations` produce and verify `outputs/omnitar-illustrations-0.4.0.tgz`. Every component accepts `animated` (default false); six Automation and all nine current Agent Factory scenes support motion; other current scenes use static fallback. Its individual imports, theme/size/backdrop props and separate metadata catalog work without Studio CSS. See [Use the illustrations in another React app](INSTALL_ILLUSTRATIONS.md) for the full installation and component examples. Follow the same vendored-archive/source-SHA workflow below. The remaining guide describes the avatar package specifically.
 

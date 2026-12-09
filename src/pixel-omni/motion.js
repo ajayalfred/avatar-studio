@@ -1,5 +1,5 @@
 import { transitionPixelFrame, pixelFramePaths } from './poses.js';
-import { actionPixelFrame, scenePixelFrame, blinkPixelFrame, blinkOffset, pixelActionStepDuration } from './activities.js';
+import { actionPixelFrame, scenePixelFrame, blinkPixelFrame, blinkOffset, pixelActionStepDuration, pixelActionInitialStep } from './activities.js';
 
 const clocks = new WeakMap(), bindings = new WeakMap(), states = new WeakMap();
 export const PIXEL_TRANSITION_DURATION = 650;
@@ -44,7 +44,8 @@ function createClock(doc) {
 export function bindPixelAction(svg, artwork, identity, action = 'default', instance = '', transition = 'dissolve') {
   bindings.get(svg)?.(true);
   const open = actionPixelFrame(identity, artwork);
-  const goal = scenePixelFrame(identity, artwork, action, 3);
+  const initialStep = pixelActionInitialStep(action);
+  const goal = scenePixelFrame(identity, artwork, action, initialStep);
   const retained = states.get(svg);
   const same = retained?.artwork === artwork && retained.seed === identity.seed;
   const initial = same ? retained.frame : open;
@@ -98,14 +99,15 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
       } else if (action === 'default') {
         paint(blinkPixelFrame(identity, artwork, closed), 'default', false, false);
       } else {
-        const phase = 3 + Math.floor(Math.max(0, elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0)) / pixelActionStepDuration(action));
+        const phase = initialStep + Math.floor(Math.max(0, elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0)) / pixelActionStepDuration(action));
         paint(actionPixelFrame(identity, artwork, action, phase), `action:${phase % 8}`, false, true,
           scenePixelFrame(identity, artwork, action, phase, closed));
       }
     },
     finish() {
       elapsed = PIXEL_TRANSITION_DURATION; paintBackground(false);
-      paint(actionPixelFrame(identity, artwork, action, 3), 'reduced', false, action !== 'default', goal);
+      paint(actionPixelFrame(identity, artwork, action, 3), 'reduced', false, action !== 'default',
+        scenePixelFrame(identity, artwork, action, 3));
     },
   };
   paintBackground((baseElapsed + offset) % 2500 < 140, changing);

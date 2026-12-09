@@ -279,33 +279,37 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     advance(duration/2);assert.equal(first.dataset.pixelState,'default');
     assert.equal(first.querySelector('[data-pixel-action]').style.display,'none');
     for(const {id} of PIXEL_ACTIONS.filter(item=>item.id!=='default')){
+      const initialStep=['reading','searching','thinking','processing'].includes(id)?3:0;
       disposeFirst=bindPixelAction(first,art,icon,id,'first');
       advance(10); // Rebinding the sole visible entry restarts the shared clock.
       advance(duration/2);
       assert.equal(first.dataset.pixelState,'transition');
       assert.equal(first.querySelector('[data-pixel-action]').style.opacity,'1',`${id} enters with opaque moving pixels`);
       const arriving=pixelFramePaths(transitionPixelFrame({
-        ...scenePixelFrame(icon,art,id,3),initial:actionPixelFrame(icon,art),
+        ...scenePixelFrame(icon,art,id,initialStep),initial:actionPixelFrame(icon,art),
       },.5));
       for(const path of first.querySelectorAll('[data-action-role]')){
         assert.equal(path.getAttribute('d'),arriving[path.dataset.actionRole]||'',`${id} uses the same clear beat after Default`);
       }
       advance(duration/4);
       const beamingDown=pixelFramePaths(transitionPixelFrame({
-        ...scenePixelFrame(icon,art,id,3),initial:actionPixelFrame(icon,art),
+        ...scenePixelFrame(icon,art,id,initialStep),initial:actionPixelFrame(icon,art),
       },.75));
       for(const path of first.querySelectorAll('[data-action-role]')){
         assert.equal(path.getAttribute('d'),beamingDown[path.dataset.actionRole]||'',`${id} beams down the complete destination scene`);
       }
       advance(duration/4);
       assert.equal(first.dataset.pixelState,id);
+      const firstBeat=pixelFramePaths(actionPixelFrame(icon,art,id,initialStep));
+      for(const path of first.querySelectorAll('[data-action-role]'))
+        assert.equal(path.getAttribute('d'),firstBeat[path.dataset.actionRole]||'',`${id} begins at its intended first beat`);
       assert.equal(first.querySelector('[data-pixel-rest]').innerHTML,body,'scene changes never morph or replace avatar artwork');
       assert(first.querySelector('[data-pixel-rest]').style.display!=='none'||first.querySelector('[data-pixel-blink]').style.display!=='none',`${id} retains its avatar backdrop`);
       disposeFirst=bindPixelAction(first,art,icon,'default','first');
       advance(10);
       advance(duration/2);
       const returning=pixelFramePaths(transitionPixelFrame({
-        ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,id,3),
+        ...scenePixelFrame(icon,art),initial:scenePixelFrame(icon,art,id,initialStep),
       },.5));
       assert.equal(first.dataset.pixelState,'transition');
       for(const path of first.querySelectorAll('[data-action-role]')){

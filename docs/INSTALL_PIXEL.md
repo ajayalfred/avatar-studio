@@ -10,8 +10,8 @@ or illustration packages.
    layout and dependencies.
 2. Clone `https://github.com/ajayalfred/avatar-studio`, select the intended commit,
    then run `npm ci` and `npm run pack:pixel` with Node.js 22+. No Python is needed.
-3. Copy `outputs/omnitar-pixel-0.2.0.tgz` into the target app's `vendor/` directory
-   and run `npm install ./vendor/omnitar-pixel-0.2.0.tgz` there. Keep the archive,
+3. Copy `outputs/omnitar-pixel-0.3.0.tgz` into the target app's `vendor/` directory
+   and run `npm install ./vendor/omnitar-pixel-0.3.0.tgz` there. Keep the archive,
    package manifest and lockfile together; record the full source SHA, package
    version and any uncommitted source changes in the integration notes.
 4. Import `PixelOmni` from `@omnitar/pixel` and individual definitions such as
@@ -20,6 +20,11 @@ or illustration packages.
    `background={false}` for a transparent tile. In Next.js, use a client wrapper.
    When enabled, customize the tile with `backgroundColor`, `backgroundOpacity`
    (0–1) and `backgroundRadius` (native grid units). These also work with exports.
+   For speech, import `PixelOmniSpeech` instead and pass `message` from the host
+   element plus `messageShimmer={agent.running}`. Use `arrowEdge="bottom"` and
+   `arrowPosition="start"` for a bottom-edge, left-corner tooltip arrow. All four
+   edges support `start`, `center` and `end`. `messageMaxWidth` defaults to280px; the bubble
+   wraps within available space. The existing SVG-only component stays unchanged.
 5. Use `@omnitar/pixel/generator` only when arbitrary seeds are needed. It returns
    optically sized, centered definitions accepted by the same component, matching
    the primary and Other critters groups. Use `@omnitar/pixel/catalog` for
