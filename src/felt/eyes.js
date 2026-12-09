@@ -6,16 +6,18 @@ const ease = value => value * value * (3 - 2 * value);
 const mix = (a, b, t) => a + (b - a) * t;
 const TAU = Math.PI * 2;
 const POSES = {
-  default: [[18.5, 21.5, 0, 0, 0], [18.5, 21.5, 0, 0, 0]],
-  look: [[18.5, 21.5, 0, 0, 0], [18.5, 21.5, 0, 0, 0]],
-  happy: [[20, 5.2, -10, 0, 0], [20, 5.2, -10, 0, 0]],
-  curious: [[18, 22, 0, -0.08, -1], [20.5, 25, 0, 0.08, -5]],
-  focused: [[19.5, 12.5, 0, 0.10, 2], [19.5, 12.5, 0, -0.10, 2]],
-  thinking: [[18, 18, 0, -0.06, 0], [18, 22, 0, 0.06, -3]],
-  wink: [[18.5, 21.5, 0, 0, 0], [20, 4.2, -3, -0.08, 1]],
-  aha: [[20.5, 25, 0, 0, -2], [20.5, 25, 0, 0, -2]],
-  listening: [[18, 23, 0, -0.04, -1], [18, 23, 0, -0.04, -1]],
-  reassure: [[19.5, 7.2, -5, 0, 0], [19.5, 7.2, -5, 0, 0]],
+  // Half-width, half-height, tilt, lift. Every contour is a real capsule;
+  // closed expressions have straight horizontal middles and rounded ends.
+  default: [[18.5, 23, 0, 0], [18.5, 23, 0, 0]],
+  look: [[18.5, 23, 0, 0], [18.5, 23, 0, 0]],
+  happy: [[20, 3.8, 0, 1], [20, 3.8, 0, 1]],
+  curious: [[18, 22, -0.08, -1], [20.5, 25, 0.08, -5]],
+  focused: [[19.5, 11, 0.08, 2], [19.5, 11, -0.08, 2]],
+  thinking: [[18, 18, -0.06, 0], [18, 23, 0.06, -3]],
+  wink: [[18.5, 23, 0, 0], [20, 3.6, 0, 0]],
+  aha: [[20.5, 26, 0, -2], [20.5, 26, 0, -2]],
+  listening: [[18, 24, -0.04, -1], [18, 24, -0.04, -1]],
+  reassure: [[19.5, 5.5, 0, 0], [19.5, 5.5, 0, 0]],
 };
 
 function targetGaze(expression, t, phase) {
@@ -37,7 +39,7 @@ function project(x, y, yaw, pitch) {
   return [turnedX, y * Math.cos(pitch) - turnedZ * Math.sin(pitch)];
 }
 
-export function feltEyePose({ time = 0, index = 0, expression, strength, gaze, blink, reduced = false } = {}) {
+export function feltFaceState({ time = 0, index = 0, expression, strength, gaze, blink, reduced = false } = {}) {
   const phase = (index * 0.61803398875) % 1;
   const local = time + phase * 8;
   const progress = local % 8;
@@ -48,17 +50,29 @@ export function feltEyePose({ time = 0, index = 0, expression, strength, gaze, b
   const [yaw, pitch] = reduced ? [0, 0] : gaze || restGaze.map((value, axis) => mix(value, moodGaze[axis], weight));
   const blinkPhase = (time + phase * 2.8) % (2.55 + phase * 0.8);
   const close = blink ?? (reduced || blinkPhase > 0.15 ? 0 : Math.sin(blinkPhase / 0.15 * Math.PI) ** 2);
+  return { current, weight, yaw, pitch, close, phase };
+}
+
+export function feltEyePose(options = {}) {
+  const { current, weight, yaw, pitch, close } = feltFaceState(options);
+  const gloss = [];
   const eyes = POSES.default.map((neutral, eye) => {
     const pose = neutral.map((value, i) => mix(value, (POSES[current] || POSES.default)[eye][i], weight));
-    const [rx, ry, bend, tilt, lift] = pose;
+    const rx = mix(pose[0], 20.5, close), ry = mix(pose[1], 3.6, close);
+    const tilt = mix(pose[2], 0, close), lift = mix(pose[3], 0, close);
+    const radius = Math.min(rx, ry);
+    gloss.push(ease(clamp((ry / rx - 0.25) / 0.55, 0, 1)));
     const points = Array.from({ length: 64 }, (_, i) => {
       const angle = i / 64 * TAU, u = Math.cos(angle), v = Math.sin(angle);
-      const px = rx * u, py = ry * v + bend * (1 - u * u);
+      // Two semicircles joined by straight sides, becoming a horizontal pill
+      // when closed. Spherical projection then turns the complete capsule.
+      const px = radius * u + (rx - radius) * Math.sign(u);
+      const py = radius * v + (ry - radius) * Math.sign(v);
       const x = (eye === 0 ? -33 : 33) + px * Math.cos(tilt) - py * Math.sin(tilt);
-      const y = (lift + px * Math.sin(tilt) + py * Math.cos(tilt)) * (1 - close * 0.94);
+      const y = lift + px * Math.sin(tilt) + py * Math.cos(tilt);
       return project(x, y, yaw, pitch);
     });
     return points.map((point, i) => `${i ? 'L' : 'M'}${point.map(value => value.toFixed(3)).join(' ')}`).join('') + 'Z';
   });
-  return { eyes, expression: weight < 0.02 ? 'default' : current, yaw, pitch };
+  return { eyes, gloss, expression: weight < 0.02 ? 'default' : current, yaw, pitch, weight };
 }

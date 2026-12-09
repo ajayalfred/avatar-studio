@@ -10,8 +10,11 @@ reference; it is distinct from the CC0 ambientCG asset below.
 The renderer tints the original luminance with each pastel hue. It maps the
 whole swatch consistently across the body bounds without random rotation,
 lighting normalization or contrast reconstruction. Longer curved procedural
-fibers complete the silhouette, shaded toward the same top-left light. The Felt gallery omits Orbit; the other24 avatars retain
-their original eye size and independent eye motion.
+fibers complete the silhouette, shaded toward the same top-left light. The Felt
+gallery omits Orbit; the other24 avatars have compact pill-shaped eyes with
+glossy bead shading. Closed expressions
+use round-ended straight slits. Broad volume shading adds a little stuffed
+loft; body turns and tilts follow the gaze while retaining the top-left light.
 
 ```sh
 python3.12 scripts/prepare-fur-swatch.py /path/to/user-supplied-swatch.png

@@ -1,19 +1,25 @@
-import { feltEyePose } from './eyes.js';
+import { feltMotionPose } from './motion.js';
 
 // A single gallery clock, retaining active time across theme/visibility changes.
 export function bindFeltGallery(root) {
   const document = root.ownerDocument, host = document.defaultView;
   const media = host.matchMedia('(prefers-reduced-motion: reduce)');
   const entries = [...root.querySelectorAll('[data-felt-avatar]')].map(svg => ({
-    svg, eyes: [...svg.querySelectorAll('[data-felt-eye]')], index: Number(svg.dataset.feltIndex), visible: true,
+    svg, eyes: [...svg.querySelectorAll('[data-felt-eye]')], gloss: [...svg.querySelectorAll('[data-felt-eye-gloss]')],
+    puppet: svg.querySelector('[data-felt-puppet]'), index: Number(svg.dataset.feltIndex), visible: true, elapsed: 0,
   }));
   const bySvg = new Map(entries.map(entry => [entry.svg, entry]));
-  let raf = null, previous = null, elapsed = 0, destroyed = false;
+  let raf = null, previous = null, destroyed = false;
   function paint() {
     for (const entry of entries) {
       if (!entry.visible) continue;
-      const pose = feltEyePose({ time: elapsed / 1000, index: entry.index, reduced: media.matches });
+      const pose = feltMotionPose({ time: entry.elapsed / 1000, index: entry.index, reduced: media.matches });
       entry.eyes.forEach((eye, i) => eye.setAttribute('d', pose.eyes[i]));
+      entry.gloss.forEach((eye, i) => {
+        eye.setAttribute('d', pose.eyes[i]);
+        eye.setAttribute('opacity', pose.gloss[i]);
+      });
+      entry.puppet?.setAttribute('transform', pose.body);
       entry.svg.dataset.feltExpression = pose.expression;
     }
   }
@@ -24,7 +30,10 @@ export function bindFeltGallery(root) {
   function tick(now) {
     raf = null;
     if (destroyed || document.hidden || media.matches || !entries.some(entry => entry.visible)) { previous = null; return; }
-    if (previous !== null) elapsed += Math.min(50, now - previous);
+    if (previous !== null) {
+      const delta = Math.min(50, now - previous);
+      for (const entry of entries) if (entry.visible) entry.elapsed += delta;
+    }
     previous = now;
     paint();
     schedule();

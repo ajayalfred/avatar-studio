@@ -190,8 +190,12 @@ Open the local URL printed by Vite. The top-left page menu opens on hover or cli
 24-avatar study (Orbit omitted) softens the original outlines with rounded brush-like corners,
 slightly brighter pastel colors, a user-supplied long-pile fur PNG and softly blended plush shading, with fuzzy
 edges. It uses Flat 2D's gallery spacing and names, with no local controls.
-Two round black eyes at the original size, with slight vertical elongation carry all nine expressions,
-independent blinks and gaze that curves around an invisible sphere. Playback
+Glossy black pill-shaped eyes carry all nine expressions, independent blinks
+and gaze that curves around an invisible sphere. Closed eyes become straight,
+round-ended horizontal slits, including Happy and Wink; they never arch into
+crescents. Broad, soft highlights and shading give the bodies a little stuffed
+volume. Gentle body turns, tilts and settling follow the gaze after a short
+delay, with one gallery clock driving both the body and eyes. Playback
 pauses offscreen or on hidden pages and becomes still for reduced motion.
 Sources live in `src/felt/`; the original Flat 2D artwork and material remain
 independent of this study.

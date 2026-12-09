@@ -53,7 +53,7 @@ export function feltGeometry(avatar) {
   const top = Math.min(...points.map(p => p[1])), bottom = Math.max(...points.map(p => p[1]));
   // Triangular faces sit slightly below the narrow crown; Ziggy's asymmetric
   // right edge also needs a small left offset for the full orbital eye sweep.
-  const faceOffset = avatar.id === 'rounded-triangle' ? [0, 12] : avatar.id === 'asymmetric-triangle' ? [-14, 12] : [0, 0];
+  const faceOffset = avatar.id === 'rounded-triangle' ? [0, 14] : avatar.id === 'asymmetric-triangle' ? [-14, 12] : [0, 0];
   const result = { points, openings, faceOffset, path: [points, ...openings].map(contourPath).join(''),
     center: [(left + right) / 2, (top + bottom) / 2], bounds: { left, right, top, bottom } };
   cache.set(avatar, result);

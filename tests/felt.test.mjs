@@ -69,7 +69,12 @@ test('all Flat 2D expressions survive through eye shapes, spherical gaze and ind
   const sideways = feltEyePose({ gaze: [0.2, 0.1], expression: 'default', strength: 1, blink: 0 });
   assert.notEqual(bounds(sideways.eyes[0]).width, bounds(sideways.eyes[1]).width, 'the farther eye foreshortens on the sphere');
   const closed = feltEyePose({ expression: 'default', strength: 1, gaze: [0, 0], blink: 1 });
-  closed.eyes.forEach(eye => assert(bounds(eye).height < 3, 'both eyes close together'));
+  closed.eyes.forEach(eye => {
+    const box = bounds(eye);
+    assert(box.height >= 6 && box.height <= 8 && box.width / box.height > 4.5,
+      'both eyes close to readable horizontal round-ended slits');
+  });
+  assert(closed.gloss.every(value => value === 0), 'closed slits have no floating bead reflection');
   for (const [index, avatar] of catalog.avatars.entries()) {
     const geometry = feltGeometry(avatar), [dx, dy] = geometry.faceOffset;
     for (let time = 0; time <= 72; time += 0.25) {
@@ -90,7 +95,7 @@ test('all Flat 2D expressions survive through eye shapes, spherical gaze and ind
 
 test('the Felt gallery owns one clock and pauses for hidden, offscreen and reduced-motion states', () => {
   const dom = new JSDOM('<div id="gallery">' + [0, 1].map(index =>
-    `<svg data-felt-avatar="${index}" data-felt-index="${index}"><path data-felt-eye="0"/><path data-felt-eye="1"/></svg>`).join('') + '</div>');
+    `<svg data-felt-avatar="${index}" data-felt-index="${index}"><g data-felt-puppet><path data-felt-eye="0"/><path data-felt-eye="1"/><path data-felt-eye-gloss="0"/><path data-felt-eye-gloss="1"/></g></svg>`).join('') + '</div>');
   const { window } = dom, { document } = window, frames = new Map();
   let serial = 0, hidden = false, observer;
   window.requestAnimationFrame = fn => { frames.set(++serial, fn); return serial; };
@@ -107,7 +112,13 @@ test('the Felt gallery owns one clock and pauses for hidden, offscreen and reduc
   const tick = time => { const due = [...frames.values()]; frames.clear(); due.forEach(fn => fn(time)); };
   const stop = bindFeltGallery(root);
   assert.equal(frames.size, 1);
-  tick(0); tick(16); assert.equal(frames.size, 1);
+  tick(0);
+  const rest = root.querySelector('[data-felt-puppet]').getAttribute('transform');
+  tick(16); assert.equal(frames.size, 1);
+  assert.notEqual(root.querySelector('[data-felt-puppet]').getAttribute('transform'), rest,
+    'the existing clock moves the body along with the eyes');
+  assert.equal(root.querySelector('[data-felt-eye]').getAttribute('d'),
+    root.querySelector('[data-felt-eye-gloss]').getAttribute('d'), 'the bead highlight follows its eye contour');
   hidden = true; document.dispatchEvent(new window.Event('visibilitychange')); assert.equal(frames.size, 0);
   const before = root.innerHTML;
   hidden = false; document.dispatchEvent(new window.Event('visibilitychange')); tick(100000);
