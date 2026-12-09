@@ -174,16 +174,16 @@ test('search uses avatar colors, and all returns preserve their source and desti
   }
 });
 
-test('Otto keeps Stella-length upper arms and their complete rim while blinking',()=>{
+test('Otto keeps its one-pixel-longer upper arms and their complete rim while blinking',()=>{
   const icon=FLAT_PIXEL_AVATARS[0],art=getPixelArtwork(icon,16);
-  assert.equal(art.n,16);assert.equal(art.tile,22,'shorter arms retain the approved grid and padding');
-  assert.deepEqual(art.overflow,[],'Stella-length arms and their rim fit inside the authored grid');
+  assert.equal(art.n,16);assert.equal(art.tile,22,'longer arms retain the approved grid and padding');
+  assert.deepEqual(art.overflow,[{x:2,y:8,role:'o'},{x:19,y:8,role:'o'}],'the padded tile preserves both extended arm rims');
   const body=art.layers.find(layer=>layer.id==='body').cells;
-  for(const [y,left,right] of [[5,1,14],[6,2,13],[7,3,12],[8,4,11]]){
+  for(const [y,left,right] of [[5,0,15],[6,1,14],[7,2,13],[8,3,12]]){
     const fill=Array.from({length:16},(_,x)=>x).filter(x=>body[y*16+x]==='b');
-    assert.deepEqual(fill,Array.from({length:right-left+1},(_,x)=>x+left),'upper arms use Stella’s stepped span');
+    assert.deepEqual(fill,Array.from({length:right-left+1},(_,x)=>x+left),'each stepped arm extends exactly one pixel outward');
   }
-  const rim=[{x:3,y:8,role:'o'},{x:18,y:8,role:'o'}];
+  const rim=art.overflow;
   for(const closed of[false,true]){
     const frame=blinkPixelFrame(icon,art,closed);
     for(const p of rim)assert(frame.pixels.some(pixel=>pixel.x===p.x&&pixel.y===p.y&&pixel.role==='o'),'the arm rim remains visible through paired blinks');

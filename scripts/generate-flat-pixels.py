@@ -41,10 +41,10 @@ BACKDROPS = [
 # The nine user-selected keepers deliberately stay on their original geometry.
 SILHOUETTES = {
     'starfish': [
-        # Stella's one-cell-shorter upper arms, aligned to Otto's existing arm
-        # row. Keep the accepted head, face anchors, waist and lower legs fixed.
-        None, (7, 8), (7, 8), (6, 9), (5, 10), (1, 14), (2, 13), (3, 12),
-        (4, 11), (4, 11), (4, 11), (3, 12), [(3, 6), (9, 12)], [(2, 4), (11, 13)], [(2, 3), (12, 13)], None,
+        # Extend each upper arm one cell beyond the Stella-length contour.
+        # Keep the accepted head, face anchors, waist and lower legs fixed.
+        None, (7, 8), (7, 8), (6, 9), (5, 10), (0, 15), (1, 14), (2, 13),
+        (3, 12), (4, 11), (4, 11), (3, 12), [(3, 6), (9, 12)], [(2, 4), (11, 13)], [(2, 3), (12, 13)], None,
     ],
     'circle': [
         None, None, (5, 10), (3, 12), (2, 13), (2, 13), (1, 14), (1, 14),
