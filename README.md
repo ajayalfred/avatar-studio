@@ -208,7 +208,7 @@ previously revealed text never restarts. The optional workflow-card shimmer
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.5.0 archive
+composition. Install the independently packaged `@omnitar/pixel`0.5.1 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

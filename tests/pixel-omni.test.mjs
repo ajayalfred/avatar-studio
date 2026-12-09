@@ -168,7 +168,7 @@ test('browser generator exactly matches the imported Python pixels and colors at
   assert.equal((await createPixelIdentity('hello')).name, 'yellow puffer');
 });
 
-test('PNG exports retain every source pixel including Otto’s wider arm rims', async () => {
+test('PNG exports retain every source pixel including Otto’s complete arm rims', async () => {
   const previous=Object.getOwnPropertyDescriptor(globalThis,'document');
   const painted=new Map();
   const ctx={fillStyle:'',fillRect(x,y,w,h){assert.equal(w,1);assert.equal(h,1);painted.set(`${x}:${y}`,this.fillStyle);}};

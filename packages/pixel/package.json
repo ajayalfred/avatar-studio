@@ -1,6 +1,6 @@
 {
   "name": "@omnitar/pixel",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Independent pixel avatars and animated activity scenes for React",
   "type": "module",
   "main": "./dist/index.js",
