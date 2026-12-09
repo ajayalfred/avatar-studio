@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.1.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.6.2.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.1.tgz
+npm install ./vendor/omnitar-pixel-0.6.2.tgz
 ```
 
 ```tsx
@@ -194,8 +194,8 @@ as a still. Open `#/pixel-omni` from the page menu. See
 regeneration; the React studio and runtime live in `src/pixel-omni/`.
 
 The selected avatar also previews an optional floating speech bubble. One
-Speech bubble position control selects Top, Right, Bottom or Left, with an
-automatic tooltip triangle. Light theme uses a white bubble and dark text;
+Speech bubble position control selects Top, Right, Bottom or Left. Bubbles use
+a plain rounded container without arrows. Light theme uses white and dark text;
 dark theme uses black with white text. A Speech bubble button in the Scene row
 previews messages across both critter groups without changing card layout.
 
@@ -209,7 +209,7 @@ previously revealed text never restarts. Speech uses regular 13px body text with
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.6.1 archive
+composition. Install the independently packaged `@omnitar/pixel`0.6.2 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

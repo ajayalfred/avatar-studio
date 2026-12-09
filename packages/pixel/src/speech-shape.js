@@ -1,9 +1,4 @@
-// Standard tooltip carets, intentionally independent of avatar pixel pitch.
-export const SPEECH_ARROW_PATHS = {
-  top:'M0 6 6 0 12 6Z', bottom:'M0 0 6 6 12 0Z',
-  left:'M6 0 0 6 6 12Z', right:'M0 0 6 6 0 12Z',
-};
-export const SPEECH_ARROW_SIZE = 6;
+export const SPEECH_GAP = 8;
 export const SPEECH_FONT = 'system-ui, sans-serif';
 export const SPEECH_RADIUS = 12;
 export const SPEECH_PADDING = 8;
@@ -11,7 +6,7 @@ export const SPEECH_FONT_SIZE = 13;
 export const SPEECH_LINE_HEIGHT = 18;
 
 // Find the visible avatar/scene boundary. A fixed fractional canvas inset can
-// leave the arrow floating, or overlap a broader portrait. Include every scene
+// leave the bubble floating, or overlap a broader portrait. Include every scene
 // phase so the bubble's anchor never moves while its foreground icon animates.
 export function speechVisibleInsets(avatar,art,scene,actionPixelFrame) {
   const portrait = actionPixelFrame(avatar,art), placement = art.placement || {scale:1,x:0,y:0};

@@ -10,8 +10,8 @@ or illustration packages.
    layout and dependencies.
 2. Clone `https://github.com/ajayalfred/avatar-studio`, select the intended commit,
    then run `npm ci` and `npm run pack:pixel` with Node.js 22+. No Python is needed.
-3. Copy `outputs/omnitar-pixel-0.6.1.tgz` into the target app's `vendor/` directory
-   and run `npm install ./vendor/omnitar-pixel-0.6.1.tgz` there. Keep the archive,
+3. Copy `outputs/omnitar-pixel-0.6.2.tgz` into the target app's `vendor/` directory
+   and run `npm install ./vendor/omnitar-pixel-0.6.2.tgz` there. Keep the archive,
    package manifest and lockfile together; record the full source SHA, package
    version and any uncommitted source changes in the integration notes.
 4. Import `PixelOmni` from `@omnitar/pixel` and individual definitions such as
@@ -22,8 +22,8 @@ or illustration packages.
    (0–1) and `backgroundRadius` (native grid units). These also work with exports.
    For speech, import `PixelOmniSpeech` instead and pass `message` from the host
    element plus `messageShimmer={agent.running}`. Set `speechPosition` to `top`
-   (default), `right`, `bottom` or `left`; the triangle points to the avatar
-   automatically. Pass `speechTheme="light"` or `"dark"` to match your app.
+   (default), `right`, `bottom` or `left`. Bubbles are rounded containers without
+   arrows. Pass `speechTheme="light"` or `"dark"` to match your app.
    Messages stream append-only with brief word reveals and punctuation pauses;
    append server output to the message string without resetting it. Set
    `messageStream={false}` for immediate text. `messageMaxWidth` defaults to280px.
@@ -64,7 +64,7 @@ To hand integration to another agent:
 
 > Integrate Pixel Omni from https://github.com/ajayalfred/avatar-studio. Read
 > docs/INSTALL_PIXEL.md and packages/pixel/README.md, build and vendor the
-> @omnitar/pixel0.6.1 workspace archive, and record its source SHA. Import PixelOmni
+> @omnitar/pixel0.6.2 workspace archive, and record its source SHA. Import PixelOmni
 > for SVG-only avatars or PixelOmniSpeech for floating streaming speech, plus
 > individual avatar definitions. Use scene props for activities; avatars stay
 > visible while only objects transition. Pass the app's theme to speechTheme and

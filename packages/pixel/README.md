@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.1.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.6.2.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.1.tgz
+npm install ./vendor/omnitar-pixel-0.6.2.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,13 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Changes in 0.6.2
+
+Speech bubbles are plain rounded containers. Arrow geometry and all related
+placement logic are removed. `speechPosition` still places the bubble above,
+beside or below the avatar, with viewport handling. Streaming, themes, shimmer
+and the 13px body text remain unchanged.
 
 ## Upgrading to 0.6.0
 
@@ -67,7 +74,7 @@ No stylesheet import is needed. Artwork is inline SVG with whole-pixel paths.
 
 ## Speech bubbles
 
-`PixelOmniSpeech` adds a smooth, themed bubble with an automatic tooltip triangle.
+`PixelOmniSpeech` adds a smooth, themed rounded bubble without arrows or tails.
 Choose the bubble's position around the avatar. The message stays caller-owned:
 
 ```tsx
@@ -90,11 +97,11 @@ import { otto } from '@omnitar/pixel/avatars/otto';
 
 It accepts all `PixelOmni` props and forwards its ref to the avatar SVG.
 `speechPosition` is `top` (default), `right`, `bottom` or `left`, relative to the
-avatar. The triangle automatically centers on the edge facing the avatar.
+avatar.
 `speechTheme="light"` (default) uses a white surface and dark primary text;
 `speechTheme="dark"` uses a black surface and white text. Pass your app's theme.
-These replace the earlier `arrowEdge` / `arrowPosition` controls. Arrow placement
-uses the complete visible avatar/scene bounds and stays fixed through its loop.
+Bubble placement uses the complete visible avatar/scene bounds and stays fixed
+through its loop.
 `PixelOmni` itself retains its original SVG-only DOM contract. Pass a different
 `message` to each speaker; empty or whitespace text hides the bubble. Text
 updates and bubble toggles preserve the mounted avatar, its blink phase and its
@@ -106,8 +113,7 @@ clipping and stacking contexts. It occupies no layout space: the avatar wrapper,
 gallery density and settings stay unchanged when a message appears. Scroll and
 resize tracking share document subscriptions and schedule layout work only when
 needed. Bubbles shift inside the viewport and flip to the opposite side when
-the preferred side lacks room. The triangle stays aimed at the avatar's visible
-silhouette and scene bounds. Hovering/focusing an avatar raises its bubble over
+the preferred side lacks room. Hovering/focusing an avatar raises its bubble over
 other bubbles. Bubbles do not intercept pointer input. Nothing is portaled on
 the server; the out-of-flow SSR fallback remains safe to import without a DOM.
 
@@ -146,7 +152,7 @@ download or Studio runtime is required.
 | Speech prop | Default | Behavior |
 | --- | --- | --- |
 | `message` | `""` | Caller-owned text; empty/whitespace hides the bubble. Append server output to this string. |
-| `speechPosition` | `"top"` | `"top"`, `"right"`, `"bottom"`, `"left"`; automatic centered triangle and viewport handling. |
+| `speechPosition` | `"top"` | `"top"`, `"right"`, `"bottom"`, `"left"`; viewport-aware bubble placement. |
 | `speechTheme` | `"light"` | White/dark-text bubble, or `"dark"` for black/white-text. Pass the host app's theme. |
 | `messageStream` | `true` | Append-only word reveal; false shows complete text immediately. |
 | `messageShimmer` | `true` | Workflow-style shimmer, independently configurable. |

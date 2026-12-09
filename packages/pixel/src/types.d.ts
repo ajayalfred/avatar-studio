@@ -70,7 +70,7 @@ export interface PixelOmniSpeechProps extends PixelOmniProps {
   messageStream?: boolean;
   /** Floating bubble width in CSS pixels or a CSS length, capped by the viewport. Default 280. Never changes avatar layout. */
   messageMaxWidth?: number | string;
-  /** Position of the bubble relative to the avatar; the triangle is automatic. Default top. */
+  /** Position of the bubble relative to the avatar. Default top. */
   speechPosition?: PixelSpeechPosition;
   /** Light = white bubble/dark text; dark = black bubble/white text. Default light. */
   speechTheme?: PixelSpeechTheme;

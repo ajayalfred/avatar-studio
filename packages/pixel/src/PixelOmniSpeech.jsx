@@ -8,10 +8,10 @@ import {actionPixelFrame} from '../../../src/pixel-omni/activities.js';
 import {bindSpeechShimmer} from './speech-motion.js';
 import {bindSpeechStream} from './speech-stream.js';
 import {bindSpeechOverlay} from './speech-overlay.js';
-import {SPEECH_ARROW_PATHS, SPEECH_ARROW_SIZE,
+import {SPEECH_GAP,
   SPEECH_FONT, SPEECH_RADIUS, SPEECH_PADDING, SPEECH_FONT_SIZE, SPEECH_LINE_HEIGHT, speechVisibleInsets} from './speech-shape.js';
 
-const opposites = {top:'bottom',right:'left',bottom:'top',left:'right'};
+const positions = ['top','right','bottom','left'];
 const hiddenText = {position:'absolute',width:1,height:1,padding:0,overflow:'hidden',clipPath:'inset(50%)',whiteSpace:'nowrap'};
 const themes = {
   light: {'--omni-speech-background':'#fff','--omni-speech-color':'#171717','--omni-speech-shimmer-base':'#636363'},
@@ -25,7 +25,7 @@ export const PixelOmniSpeech = /* @__PURE__ */ forwardRef(function PixelOmniSpee
   containerClassName, containerStyle,
   size = 48, detail = 16, scene = 'default', active = true, animated = true, ...avatarProps
 }, ref) {
-  if (!Object.hasOwn(opposites,speechPosition)) throw new RangeError('Speech position must be top, right, bottom or left.');
+  if (!positions.includes(speechPosition)) throw new RangeError('Speech position must be top, right, bottom or left.');
   if (!Object.hasOwn(themes,speechTheme)) throw new RangeError('Speech theme must be light or dark.');
   const anchor = useRef(null), bubbleRef = useRef(null), text = useRef(null), streamedText = useRef(null), streamState = useRef({});
   const initialMessage = useRef(message);
@@ -45,12 +45,8 @@ export const PixelOmniSpeech = /* @__PURE__ */ forwardRef(function PixelOmniSpee
   const artwork = getArtwork(avatarProps.avatar,detail);
   const insets = useMemo(()=>speechVisibleInsets(avatarProps.avatar,artwork,scene,actionPixelFrame),[avatarProps.avatar,artwork,scene]);
   const vertical = speechPosition === 'top' || speechPosition === 'bottom';
-  const arrowEdge = opposites[speechPosition];
   const sizeCss = typeof size === 'number' ? `${size}px` : size;
-  const gap = `calc(${SPEECH_ARROW_SIZE+2}px - ${sizeCss} * ${insets[speechPosition]})`;
-  const arrowStyle = vertical
-    ? {[speechPosition === 'top' ? 'top' : 'bottom']:'calc(100% - 1px)',left:'50%',transform:'translateX(-50%)',width:12,height:6}
-    : {[speechPosition === 'left' ? 'left' : 'right']:'calc(100% - 1px)',top:'50%',transform:'translateY(-50%)',width:6,height:12};
+  const gap = `calc(${SPEECH_GAP}px - ${sizeCss} * ${insets[speechPosition]})`;
   const maxWidth = typeof messageMaxWidth === 'number' ? `${messageMaxWidth}px` : messageMaxWidth;
   const variables = {...themes[speechTheme],...Object.fromEntries(Object.entries(containerStyle||{}).filter(([key])=>key.startsWith('--')))};
   const fallbackPosition = vertical
@@ -66,11 +62,6 @@ export const PixelOmniSpeech = /* @__PURE__ */ forwardRef(function PixelOmniSpee
         maxWidth:`min(${maxWidth}, calc(100vw - 16px))`,minWidth:0,width:'max-content',
         filter:`drop-shadow(0 2px 6px rgb(0 0 0 / ${speechTheme === 'light' ? '.07' : '.10'}))`,
         color:'var(--omni-speech-color)'}}>
-      <svg data-speech-arrow="" xmlns="http://www.w3.org/2000/svg" viewBox={vertical ? '0 0 12 6' : '0 0 6 12'} aria-hidden="true" focusable="false"
-        shapeRendering="geometricPrecision" style={{position:'absolute',...arrowStyle,
-          display:'block',imageRendering:'auto',pointerEvents:'none',overflow:'visible'}}>
-        <path d={SPEECH_ARROW_PATHS[arrowEdge]} fill="var(--omni-speech-background)" />
-      </svg>
       <span data-speech-body="" style={{display:'block',position:'relative',boxSizing:'border-box',
         padding:SPEECH_PADDING,borderRadius:SPEECH_RADIUS,background:'var(--omni-speech-background)',
         fontFamily:SPEECH_FONT,fontSize:SPEECH_FONT_SIZE,fontWeight:400,lineHeight:`${SPEECH_LINE_HEIGHT}px`,
@@ -78,7 +69,7 @@ export const PixelOmniSpeech = /* @__PURE__ */ forwardRef(function PixelOmniSpee
         maxHeight:'calc(100dvh - 24px)',overflow:'hidden'}}>
         <span data-speech-announcement="" style={hiddenText}>{message}</span>
         <span aria-hidden="true" style={{display:'grid'}}>
-          {/* Reserve the final message footprint so streaming never moves the avatar or triangle. */}
+          {/* Reserve the final message footprint so streaming never moves the avatar or bubble. */}
           <span data-speech-measure="" style={{gridArea:'1 / 1',visibility:'hidden'}}>{message}</span>
           <span ref={text} data-speech-shimmer="static" style={{display:'block',gridArea:'1 / 1',minWidth:0,
             backgroundRepeat:'no-repeat',backgroundSize:'calc(200% + 56px) 100%',

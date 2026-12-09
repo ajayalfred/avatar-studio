@@ -48,7 +48,7 @@ try {
   const notices=await readFile(path.join(installed,'THIRD_PARTY_NOTICES.txt'),'utf8');
   assert(notices.includes('ISC License')&&notices.includes('Cole Bemis'),'Lucide and Feather notices remain intact');
   const speech=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message:'Fetching <account> records',animated:false}));
-  assert(speech.includes('Fetching &lt;account&gt; records')&&speech.includes('data-speech-arrow='),'installed speech composition renders safely on the server');
+  assert(speech.includes('Fetching &lt;account&gt; records')&&speech.includes('data-speech-body=')&&!speech.includes('data-speech-arrow='),'installed arrowless speech composition renders safely on the server');
 
   const canonical = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
     collectionPixelIdentity(await createPixelIdentity(entry.seed))))];

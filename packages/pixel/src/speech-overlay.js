@@ -1,9 +1,9 @@
-import {SPEECH_ARROW_PATHS, SPEECH_ARROW_SIZE} from './speech-shape.js';
+import {SPEECH_GAP} from './speech-shape.js';
 
 const documents = new WeakMap();
 const opposite = {top:'bottom',right:'left',bottom:'top',left:'right'};
 const clamp = (value,min,max) => Math.max(min,Math.min(Math.max(min,max),value));
-const inset = 8, gap = SPEECH_ARROW_SIZE + 2;
+const inset = 8, gap = SPEECH_GAP;
 
 // Work in viewport coordinates so portaled bubbles escape clipped/transformed
 // cards. Shift along the viewport edge and flip only when the preferred side
@@ -21,7 +21,7 @@ export function speechOverlayPlacement(anchor,bubble,viewport,position,insets) {
   let y = side==='top' ? bounds.top-bubble.height-gap : side==='bottom' ? bounds.bottom+gap : cy-bubble.height/2;
   x=clamp(x,viewport.left+inset,viewport.right-bubble.width-inset);
   y=clamp(y,viewport.top+inset,viewport.bottom-bubble.height-inset);
-  return {x,y,side,arrowX:clamp(cx-x,18,bubble.width-18),arrowY:clamp(cy-y,18,bubble.height-18)};
+  return {x,y,side};
 }
 
 function createOverlayDocument(doc) {
@@ -36,15 +36,8 @@ function createOverlayDocument(doc) {
     const vv=win.visualViewport;
     const viewport={left:vv?.offsetLeft||0,top:vv?.offsetTop||0,
       right:(vv?.offsetLeft||0)+(vv?.width||win.innerWidth),bottom:(vv?.offsetTop||0)+(vv?.height||win.innerHeight)};
-    const p=speechOverlayPlacement(a,b,viewport,position,insets), arrow=bubble.querySelector('[data-speech-arrow]');
+    const p=speechOverlayPlacement(a,b,viewport,position,insets);
     bubble.style.left=`${p.x}px`;bubble.style.top=`${p.y}px`;bubble.dataset.speechSide=p.side;
-    const vertical=p.side==='top'||p.side==='bottom';
-    arrow.setAttribute('viewBox',vertical ? '0 0 12 6' : '0 0 6 12');
-    arrow.querySelector('path').setAttribute('d',SPEECH_ARROW_PATHS[opposite[p.side]]);
-    Object.assign(arrow.style,{top:'',right:'',bottom:'',left:'',transform:'',
-      width:vertical?'12px':'6px',height:vertical?'6px':'12px'},vertical
-      ? {[p.side==='top'?'top':'bottom']:'calc(100% - 1px)',left:`${p.arrowX}px`,transform:'translateX(-50%)'}
-      : {[p.side==='left'?'left':'right']:'calc(100% - 1px)',top:`${p.arrowY}px`,transform:'translateY(-50%)'});
   }
   const flush=()=>{frame=null;for(const entry of entries)update(entry);};
   const schedule=()=>{if(frame===null)frame=win.requestAnimationFrame(flush);};

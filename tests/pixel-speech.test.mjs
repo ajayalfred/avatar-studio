@@ -88,7 +88,7 @@ test('frequent server appends preserve the reveal deadline and partial-word node
   } finally {dispose();assert.equal(timers.size,0);dom.window.close();}
 });
 
-test('speech SSR escapes caller text, keeps the SVG ref contract and supplies a tooltip triangle',()=>{
+test('speech SSR escapes caller text, keeps the SVG ref contract and renders an arrowless bubble',()=>{
   const message='Checking the records.\n<not executable> & still readable.';
   const html=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message,animated:false,messageMaxWidth:220}));
   const dom=new JSDOM(html),doc=dom.window.document;
@@ -98,8 +98,7 @@ test('speech SSR escapes caller text, keeps the SVG ref contract and supplies a 
     assert.equal(doc.querySelector('script, not'),null);
     assert.equal(doc.querySelector('[aria-live]').getAttribute('aria-live'),'polite');
     assert.equal(doc.querySelector('[data-speech-shimmer]').textContent,message);
-    assert.equal(doc.querySelector('[data-speech-arrow]').getAttribute('shape-rendering'),'geometricPrecision');
-    assert.equal(doc.querySelector('[data-speech-arrow] path').getAttribute('d'),'M0 0 6 6 12 0Z');
+    assert.equal(doc.querySelector('[data-pixel-speech] svg'),null,'speech has no arrow geometry');
     assert.equal(doc.querySelector('[data-speech-avatar] > svg').getAttribute('width'),'48');
     assert.equal(doc.querySelector('[data-pixel-speech]').style.maxWidth,'min(220px, calc(100vw - 16px))');
     assert.equal(doc.querySelector('[data-pixel-speech]').style.position,'absolute','SSR fallback stays outside layout');
@@ -108,24 +107,20 @@ test('speech SSR escapes caller text, keeps the SVG ref contract and supplies a 
   } finally {dom.window.close();}
 });
 
-test('all four speech positions automatically point at the avatar in both themes',()=>{
-  for(const [position,path] of [
-    ['top','M0 0 6 6 12 0Z'],['bottom','M0 6 6 0 12 6Z'],
-    ['left','M0 0 6 6 0 12Z'],['right','M6 0 0 6 6 12Z'],
-  ])
+test('all four speech positions keep arrowless bubbles outside the avatar in both themes',()=>{
+  for(const position of ['top','bottom','left','right'])
     for(const theme of ['light','dark']){
       const html=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message:'Current task',animated:false,speechPosition:position,speechTheme:theme}));
       const dom=new JSDOM(html),doc=dom.window.document;
       try{
-        const root=doc.querySelector('[data-pixel-speaker]'),arrow=doc.querySelector('[data-speech-arrow]');
+        const root=doc.querySelector('[data-pixel-speaker]'),bubble=doc.querySelector('[data-pixel-speech]');
         assert.equal(root.dataset.speechPosition,position);assert.equal(root.dataset.speechTheme,theme);
         assert.equal(root.style.flexDirection,'','speech never changes the avatar layout');
         const axis=['top','bottom'].includes(position)?'left':'top';
-        assert.equal(arrow.style[axis],'50%');
-        assert.equal(arrow.querySelector('path').getAttribute('d'),path);
+        assert.equal(bubble.style[axis],'50%');
+        assert.equal(bubble.querySelector('svg'),null);
         assert.equal(root.style.getPropertyValue('--omni-speech-background'),theme==='light'?'#fff':'#000');
         assert.equal(root.style.getPropertyValue('--omni-speech-color'),theme==='light'?'#171717':'#fff');
-        assert(!/[CQ]/.test(arrow.querySelector('path').getAttribute('d')),'the rejected curved tail cannot return');
         assert(!doc.querySelector('[data-pixel-avatar]').hasAttribute('speechPosition'));
         assert(!doc.querySelector('[data-pixel-avatar]').hasAttribute('speechTheme'));
         assert(!doc.querySelector('[data-pixel-avatar]').hasAttribute('messageStream'));
@@ -149,11 +144,11 @@ test('floating placement honors all four sides, shifts at viewport edges and fli
   assert.equal(speechOverlayPlacement(atTop,bubble,viewport,'top',insets).side,'bottom');
   const atLeft={...anchor,left:0,right:48};
   const shifted=speechOverlayPlacement(atLeft,bubble,viewport,'top',insets);
-  assert.equal(shifted.x,8);assert(shifted.arrowX>=18);
+  assert.equal(shifted.x,8);
 });
 
 test('floating bubbles share observers and scroll listeners and release pending layout work',()=>{
-  const dom=new JSDOM('<span id="a"></span><span id="b"></span><span id="x"><svg data-speech-arrow><path/></svg></span><span id="y"><svg data-speech-arrow><path/></svg></span>',{pretendToBeVisual:true});
+  const dom=new JSDOM('<span id="a"></span><span id="b"></span><span id="x"></span><span id="y"></span>',{pretendToBeVisual:true});
   const win=dom.window,doc=win.document,frames=new Map(),resizeObservers=[],visibilityObservers=[];
   let next=0,hidden=false;
   Object.defineProperty(doc,'hidden',{get:()=>hidden});
