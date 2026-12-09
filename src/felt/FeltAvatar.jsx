@@ -16,8 +16,8 @@ export const FeltAvatar = memo(function FeltAvatar({ avatar, index = 0, size = 9
     width: geometry.bounds.right - geometry.bounds.left + 48,
     height: geometry.bounds.bottom - geometry.bounds.top + 48 };
   const translate = `translate(${200 - geometry.center[0]} ${200 - geometry.center[1]})`;
-  return <svg xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" width={size} height={size} viewBox="0 0 400 400"
-    role="img" aria-label={`${avatar.name}, felt avatar`} data-felt-avatar={avatar.id} data-felt-index={index}>
+  return <svg xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" width={size} height={size} viewBox="0 0 400 400" overflow="visible"
+    role="img" aria-label={`${avatar.name}, felt avatar`} data-felt-avatar={avatar.id} data-felt-index={index} data-felt-ground={geometry.bounds.bottom}>
     <defs>
       <path id={`${id}-shape`} d={geometry.path} fillRule="evenodd" clipRule="evenodd" />
       <clipPath id={`${id}-clip`}><use href={`#${id}-shape`} xlinkHref={`#${id}-shape`} /></clipPath>
@@ -42,7 +42,7 @@ export const FeltAvatar = memo(function FeltAvatar({ avatar, index = 0, size = 9
         <feDisplacementMap in="surface" in2="edge-grain" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="fluffy-surface" />
         <feGaussianBlur in="fluffy-surface" stdDeviation="0.3" />
       </filter>
-      <filter id={`${id}-soft`} x="-12%" y="-12%" width="124%" height="124%"><feGaussianBlur stdDeviation="2.2" /></filter>
+      <filter id={`${id}-soft`} x="-12%" y="-12%" width="124%" height="124%"><feGaussianBlur stdDeviation="1.6" /></filter>
       <filter id={`${id}-fuzz`} x="-12%" y="-12%" width="124%" height="124%"><feGaussianBlur stdDeviation="0.8" /></filter>
       <filter id={`${id}-tint`} colorInterpolationFilters="sRGB">
         {/* Multiply the original luminance by the pastel hue, preserving the
@@ -67,15 +67,19 @@ export const FeltAvatar = memo(function FeltAvatar({ avatar, index = 0, size = 9
         <feComposite in="light" in2="inner-light" operator="in" result="round-light" />
         <feMerge><feMergeNode in="round-shadow" /><feMergeNode in="round-light" /></feMerge>
       </filter>
-      <radialGradient id={`${id}-bead`} cx="32%" cy="23%" r="83%">
-        <stop stopColor="#696471" /><stop offset="0.23" stopColor="#393340" />
-        <stop offset="0.58" stopColor="#15121b" /><stop offset="0.88" stopColor="#08070d" />
-        <stop offset="1" stopColor="#2c2535" />
+      <radialGradient id={`${id}-bead`} cx="68%" cy="23%" r="86%">
+        <stop stopColor="#28252d" /><stop offset="0.28" stopColor="#141117" />
+        <stop offset="0.65" stopColor="#070609" /><stop offset="0.92" stopColor="#020204" />
+        <stop offset="1" stopColor="#100e12" />
       </radialGradient>
-      <radialGradient id={`${id}-gloss`} cx="30%" cy="22%" r="49%">
-        <stop stopColor="#ffffff" stopOpacity="0.75" />
-        <stop offset="0.24" stopColor="#ffffff" stopOpacity="0.30" />
-        <stop offset="0.68" stopColor="#ffffff" stopOpacity="0.02" />
+      {/* A compact, oblong upper-right reflection, matching the toy reference.
+          Keep the rest of the bead black instead of washing it in gray. */}
+      <radialGradient id={`${id}-gloss`} cx="72%" cy="24%" r="48%"
+        gradientTransform="translate(.72 .24) rotate(-30) scale(.42 .76) translate(-.72 -.24)">
+        <stop stopColor="#ffffff" stopOpacity="0.98" />
+        <stop offset="0.36" stopColor="#ffffff" stopOpacity="0.92" />
+        <stop offset="0.68" stopColor="#ffffff" stopOpacity="0.55" />
+        <stop offset="0.86" stopColor="#ffffff" stopOpacity="0.16" />
         <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
       </radialGradient>
       <filter id={`${id}-bead-shadow`} x="-30%" y="-70%" width="160%" height="240%" colorInterpolationFilters="sRGB">
@@ -87,16 +91,16 @@ export const FeltAvatar = memo(function FeltAvatar({ avatar, index = 0, size = 9
       </filter>
       <pattern id={`${id}-fibers`} {...textureBox} patternUnits="userSpaceOnUse"
         viewBox="0 0 1024 1024" preserveAspectRatio="none">
-        <image href={fleeceTexture} xlinkHref={fleeceTexture} width="1024" height="1024" />
+        <image href={fleeceTexture} xlinkHref={fleeceTexture} width="1024" height="1024" preserveAspectRatio="none" />
       </pattern>
     </defs>
     <g transform={translate}>
       <g data-felt-puppet="" transform={eyes.body || 'matrix(1 0 0 1 0 0)'}>
         <g data-felt-body="">
-          <use href={`#${id}-shape`} xlinkHref={`#${id}-shape`} fill={`url(#${id}-undercoat)`} stroke={`url(#${id}-undercoat)`} strokeWidth="8" filter={`url(#${id}-soft)`} />
+          <use href={`#${id}-shape`} xlinkHref={`#${id}-shape`} fill={`url(#${id}-undercoat)`} stroke={`url(#${id}-undercoat)`} strokeWidth="2" opacity="0.7" filter={`url(#${id}-soft)`} />
           <g filter={`url(#${id}-fuzz)`}>
-            <path d={fringe} fill="none" stroke={feltColor(color, 0.06)} strokeWidth="1.25" opacity="0.60" strokeLinecap="round" />
-            <path d={stray} fill="none" stroke={feltColor(color, -0.18)} strokeWidth="1.05" opacity="0.52" strokeLinecap="round" />
+            <path d={fringe} fill="none" stroke={feltColor(color, 0.06)} strokeWidth="1" opacity="0.48" strokeLinecap="round" />
+            <path d={stray} fill="none" stroke={feltColor(color, -0.18)} strokeWidth="0.8" opacity="0.38" strokeLinecap="round" />
           </g>
           <use href={`#${id}-shape`} xlinkHref={`#${id}-shape`} fill={`url(#${id}-color)`} filter={`url(#${id}-nap)`} />
           <use href={`#${id}-shape`} xlinkHref={`#${id}-shape`} fill={`url(#${id}-fibers)`} filter={`url(#${id}-tint)`} data-felt-texture="long-white-fur" />

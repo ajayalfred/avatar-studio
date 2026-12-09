@@ -10,6 +10,7 @@ import { feltGeometry } from '../src/felt/geometry.js';
 import { FELT_EXPRESSIONS, feltEyePose } from '../src/felt/eyes.js';
 import { bindFeltGallery } from '../src/felt/controller.js';
 import { FELT_CAST } from '../src/felt/cast.js';
+import { feltMotionPose } from '../src/felt/motion.js';
 
 function inside([x, y], polygon) {
   let hit = false;
@@ -19,6 +20,42 @@ function inside([x, y], polygon) {
   }
   return hit;
 }
+
+test('Felt wink closes and releases within 300ms without closing the other eye', () => {
+  const height = eye => {
+    const ys = eye.match(/-?\d+(?:\.\d+)?/g).map(Number).filter((_, i) => i % 2 === 1);
+    return Math.max(...ys) - Math.min(...ys);
+  };
+  for (const start of [0.45, 5.65]) {
+    const at = offset => feltEyePose({ time: start + offset, index: 0,
+      expression: 'wink', gaze: [0, 0], blink: 0 });
+    const open = at(0), closing = at(0.04), closed = at(0.09), reopening = at(0.23), released = at(0.30);
+    assert(height(closing.eyes[1]) < height(open.eyes[1]), 'closure starts promptly');
+    assert(height(closed.eyes[1]) <= 8, 'the right eye reaches its straight slit');
+    assert(height(reopening.eyes[1]) > height(closed.eyes[1]), 'release is already underway before 250ms');
+    assert.deepEqual(released.eyes, open.eyes, 'both eyes are fully open within 300ms, on repeated cycles too');
+    assert.equal(closed.eyes[0], open.eyes[0], 'the left eye stays full-sized');
+    assert.deepEqual(closed.gloss, [1, 0], 'only the closed eye loses its reflection');
+  }
+});
+
+test('Felt bodies stay front-facing through every expression while eyes and soft vertical motion continue', () => {
+  for (const { avatar, index } of FELT_CAST) {
+    const ground = feltGeometry(avatar).bounds.bottom;
+    for (let time = 0; time < 47; time += .2) {
+      const pose = feltMotionPose({ index, time, ground });
+      const [a, b, c, d, x, y] = pose.body.slice(7, -1).split(' ').map(Number);
+      assert([a, b, c, d, x, y].every(Number.isFinite));
+      assert(a > 0 && d > 0, `${avatar.name}: the body never flips`);
+      assert.equal(b, 0, 'no body roll'); assert.equal(c, 0, 'no body shear or turn');
+      assert.equal(x, 0, 'no sideways body orbit');
+    }
+    const at = gaze => feltMotionPose({ time: 1, index, ground, gaze });
+    assert.equal(at([-.17, -.05]).body, at([.17, .08]).body, 'eye turns never rotate or narrow the body');
+    assert.notDeepEqual(at([-.17, -.05]).eyes, at([.17, .08]).eyes, 'gaze stays expressive');
+    assert.equal(feltMotionPose({ time: 20, index, ground, reduced: true }).body, 'matrix(1 0 0 1 0 0)');
+  }
+});
 
 test('Felt renders 24 distinct eyes-only avatars, excluding Orbit and preserving the canonical cast', async () => {
   const original = JSON.stringify(catalog);

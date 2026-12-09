@@ -11,8 +11,9 @@ import catalog from '../src/avatar/catalog.generated.json' with { type: 'json' }
 import { FELT_EXPRESSIONS } from '../src/felt/eyes.js';
 import { feltMotionPose } from '../src/felt/motion.js';
 import { FELT_CAST } from '../src/felt/cast.js';
+import { feltGeometry } from '../src/felt/geometry.js';
 
-const output = process.argv[2] || 'outputs/felt/v7-stuffed-motion';
+const output = process.argv[2] || 'outputs/felt/v10-front-facing';
 await mkdir(output, { recursive: true });
 await mkdir('work', { recursive: true });
 const scratch = await mkdtemp(path.resolve('work/felt-preview-'));
@@ -41,7 +42,7 @@ try {
       '-frames:v', '1', '-update', '1', filename + '.png'], { stdio: 'pipe' });
     if (!quiet) console.log(filename + '.png');
   }
-  if (!process.argv.includes('--motion-only')) {
+  if (!process.argv.includes('--motion-only') && !process.argv.includes('--edges-only')) {
   for (const [theme, background, ink] of [['dark', '#1c1c1c', '#c7c7c7'], ['light', '#f7f7f7', '#666666']]) {
     for (const [size, columns] of [[48, 5], [96, 7], [160, 5]]) {
       const column = size + (size === 48 ? 32 : size === 96 ? 80 : 60), row = size === 48 ? 82 : size + 47;
@@ -77,6 +78,20 @@ try {
       feltMotionPose({ reduced: true, expression: 'default', strength: 1, blink }), `blink-${column}`) +
       `<text x="${column * 150 + 75}" y="170" fill="#bdbdbd" text-anchor="middle" font-family="sans-serif" font-size="11">${['Open pill', 'Closing', 'Closed slit'][column]}</text>`).join(''));
   }
+  if (process.argv.includes('--edges-only')) {
+    const examples = ['cloud', 'squircle', 'starfish'];
+    for (const [theme, background, ink] of [['dark', '#1c1c1c', '#bdbdbd'], ['light', '#f7f7f7', '#555']]) {
+      for (const size of [96, 240]) {
+        const column = size + 24;
+        const content = examples.map((id, i) => {
+          const avatar = catalog.avatars.find(avatar => avatar.id === id), index = catalog.avatars.indexOf(avatar);
+          return tile(avatar, index, size, i * column + 12, 4, feltMotionPose({ reduced: true }), `edge-${i}`) +
+            `<text x="${i * column + column / 2}" y="${size + 24}" fill="${ink}" text-anchor="middle" font-family="sans-serif" font-size="11">${avatar.name}</text>`;
+        }).join('');
+        await render(`edges-${theme}-${size}`, column * examples.length, size + 40, background, content);
+      }
+    }
+  }
   if (process.argv.includes('--motion') || process.argv.includes('--motion-only')) {
     await mkdir(path.join(output, 'motion-frames'), { recursive: true });
     const examples = [['starfish', 'curious'], ['four-petal-flower', 'look'], ['cloud', 'thinking']];
@@ -85,7 +100,7 @@ try {
       const content = examples.map(([id, expression], column) => {
         const index = catalog.avatars.findIndex(avatar => avatar.id === id), avatar = catalog.avatars[index];
         return tile(avatar, index, 128, 16 + column * 160, 12,
-          feltMotionPose({ time: frame / fps, index, expression, strength: 1 }), `motion-${column}`) +
+          feltMotionPose({ time: frame / fps, index, expression, ground: feltGeometry(avatar).bounds.bottom }), `motion-${column}`) +
           `<text x="${column * 160 + 80}" y="164" fill="#bdbdbd" text-anchor="middle" font-family="sans-serif" font-size="11">${avatar.name} · ${expression}</text>`;
       }).join('');
       await render(`motion-frames/frame-${String(frame).padStart(3, '0')}`, 480, 180, '#1c1c1c', content, true);

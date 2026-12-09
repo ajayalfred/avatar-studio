@@ -194,9 +194,14 @@ Glossy black pill-shaped eyes carry all nine expressions, independent blinks
 and gaze that curves around an invisible sphere. Closed eyes become straight,
 round-ended horizontal slits, including Happy and Wink; they never arch into
 crescents. Broad, soft highlights and shading give the bodies a little stuffed
-volume. Gentle body turns, tilts and settling follow the gaze after a short
-delay, with one gallery clock driving both the body and eyes. Playback
-pauses offscreen or on hidden pages and becomes still for reduced motion.
+volume. Eyes carry a compact, bright upper-right reflection over a near-black
+bead. Wink closes in 75ms, holds for 85ms and reopens in 130ms; the paired
+150ms blink is unchanged. Expressions enter in 180ms and glances take 230ms.
+Bodies stay front-facing, with soft vertical breathing, small springs and
+axis-aligned squash/stretch. Eye gaze stays expressive. A thin translucent
+undercoat and finer fringe blend the edge into the fur. One gallery clock
+drives body and eyes, pauses offscreen or on hidden pages, and becomes still
+for reduced motion.
 Sources live in `src/felt/`; the original Flat 2D artwork and material remain
 independent of this study.
 

@@ -1,6 +1,7 @@
 // Eyes-only reinterpretations of every Flat 2D facial expression. Each eye is
 // projected onto an invisible sphere; turning changes its contour, not just x/y.
 export const FELT_EXPRESSIONS = ['look', 'happy', 'curious', 'focused', 'thinking', 'wink', 'aha', 'listening', 'reassure'];
+export const FELT_EXPRESSION_SECONDS = 5.2;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const ease = value => value * value * (3 - 2 * value);
 const mix = (a, b, t) => a + (b - a) * t;
@@ -25,10 +26,10 @@ function targetGaze(expression, t, phase) {
   if (expression === 'focused') return [0.10 * Math.sin(t * 1.1), -0.05];
   if (expression === 'listening') return [-0.08, 0.018 * Math.sin(t * 2)];
   if (expression === 'aha') return [0, 0.035];
-  // Slow glance, pause, then another direction, with soft spherical travel.
+  // A 230ms spherical glance followed by a hold, rather than a slow creep.
   const stops = [[0, 0], [0.17, -0.04], [0.02, 0.08], [-0.16, -0.05], [0, 0]];
-  const progress = (t / 3.3 + phase) % stops.length;
-  const index = Math.floor(progress), fraction = ease(clamp((progress % 1) / 0.32, 0, 1));
+  const progress = (t / 1.25 + phase) % stops.length;
+  const index = Math.floor(progress), fraction = ease(clamp((progress % 1) / 0.184, 0, 1));
   return stops[index].map((value, axis) => mix(value, stops[(index + 1) % stops.length][axis], fraction));
 }
 
@@ -41,16 +42,22 @@ function project(x, y, yaw, pitch) {
 
 export function feltFaceState({ time = 0, index = 0, expression, strength, gaze, blink, reduced = false } = {}) {
   const phase = (index * 0.61803398875) % 1;
-  const local = time + phase * 8;
-  const progress = local % 8;
-  const current = expression || FELT_EXPRESSIONS[(Math.floor(local / 8) + index * 4) % FELT_EXPRESSIONS.length];
-  const weight = strength ?? (reduced ? 0 : ease(clamp((progress - 0.9) / 0.75, 0, 1)) * (1 - ease(clamp((progress - 5.6) / 0.9, 0, 1))));
+  const local = time + phase * FELT_EXPRESSION_SECONDS;
+  const progress = local % FELT_EXPRESSION_SECONDS;
+  const age = progress - 0.45;
+  const current = expression || FELT_EXPRESSIONS[(Math.floor(local / FELT_EXPRESSION_SECONDS) + index * 4) % FELT_EXPRESSIONS.length];
+  // Wink: 75ms close, 85ms hold, 130ms reopen. Never inherit the several-
+  // second hold that lets a listening/thinking expression read clearly.
+  const envelope = current === 'wink'
+    ? ease(clamp(age / 0.075, 0, 1)) * (1 - ease(clamp((age - 0.16) / 0.13, 0, 1)))
+    : ease(clamp(age / 0.18, 0, 1)) * (1 - ease(clamp((age - 3.2) / 0.24, 0, 1)));
+  const weight = strength ?? (reduced ? 0 : envelope);
   const restGaze = targetGaze('look', time, phase);
   const moodGaze = targetGaze(current, time, phase);
   const [yaw, pitch] = reduced ? [0, 0] : gaze || restGaze.map((value, axis) => mix(value, moodGaze[axis], weight));
   const blinkPhase = (time + phase * 2.8) % (2.55 + phase * 0.8);
   const close = blink ?? (reduced || blinkPhase > 0.15 ? 0 : Math.sin(blinkPhase / 0.15 * Math.PI) ** 2);
-  return { current, weight, yaw, pitch, close, phase };
+  return { current, weight, yaw, pitch, close, phase, age };
 }
 
 export function feltEyePose(options = {}) {

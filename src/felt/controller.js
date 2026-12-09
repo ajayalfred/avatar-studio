@@ -6,14 +6,15 @@ export function bindFeltGallery(root) {
   const media = host.matchMedia('(prefers-reduced-motion: reduce)');
   const entries = [...root.querySelectorAll('[data-felt-avatar]')].map(svg => ({
     svg, eyes: [...svg.querySelectorAll('[data-felt-eye]')], gloss: [...svg.querySelectorAll('[data-felt-eye-gloss]')],
-    puppet: svg.querySelector('[data-felt-puppet]'), index: Number(svg.dataset.feltIndex), visible: true, elapsed: 0,
+    puppet: svg.querySelector('[data-felt-puppet]'), index: Number(svg.dataset.feltIndex),
+    ground: Number(svg.dataset.feltGround ?? 125), visible: true, elapsed: 0,
   }));
   const bySvg = new Map(entries.map(entry => [entry.svg, entry]));
   let raf = null, previous = null, destroyed = false;
   function paint() {
     for (const entry of entries) {
       if (!entry.visible) continue;
-      const pose = feltMotionPose({ time: entry.elapsed / 1000, index: entry.index, reduced: media.matches });
+      const pose = feltMotionPose({ time: entry.elapsed / 1000, index: entry.index, ground: entry.ground, reduced: media.matches });
       entry.eyes.forEach((eye, i) => eye.setAttribute('d', pose.eyes[i]));
       entry.gloss.forEach((eye, i) => {
         eye.setAttribute('d', pose.eyes[i]);

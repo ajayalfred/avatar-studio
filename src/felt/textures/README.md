@@ -14,7 +14,9 @@ fibers complete the silhouette, shaded toward the same top-left light. The Felt
 gallery omits Orbit; the other24 avatars have compact pill-shaped eyes with
 glossy bead shading. Closed expressions
 use round-ended straight slits. Broad volume shading adds a little stuffed
-loft; body turns and tilts follow the gaze while retaining the top-left light.
+loft. Bodies stay front-facing with vertical breathing and soft squash/stretch;
+only the eyes turn with the gaze. A thin translucent undercoat and finer,
+lower-contrast fringe soften the edge while retaining the top-left light.
 
 ```sh
 python3.12 scripts/prepare-fur-swatch.py /path/to/user-supplied-swatch.png

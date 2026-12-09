@@ -1,29 +1,50 @@
 import { feltEyePose, feltFaceState } from './eyes.js';
 
 const round = value => Number(value.toFixed(5));
+const ease = value => value * value * (3 - 2 * value);
 
-// An orthographic spherical rig: eyes lead a glance and the stuffed body
-// follows a quarter-second later, with subtle pitch, roll and soft settling.
+// Front-facing softness only: seconds, vertical lift, Y stretch, overall size.
+// Gaze belongs to the eyes; the body has no yaw, pitch, roll or shear channel.
+const TRACKS = {
+  curious: [[0, 0, 1, 1], [.28, -3, 1.02, 1.035], [1.15, -3, 1.02, 1.035],
+    [1.42, 1, .98, 1.01], [1.8, 0, 1, 1]],
+  happy: [[0, 0, 1, 1], [.14, 0, .89, 1], [.32, -25, 1.09, 1],
+    [.52, -7, 1.02, 1], [.65, 0, .90, 1], [.84, -16, 1.065, 1],
+    [1.08, 0, .94, 1], [1.28, -4, 1.025, 1], [1.55, 0, 1, 1]],
+  thinking: [[0, 0, 1, 1], [.3, -2, 1.015, 1], [1, -2, 1.015, 1],
+    [1.25, 1, .985, 1], [1.7, 0, 1, 1]],
+  focused: [[0, 0, 1, 1], [.3, -3, 1.015, 1.045], [1.8, -3, 1.015, 1.045],
+    [2.1, 1, .985, 1.01], [2.45, 0, 1, 1]],
+  wink: [[0, 0, 1, 1], [.08, 1, .97, 1], [.2, -2, 1.025, 1],
+    [.38, 0, .985, 1], [.56, 0, 1, 1]],
+  aha: [[0, 0, 1, 1], [.13, 0, .90, 1], [.32, -23, 1.10, 1.035],
+    [.56, -11, 1.035, 1.035], [.77, 0, .94, 1], [.99, -4, 1.03, 1],
+    [1.27, 0, 1, 1]],
+  listening: [[0, 0, 1, 1], [.3, -2, 1.015, 1.02], [.78, -2, 1.015, 1.02],
+    [.94, 2, .965, 1.02], [1.13, -2, 1.02, 1.02], [1.67, -2, 1.02, 1.02],
+    [1.85, 1, .98, 1.01], [2.06, -1, 1.01, 1.01], [2.55, 0, 1, 1]],
+  reassure: [[0, 0, 1, 1], [.2, 3, .96, 1], [.43, -3, 1.025, 1],
+    [.72, 2, .975, 1], [.96, -2, 1.015, 1], [1.25, 1, .99, 1], [1.55, 0, 1, 1]],
+};
+
+function gesture(current, age) {
+  const track = TRACKS[current];
+  if (!track || age <= 0 || age >= track.at(-1)[0]) return [0, 1, 1];
+  const index = track.findIndex(stop => stop[0] >= age);
+  const a = track[index - 1], b = track[index];
+  const weight = ease((age - a[0]) / (b[0] - a[0]));
+  return a.slice(1).map((value, i) => value + (b[i + 1] - value) * weight);
+}
+
 export function feltMotionPose(options = {}) {
   const face = feltEyePose(options);
   if (options.reduced) return { ...face, body: 'matrix(1 0 0 1 0 0)' };
-  const { time = 0 } = options;
-  const target = feltFaceState({ ...options, time: Math.max(0, time - 0.26) });
-  const phase = target.phase * Math.PI * 2;
-  const mood = name => target.current === name ? target.weight : 0;
-  const breath = Math.sin(time * 1.05 + phase);
-  const yaw = target.yaw * 1.15 + Math.sin(time * 0.74 + phase) * 0.028;
-  const pitch = target.pitch * 0.85 + Math.sin(time * 0.83 + phase) * 0.025;
-  const roll = (-target.yaw * 15 + mood('curious') * Math.sin(time * 0.85 + phase) * 4.5
-    + mood('happy') * Math.sin(time * 1.65 + phase) * 2.8 - mood('thinking') * 2.6
-    + mood('listening') * 2.4) * Math.PI / 180;
-  const squash = 1 + breath * 0.005;
-  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const cr = Math.cos(roll), sr = Math.sin(roll);
-  const a = (cr * cy - sr * sp * sy) / squash;
-  const b = (sr * cy + cr * sp * sy) / squash;
-  const c = -sr * cp * squash, d = cr * cp * squash;
-  const x = Math.sin(yaw) * 25;
-  const y = Math.sin(pitch) * 18 - breath * 2.1 - mood('aha') * 4;
-  return { ...face, body: `matrix(${[a, b, c, d, x, y].map(round).join(' ')})` };
+  const { time = 0, ground = 125 } = options;
+  const target = feltFaceState({ ...options, time: Math.max(0, time - .10) });
+  const [lift, stretch, size] = gesture(target.current, target.age);
+  const breath = Math.sin(time * 2.1 + target.phase * Math.PI * 2);
+  const softStretch = stretch + breath * .007;
+  const sx = size / Math.sqrt(softStretch), sy = size * softStretch;
+  const y = lift - breath * 1.6 + ground * (1 - sy);
+  return { ...face, body: `matrix(${[sx, 0, 0, sy, 0, y].map(round).join(' ')})` };
 }
