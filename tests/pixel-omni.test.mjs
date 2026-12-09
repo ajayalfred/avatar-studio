@@ -221,8 +221,8 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       assert.fail('Pixel view did not settle');
     };
     await settle(() => document.querySelectorAll('.pixel-omni-card').length === 101 && document.querySelector('h2').textContent === 'Otto');
-    assert.equal(document.querySelector('[aria-label="48 pixels"]').getAttribute('aria-checked'), 'true', 'Pixel Omni starts at 48px');
-    assert([...document.querySelectorAll('.pixel-omni-card svg')].every(svg => svg.getAttribute('width') === '48'), 'all gallery avatars use the 48px default');
+    assert.equal(document.querySelector('[aria-label="40 pixels"]').getAttribute('aria-checked'), 'true', 'Pixel Omni starts at 40px');
+    assert([...document.querySelectorAll('.pixel-omni-card svg')].every(svg => svg.getAttribute('width') === '40'), 'all gallery avatars use the 40px default');
     const flatGroup=document.querySelector('[aria-label="Flat 2D avatars"]');
     const groupNames=[...flatGroup.querySelectorAll('.pixel-omni-card-name')].map(node=>node.textContent);
     assert.deepEqual(groupNames,[...FLAT_PIXEL_AVATARS.map(icon=>icon.name),...FLAT_GROUP_CRITTERS.map(icon=>icon.name)],'curated critters follow the original cast in order');

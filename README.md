@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.4.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.6.5.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.4.tgz
+npm install ./vendor/omnitar-pixel-0.6.5.tgz
 ```
 
 ```tsx
@@ -147,7 +147,7 @@ the same optical sizing and centered framing. The120-seed sample collection
 has been removed; arbitrary seed generation remains available for Other critters.
 `src/pixel-omni/collections.js` records group membership and
 single-word character names; previous color/species names still work in search.
-Pixel Omni opens at 48px. Sixteen pixel silhouettes have clearer shape-specific
+Pixel Omni opens at 40px. Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
 previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
@@ -165,8 +165,8 @@ are centered inside the main cloud, excluding the trailing bubbles.
 Searching retains its white lens, avatar-colored rim and two-pixel diagonal
 handle. Processing uses the smaller spinner inside a warm-white circle.
 Reading retains its broad rectangular page without folded corners. Waiting for
-You uses the original compact native-pixel question panel, with two contrasting
-ink tones.
+You uses the compact native-pixel question panel, with its question centered
+and a thicker fine-grid stroke for 32px readability. Studio starts at 40px.
 The10 Lucide enterprise activities use matching Lucide icons converted to the
 native pixel grid, with dark strokes and borderless opaque paper backings.
 Fetching Data uses `database-arrow-up`, with a rising arrow; other icons select
@@ -212,7 +212,7 @@ previously revealed text never restarts. Speech uses regular 13px body text with
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.6.4 archive
+composition. Install the independently packaged `@omnitar/pixel`0.6.5 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

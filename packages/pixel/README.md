@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.4.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.6.5.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.4.tgz
+npm install ./vendor/omnitar-pixel-0.6.5.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,13 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Changes in 0.6.5
+
+Waiting for You centers its compact question mark within the panel and uses
+a thicker stroke at fine detail so it reads at 32px. Studio starts at 40px.
+The reusable component still defaults to 48px unless its caller supplies `size`.
+Speech previews remain off on page load.
 
 ## Changes in 0.6.4
 
