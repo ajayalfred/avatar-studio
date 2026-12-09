@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.2.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.6.3.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.2.tgz
+npm install ./vendor/omnitar-pixel-0.6.3.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,13 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Changes in 0.6.3
+
+Waiting for You restores a prominent standalone question mark on its opaque
+paper backing. Its separated dot alternates dark ink tones; the surrounding
+message-circle outline is removed. The `waiting` scene ID and all props stay
+the same.
 
 ## Changes in 0.6.2
 

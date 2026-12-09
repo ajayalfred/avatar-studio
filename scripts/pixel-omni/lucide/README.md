@@ -15,7 +15,7 @@ Reading, Searching, Thinking and Processing retain their established artwork.
 | Connecting | `link` | Bring the chain halves together, reveal the connecting bridge, hold, then separate. |
 | Paused | `pause` | Steady filled bars; compact vertical layout. |
 | Stopped | `square` | Steady filled square. |
-| Waiting for You | `message-circle-question-mark` | Keep the question visible; pulse its dot. |
+| Waiting for You | `message-circle-question-mark` (question only) | Enlarge the question, omit the outer circle, and alternate the separated dot between dark ink tones. |
 
 `icons/` contains unmodified SVGs downloaded from the official
 [Lucide repository](https://github.com/lucide-icons/lucide). `source.json` pins
@@ -30,7 +30,9 @@ resolution, then emits opaque whole pixels on the12/9/7-cell object grids.
 All animation transforms apply before this final quantization. Paused/Stopped
 use filled source shapes. At the coarsest detail, the calendar omits its middle
 date column to leave room between marks. The database arrow is enlarged to
-remain legible. The source SVGs themselves remain unchanged.
+remain legible. Waiting uses only the question hook from its source SVG, enlarged
+to fill the object region. Its stem and dot snap to the native grid with a clear
+paper row between them at every detail. The source SVGs themselves remain unchanged.
 
 The white space behind an icon is a borderless warm-paper plate with clipped
 corner cells. It covers the avatar beneath the entire icon, including its

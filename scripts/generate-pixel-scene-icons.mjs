@@ -20,7 +20,7 @@ const definitions = {
   connecting: ['link', 'The two chain halves approach, join, hold the connection, then separate.'],
   paused: ['pause', 'Steady filled pause bars.'],
   stopped: ['square', 'A steady filled stop square.'],
-  waiting: ['message-circle-question-mark', 'The question stays visible; its dot gently pulses.'],
+  waiting: ['message-circle-question-mark', 'An enlarged question mark stays visible without the message-circle outline; its dot alternates dark ink tones.'],
 };
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const svgs = {}, paths = {}, sourceHashes = {};
@@ -80,8 +80,12 @@ function element(action, part, phase, size) {
   } else if (action === 'stopped') {
     transform = 'translate(12 12) scale(.55) translate(-12 -12)';
     fill = '#000'; stroke = 'none';
-  } else if (action === 'waiting' && part === 2) {
-    accent(); extra = `stroke-width="${[2,2,4,4,2,2,2,2][phase]}"`;
+  } else if (action === 'waiting') {
+    // Give the question itself the full icon region, without a competing
+    // message-circle outline. Snap its dot separately below the hook so the
+    // two cannot merge when the seven-cell grid is rasterized.
+    if (part !== 1) return '';
+    extra = 'stroke-width="2.8"';
   }
   return `<g${transform ? ` transform="${transform}"` : ''} stroke="${stroke}" fill="${fill}" ${extra}>${source}</g>`;
 }
@@ -96,7 +100,8 @@ const height = cell * Math.ceil(tasks.length / columns);
 const fragments = tasks.map(({action,size,phase}, index) => {
   const x = index % columns * cell, y = Math.floor(index / columns) * cell;
   const stroke = size === 12 ? 2 : size === 9 ? 2.4 : 2.8;
-  return `<svg x="${x}" y="${y}" width="${size*magnify}" height="${size*magnify}" viewBox="-2 -2 28 28" fill="none" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(.2 .2)">${paths[definitions[action][0]].map((_,part)=>element(action,part,phase,size)).join('')}</g></svg>`;
+  const viewBox = action === 'waiting' ? '6 4 12 20' : '-2 -2 28 28';
+  return `<svg x="${x}" y="${y}" width="${size*magnify}" height="${size*magnify}" viewBox="${viewBox}" fill="none" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(.2 .2)">${paths[definitions[action][0]].map((_,part)=>element(action,part,phase,size)).join('')}</g></svg>`;
 });
 const sheet = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#fff"/>${fragments.join('')}</svg>`;
 const scratch = await mkdtemp(join(tmpdir(),'omni-lucide-'));
@@ -124,7 +129,14 @@ tasks.forEach(({action,size,phase},index) => {
     // A borderless paper plate is whitespace behind the icon, not another
     // outline box. Leave only its four outside corner pixels transparent.
     const corner = (x === 0 || x === size-1) && (y === 0 || y === size-1);
-    grid += covered >= .4 ? (accent > dark ? 'a' : 'i') : corner ? '.' : 'p';
+    let role = covered >= .4 ? (accent > dark ? 'a' : 'i') : corner ? '.' : 'p';
+    if (action === 'waiting') {
+      if (y >= size - 3) role = corner ? '.' : 'p';
+      const dot = size === 12 ? 2 : 1, left = Math.floor((size - dot) / 2), top = size - dot - 1;
+      if (x >= left && x < left + dot && y >= Math.floor(size / 2) && y <= top - 2) role = 'i';
+      if (x >= left && x < left + dot && y >= top && y < top + dot) role = phase < 4 ? 'i' : 'a';
+    }
+    grid += role;
   }
   (scenes[action].frames[size] ||= [])[phase] = grid;
 });
