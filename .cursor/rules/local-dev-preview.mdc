@@ -1,0 +1,39 @@
+---
+description: Preview this project's Arca dev server through the confirmed SSH port-forwarding command
+alwaysApply: true
+---
+
+# Local development previews from Arca
+
+This project runs on a remote Arca instance. The user's browser runs on their
+local machine, so a localhost preview requires an SSH tunnel. The user confirmed
+the following command works for this project:
+
+```sh
+arca ssh -N -L 5173:127.0.0.1:5173 isaac
+```
+
+- Whenever starting or restarting the dev server, provide the localhost preview
+  link and remind the user to run this command **in a terminal on their local
+  machine** if the tunnel is not already running. Keep that terminal open;
+  Ctrl+C closes the tunnel. Do not ask them to rediscover these steps.
+- `-N` is required: it opens only the SSH tunnel without executing a remote
+  command. Omitting it previously launched Claude Code and failed instead of
+  leaving a usable tunnel.
+- `isaac` is the user-confirmed Arca instance name. Keep using it for this
+  environment; if the instance changes, verify its actual name before replacing
+  it. Never invent a new instance name or create an instance just for a preview.
+- The app listens on remote port 5173. Reuse a healthy existing Vite server and
+  keep it running. When starting Vite, use port 5173 with strict port selection
+  (for example, `npx vite --host 127.0.0.1 --port 5173 --strictPort`) so the
+  tunnel and preview link continue to match. Existing package builds must be
+  available; this command starts Vite without regenerating artwork.
+- Link to `http://localhost:5173/#/pixel-omni` for Pixel Omni, or the requested
+  page's hash route. A private Arca IP is not a substitute for the working
+  localhost/tunnel workflow. Do not present a localhost link as reachable before
+  explaining the forwarding requirement.
+- Verify the remote server with a local HTTP request. Only the user can confirm
+  their local tunnel/browser works; do not claim that a remote HTTP 200 verifies
+  local reachability. Preserve the project's restriction on browser checks.
+- Keep this workflow project-local. It does not authorize Git delivery,
+  deployment, global SSH changes, or changes to other projects.

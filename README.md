@@ -140,20 +140,29 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 
 ## Run the Studio locally
 
-**Pixel Omni** shows one “All critters” gallery with a curated Flat 2D group: the25 named
+**Pixel Omni** shows a gallery with a curated Flat 2D group: the25 named
 avatars plus26 user-selected critters in the requested order. A divider separates
 these51 cards from50 other critters, including both hedgehogs. Both groups use
 the same optical sizing and centered framing. The120-seed sample collection
 has been removed; arbitrary seed generation remains available for Other critters.
 `src/pixel-omni/collections.js` records group membership and
-single-word character names; previous color/species names still work in search.
-Pixel Omni opens at 40px. Sixteen pixel silhouettes have clearer shape-specific
+single-word character names and original color/species aliases.
+Pixel Omni opens at40px and fixed16×16 detail. A full-height left panel holds
+the selected preview, with a centered heading, the avatar32px above vertical
+center and independent speech controls anchored at the bottom. The right gallery
+scrolls independently. On narrow screens the preview docks above the gallery.
+The sticky gallery toolbar puts Scene buttons in two rows with full labels;
+the second row aligns under Default and both row/button gaps are4px. Size and
+Tile background sit below. Size shows32/40/48 plus a chevron menu for24/64/96/128,
+with hover, click and keyboard support. Search, the All critters title, detail
+selector and download buttons are removed from Studio.
+ Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
 previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
 keep their original faces. Flat 2D tiles add one native pixel of padding per side.
 Default avatars blink independently every 2.5 seconds and otherwise stay still.
-The **Scene** row under Detail has15 enterprise activities in front of the default avatar:
+The gallery toolbar’s **Scene** control has15 enterprise activities in front of the default avatar:
 Reading, Searching, Thinking, Planning, Fetching Data, Analyzing, Writing,
 Designing, Testing, Evaluating, Connecting, Processing, Paused, Stopped and Waiting
 for You. Christmas adds a crown-fitted red Santa hat, narrower white trim and
@@ -182,28 +191,29 @@ Run `npm run check:pixel:contrast` after changing scene objects; it checks all
 gallery palettes, detail grids and eight motion phases.
 Every scene change uses a650ms pixel dissolve for foreground objects only:
 the outgoing object scatters and clears before the next reforms. The avatar
-stays visible and blinking throughout. The Transition control also offers a
-vertical Beam style. Both apply from Default, back to Default and between
-activities, with opaque object pixels and no object fades. Avatar layers retain
+stays visible and blinking throughout. Studio always uses Dissolve and has no
+transition selector; the package retains its optional Beam style. Transitions
+apply from Default, back to Default and between activities, with opaque object
+pixels and no object fades. Avatar layers retain
 their optical size and never dissolve or remount. Reduced motion shows static
 poses. Flat 2D avatars and critters share identical scene object geometry and
 motion; only their colors and portrait padding differ.
 
 Size choices are 24, 32, 40, 48, 64, 96 and 128px. The seeded generator retains its
-12 colors and arbitrary seeds. Search, backgrounds and
-SVG/PNG downloads work across collections; the labeled Tile background switch
-controls the pastel tiles and defaults off on page load. Avatar names use regular all-caps text and wrap
-inside their cells; exports capture the selected scene
-as a still. Open `#/pixel-omni` from the page menu. See
+12 colors and arbitrary seeds. The labeled Tile background switch controls
+the pastel tiles and defaults off on page load. Avatar names use regular all-caps
+text and wrap inside their cells. The reusable package retains16/12/8 detail
+and SVG/PNG export APIs; exports capture the selected scene as a still. Open `#/pixel-omni` from the page menu. See
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
 regeneration; the React studio and runtime live in `src/pixel-omni/`.
 
 The selected avatar also previews an optional floating speech bubble. Speech
-previews start off on page load for both the selected avatar and gallery. One
+previews start off on page load and apply only to the selected avatar. One
 Speech bubble position control selects Top, Right, Bottom or Left. Bubbles use
 a plain rounded container without arrows. Light theme uses white and dark text;
-dark theme uses black with white text. A Speech bubble button in the Scene row
-previews messages across both critter groups without changing card layout.
+dark theme uses black with white text. The left panel keeps the Speech bubble
+and Text shimmer switches, position selector and editable message. Scene choices
+contain no speech button, and the gallery previews no speech bubbles.
 
 The reusable `PixelOmniSpeech` export accepts caller-owned `message`,
 `messageStream`, `messageShimmer`, `messageMaxWidth`, `speechPosition` and

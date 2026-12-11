@@ -212,7 +212,7 @@ test('curated critters keep their seed artwork with single-word display names', 
   }
 });
 
-test('Pixel Omni displays all species and supports seed input, selection, detail, search and exports', async () => {
+test('Pixel Omni keeps both groups, fixed artwork detail, size menu and selected-avatar speech controls', async () => {
   const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost:5173/#/pixel-omni' });
   const previous = Object.fromEntries(['window', 'document', 'IS_REACT_ACT_ENVIRONMENT'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   Object.assign(globalThis, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });
@@ -233,7 +233,7 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
       assert.fail('Pixel view did not settle');
     };
     await settle(() => document.querySelectorAll('.pixel-omni-card').length === 101 && document.querySelector('h2').textContent === 'Otto');
-    assert.equal(document.querySelector('[aria-label="40 pixels"]').getAttribute('aria-checked'), 'true', 'Pixel Omni starts at 40px');
+    assert.equal(document.querySelector('[aria-label="40 pixels"]').getAttribute('aria-pressed'), 'true', 'Pixel Omni starts at 40px');
     assert([...document.querySelectorAll('.pixel-omni-card svg')].every(svg => svg.getAttribute('width') === '40'), 'all gallery avatars use the 40px default');
     const flatGroup=document.querySelector('[aria-label="Flat 2D avatars"]');
     const groupNames=[...flatGroup.querySelectorAll('.pixel-omni-card-name')].map(node=>node.textContent);
@@ -248,17 +248,48 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     for(const {seed} of FLAT_GROUP_CRITTERS)assert.equal(document.querySelector(`[aria-label="Other critters"] [data-pixel-avatar="${seed}"]`),null,'curated critters have no duplicate in the lower group');
     assert.equal(document.querySelector('[aria-label="All 25 Flat 2D avatars"]'),null);
     const flatHero = document.querySelector('.pixel-omni-hero svg');
-    assert.equal(document.querySelector('[aria-label="Dissolve"]').getAttribute('aria-checked'),'true','scattered-pixel dissolve is the initial transition');
-    assert.equal(flatHero.dataset.pixelTransition,'dissolve');
-    await act(async()=>document.querySelector('[aria-label="Beam"]').click());
-    assert.equal(document.querySelector('.pixel-omni-hero svg'),flatHero,'switching transition styles retains the live avatar');
-    assert([...document.querySelectorAll('[data-pixel-avatar]')].every(svg=>svg.dataset.pixelTransition==='beam'),'the transition style applies to both collections and the hero');
-    await act(async()=>document.querySelector('[aria-label="Dissolve"]').click());
-    const eye = flatHero.querySelector('[data-pixel-part="eye-left"]');
-    await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
-    assert.equal(document.querySelector('.pixel-omni-hero svg'), flatHero);
-    assert.equal(flatHero.querySelector('[data-pixel-part="eye-left"]'), eye, 'future animation owners remain mounted across detail changes');
-    assert.equal(flatHero.getAttribute('viewBox'), '0 0 16 16');
+    assert.equal(flatHero.dataset.pixelTransition, 'dissolve');
+    assert.equal(flatHero.getAttribute('viewBox'), '0 0 22 22', 'Studio keeps full 16-detail artwork');
+    for (const label of ['Scene transition', 'Pixel detail']) assert.equal(document.querySelector(`[aria-label="${label}"]`), null);
+    assert.equal(document.querySelector('input[type="search"]'), null);
+    assert.equal(document.querySelector('.pixel-omni-exports'), null);
+    const panel = document.querySelector('.pixel-omni-builder');
+    const toolbar = document.querySelector('.pixel-omni-gallery-toolbar');
+    assert.equal(document.querySelector('.pixel-omni-studio').firstElementChild, panel, 'preview precedes the gallery');
+    assert(toolbar.contains(document.querySelector('[aria-label="Scene"]')));
+    assert(toolbar.contains(document.querySelector('[aria-label="Pixel avatar display size"]')));
+    assert(toolbar.contains(document.querySelector('[aria-label="Tile background"]')));
+    const sceneButtons = [...document.querySelectorAll('[aria-label="Scene"] button')];
+    assert.deepEqual(sceneButtons.map(button => button.textContent), PIXEL_ACTIONS.map(item => item.label));
+    assert.equal(document.querySelector('[aria-label="Scene"] [aria-label="Speech bubble"]'), null);
+    const sizeTrigger = document.querySelector('.pixel-omni-size-trigger');
+    const sizeMenu = document.getElementById(sizeTrigger.getAttribute('aria-controls'));
+    assert(sizeMenu.hidden);
+    await act(async () => document.querySelector('.pixel-omni-size-overflow').dispatchEvent(new window.MouseEvent('pointerover', { bubbles: true })));
+    assert.equal(sizeMenu.hidden, false, 'hover opens extra sizes');
+    await act(async () => document.querySelector('.pixel-omni-size-picker').dispatchEvent(new window.MouseEvent('pointerout', { bubbles: true, relatedTarget: document.body })));
+    assert(sizeMenu.hidden, 'leaving a hover menu closes it');
+    await act(async () => sizeTrigger.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+    assert.equal(document.activeElement.textContent, '24 px');
+    await act(async () => document.activeElement.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+    assert.equal(document.activeElement.textContent, '64 px');
+    await act(async () => document.activeElement.click());
+    assert(sizeMenu.hidden);
+    assert.equal(document.activeElement, sizeTrigger);
+    assert.equal(sizeTrigger.textContent, '64', 'extra selected size stays visible');
+    assert([...document.querySelectorAll('.pixel-omni-card svg')].every(svg => svg.getAttribute('width') === '64'));
+    assert.equal(document.querySelector('.pixel-omni-hero svg'), flatHero, 'size changes retain the live preview');
+    await act(async () => sizeTrigger.click());
+    await act(async () => sizeTrigger.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    assert(sizeMenu.hidden);
+    await act(async () => sizeTrigger.click());
+    await act(async () => document.body.dispatchEvent(new window.Event('pointerdown', { bubbles: true })));
+    assert(sizeMenu.hidden, 'outside pointer closes the menu');
+    for (const size of [32, 40, 48]) {
+      await act(async () => document.querySelector(`[aria-label="${size} pixels"]`).click());
+      assert.equal(document.querySelector('.pixel-omni-card svg').getAttribute('width'), String(size));
+    }
+    assert.equal(sizeTrigger.textContent, '');
     await act(async () => document.querySelector('[aria-label="Orbit, pixel ring"]').click());
     assert.equal(document.querySelector('h2').textContent, 'Orbit');
     assert.equal(flatHero.dataset.pixelAvatar, 'flat:ring');
@@ -273,9 +304,7 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     assert(document.querySelector('[aria-label="Other critters"] [data-pixel-rest]').getAttribute('transform'),
       'Other critters render with their optical sizing and centering transform');
     const hero = document.querySelector('.pixel-omni-hero svg');
-    await act(async () => document.querySelector('[aria-label="12 × 12"]').click());
-    assert.equal(document.querySelector('.pixel-omni-hero svg'), hero, 'detail changes retain the SVG');
-    assert.equal(hero.getAttribute('viewBox'), '0 0 16 16');
+    assert.equal(hero.getAttribute('viewBox'), '0 0 20 20', 'Other critters also use 16-detail artwork');
     assert.equal(document.querySelector('[aria-label="120 seed samples"]'), null, 'the sample study is removed');
     assert.equal(document.querySelector('[aria-label="Pixel collection"]'), null, 'a single gallery needs no collection selector');
     assert.equal(document.querySelectorAll('.pixel-omni-card').length, 101, 'both retained groups remain available');
@@ -287,10 +316,6 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     };
     await act(async () => input(seed, 'hello'));
     await settle(() => document.querySelector('h2').textContent === 'yellow puffer');
-    const search = document.querySelector('input[type="search"]');
-    await act(async () => input(search, 'pink cat'));
-    assert.equal(document.querySelectorAll('.pixel-omni-card').length, 1);
-    assert.equal(document.querySelector('.pixel-omni-card svg').dataset.pixelAvatar, 'agent-87');
     const background = document.querySelector('[role="switch"][aria-label="Tile background"]');
     const backgroundHero = document.querySelector('.pixel-omni-hero svg');
     assert.equal(background.getAttribute('aria-checked'),'false','tile background starts off');
@@ -302,28 +327,21 @@ test('Pixel Omni displays all species and supports seed input, selection, detail
     assert.equal(background.getAttribute('aria-checked'),'false');
     assert.equal(document.querySelector('.pixel-omni-hero svg'),backgroundHero,'background switch retains the live avatar');
     assert.equal(document.querySelector('.pixel-omni-hero svg rect'), null);
-    const oldUrl = URL.createObjectURL, oldRevoke = URL.revokeObjectURL, oldClick = window.HTMLAnchorElement.prototype.click;
-    let download, blob;
-    URL.createObjectURL = value => { blob = value; return 'blob:pixel-download'; };
-    URL.revokeObjectURL = value => { assert.equal(value, 'blob:pixel-download'); };
-    window.HTMLAnchorElement.prototype.click = function () { download = this.download; };
-    try {
-      await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
-      assert.equal(download, 'hello-12.svg');
-      assert((await blob.text()).includes('<title>yellow puffer</title>'));
-      await act(async () => input(search, ''));
-      assert.equal(document.querySelectorAll('.pixel-omni-card').length, 101);
-      await act(async () => document.querySelector('[aria-label="Otto, pixel starfish"]').click());
-      assert.equal(document.querySelector('.pixel-omni-hero svg').getAttribute('viewBox'), '0 0 16 16', 'shared detail survives changing the selected group');
-      await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
-      assert.equal(download, 'pixel-otto-12.svg');
-      assert((await blob.text()).includes('<title>Otto</title>'));
-      await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent==='READING').click());
-      await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Download SVG').click());
-      assert.equal(download,'pixel-otto-reading-12.svg');
-      assert((await blob.text()).includes('#FFF5DF'),'action export includes the prominent document');
-      for(const size of [24,32,40]){await act(async()=>document.querySelector(`[aria-label="${size} pixels"]`).click());assert.equal(document.querySelector('.pixel-omni-card svg').getAttribute('width'),String(size));}
-    } finally { URL.createObjectURL = oldUrl; URL.revokeObjectURL = oldRevoke; window.HTMLAnchorElement.prototype.click = oldClick; }
+    await act(async () => document.querySelector('[aria-label="Otto, pixel starfish"]').click());
+    const speech = panel.querySelector('[aria-label="Speech bubble"]');
+    const speechHero = document.querySelector('.pixel-omni-hero svg');
+    assert.equal(speech.getAttribute('aria-checked'), 'false');
+    await act(async () => speech.click());
+    assert.equal(speech.getAttribute('aria-checked'), 'true');
+    assert(panel.querySelector('textarea'));
+    assert(panel.querySelector('[aria-label="Speech bubble position"]'));
+    assert.equal(document.querySelector('.pixel-omni-hero svg'), speechHero, 'speech keeps the live avatar mounted');
+    assert.equal(document.querySelectorAll('.pixel-omni-card').length, 101);
+    assert.equal(document.querySelectorAll('.pixel-omni-card textarea').length, 0);
+    await act(async () => speech.click());
+    assert.equal(panel.querySelector('textarea'), null);
+    assert.equal(document.querySelector('.pixel-omni-hero svg'), speechHero);
+    assert([...document.querySelectorAll('[data-pixel-avatar]')].every(svg => svg.dataset.pixelTransition === 'dissolve'));
   } finally {
     if (root) await act(async () => root.unmount());
     dom.window.close();
