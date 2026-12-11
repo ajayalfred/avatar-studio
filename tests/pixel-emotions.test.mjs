@@ -29,9 +29,11 @@ test('emotions preserve body silhouettes, default faces and blinks; Sleepy has a
       const frame = emotionPixelFrame(avatar, art, emotion.id, phase);
       assert.deepEqual(new Set(frame.pixels.map(p => `${p.x}:${p.y}`)), expected, `${avatar.name}/${detail}/${emotion.id} preserves every silhouette pixel`);
     }
-    const cue = sleepyPixelFrame(avatar, art, 4);
+    const cue = sleepyPixelFrame(avatar, art, 3);
     assert(cue.pixels.length > 14, 'the full Zzz appears during the loop');
     assert(cue.pixels.every(p => p.x >= 0 && p.x < art.tile && p.y >= 0 && p.y < art.tile));
+    assert(sleepyPixelFrame(avatar, art, 4).pixels.length < cue.pixels.length, 'letters shrink as they drift away');
+    assert.equal(sleepyPixelFrame(avatar, art, 6).pixels.length, 1, 'the last letter dwindles to one pixel');
     assert.equal(sleepyPixelFrame(avatar, art, 7).pixels.length, 0, 'the cue clears before looping');
   }
 });

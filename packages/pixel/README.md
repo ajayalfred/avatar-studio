@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.8.0.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.8.1.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.8.0.tgz
+npm install ./vendor/omnitar-pixel-0.8.1.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,12 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Changes in 0.8.1
+
+Sleepy’s Zzz starts farther right with a smaller first Z. The trailing letters
+get smaller as they drift up/right, dwindle to one pixel and clear before looping.
+All other expressions, scene objects and portrait artwork stay unchanged.
 
 ## Changes in 0.8.0
 

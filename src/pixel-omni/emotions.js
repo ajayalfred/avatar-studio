@@ -136,14 +136,18 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
 /** A separate unscaled foreground cue; it never moves the avatar or scene object. */
 export function sleepyPixelFrame(identity, art, phase = 3) {
   const step = (Math.floor(phase) % 8 + 8) % 8;
-  const count = [1, 1, 2, 3, 3, 3, 3, 0][step];
   const role = art.layers ? 'o' : 'O', pixels = [];
-  const glyphs = [['1111', '0010', '0100', '1111'], ['111', '010', '111'], ['111', '010', '111']];
-  const starts = [[art.tile - 11, 6], [art.tile - 7, 3], [art.tile - 3, 1]];
-  const rise = step >= 4 ? 1 : 0;
-  for (let letter = 0; letter < count; letter++) for (let y = 0; y < glyphs[letter].length; y++) for (let x = 0; x < glyphs[letter][y].length; x++) {
-    const px = starts[letter][0] + x, py = starts[letter][1] + y - rise;
-    if (glyphs[letter][y][x] === '1' && px >= 0 && px < art.tile && py >= 0 && py < art.tile) pixels.push({ x: px, y: py, role });
+  const shapes = [['111', '010', '111'], ['11', '01', '11'], ['11', '01'], ['1']];
+  const stages = [[0, -1, -1], [0, -1, -1], [0, 1, -1], [0, 1, 2], [1, 2, 3], [2, 3, -1], [3, -1, -1], [-1, -1, -1]][step];
+  const starts = [[art.tile - 9, 6], [art.tile - 5, 3], [art.tile - 2, 1]];
+  const rise = Math.floor(step / 2), drift = step >= 4 ? 1 : 0;
+  for (let letter = 0; letter < stages.length; letter++) {
+    if (stages[letter] < 0) continue;
+    const glyph = shapes[stages[letter]];
+    for (let y = 0; y < glyph.length; y++) for (let x = 0; x < glyph[y].length; x++) {
+      const px = starts[letter][0] + x + drift, py = starts[letter][1] + y - Math.max(0, rise - (letter ? 1 : 0));
+      if (glyph[y][x] === '1' && px >= 0 && px < art.tile && py >= 0 && py < art.tile) pixels.push({ x: px, y: py, role });
+    }
   }
   return { tile: art.tile, colors: identity.colors, pixels };
 }

@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.8.0.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.8.1.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.8.0.tgz
+npm install ./vendor/omnitar-pixel-0.8.1.tgz
 ```
 
 ```tsx
@@ -230,7 +230,7 @@ previously revealed text never restarts. Speech uses regular 13px body text with
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.8.0 archive
+composition. Install the independently packaged `@omnitar/pixel`0.8.1 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 
