@@ -34,7 +34,9 @@ for (const identity of identities) for (const detail of [16,12,8]) for (const ac
     if (action === 'christmas') {
       check(frame.pixels.some(p => p.role === '_santaRed') && frame.pixels.some(p => p.role === '_santaWhite') && frame.pixels.some(p => p.role === '_santaPomEdge'), context, 'cap, white trim and pom-pom edge must all remain visible');
       check(ratio(frame.colors._santaWhite, frame.colors._santaRed) >= 4.5, context, 'white trim must contrast with the red cap');
-      check(ratio(frame.colors._santaWhite, frame.colors._santaPomEdge) >= 4.5, context, 'pom-pom needs a visible edge on white backgrounds');
+      // User requested a softer decorative border; retain visible separation
+      // without applying the text/enterprise-glyph threshold to the trim.
+      check(ratio(frame.colors._santaWhite, frame.colors._santaPomEdge) >= 2, context, 'pom-pom needs a visible soft edge on white backgrounds');
       const positions = new Set();
       for (const p of frame.pixels) {
         check(/^#[0-9a-f]{6}$/i.test(frame.colors[p.role]), context, 'missing or translucent hat color');

@@ -2,7 +2,7 @@
 // or repainting the avatar underneath it.
 export const CHRISTMAS_COLORS = Object.freeze({
   _santaRed: '#D91F35', _santaShade: '#A9182D',
-  _santaWhite: '#FFFCF8', _santaTrim: '#D5DEE2', _santaPomEdge: '#5E6B7A',
+  _santaWhite: '#FFFCF8', _santaTrim: '#D5DEE2', _santaPomEdge: '#A5AEB9',
 });
 
 export function christmasPixelFrame(identity, art) {
