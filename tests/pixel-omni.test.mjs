@@ -255,12 +255,12 @@ test('Pixel Omni keeps both groups, fixed artwork detail, size menu and selected
     assert.equal(document.querySelector('.pixel-omni-exports'), null);
     const panel = document.querySelector('.pixel-omni-builder');
     const toolbar = document.querySelector('.pixel-omni-gallery-toolbar');
-    assert.equal(document.querySelector('.pixel-omni-studio').firstElementChild, panel, 'preview precedes the gallery');
+    assert.equal(document.querySelector('.pixel-omni-studio').lastElementChild, panel, 'preview follows the gallery');
     assert(toolbar.contains(document.querySelector('[aria-label="Scene"]')));
     assert(toolbar.contains(document.querySelector('[aria-label="Pixel avatar display size"]')));
     assert(toolbar.contains(document.querySelector('[aria-label="Tile background"]')));
     const sceneButtons = [...document.querySelectorAll('[aria-label="Scene"] button')];
-    assert.deepEqual(sceneButtons.map(button => button.textContent), PIXEL_ACTIONS.map(item => item.label));
+    assert.deepEqual(sceneButtons.map(button => button.getAttribute('aria-label')), PIXEL_ACTIONS.map(item => item.label));
     assert.equal(document.querySelector('[aria-label="Scene"] [aria-label="Speech bubble"]'), null);
     const sizeTrigger = document.querySelector('.pixel-omni-size-trigger');
     const sizeMenu = document.getElementById(sizeTrigger.getAttribute('aria-controls'));
@@ -294,10 +294,20 @@ test('Pixel Omni keeps both groups, fixed artwork detail, size menu and selected
     assert.equal(document.querySelector('h2').textContent, 'Orbit');
     assert.equal(flatHero.dataset.pixelAvatar, 'flat:ring');
     for(const item of PIXEL_ACTIONS){
-      await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent===item.label).click());
+      await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.getAttribute('aria-label')===item.label).click());
       assert.equal(document.querySelectorAll(`[data-pixel-state="${item.id}"]`).length,102,`${item.label} applies to the selected avatar and all101 gallery avatars`);
     }
     await act(async()=>[...document.querySelectorAll('[aria-label="Scene"] button')].find(button=>button.textContent==='DEFAULT').click());
+    const emotions = document.querySelector('[aria-label="Emotion"]');
+    await act(async () => document.querySelector('[aria-label="Scene"] [aria-label="READING"]').click());
+    const readingHero = document.querySelector('.pixel-omni-hero svg');
+    for (const emotion of ['HAPPY', 'EXCITED', 'CURIOUS', 'SURPRISED', 'FOCUSED', 'SLEEPY', 'DEFAULT']) {
+      await act(async () => emotions.querySelector(`[aria-label="${emotion}"]`).click());
+      assert.equal(document.querySelectorAll(`[data-pixel-emotion="${emotion.toLowerCase()}"]`).length, 102, 'emotion applies to the preview and both groups');
+      assert.equal(document.querySelector('.pixel-omni-hero svg'), readingHero, 'emotion preserves the mounted preview');
+      assert.equal(document.querySelectorAll('[data-pixel-state="reading"]').length, 102, 'emotion preserves the selected scene');
+    }
+    await act(async () => document.querySelector('[aria-label="Scene"] [aria-label="DEFAULT"]').click());
     await act(async () => document.querySelector('[aria-label="Other critters"] .pixel-omni-card').click());
     await settle(() => document.querySelector('h2').textContent === 'pink cat');
     assert.equal(document.querySelectorAll('[aria-label="Other critters"] svg').length, 50);

@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
 import { PixelSizeControl } from './PixelSizeControl.jsx';
-import { PixelOmni, PixelOmniSpeech, PIXEL_SCENES as PIXEL_ACTIONS } from '@omnitar/pixel';
+import { PixelOmni, PixelOmniSpeech, PIXEL_SCENES as PIXEL_ACTIONS, PIXEL_EMOTIONS } from '@omnitar/pixel';
 import { originalAvatars as FLAT_PIXEL_AVATARS } from '@omnitar/pixel/avatars';
 import { createPixelIdentity, REPRESENTATIVE_SEEDS } from '@omnitar/pixel/generator';
 import { FLAT_GROUP_CRITTERS, FLAT_GROUP_CRITTER_SEEDS, OTHER_GROUP_CRITTER_SEEDS, collectionPixelIdentity } from './collections.js';
 import './pixel-omni.css';
+import { pixelSceneLabel } from './scene-labels.js';
 
 const allSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...FLAT_GROUP_CRITTER_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])];
-const sceneRowLength = Math.ceil(PIXEL_ACTIONS.length / 2);
-const sceneRows = [PIXEL_ACTIONS.slice(0, sceneRowLength), PIXEL_ACTIONS.slice(sceneRowLength)];
 
 export function PixelOmniStudio({theme = 'light'}) {
   const [seed, setSeed] = useState('agent-87');
@@ -17,6 +16,7 @@ export function PixelOmniStudio({theme = 'light'}) {
   const [size, setSize] = useState(40);
   const [background, setBackground] = useState(false);
   const [action, setAction] = useState('default');
+  const [emotion, setEmotion] = useState('default');
   const [speech, setSpeech] = useState(false);
   const [speechShimmer, setSpeechShimmer] = useState(true);
   const [speechPosition, setSpeechPosition] = useState('top');
@@ -60,13 +60,48 @@ export function PixelOmniStudio({theme = 'light'}) {
     return <div className="pixel-omni-grid" aria-label={label}>
       {icons.map(icon => <button type="button" className="pixel-omni-card" key={icon.seed} aria-pressed={identity?.seed === icon.seed}
         aria-label={icon.kind === 'flat' ? `${icon.name}, pixel ${icon.shape}` : `${icon.name}, seed ${icon.seed}`} onClick={() => { setFlatId(icon.kind === 'flat' ? icon.id : null); if (icon.kind !== 'flat') setSeed(icon.seed); setError(''); }}>
-        <PixelOmni avatar={icon} detail={16} size={size} background={background} scene={action} transition="dissolve" />
+        <PixelOmni avatar={icon} detail={16} size={size} background={background} scene={action} emotion={emotion} transition="dissolve" />
         <span className="pixel-omni-card-name">{icon.name}</span>
       </button>)}
     </div>;
   }
 
   return <div className="pixel-omni-studio">
+    <section className="pixel-omni-collection" aria-label="Pixel avatar collection">
+      <div className="pixel-omni-gallery-toolbar">
+        <div className="pixel-omni-action-row">
+          <span className="pixel-omni-action-label">Emotion</span>
+          <div className="pixel-omni-action-buttons" role="group" aria-label="Emotion">
+            {PIXEL_EMOTIONS.map(item => <button type="button" key={item.id} className="pixel-omni-button" aria-pressed={emotion === item.id}
+              aria-label={item.label}
+              onClick={() => setEmotion(value => value === item.id ? 'default' : item.id)}>{item.label}</button>)}
+          </div>
+        </div>
+        <div className="pixel-omni-action-row">
+          <span className="pixel-omni-action-label">Scene</span>
+          <div className="pixel-omni-action-buttons" role="group" aria-label="Scene">
+            {PIXEL_ACTIONS.map(item => <button type="button" key={item.id} className="pixel-omni-button" aria-pressed={action === item.id}
+              aria-label={item.label}
+              onClick={() => setAction(value => value === item.id ? 'default' : item.id)}>{pixelSceneLabel(item)}</button>)}
+          </div>
+        </div>
+        <div className="pixel-omni-gallery-tools">
+          <div className="pixel-omni-option pixel-omni-size-option"><span>Size</span><PixelSizeControl value={size} onChange={setSize} /></div>
+          <button type="button" className="pixel-omni-background-switch" role="switch" aria-label="Tile background" aria-checked={background} onClick={() => setBackground(value => !value)}>
+            <span>Tile background</span>
+            <span className="pixel-omni-switch-track" aria-hidden="true"><span className="pixel-omni-switch-thumb" /></span>
+          </button>
+        </div>
+      </div>
+      <div className="pixel-omni-gallery-scroll" role="region" aria-label="Pixel avatars" tabIndex={0}
+        style={{ '--pixel-icon-size': `${size}px` }} aria-busy={!catalog}>
+        {gallery(displayed.flat, 'Flat 2D avatars')}
+        {!!displayed.flat.length && (!!displayed.critters.length || !catalog) && <hr className="pixel-omni-collection-divider" />}
+        {gallery(displayed.critters, 'Other critters')}
+        {!catalog && !error && <p className="pixel-omni-empty" role="status">Gathering the critters…</p>}
+      </div>
+    </section>
+
     <aside className="pixel-omni-builder" aria-label="Pixel avatar generator" tabIndex={0}>
       <div className="pixel-omni-settings">
         <div className="pixel-omni-preview-heading">
@@ -80,7 +115,7 @@ export function PixelOmniStudio({theme = 'light'}) {
           </div>}
         </div>
         <div className="pixel-omni-hero" aria-busy={!identity}>
-          {identity && <PixelOmniSpeech avatar={identity} detail={16} size={160} background={background} scene={action} transition="dissolve"
+          {identity && <PixelOmniSpeech avatar={identity} detail={16} size={160} background={background} scene={action} emotion={emotion} transition="dissolve"
             message={speech ? message : ''} messageShimmer={speechShimmer} speechPosition={speechPosition} speechTheme={theme} />}
         </div>
         <div className="pixel-omni-preview-footer">
@@ -109,33 +144,5 @@ export function PixelOmniStudio({theme = 'light'}) {
         </div>
       </div>
     </aside>
-
-    <section className="pixel-omni-collection" aria-label="Pixel avatar collection" tabIndex={0}>
-      <div className="pixel-omni-gallery-toolbar">
-        <div className="pixel-omni-action-row">
-          <span className="pixel-omni-action-label">Scene</span>
-          <div className="pixel-omni-action-buttons" role="group" aria-label="Scene">
-            {sceneRows.map(items => <div className="pixel-omni-action-line" key={items[0].id}>
-              {items.map(item => <button type="button" key={item.id} className="pixel-omni-button" aria-pressed={action === item.id}
-                aria-label={item.label}
-                onClick={() => setAction(value => value === item.id ? 'default' : item.id)}>{item.label}</button>)}
-            </div>)}
-          </div>
-        </div>
-        <div className="pixel-omni-gallery-tools">
-          <div className="pixel-omni-option"><span>Size</span><PixelSizeControl value={size} onChange={setSize} /></div>
-          <button type="button" className="pixel-omni-background-switch" role="switch" aria-label="Tile background" aria-checked={background} onClick={() => setBackground(value => !value)}>
-            <span>Tile background</span>
-            <span className="pixel-omni-switch-track" aria-hidden="true"><span className="pixel-omni-switch-thumb" /></span>
-          </button>
-        </div>
-      </div>
-      <div style={{ '--pixel-icon-size': `${size}px` }} aria-busy={!catalog}>
-        {gallery(displayed.flat, 'Flat 2D avatars')}
-        {!!displayed.flat.length && (!!displayed.critters.length || !catalog) && <hr className="pixel-omni-collection-divider" />}
-        {gallery(displayed.critters, 'Other critters')}
-      </div>
-      {!catalog && !error && <p className="pixel-omni-empty" role="status">Gathering the critters…</p>}
-    </section>
   </div>;
 }

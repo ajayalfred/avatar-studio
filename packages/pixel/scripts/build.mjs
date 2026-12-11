@@ -57,13 +57,14 @@ try {
   const componentEntry = path.join(dist, 'index.js');
   await writeFile(componentEntry, `'use client';\n${await readFile(componentEntry, 'utf8')}`);
   await cp(path.join(pkg, 'src/types.d.ts'), path.join(dist, 'types.d.ts'));
-  await writeFile(path.join(dist, 'index.d.ts'), `export type { PixelDetail, PixelScene, PixelTransition, PixelSpeechPosition, PixelSpeechTheme, PixelAvatarDefinition, PixelBackgroundOptions, PixelOmniProps, PixelOmniComponent, PixelOmniSpeechProps, PixelOmniSpeechComponent } from './types.js';
-import type { PixelOmniComponent, PixelOmniSpeechComponent, PixelDetail, PixelScene } from './types.js';
+  await writeFile(path.join(dist, 'index.d.ts'), `export type { PixelDetail, PixelScene, PixelEmotion, PixelTransition, PixelSpeechPosition, PixelSpeechTheme, PixelAvatarDefinition, PixelBackgroundOptions, PixelOmniProps, PixelOmniComponent, PixelOmniSpeechProps, PixelOmniSpeechComponent } from './types.js';
+import type { PixelOmniComponent, PixelOmniSpeechComponent, PixelDetail, PixelScene, PixelEmotion } from './types.js';
 export declare const PixelOmni: PixelOmniComponent;
 export declare const PixelOmniSpeech: PixelOmniSpeechComponent;
 export declare const PIXEL_DETAILS: readonly PixelDetail[];
 export declare const PIXEL_SIZES: readonly number[];
 export declare const PIXEL_SCENES: readonly { readonly id: PixelScene; readonly label: string }[];
+export declare const PIXEL_EMOTIONS: readonly { readonly id: PixelEmotion; readonly label: string }[];
 `);
   await writeFile(path.join(dist, 'avatars/index.d.ts'), `import type { PixelAvatarDefinition } from '../types.js';\n${declarations.join('\n')}\nexport declare const avatars: readonly PixelAvatarDefinition[];\nexport declare const originalAvatars: readonly PixelAvatarDefinition[];\n`);
   await writeFile(path.join(dist, 'generator.d.ts'), `import type { PixelAvatarDefinition } from './types.js';

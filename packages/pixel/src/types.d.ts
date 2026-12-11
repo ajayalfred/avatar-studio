@@ -5,6 +5,7 @@ export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'pla
   'fetching-data' | 'analyzing' | 'writing' | 'designing' |
   'testing' | 'evaluating' | 'connecting' | 'processing' | 'paused' | 'stopped' | 'waiting' | 'christmas';
 export type PixelTransition = 'dissolve' | 'beam';
+export type PixelEmotion = 'default' | 'happy' | 'excited' | 'curious' | 'surprised' | 'focused' | 'sleepy';
 export type PixelSpeechPosition = 'top' | 'right' | 'bottom' | 'left';
 export type PixelSpeechTheme = 'light' | 'dark';
 
@@ -49,6 +50,8 @@ export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children'
   detail?: PixelDetail;
   size?: number | string;
   scene?: PixelScene;
+  /** A looping facial expression, independent of scene objects. Default preserves the original face and blinks. */
+  emotion?: PixelEmotion;
   /** Defaults to true. False renders a still without scheduling any animation. */
   animated?: boolean;
   /** False suspends playback and shows the selected scene's still pose. */

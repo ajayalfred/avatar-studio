@@ -29,7 +29,7 @@ try {
     { cwd: fixture, stdio: 'pipe', timeout: 30000 });
   const installed = path.join(fixture, 'node_modules/@omnitar/pixel');
   const imported = entry => import(pathToFileURL(path.join(installed, 'dist', entry)));
-  const { PixelOmni, PixelOmniSpeech, PIXEL_SCENES, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
+  const { PixelOmni, PixelOmniSpeech, PIXEL_SCENES, PIXEL_EMOTIONS, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
   const { avatars, originalAvatars, otto } = await imported('avatars/index.js');
   const generator = await imported('generator.js'), output = await imported('export.js'), catalog = await imported('catalog.js');
   assert.equal(avatars.length, 51);
@@ -38,6 +38,11 @@ try {
   assert(!avatars.some(avatar => avatar.seed === 'agent-6'), 'Fizz is excluded from the primary catalog');
   assert.equal((await imported('avatars/fizz.js')).fizz.name, 'Fizz', 'Fizz remains available through its existing individual import');
   assert.equal(PIXEL_SCENES.length, 17);
+  assert.deepEqual(PIXEL_EMOTIONS.map(item => item.id), ['default', 'happy', 'excited', 'curious', 'surprised', 'focused', 'sleepy']);
+  const sleepy = new JSDOM(renderToStaticMarkup(h(PixelOmni, { avatar: otto, emotion: 'sleepy', scene: 'reading', animated: false })), { contentType: 'image/svg+xml' });
+  assert(sleepy.window.document.querySelector('[data-pixel-emotion-prop] path[d^="M"]'), 'the installed archive includes Sleepy Zzz in server output');
+  assert(sleepy.window.document.querySelector('[data-pixel-action] path[d^="M"]'), 'emotion composes with the selected scene in server output');
+  sleepy.window.close();
   assert.deepEqual(PIXEL_DETAILS, [16, 12, 8]);
   assert.deepEqual(PIXEL_SIZES, [24, 32, 40, 48, 64, 96, 128]);
   assert.deepEqual(Object.keys(manifest.peerDependencies), ['react','react-dom']);

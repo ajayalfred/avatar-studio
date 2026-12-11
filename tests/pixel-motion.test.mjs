@@ -5,7 +5,7 @@ import {FLAT_PIXEL_AVATARS} from '../src/pixel-omni/flat-cast.js';
 import {createPixelIdentity,getPixelArtwork,REPRESENTATIVE_SEEDS} from '../src/pixel-omni/generator.js';
 import {PIXEL_ACTIONS,PIXEL_ACTION_COLORS,actionPixelFrame,blinkPixelFrame,scenePixelFrame,pixelActionStepDuration} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
-import {bindPixelAction,PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
+import {bindPixelAction,setPixelEmotion,PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
 import {fitPrimaryPortrait} from '../src/pixel-omni/placement.js';
 
 test('enterprise scenes replace playful activities, with steady paused/stopped states and a centered corner cloud',async()=>{
@@ -286,7 +286,12 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     advance(duration);assert.equal(first.dataset.pixelState,'processing');assert.equal(frames.size,1);
     const spinner=first.querySelector('[data-pixel-action]').innerHTML;
     advance(499);assert.equal(first.querySelector('[data-pixel-action]').innerHTML,spinner,'spinner holds its sampled rotation until the next turn step');
+    setPixelEmotion(first,'happy');
+    assert.equal(first.dataset.pixelEmotion,'happy');
+    assert.equal(first.querySelector('[data-pixel-action]').innerHTML,spinner,'emotion changes preserve the running foreground');
+    assert.equal(frames.size,1,'emotion updates reuse the document clock');
     advance(1);assert.notEqual(first.querySelector('[data-pixel-action]').innerHTML,spinner,'spinner advances every500ms');
+    setPixelEmotion(first,'default');
     const held=first.querySelector('[data-pixel-action]').innerHTML;
     hidden=true;doc.dispatchEvent(new win.Event('visibilitychange'));assert.equal(frames.size,0);
     advance(5000);hidden=false;doc.dispatchEvent(new win.Event('visibilitychange'));advance(10);

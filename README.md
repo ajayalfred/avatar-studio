@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.7.1.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.8.0.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.7.1.tgz
+npm install ./vendor/omnitar-pixel-0.8.0.tgz
 ```
 
 ```tsx
@@ -147,16 +147,21 @@ the same optical sizing and centered framing. The120-seed sample collection
 has been removed; arbitrary seed generation remains available for Other critters.
 `src/pixel-omni/collections.js` records group membership and
 single-word character names and original color/species aliases.
-Pixel Omni opens at40px and fixed16×16 detail. A full-height left panel holds
+Pixel Omni opens at40px and fixed16×16 detail. A280px-wide full-height right panel holds
 the selected preview, with a centered heading, the avatar32px above vertical
-center and independent speech controls anchored at the bottom. The right gallery
-scrolls independently. On narrow screens the preview docks above the gallery.
-The sticky gallery toolbar puts Scene buttons in two rows with full labels;
-the second row aligns under Default and both row/button gaps are4px. Size and
-Tile background sit below. Size shows32/40/48 plus a chevron menu for24/64/96/128,
+center and independent speech controls anchored at the bottom. The left gallery
+scrolls independently, with extra left padding inside its avatar region. On narrow
+screens the preview docks below the gallery.
+The gallery toolbar stays above its own scrolling critter region, with a divider
+spanning the gallery edge to edge. Emotion sits above Scene, with Default plus
+Happy, Excited, Curious, Surprised, Focused and Sleepy. The selected facial
+expression loops across both groups and the preview independently of scene
+objects; Sleepy includes rising Zzz. Scene buttons fill the available width and
+wrap naturally as needed, without truncation or a forced row break. Wrapped rows
+align under Default and both row/button gaps are4px. Size and Tile background sit below. Size shows32/40/48 plus a chevron menu for24/64/96/128,
 with hover, click and keyboard support. Search, the All critters title, detail
 selector and download buttons are removed from Studio.
- Sixteen pixel silhouettes have clearer shape-specific
+Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
 previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
@@ -211,7 +216,7 @@ The selected avatar also previews an optional floating speech bubble. Speech
 previews start off on page load and apply only to the selected avatar. One
 Speech bubble position control selects Top, Right, Bottom or Left. Bubbles use
 a plain rounded container without arrows. Light theme uses white and dark text;
-dark theme uses black with white text. The left panel keeps the Speech bubble
+dark theme uses black with white text. The right panel keeps the Speech bubble
 and Text shimmer switches, position selector and editable message. Scene choices
 contain no speech button, and the gallery previews no speech bubbles.
 
@@ -225,7 +230,7 @@ previously revealed text never restarts. Speech uses regular 13px body text with
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.7.1 archive
+composition. Install the independently packaged `@omnitar/pixel`0.8.0 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

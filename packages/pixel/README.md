@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.7.1.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.8.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.7.1.tgz
+npm install ./vendor/omnitar-pixel-0.8.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,15 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Changes in 0.8.0
+
+New independent `emotion` prop: Happy, Excited, Curious, Surprised, Focused and
+Sleepy, plus Default to restore the original face. Expressions use the existing
+document clock, preserve running scene objects and blink phases, and fit the
+original silhouettes. Sleepy adds rising pixel Zzz. `PIXEL_EMOTIONS` and the
+`PixelEmotion` type are exported for consumer controls. All earlier props remain
+compatible.
 
 ## Changes in 0.7.1
 
@@ -221,6 +230,7 @@ Fizz is in Other critters rather than the primary group; its existing individual
 | `size` | `48` | Square display size, as a number or CSS length. |
 | `detail` | `16` | `16`, `12` or `8`; preserves the selected artwork's native padding. |
 | `scene` | `"default"` | Default portrait or one of the activities below. |
+| `emotion` | `"default"` | `"happy"`, `"excited"`, `"curious"`, `"surprised"`, `"focused"`, or `"sleepy"`. Loops the facial expression independently of the scene; Default retains the original face. Sleepy includes rising pixel Zzz. |
 | `animated` | `true` | Blinking, activity loops and scene transitions. False shows an open-eye still with no animation scheduler. |
 | `active` | `true` | False releases playback and shows a still; useful for app-controlled tabs. Re-enabling resumes the retained controller state. |
 | `background` | `true` | Show the avatar's pastel tile. False gives a transparent backdrop. |
@@ -280,6 +290,15 @@ Size/background changes retain the mounted SVG and playback. Reduced motion
 shows a still; hidden documents and offscreen instances stop advancing. All
 instances in a document share one animation clock and observer, with independent
 blink phases. The last unmount releases subscriptions and scheduled work.
+
+`emotion` also works on `PixelOmniSpeech`. The exported `PIXEL_EMOTIONS` list
+and `PixelEmotion` type provide the available choices. For example,
+`<PixelOmni avatar={otto} emotion="happy" scene="reading" />` keeps the reading
+object running while the face loops. Changing emotion preserves the SVG, scene
+phase and independent blink timing. All portraits and seeded critters use the
+same expression vocabulary, fitted to their existing face and body. Happy eyes
+retain a clear native-pixel gap from authored mouths. Reduced motion or disabled
+playback shows a still expression, and offscreen/hidden loops pause.
 
 Static scenes render on the server, including their foreground objects.
 Importing the package does not access the DOM. In Next.js App Router, put

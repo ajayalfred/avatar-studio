@@ -83,7 +83,7 @@ export function actionPixelFrame(identity, art, action = 'default', phase = 0) {
   });
 }
 
-function eyeComponents(art) {
+export function eyeComponents(art) {
   if (art.eyeGroups) return art.eyeGroups;
   if (art.layers) return ['eye-left','eye-right'].map(part => art.layers.find(layer=>layer.id===part).cells.flatMap((role,index)=>role==='.'?[]:[index]));
   const seen=new Set(), components=[];
