@@ -69,7 +69,7 @@ You can send this prompt along with the GitHub URL:
 ## Install Pixel Omni in another app
 
 Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 51
-primary-group pixel avatars, 15 activity scenes, blinking and Dissolve/Beam
+primary-group pixel avatars, 15 enterprise activities plus Christmas, blinking and Dissolve/Beam
 transitions. The optional generator preserves arbitrary seeded critters. It has
 no dependency on the separate Flat 2D, Scenes or New Scenes packages, and needs
 no Studio CSS or fonts. The consuming app needs React 19.
@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.6.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.7.0.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.6.tgz
+npm install ./vendor/omnitar-pixel-0.7.0.tgz
 ```
 
 ```tsx
@@ -156,7 +156,10 @@ Default avatars blink independently every 2.5 seconds and otherwise stay still.
 The **Scene** row under Detail has15 enterprise activities in front of the default avatar:
 Reading, Searching, Thinking, Planning, Fetching Data, Analyzing, Writing,
 Designing, Testing, Evaluating, Connecting, Processing, Paused, Stopped and Waiting
-for You. Paused and Stopped have steady
+for You. Christmas adds a crown-fitted red Santa hat, narrower white trim and
+a white pom-pom with a visible slate edge. Select Christmas in Scene to preview
+every avatar; use `scene="christmas"` in React or still exports.
+Paused and Stopped have steady
 symbols; the other activities animate. The avatar stays visible and blinking.
 Objects occupy up to60% of each tile dimension at the padded bottom-right corner.
 Thinking is the exception: a simpler, wider rounded cloud reaches the top and
@@ -212,7 +215,7 @@ previously revealed text never restarts. Speech uses regular 13px body text with
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.6.6 archive
+composition. Install the independently packaged `@omnitar/pixel`0.7.0 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

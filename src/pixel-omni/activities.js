@@ -2,6 +2,7 @@ import { defaultPixelFrame, readingPixelFrame, READING_COLORS } from './poses.js
 import { enterpriseScenePixels } from './enterprise-scenes.js';
 import { ENTERPRISE_OBJECTS } from './enterprise-objects.js';
 import { portraitFrame } from './placement.js';
+import { CHRISTMAS_COLORS, christmasPixelFrame } from './christmas.js';
 
 export const PIXEL_ACTIONS = Object.freeze([
   ['default', 'DEFAULT'], ['reading', 'READING'], ['searching', 'SEARCHING'],
@@ -10,10 +11,10 @@ export const PIXEL_ACTIONS = Object.freeze([
   ['designing', 'DESIGNING'], ['testing', 'TESTING'],
   ['evaluating', 'EVALUATING'], ['connecting', 'CONNECTING'],
   ['processing', 'PROCESSING'], ['paused', 'PAUSED'], ['stopped', 'STOPPED'],
-  ['waiting', 'WAITING FOR YOU'],
+  ['waiting', 'WAITING FOR YOU'], ['christmas', 'CHRISTMAS'],
 ].map(([id, label]) => ({ id, label })));
-export const PIXEL_ACTION_COLORS = Object.freeze({ ...READING_COLORS, _gold: '#EAAF3D', _success: '#64B987', _glass: '#FFFFFF' });
-export const pixelActionStepDuration = action => ['paused', 'stopped'].includes(action) ? Infinity : 500;
+export const PIXEL_ACTION_COLORS = Object.freeze({ ...READING_COLORS, ...CHRISTMAS_COLORS, _gold: '#EAAF3D', _success: '#64B987', _glass: '#FFFFFF' });
+export const pixelActionStepDuration = action => ['paused', 'stopped', 'christmas'].includes(action) ? Infinity : 500;
 // Sequential enterprise actions begin at their first beat, rather than opening
 // midway through a download, typing a line or dropping a block into place.
 export const pixelActionInitialStep = action => ENTERPRISE_OBJECTS.includes(action) ? 0 : 3;
@@ -59,6 +60,7 @@ function searchPixelFrame(identity, art, step) {
 
 export function actionPixelFrame(identity, art, action = 'default', phase = 0) {
   if (action === 'default') return cached(art, identity.colors, 'default', () => defaultPixelFrame(identity, art));
+  if (action === 'christmas') return cached(art, identity.colors, 'christmas', () => christmasPixelFrame(identity, art));
   const step = (Math.floor(phase) % 8 + 8) % 8;
   // A single critter grid gives both collections identical object pixels.
   const flat = Boolean(art.layers), n = flat ? ({16:16, 12:14, 8:10}[art.n]) : art.n;

@@ -6,11 +6,12 @@ import {createPixelIdentity,getPixelArtwork,REPRESENTATIVE_SEEDS} from '../src/p
 import {PIXEL_ACTIONS,PIXEL_ACTION_COLORS,actionPixelFrame,blinkPixelFrame,scenePixelFrame,pixelActionStepDuration} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
 import {bindPixelAction,PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
+import {fitPrimaryPortrait} from '../src/pixel-omni/placement.js';
 
 test('enterprise scenes replace playful activities, with steady paused/stopped states and a centered corner cloud',async()=>{
   assert.deepEqual(PIXEL_ACTIONS.map(action=>action.id),[
     'default','reading','searching','thinking','planning','fetching-data','analyzing','writing',
-    'designing','testing','evaluating','connecting','processing','paused','stopped','waiting',
+    'designing','testing','evaluating','connecting','processing','paused','stopped','waiting','christmas',
   ]);
   for(const icon of[FLAT_PIXEL_AVATARS[0],await createPixelIdentity('agent-87')])for(const detail of[16,12,8]){
     const art=getPixelArtwork(icon,detail),base=art.layers?'b':'B',ink=art.layers?'i':'E';
@@ -36,6 +37,26 @@ test('enterprise scenes replace playful activities, with steady paused/stopped s
   }
 });
 
+test('Christmas fits a narrower Santa brim to each crown without repainting the avatar',async()=>{
+  const icons=[...FLAT_PIXEL_AVATARS,...await Promise.all(REPRESENTATIVE_SEEDS.map(createPixelIdentity))];
+  for(const icon of icons)for(const detail of[16,12,8]){
+    const art=fitPrimaryPortrait(getPixelArtwork(icon,detail),icon),snapshot=structuredClone(art);
+    const hat=actionPixelFrame(icon,art,'christmas',0);
+    assert(hat.pixels.some(p=>p.role==='_santaRed')&&hat.pixels.some(p=>p.role==='_santaWhite'),'cap and white trim remain readable at every detail');
+    assert.equal(pixelActionStepDuration('christmas'),Infinity,'the hat remains steady while the avatar blinks');
+    assert.deepEqual(actionPixelFrame(icon,art,'christmas',7),hat);
+    assert.deepEqual(art,snapshot,'Christmas does not resize or repaint the portrait');
+    const base=blinkPixelFrame(icon,art,true),composed=scenePixelFrame(icon,art,'christmas',3,true);
+    assert.deepEqual(composed.layers[0],base.layers[0],'the same fitted, blinking portrait stays behind the hat');
+    assert(hat.pixels.every(p=>Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.y>=0&&p.x<art.tile&&p.y<art.tile),'the full cap, brim and pom-pom fit inside the tile');
+    const brim=hat.pixels.filter(p=>p.y===Math.max(...hat.pixels.map(p=>p.y)));
+    const red=hat.pixels.filter(p=>p.role==='_santaRed'||p.role==='_santaShade');
+    assert(Math.max(...brim.map(p=>p.y))<art.tile*.65,'the accessory sits on the crown, rather than in the object corner');
+    assert(brim.every(p=>p.role==='_santaWhite'||p.role==='_santaTrim'));
+    assert(red.length>brim.length,'the cap keeps a distinct silhouette above its trim');
+  }
+});
+
 test('every scene preserves palettes and square pixels at all details, including interrupted transitions',async()=>{
   const seeds=[...new Set([...REPRESENTATIVE_SEEDS,...Array.from({length:120},(_,i)=>`agent-${i}`)])];
   const icons=[...FLAT_PIXEL_AVATARS,...await Promise.all(seeds.map(createPixelIdentity))];
@@ -54,7 +75,7 @@ test('every scene preserves palettes and square pixels at all details, including
       const samples=Array.from({length:8},(_,phase)=>actionPixelFrame(icon,art,action.id,phase));samples.forEach(valid);
       if(action.id==='processing')assert(samples.every(frame=>frame.pixels.some(p=>p.role==='_paper')),'every spinner pose retains its opaque warm-white circle');
       assert.equal(samples[0].colors[icon.kind==='flat'?'b':'B'],icon.colors[icon.kind==='flat'?'b':'B']);
-      if(!['default','paused','stopped'].includes(action.id))assert(new Set(samples.map(frame=>JSON.stringify(frame.pixels))).size>1,`${action.id} has purposeful motion`);
+      if(!['default','paused','stopped','christmas'].includes(action.id))assert(new Set(samples.map(frame=>JSON.stringify(frame.pixels))).size>1,`${action.id} has purposeful motion`);
     }
     valid(blinkPixelFrame(icon,art,true));
     if(icon.kind==='flat'&&detail===16){
@@ -75,7 +96,7 @@ test('Flat 2D and critters share identical scene geometry and motion at each det
   const shape=(frame,art,action)=>frame.pixels.map(p=>({
     x:p.x-(action==='thinking'?art.tile:art.tile-art.pad),y:p.y-(action==='thinking'?0:art.tile-art.pad),role:roles[p.role]||p.role,
   }));
-  for(const detail of [16,12,8])for(const {id} of PIXEL_ACTIONS.filter(a=>a.id!=='default'))for(let phase=0;phase<8;phase++){
+  for(const detail of [16,12,8])for(const {id} of PIXEL_ACTIONS.filter(a=>!['default','christmas'].includes(a.id)))for(let phase=0;phase<8;phase++){
     const referenceArt=getPixelArtwork(critter,detail);
     const reference=shape(actionPixelFrame(critter,referenceArt,id,phase),referenceArt,id);
     for(const icon of FLAT_PIXEL_AVATARS){
@@ -202,7 +223,7 @@ test('every action export keeps the default avatar underneath its foreground obj
       for(const p of foreground?.pixels||[])expected.set(`${p.x}:${p.y}`,p.role);
       const composed=scenePixelFrame(icon,art,id,3);
       assert.deepEqual(new Map(composed.pixels.map(p=>[`${p.x}:${p.y}`,p.role])),expected,`${icon.name}/${detail}/${id} keeps the avatar behind the object`);
-      if(foreground){
+      if(foreground && id !== 'christmas'){
         const all=Array.from({length:8},(_,phase)=>actionPixelFrame(icon,art,id,phase).pixels).flat();
         const left=Math.min(...all.map(p=>p.x)),top=Math.min(...all.map(p=>p.y));
         const right=Math.max(...all.map(p=>p.x))+1,bottom=Math.max(...all.map(p=>p.y))+1;

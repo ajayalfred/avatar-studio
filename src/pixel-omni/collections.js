@@ -1,4 +1,5 @@
-// User-selected additions to the Flat 2D gallery. Keep the original seed artwork:
+// User-selected additions to the Flat 2D gallery. Preserve seed artwork except
+// Sundae's explicit cone refinement in seeded-refinements.js:
 // gallery membership must not change species ordering or generator identities.
 export const FLAT_GROUP_CRITTERS = Object.freeze([
   { seed: 'agent-3', name: 'Quill', originalName: 'gray puffer' },

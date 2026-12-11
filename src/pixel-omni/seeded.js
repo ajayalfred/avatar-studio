@@ -1,4 +1,5 @@
 import atlas from './atlas.generated.json' with { type: 'json' };
+import { refineSeededCells } from './seeded-refinements.js';
 
 export const PIXEL_VERSION = atlas.version;
 export const PIXEL_SPECIES = Object.freeze([...atlas.species]);
@@ -29,12 +30,14 @@ export function getSeededPixelArtwork(identity, detail = 16) {
   const level = PIXEL_DETAILS.indexOf(detail);
   if (level === -1) throw new RangeError('Pixel detail must be 16, 12 or 8.');
   const index = atlas.variants[identity.variant][level];
-  if (!decoded.has(index)) {
+  const key = identity.seed === 'agent-2' ? `${index}:sundae-v1` : index;
+  if (!decoded.has(key)) {
     const [n, encoded] = atlas.sprites[index];
-    const cells = [];
+    let cells = [];
     for (let i = 0; i < encoded.length; i += 2) {
       cells.push(...Array(parseInt(encoded[i], 36)).fill(encoded[i + 1]));
     }
+    cells = refineSeededCells(identity, detail, cells);
     const pad = Math.floor(n / 8);
     const paths = {};
     for (let y = 0; y < n; y++) {
@@ -44,7 +47,7 @@ export function getSeededPixelArtwork(identity, detail = 16) {
         if (role !== '.') paths[role] = (paths[role] || '') + `M${start + pad} ${y + pad}h${x - start}v1h-${x - start}Z`;
       }
     }
-    decoded.set(index, { n, pad, tile: n + pad * 2, cells, paths });
+    decoded.set(key, { n, pad, tile: n + pad * 2, cells, paths });
   }
-  return decoded.get(index);
+  return decoded.get(key);
 }

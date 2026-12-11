@@ -35,6 +35,15 @@ geometry are preserved by exporting their exact pixels and palettes.
 Keep the species order and seed algorithm frozen. Any future change to that
 mapping needs a new version so existing agent identities remain stable.
 
+Sundae (`agent-2`) has one user-requested portrait refinement in
+`src/pixel-omni/seeded-refinements.js`: a plain, symmetrically tapered golden
+cone replaces its busy lower drips and waffle speckles at 16/12 detail. Its
+scoop, face, colors and already-simple 8-detail drawing stay unchanged.
+The decoder caches this seed separately so shared atlas variants used by
+other seeds retain their original pixels. Studio, named package imports,
+seed generation, blinking and exports all consume the same refined portrait.
+The imported Python source, atlas and seed-to-trait mapping remain frozen.
+
 `src/pixel-omni/PixelAvatar.jsx` renders the drawings as React SVGs;
 `generator.js` supplies seeded identities, SVG export and PNG export. Pixel
 Omni is lazy-loaded only when its page opens. It adds no dependencies, server,

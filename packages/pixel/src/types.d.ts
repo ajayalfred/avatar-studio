@@ -3,7 +3,7 @@ import type { CSSProperties, ForwardRefExoticComponent, RefAttributes, SVGProps 
 export type PixelDetail = 16 | 12 | 8;
 export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'planning' |
   'fetching-data' | 'analyzing' | 'writing' | 'designing' |
-  'testing' | 'evaluating' | 'connecting' | 'processing' | 'paused' | 'stopped' | 'waiting';
+  'testing' | 'evaluating' | 'connecting' | 'processing' | 'paused' | 'stopped' | 'waiting' | 'christmas';
 export type PixelTransition = 'dissolve' | 'beam';
 export type PixelSpeechPosition = 'top' | 'right' | 'bottom' | 'left';
 export type PixelSpeechTheme = 'light' | 'dark';

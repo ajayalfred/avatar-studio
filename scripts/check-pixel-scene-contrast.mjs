@@ -22,7 +22,7 @@ const ratio = (a, b) => {
 };
 const seeds = [...new Set([...REPRESENTATIVE_SEEDS, ...FLAT_GROUP_CRITTERS.map(item => item.seed), ...OTHER_GROUP_CRITTER_SEEDS])];
 const identities = [...FLAT_PIXEL_AVATARS, ...await Promise.all(seeds.map(createPixelIdentity))];
-const actions = [...ENTERPRISE_OBJECTS, 'waiting'];
+const actions = [...ENTERPRISE_OBJECTS, 'waiting', 'christmas'];
 const failures = [], counts = {avatars:identities.length, scenes:actions.length, details:3, phases:8, frames:0};
 let minimumMark = Infinity, minimumSeparation = Infinity, minimumPaperFraction = Infinity;
 const check = (condition, context, message) => { if (!condition) failures.push(`${context}: ${message}`); };
@@ -31,6 +31,19 @@ for (const identity of identities) for (const detail of [16,12,8]) for (const ac
   for (let phase = 0; phase < 8; phase++) {
     const frame = actionPixelFrame(identity, art, action, phase), context = `${identity.name}/${detail}/${action}/${phase}`;
     counts.frames++;
+    if (action === 'christmas') {
+      check(frame.pixels.some(p => p.role === '_santaRed') && frame.pixels.some(p => p.role === '_santaWhite') && frame.pixels.some(p => p.role === '_santaPomEdge'), context, 'cap, white trim and pom-pom edge must all remain visible');
+      check(ratio(frame.colors._santaWhite, frame.colors._santaRed) >= 4.5, context, 'white trim must contrast with the red cap');
+      check(ratio(frame.colors._santaWhite, frame.colors._santaPomEdge) >= 4.5, context, 'pom-pom needs a visible edge on white backgrounds');
+      const positions = new Set();
+      for (const p of frame.pixels) {
+        check(/^#[0-9a-f]{6}$/i.test(frame.colors[p.role]), context, 'missing or translucent hat color');
+        check(Number.isInteger(p.x) && Number.isInteger(p.y) && p.x >= 0 && p.y >= 0 && p.x < art.tile && p.y < art.tile, context, 'clipped hat pixel');
+        check(!positions.has(`${p.x}:${p.y}`), context, 'overlapping hat pixels');
+        positions.add(`${p.x}:${p.y}`);
+      }
+      continue;
+    }
     const paper = frame.pixels.filter(p => p.role === '_paper'), marks = frame.pixels.filter(p => p.role !== '_paper');
     const fraction = paper.length / frame.pixels.length;
     minimumPaperFraction = Math.min(minimumPaperFraction, fraction);
@@ -73,12 +86,12 @@ for (const identity of identities) for (const detail of [16,12,8]) for (const ac
   }
 }
 const sources = {};
-for (const file of ['src/pixel-omni/enterprise-objects.js','src/pixel-omni/lucide-scenes.generated.json','scripts/generate-pixel-scene-icons.mjs','scripts/pixel-omni/lucide/source.json','src/pixel-omni/enterprise-scenes.js','src/pixel-omni/activities.js','src/pixel-omni/poses.js','src/pixel-omni/flat-cast.generated.json','src/pixel-omni/atlas.generated.json'])
+for (const file of ['src/pixel-omni/christmas.js','src/pixel-omni/enterprise-objects.js','src/pixel-omni/lucide-scenes.generated.json','scripts/generate-pixel-scene-icons.mjs','scripts/pixel-omni/lucide/source.json','src/pixel-omni/enterprise-scenes.js','src/pixel-omni/activities.js','src/pixel-omni/poses.js','src/pixel-omni/flat-cast.generated.json','src/pixel-omni/atlas.generated.json'])
   sources[file] = createHash('sha256').update(await readFile(new URL(`../${file}`,import.meta.url))).digest('hex');
 const report = {pass:!failures.length, ...counts, sources,
   limits:{markOnPaper:4.5, twoToneSilhouetteAgainstAvatar:3, minimumOpaquePaperFraction:.1},
   observed:{minimumMarkContrast:minimumMark, minimumSilhouetteSeparation:minimumSeparation, minimumOpaquePaperFraction:minimumPaperFraction},
-  scope:'Current Lucide enterprise objects and the restored native Waiting question panel. Reading, Searching, Thinking and Processing retain their established artwork. Graphic contrast checks do not establish semantic recognition or browser behavior.',
+  scope:'Current Lucide enterprise objects, native Waiting question panel and Christmas hat cap/trim/pom-pom separation. Christmas uses its own red/white accessory contrast criteria. Reading, Searching, Thinking and Processing retain their established artwork. Graphic contrast checks do not establish semantic recognition or browser behavior.',
   failures};
 const output = process.argv.find(arg => arg.startsWith('--output='))?.slice(9);
 if (output) { await mkdir(output, {recursive:true}); await writeFile(`${output}/contrast.json`, JSON.stringify(report,null,2)+'\n'); }

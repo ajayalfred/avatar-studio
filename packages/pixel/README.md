@@ -2,7 +2,7 @@
 
 Standalone Pixel Omni avatars and activity scenes for React 19. Includes 51 primary-group
 pixel avatars, the original 68-species/12-color seed generator, 16/12/8 detail,
-independent blinking, all 15 current activities and optional floating speech bubbles.
+independent blinking, 15 enterprise activities, the Christmas scene and optional floating speech bubbles.
 Use React19 and ReactDOM19 as peer dependencies. Requires no Studio CSS,
 fonts, image service, animation library or other Omnitar package.
 
@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.6.6.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.7.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.6.6.tgz
+npm install ./vendor/omnitar-pixel-0.7.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,13 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Changes in 0.7.0
+
+New `scene="christmas"` fits a pixel Santa hat to each avatar’s crown. It uses
+the shared object-only pixel transport while the avatar keeps blinking. The
+hat has a narrower white brim and a visible white pom-pom with a slate edge.
+Sundae’s lower cone is simpler at16/12 detail; its face and palette stay intact.
 
 ## Changes in 0.6.6
 
@@ -236,9 +243,15 @@ Tile background switch still starts off on page load.
 Scenes: `default`, `reading`, `searching`, `thinking`, `planning`, `fetching-data`,
 `analyzing`, `writing`, `designing`, `testing`,
 `evaluating`, `connecting`, `processing`, `paused`, `stopped`,
-`waiting`. Paused and Stopped use steady symbols while the avatar still blinks.
+`waiting`, `christmas`. Paused and Stopped use steady symbols while the avatar still blinks.
 Thinking uses a wide rounded cloud against the top-right tile edges, with
 centered dots; other objects stay within their bottom-right 60% region.
+Christmas is a steady crown-mounted accessory with a red cap, white trim and
+outlined white pom-pom. Use `<PixelOmni avatar={otto} scene="christmas" />`;
+SVG/PNG exports and `PixelOmniSpeech` support the same scene. The hat follows
+each portrait’s optical fit and stays clear of the eyes; it does not resize the
+avatar. It is the crown-placement exception to the usual object corner.
+
 The10 Lucide enterprise scenes use pixel versions of Lucide icons on opaque,
 borderless paper backings, including `database-arrow-up` for Fetching Data.
 Each active icon has a short part animation; Paused/Stopped remain steady.

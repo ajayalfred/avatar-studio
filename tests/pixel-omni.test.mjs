@@ -127,7 +127,7 @@ test('all 25 Flat 2D counterparts retain canonical identities, colors and whole-
   assert.equal(FLAT_PIXEL_AVATARS[0].background,(await createPixelIdentity('agent-87')).background,'Otto uses pink cat’s exact blue background');
 });
 
-test('browser generator exactly matches the imported Python pixels and colors at all three detail levels', async () => {
+test('browser generator preserves imported pixels and colors except the requested Sundae cone refinement', async () => {
   assert.equal(PIXEL_SPECIES.length, 68);
   assert.equal(atlas.colors.length, 12);
   assert.equal(createHash('sha256').update(await readFile('scripts/pixel-omni/omniicons.py')).digest('hex'), atlas.sourceSha256);
@@ -141,7 +141,17 @@ test('browser generator exactly matches the imported Python pixels and colors at
     for (const [role, color] of Object.entries(identity.colors)) assert.equal(color, fixture.colors[role]);
     for (const detail of [16, 12, 8]) {
       const art = getPixelArtwork(identity, detail);
-      assert.equal(art.cells.join(''), fixture.grids[detail], `${fixture.seed}/${detail}: every pixel matches Python`);
+      if (fixture.seed === 'agent-2' && detail !== 8) {
+        const coneStart = art.n * (detail === 16 ? 9 : 7);
+        assert.equal(art.cells.slice(0, coneStart).join(''), fixture.grids[detail].slice(0, coneStart), 'Sundae retains the exact original scoop and face');
+        assert(art.cells.slice(coneStart).every(role => ['.', 'O', 'A'].includes(role)), 'Sundae has one plain cone without drips or speckles');
+        for (let y = coneStart / art.n; y < art.n; y++) {
+          const row = art.cells.slice(y * art.n, (y + 1) * art.n);
+          assert.deepEqual(row, [...row].reverse(), 'the simplified cone stays symmetric');
+        }
+      } else {
+        assert.equal(art.cells.join(''), fixture.grids[detail], `${fixture.seed}/${detail}: every pixel matches Python`);
+      }
       assert.equal(art.n, detail === 16 ? 16 : detail + 2);
       const dom = new JSDOM(pixelSvg(identity, { detail, background: false }), { contentType: 'image/svg+xml' });
       try {
