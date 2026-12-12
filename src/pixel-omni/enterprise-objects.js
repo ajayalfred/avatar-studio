@@ -4,7 +4,7 @@ import atlas from './lucide-scenes.generated.json' with {type:'json'};
 // borderless paper plate supplies contrast without adding another icon frame.
 export const ENTERPRISE_OBJECTS = Object.freeze([
   'planning', 'fetching-data', 'analyzing', 'writing', 'designing',
-  'testing', 'evaluating', 'connecting',
+  'testing',
   'paused', 'stopped',
 ]);
 export const ENTERPRISE_ICONS = Object.freeze(Object.fromEntries(

@@ -9,7 +9,6 @@ export const PIXEL_ACTIONS = Object.freeze([
   ['thinking', 'THINKING'], ['planning', 'PLANNING'], ['fetching-data', 'FETCHING DATA'],
   ['analyzing', 'ANALYZING'], ['writing', 'WRITING'],
   ['designing', 'DESIGNING'], ['testing', 'TESTING'],
-  ['evaluating', 'EVALUATING'], ['connecting', 'CONNECTING'],
   ['processing', 'PROCESSING'], ['paused', 'PAUSED'], ['stopped', 'STOPPED'],
   ['waiting', 'WAITING FOR YOU'], ['christmas', 'CHRISTMAS'],
 ].map(([id, label]) => ({ id, label })));

@@ -301,7 +301,7 @@ test('Pixel Omni keeps both groups, fixed artwork detail, size menu and selected
     const emotions = document.querySelector('[aria-label="Emotion"]');
     await act(async () => document.querySelector('[aria-label="Scene"] [aria-label="READING"]').click());
     const readingHero = document.querySelector('.pixel-omni-hero svg');
-    for (const emotion of ['HAPPY', 'EXCITED', 'CURIOUS', 'SURPRISED', 'FOCUSED', 'SLEEPY', 'DEFAULT']) {
+    for (const emotion of ['HAPPY', 'CURIOUS', 'SURPRISED', 'SLEEPY', 'DEFAULT']) {
       await act(async () => emotions.querySelector(`[aria-label="${emotion}"]`).click());
       assert.equal(document.querySelectorAll(`[data-pixel-emotion="${emotion.toLowerCase()}"]`).length, 102, 'emotion applies to the preview and both groups');
       assert.equal(document.querySelector('.pixel-omni-hero svg'), readingHero, 'emotion preserves the mounted preview');

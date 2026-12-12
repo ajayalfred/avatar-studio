@@ -1,6 +1,6 @@
 # Lucide icons for Pixel Omni scenes
 
-The user requested matching Lucide icons for the10 current Lucide enterprise scenes.
+The user requested matching Lucide icons for the8 current Lucide enterprise scenes.
 Reading, Searching, Thinking and Processing retain their established artwork.
 Waiting for You uses its original native-pixel question panel from fe76f1b,
 implemented in enterprise-scenes.js and included in the contrast audit.
@@ -13,8 +13,6 @@ implemented in enterprise-scenes.js and included in the contrast audit.
 | Writing | `file-pen-line` | Move the pen and extend the writing line. |
 | Designing | `pen-tool` | Pivot the nib around its point. |
 | Testing | `list-checks` | Reveal the two checks sequentially. |
-| Evaluating | `gauge` | Sweep the needle toward a result, then hold. |
-| Connecting | `link` | Bring the chain halves together, reveal the connecting bridge, hold, then separate. |
 | Paused | `pause` | Steady filled bars; compact vertical layout. |
 | Stopped | `square` | Steady filled square. |
 

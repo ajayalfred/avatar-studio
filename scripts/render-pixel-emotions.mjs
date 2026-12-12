@@ -34,8 +34,8 @@ for (const size of [32, 40, 48]) for (let page = 0; page < Math.ceil(icons.lengt
   await raster(`cast-${size}-${page + 1}`, sheet(icons.slice(page * 26, (page + 1) * 26), size, 3, `All expressions · native ${size}px · page ${page + 1}`));
 }
 const chosen = ['flat:starfish', 'flat:circle', 'flat:teardrop', 'agent-87', 'agent-56', 'agent-15'].map(seed => icons.find(icon => icon.seed === seed)).filter(Boolean);
-await raster('preview-48', sheet(chosen, 48, 3, 'Six looping emotions · actual 48px'));
-for (let index = 0; index < 24; index++) await raster(`frames/${String(index).padStart(3, '0')}`, sheet(chosen, 64, Math.floor(index / 3), 'Six looping emotions · actual 64px'));
+await raster('preview-48', sheet(chosen, 48, 3, 'Four looping emotions · actual 48px'));
+for (let index = 0; index < 24; index++) await raster(`frames/${String(index).padStart(3, '0')}`, sheet(chosen, 64, Math.floor(index / 3), 'Four looping emotions · actual 64px'));
 const gif = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', '10', '-i', `${output}/frames/%03d.png`, '-filter_complex', '[0:v]split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none', '-loop', '0', `${output}/emotions.gif`], { encoding: 'utf8' });
 if (gif.status) throw new Error(gif.stderr);
 const sources = {};

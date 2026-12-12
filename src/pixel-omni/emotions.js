@@ -2,8 +2,8 @@ import { blinkPixelFrame, eyeComponents } from './activities.js';
 import { portraitFrame } from './placement.js';
 
 export const PIXEL_EMOTIONS = Object.freeze([
-  ['default', 'DEFAULT'], ['happy', 'HAPPY'], ['excited', 'EXCITED'],
-  ['curious', 'CURIOUS'], ['surprised', 'SURPRISED'], ['focused', 'FOCUSED'], ['sleepy', 'SLEEPY'],
+  ['default', 'DEFAULT'], ['happy', 'HAPPY'],
+  ['curious', 'CURIOUS'], ['surprised', 'SURPRISED'], ['sleepy', 'SLEEPY'],
 ].map(([id, label]) => Object.freeze({ id, label })));
 export const PIXEL_EMOTION_STEP_DURATION = 300;
 const anatomy = new WeakMap(), cache = new WeakMap();
@@ -79,7 +79,7 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
     eyes.forEach((eye, side) => {
       const glyph = [];
       const draw = (x, y, role = ink) => glyph.push({ x, y, role });
-      const width = emotion === 'happy' || emotion === 'focused' ? wide : Math.min(2, wide);
+      const width = emotion === 'happy' ? wide : Math.min(2, wide);
       const left = Math[side === 0 ? 'floor' : 'ceil'](eye.cx - width / 2);
       const top = Math.floor(eye.cy - 1);
       if (closed || (emotion === 'sleepy' && step >= 2 && step <= 6)) {
@@ -87,14 +87,13 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
       } else if (emotion === 'happy') {
         const dy = step >= 3 && step <= 5 ? -1 : 0;
         for (let x = 0; x < width; x++) draw(left + x, top + dy + (x === 0 || x === width - 1 ? 1 : 0));
-      } else if (emotion === 'focused' || emotion === 'sleepy') {
-        for (let x = 0; x < width; x++) draw(left + x, top + (emotion === 'sleepy' || step > 4 ? 1 : 0));
+      } else if (emotion === 'sleepy') {
+        for (let x = 0; x < width; x++) draw(left + x, top + 1);
       } else {
         const dx = emotion === 'curious' ? [0, 0, 1, 1, 0, 0, -1, -1][step] : 0;
-        const dy = emotion === 'excited' && step % 4 === 1 ? -1 : 0;
         const height = emotion === 'surprised' && step >= 1 && step <= 5 ? 3 : 2;
-        for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) draw(left + x + dx, top + y + dy);
-        if (width === 2 && emotion !== 'curious') draw(left + 1, top + dy, flat ? 'w' : 'W');
+        for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) draw(left + x + dx, top + y);
+        if (width === 2 && emotion !== 'curious') draw(left + 1, top, flat ? 'w' : 'W');
       }
       const clearOfMouth = pixel => mouth.every(index => Math.max(Math.abs(pixel.x - index % art.n), Math.abs(pixel.y - Math.floor(index / art.n))) > 1);
       // Only lift an expression when its expanded glyph would touch the mouth.
@@ -116,7 +115,7 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
       const cy = Math.round((Math.min(...ys) + Math.max(...ys)) / 2);
       if (emotion !== 'happy' && emotion !== 'curious') {
         for (const index of mouth) grid[index] = body[index];
-        if (emotion === 'focused' || emotion === 'sleepy') {
+        if (emotion === 'sleepy') {
           const width = art.n >= 12 ? 2 : 1;
           for (let x = 0; x < width; x++) put(Math.floor(cx - width / 2) + x, cy);
         } else {

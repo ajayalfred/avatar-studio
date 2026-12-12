@@ -16,8 +16,6 @@ const definitions = {
   writing: ['file-pen-line', 'The pen writes while its short line extends.'],
   designing: ['pen-tool', 'The pen nib pivots gently around its point.'],
   testing: ['list-checks', 'The checks appear in sequence.'],
-  evaluating: ['gauge', 'The needle sweeps toward a result and holds.'],
-  connecting: ['link', 'The two chain halves approach, join, hold the connection, then separate.'],
   paused: ['pause', 'Steady filled pause bars.'],
   stopped: ['square', 'A steady filled stop square.'],
 };
@@ -61,17 +59,6 @@ function element(action, part, phase, size) {
     if (part === 3 && phase < 4) return '';
     if (part === 4 && phase < 1) return '';
     accent();
-  } else if (action === 'evaluating' && part === 0) {
-    transform = rotate([-100,-80,-55,-30,-10,0,0,0][phase],12,14); accent();
-  } else if (action === 'connecting') {
-    const separation=[2,2,1,0,0,0,0,1][phase];
-    if(part===2) {
-      if(separation) return '';
-      accent(); extra='stroke-width="3"';
-    } else {
-      const offset=part===0 ? separation : -separation;
-      transform=`translate(${offset} ${-offset})`;
-    }
   } else if (action === 'paused') {
     // Keep the Lucide bars solid and compact, with a full paper moat.
     transform = 'translate(0 12) scale(1 .67) translate(0 -12)';

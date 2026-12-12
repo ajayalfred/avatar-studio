@@ -2,7 +2,7 @@
 
 Standalone Pixel Omni avatars and activity scenes for React 19. Includes 51 primary-group
 pixel avatars, the original 68-species/12-color seed generator, 16/12/8 detail,
-independent blinking, 15 enterprise activities, the Christmas scene and optional floating speech bubbles.
+independent blinking, 13 enterprise activities, the Christmas scene and optional floating speech bubbles.
 Use React19 and ReactDOM19 as peer dependencies. Requires no Studio CSS,
 fonts, image service, animation library or other Omnitar package.
 
@@ -19,11 +19,11 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.8.1.tgz` into the target app's `vendor/` directory.
+Copy `outputs/omnitar-pixel-0.9.0.tgz` into the target app's `vendor/` directory.
 From that app, install it:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.8.1.tgz
+npm install ./vendor/omnitar-pixel-0.9.0.tgz
 ```
 
 Keep the archive, manifest and lockfile in the consuming app's source control.
@@ -34,6 +34,13 @@ the Studio app; installing its Git URL does not select this workspace package.
 
 After a separate npm publication, installation can use
 `npm install @omnitar/pixel`. That registry command is not available yet.
+
+## Changes in 0.9.0
+
+Excited and Focused are removed from Emotion. The remaining expressions are
+Default, Happy, Curious, Surprised and Sleepy. Evaluating and Connecting are
+removed from the scene catalog and TypeScript choices. Update callers using
+those removed values before upgrading.
 
 ## Changes in 0.8.1
 
@@ -236,7 +243,7 @@ Fizz is in Other critters rather than the primary group; its existing individual
 | `size` | `48` | Square display size, as a number or CSS length. |
 | `detail` | `16` | `16`, `12` or `8`; preserves the selected artwork's native padding. |
 | `scene` | `"default"` | Default portrait or one of the activities below. |
-| `emotion` | `"default"` | `"happy"`, `"excited"`, `"curious"`, `"surprised"`, `"focused"`, or `"sleepy"`. Loops the facial expression independently of the scene; Default retains the original face. Sleepy includes rising pixel Zzz. |
+| `emotion` | `"default"` | `"happy"`, `"curious"`, `"surprised"`, or `"sleepy"`. Loops the facial expression independently of the scene; Default retains the original face. Sleepy includes rising pixel Zzz. |
 | `animated` | `true` | Blinking, activity loops and scene transitions. False shows an open-eye still with no animation scheduler. |
 | `active` | `true` | False releases playback and shows a still; useful for app-controlled tabs. Re-enabling resumes the retained controller state. |
 | `background` | `true` | Show the avatar's pastel tile. False gives a transparent backdrop. |
@@ -263,7 +270,7 @@ Tile background switch still starts off on page load.
 
 Scenes: `default`, `reading`, `searching`, `thinking`, `planning`, `fetching-data`,
 `analyzing`, `writing`, `designing`, `testing`,
-`evaluating`, `connecting`, `processing`, `paused`, `stopped`,
+`processing`, `paused`, `stopped`,
 `waiting`, `christmas`. Paused and Stopped use steady symbols while the avatar still blinks.
 Thinking uses a wide rounded cloud against the top-right tile edges, with
 centered dots; other objects stay within their bottom-right 60% region.
@@ -273,11 +280,10 @@ SVG/PNG exports and `PixelOmniSpeech` support the same scene. The hat follows
 each portrait’s optical fit and stays clear of the eyes; it does not resize the
 avatar. It is the crown-placement exception to the usual object corner.
 
-The10 Lucide enterprise scenes use pixel versions of Lucide icons on opaque,
+The8 Lucide enterprise scenes use pixel versions of Lucide icons on opaque,
 borderless paper backings, including `database-arrow-up` for Fetching Data.
 Each active icon has a short part animation; Paused/Stopped remain steady.
-Connecting uses Lucide’s `link`: the two chain halves approach, join and hold
-before separating for the next loop. Coordinating, Using Tools, Building and
+Coordinating, Using Tools, Building and
 Summarizing are removed from the current scene catalogue and `PixelScene` union.
 Their precompiled frames work offline and add no Lucide runtime dependency.
 Lucide/Feather license notices ship in `THIRD_PARTY_NOTICES.txt`.

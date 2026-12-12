@@ -5,7 +5,7 @@ import { ENTERPRISE_OBJECTS, drawEnterpriseObject } from './enterprise-objects.j
 const geometry = new Map();
 export const ENTERPRISE_SCENES = Object.freeze([
   'thinking', 'planning', 'fetching-data', 'analyzing', 'writing',
-  'designing', 'testing', 'evaluating', 'connecting',
+  'designing', 'testing',
   'waiting', 'paused', 'stopped', 'processing',
 ]);
 

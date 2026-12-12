@@ -13,7 +13,7 @@ import {ENTERPRISE_OBJECTS,ENTERPRISE_ICONS} from '../src/pixel-omni/enterprise-
 const output=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)||'outputs/pixel-omni/actions-v16-lucide';
 const transitionStyle=process.argv.includes('--transition=beam')?'beam':'dissolve';
 const light=process.argv.includes('--theme=light'),page=light?'#f7f7f7':'#1c1c1c',text=light?'#333':'#eee';
-const focusActions=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8).split(',')||['thinking','connecting','processing'];
+const focusActions=process.argv.find(arg=>arg.startsWith('--focus='))?.slice(8).split(',')||['thinking','searching','processing'];
 const focusIndices=focusActions.map(id=>{
   const index=PIXEL_ACTIONS.findIndex(action=>action.id===id);
   if(index<0)throw new Error(`Unknown action: ${id}`);

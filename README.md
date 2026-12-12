@@ -69,7 +69,7 @@ You can send this prompt along with the GitHub URL:
 ## Install Pixel Omni in another app
 
 Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 51
-primary-group pixel avatars, 15 enterprise activities plus Christmas, blinking and Dissolve/Beam
+primary-group pixel avatars, 13 enterprise activities plus Christmas, blinking and Dissolve/Beam
 transitions. The optional generator preserves arbitrary seeded critters. It has
 no dependency on the separate Flat 2D, Scenes or New Scenes packages, and needs
 no Studio CSS or fonts. The consuming app needs React 19.
@@ -80,10 +80,10 @@ npm run pack:pixel
 git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.8.1.tgz` into the target app's `vendor/` folder:
+Copy `outputs/omnitar-pixel-0.9.0.tgz` into the target app's `vendor/` folder:
 
 ```sh
-npm install ./vendor/omnitar-pixel-0.8.1.tgz
+npm install ./vendor/omnitar-pixel-0.9.0.tgz
 ```
 
 ```tsx
@@ -154,7 +154,7 @@ scrolls independently, with extra left padding inside its avatar region. On narr
 screens the preview docks below the gallery.
 The gallery toolbar stays above its own scrolling critter region, with a divider
 spanning the gallery edge to edge. Emotion sits above Scene, with Default plus
-Happy, Excited, Curious, Surprised, Focused and Sleepy. The selected facial
+Happy, Curious, Surprised and Sleepy. The selected facial
 expression loops across both groups and the preview independently of scene
 objects; Sleepy includes rising Zzz. Scene buttons fill the available width and
 wrap naturally as needed, without truncation or a forced row break. Wrapped rows
@@ -167,9 +167,9 @@ previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highli
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
 keep their original faces. Flat 2D tiles add one native pixel of padding per side.
 Default avatars blink independently every 2.5 seconds and otherwise stay still.
-The gallery toolbar’s **Scene** control has15 enterprise activities in front of the default avatar:
+The gallery toolbar’s **Scene** control has13 enterprise activities in front of the default avatar:
 Reading, Searching, Thinking, Planning, Fetching Data, Analyzing, Writing,
-Designing, Testing, Evaluating, Connecting, Processing, Paused, Stopped and Waiting
+Designing, Testing, Processing, Paused, Stopped and Waiting
 for You. Christmas adds a crown-fitted red Santa hat, narrower white trim and
 a white pom-pom with a visible slate edge. Select Christmas in Scene to preview
 every avatar; use `scene="christmas"` in React or still exports.
@@ -184,10 +184,10 @@ handle. Processing uses the smaller spinner inside a warm-white circle.
 Reading retains its broad rectangular page without folded corners. Waiting for
 You uses the compact native-pixel question panel, with its question centered
 and a thicker fine-grid stroke for 32px readability. Studio starts at 40px.
-The10 Lucide enterprise activities use matching Lucide icons converted to the
+The8 Lucide enterprise activities use matching Lucide icons converted to the
 native pixel grid, with dark strokes and borderless opaque paper backings.
 Fetching Data uses `database-arrow-up`, with a rising arrow; other icons select
-dates, grow chart bars, write, link, check and evaluate. Paused
+dates, grow chart bars, write and check. Paused
 and Stopped have steady, filled symbols centered on their backings. Sequences
 start at their first beat. The vendored SVGs, icon-to-scene mapping, motion and
 license are documented in `scripts/pixel-omni/lucide/README.md`. Regenerate with
@@ -230,7 +230,7 @@ previously revealed text never restarts. Speech uses regular 13px body text with
 retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
 phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
 SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.8.1 archive
+composition. Install the independently packaged `@omnitar/pixel`0.9.0 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 
