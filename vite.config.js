@@ -8,7 +8,6 @@ export default defineConfig({
   plugins: [react()],
   resolve: { alias: [
     { find: /^@omnitar\/pixel$/, replacement: source('./packages/pixel/src/index.js') },
-    { find: /^@omnitar\/pixel\/generator$/, replacement: source('./packages/pixel/src/generator.js') },
     { find: /^@omnitar\/pixel\/export$/, replacement: source('./packages/pixel/src/export.js') },
     { find: /^@omnitar\/react$/, replacement: source('./packages/react/src/index.js') },
     { find: '@omnitar/react/styles.css', replacement: source('./packages/react/src/styles.css') },

@@ -1,56 +1,47 @@
-# Use Pixel Omni in another React app
+# Install Pixel Omni
 
-Pixel Omni is the independent `@omnitar/pixel` workspace under `packages/pixel`.
-It includes the 51 primary-group pixel avatars, 13 enterprise activities plus Christmas, blinking,
-pixel transitions and optional seeded critters. It does not require the Flat 2D
-or illustration packages.
+`@omnitar/pixel` ships the 64 named avatars from Studio's 32-grid gallery, all
+current scenes and emotions, and optional role badges. The app can pass each
+avatar its own scene, display size, tile settings and badge.
 
-1. Check the target app's React/ReactDOM versions (both19 are supported),
-   framework, package manager and intended avatar placement. Preserve the app's
-   layout and dependencies.
-2. Clone `https://github.com/ajayalfred/avatar-studio`, select the intended commit,
-   then run `npm ci` and `npm run pack:pixel` with Node.js 22+. No Python is needed.
-3. Copy `outputs/omnitar-pixel-0.9.0.tgz` into the target app's `vendor/` directory
-   and run `npm install ./vendor/omnitar-pixel-0.9.0.tgz` there. Keep the archive,
-   package manifest and lockfile together; record the full source SHA, package
-   version and any uncommitted source changes in the integration notes.
-4. Import `PixelOmni` from `@omnitar/pixel` and individual definitions such as
-   `otto` from `@omnitar/pixel/avatars/otto`. No stylesheet import is required.
-   Use `scene` for the current activity, `animated={false}` for stills, and
-   `background={false}` for a transparent tile. In Next.js, use a client wrapper.
-   When enabled, customize the tile with `backgroundColor`, `backgroundOpacity`
-   (0–1) and `backgroundRadius` (native grid units). These also work with exports.
-   The avatar stays visible and blinking as foreground objects transition.
-5. Use `@omnitar/pixel/generator` only when arbitrary seeds are needed. It returns
-   optically sized, centered definitions accepted by the same component, matching
-   the primary and Other critters groups. Use `@omnitar/pixel/catalog` for
-   lists of names and scenes without loading the generator. SVG/PNG helpers are
-   available from `@omnitar/pixel/export`.
-6. Run the target app's authorized build/checks. Include multiple instances,
-   scene changes, reduced motion, static mode and unmount cleanup when exercising
-   animation behavior. Source package checks are available as
-   `npm run check:pixel` after packing, subject to this repo's testing policy.
+1. Use Node.js 22+ and a React 19 application.
+2. From a clone of [avatar-studio](https://github.com/ajayalfred/avatar-studio),
+   run `npm ci` and `npm run pack:pixel`.
+3. Copy `outputs/omnitar-pixel-1.0.0.tgz` to the consuming app's `vendor/` directory.
+   Run `npm install ./vendor/omnitar-pixel-1.0.0.tgz` in that app. Record the source
+   commit and keep the archive with the consuming app's lockfile.
+4. Import individual avatar definitions for the avatars the app uses.
 
 ```tsx
-'use client';
-import { PixelOmni, type PixelScene } from '@omnitar/pixel';
+import { PixelOmniTile, type PixelScene } from '@omnitar/pixel';
 import { otto } from '@omnitar/pixel/avatars/otto';
 
-export function AgentStatus({ scene = 'default' }: { scene?: PixelScene }) {
-  return <PixelOmni avatar={otto} size={48} background={false}
-    scene={scene} aria-label="Your assistant" />;
+function LeadAvatar({ scene, dark }: { scene: PixelScene; dark: boolean }) {
+  return (
+    <PixelOmniTile
+      avatar={otto}
+      size={40}
+      scene={scene}
+      badge={{ initials: 'L', label: 'Lead' }}
+      badgePosition="right"
+      badgeColor="light"
+      theme={dark ? 'dark' : 'light'}
+      lead
+    />
+  );
 }
 ```
 
-The package is ready for registry publication, but has not been published. Use
-the archive workflow now. Installing the root Git URL installs Studio instead.
-See the [package API](../packages/pixel/README.md) for complete props and examples.
+Use `PixelOmni` for the SVG component, or `PixelOmniTile` for an optional badge.
+Current scenes, emotions and size presets are available from the package root.
+Use `@omnitar/pixel/catalog` for avatar names and import paths and
+`@omnitar/pixel/export` for still SVG or PNG. See the
+[package API](../packages/pixel/README.md) for the full prop and scene list.
 
-To hand integration to another agent:
+For the integrating agent:
 
-> Integrate Pixel Omni from https://github.com/ajayalfred/avatar-studio. Read
-> docs/INSTALL_PIXEL.md and packages/pixel/README.md, build and vendor the
-> @omnitar/pixel0.9.0 workspace archive, and record its source SHA. Import PixelOmni
-> and individual avatar definitions. Use the scene prop for activities. Avatars
-> stay visible as objects transition. Keep React19/ReactDOM19 external, preserve
-> the host app's styling and check its React compatibility.
+> Install the `@omnitar/pixel` 1.0 archive built from avatar-studio with
+> `npm run pack:pixel`. Vendor the archive and record its source commit.
+> Import each 32-grid avatar from its individual subpath. Drive `scene`,
+> `emotion`, `size`, `background` and badge props from the application's state.
+> Use the application's theme for badge contrast and retain its layout.

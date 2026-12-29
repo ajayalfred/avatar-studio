@@ -1,4 +1,7 @@
+'use client';
+
 export { PixelOmni } from './PixelOmni.jsx';
-export { PIXEL_DETAILS, PIXEL_SIZES } from './definition.js';
-export { PIXEL_ACTIONS as PIXEL_SCENES } from '../../../src/pixel-omni/activities.js';
+export { PixelOmniTile } from './PixelOmniTile.jsx';
+export { PIXEL_DENSITY, PIXEL_SIZES } from './definition.js';
+export { PIXEL_SCENES } from './scene.js';
 export { PIXEL_EMOTIONS } from '../../../src/pixel-omni/emotions.js';

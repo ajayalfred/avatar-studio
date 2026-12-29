@@ -3,55 +3,28 @@ import { PixelGridTile } from './PixelGridTile.jsx';
 import { PixelSceneTile } from './PixelObjectTile.jsx';
 import { PixelSizeControl } from './PixelSizeControl.jsx';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
-import { PIXEL_EMOTIONS } from '@omnitar/pixel';
-import { originalAvatars as FLAT_PIXEL_AVATARS } from '@omnitar/pixel/avatars';
-import { createPixelIdentity, REPRESENTATIVE_SEEDS } from '@omnitar/pixel/generator';
+import { PixelOmniTile, PIXEL_EMOTIONS, PIXEL_SCENES } from '@omnitar/pixel';
+import { avatars as readyAvatars } from '@omnitar/pixel/avatars';
+import { FLAT_PIXEL_AVATARS as flatAvatars } from './flat-cast.js';
+import { fitPrimaryPortrait } from './placement.js';
+import { getPixelArtwork, createPixelIdentity, REPRESENTATIVE_SEEDS } from './generator.js';
 import { FLAT_GROUP_CRITTERS, FLAT_GROUP_CRITTER_SEEDS, OTHER_GROUP_CRITTER_SEEDS, collectionPixelIdentity } from './collections.js';
-import { recolorPortrait32 } from './portrait-32.js';
-import { hasAuthoredPortrait32 } from './portrait-density.js';
+import { portraitSeedHash } from './portrait-32.js';
 import { PIXEL_OBJECTS } from './objects.js';
 import './pixel-omni.css';
 import { pixelSceneLabel } from './scene-labels.js';
 
-const omittedPortrait32Seeds = new Set(['flat:asymmetric-triangle', 'flat:cloud']);
-const portrait32Variants = new Map([
-  ['flat:starfish', 'flat:four-petal-flower', 'Lilac'],
-  ['flat:sun', 'agent-24'],
-  ['flat:four-petal-flower', 'agent-13'],
-  ['flat:circle', 'agent-8'],
-  ['flat:blob', 'agent-33'],
-  ['flat:mochi', 'agent-315'],
-  ['agent-48', 'agent-20'],
-  ['agent-58', 'agent-48', 'Slate'],
-  ['flat:rounded-diamond', 'agent-100', 'Garnet'],
-  ['agent-100', 'agent-3'],
-  ['flat:teardrop', 'agent-126'],
-  ['flat:rounded-triangle', 'flat:sun', 'Amber'],
-  ['flat:bean', 'agent-54', 'Jade'],
-  ['flat:beveled-rectangle', 'agent-21'],
-  ['flat:squircle', 'agent-5'],
-  ['flat:wavy-cushion', 'agent-42'],
-  ['flat:capsule', 'flat:three-arm-octopus', 'Mint'],
-  ['flat:tall-hexagon', 'flat:ring'],
-  ['flat:soft-hexagon', 'agent-249'],
-  ['flat:stamp', 'flat:soft-hexagon', 'Topaz'],
-  ['flat:three-arm-octopus', 'agent-92'],
-  ['agent-26', 'flat:cloud', 'Lagoon'],
-  ['agent-39', 'flat:soft-ticket'],
-  ['agent-57', 'agent-39', 'Tangerine'],
-  ['agent-44', 'agent-206'],
-  ['agent-54', 'agent-84'],
-  ['agent-4', 'agent-64', 'Umber'],
-  ['flat:fan', 'agent-125'],
-  ['agent-31', 'agent-114'],
-  ['agent-10', 'agent-62'],
-  ['agent-72', 'flat:wavy-cushion', 'Periwinkle'],
-  ['agent-64', 'agent-418'],
-].map(([seed, donorSeed, name]) => [seed, { donorSeed, name }]));
+function studioDefinition(identity) {
+  const frames = { 16: fitPrimaryPortrait(getPixelArtwork(identity, 16), identity) };
+  return { ...identity, frames };
+}
+
+const FLAT_PIXEL_AVATARS = flatAvatars.map(studioDefinition);
 const allSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...FLAT_GROUP_CRITTER_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])];
 const otherSeeds = allSeeds.filter(seed => !FLAT_GROUP_CRITTER_SEEDS.has(seed));
 const gridReference = FLAT_PIXEL_AVATARS[0];
-const sceneOptions = [...PIXEL_OBJECTS, { id: 'christmas', label: 'Christmas' }];
+const sceneOptions = PIXEL_SCENES.slice(1);
+const objectsById = new Map(PIXEL_OBJECTS.map(object => [object.id, object]));
 const leadAvatarSeed = 'flat:starfish';
 const leadPreviewRole = { seed: leadAvatarSeed, initials: 'L', label: 'Lead' };
 const previewRoles = [
@@ -67,16 +40,6 @@ const previewRolesBySeed = new Map([leadPreviewRole, ...previewRoles].map(role =
 const badgePositions = ['Left', 'Center', 'Right'].map(label => ({ value: label.toLowerCase(), label, content: label }));
 const badgeColors = ['Light', 'Dark'].map(label => ({ value: label.toLowerCase(), label, content: label }));
 
-function portraitSeedHash(seed) {
-  let hash = 1769247851;
-  for (const character of seed) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
-  return Math.imul(hash ^ (hash >>> 16), 2246822519) >>> 0;
-}
-
-function portrait32Rank(avatar) {
-  return avatar.seed === gridReference.seed ? -1 : portraitSeedHash(avatar.seed);
-}
-
 function previewRole(avatar) {
   // Keep the examples from the mockup and give the rest of the gallery stable demo roles.
   return previewRolesBySeed.get(avatar.seed) ?? previewRoles[portraitSeedHash(avatar.seed) % previewRoles.length];
@@ -89,12 +52,12 @@ function PixelToggle({ label, checked, onClick }) {
   </button>;
 }
 
-export function PixelOmniStudio() {
+export function PixelOmniStudio({ theme = 'light' }) {
   const [seed, setSeed] = useState('agent-87');
   const [{ gallerySeed, density: selectedDensity }, setSelection] = useState({ gallerySeed: gridReference.seed, density: 32 });
   const [size, setSize] = useState(64);
   const [background, setBackground] = useState(false);
-  const [showRoleInitials, setShowRoleInitials] = useState(true);
+  const [showRoleInitials, setShowRoleInitials] = useState(false);
   const [badgePosition, setBadgePosition] = useState('right');
   const [badgeColor, setBadgeColor] = useState('light');
   const [emotion, setEmotion] = useState('default');
@@ -106,21 +69,20 @@ export function PixelOmniStudio() {
   useEffect(() => {
     let cancelled = false;
     Promise.all(allSeeds.map(createPixelIdentity)).then(icons => {
-      if (!cancelled) setCatalog(new Map(icons.map(icon => [icon.seed, collectionPixelIdentity(icon)])));
+      if (!cancelled) setCatalog(new Map(icons.map(icon => [icon.seed, studioDefinition(collectionPixelIdentity(icon))])));
     }).catch(() => { if (!cancelled) setError('Could not load the pixel avatars. Please reload this page.'); });
     return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
     let cancelled = false;
-    createPixelIdentity(seed).then(icon => { if (!cancelled) setSelected(collectionPixelIdentity(icon)); })
+    createPixelIdentity(seed).then(icon => { if (!cancelled) setSelected(studioDefinition(collectionPixelIdentity(icon))); })
       .catch(() => { if (!cancelled) setError('Could not generate this avatar. Please try another seed.'); });
     return () => { cancelled = true; };
   }, [seed]);
 
   const isGrid = gallerySeed === 'grid';
-  const christmas = scene?.id === 'christmas';
-  const object = christmas ? null : scene;
+  const object = objectsById.get(scene?.id);
   const showRoles = showRoleInitials && !object;
   const displayed = useMemo(() => {
     const flat = [...FLAT_PIXEL_AVATARS];
@@ -129,21 +91,13 @@ export function PixelOmniStudio() {
       const after = entry.after ? flat.findIndex(avatar => avatar.name === entry.after) : -1;
       flat.splice(after < 0 ? flat.length : after + 1, 0, icon);
     }
-    const bySeed = new Map(flat.map(avatar => [avatar.seed, avatar]));
     return {
       flat,
-      ready: flat.filter(avatar => !omittedPortrait32Seeds.has(avatar.seed) && hasAuthoredPortrait32(avatar))
-        .flatMap(avatar => {
-          const variant = portrait32Variants.get(avatar.seed);
-          const donor = bySeed.get(variant?.donorSeed) ?? catalog?.get(variant?.donorSeed);
-          return donor ? [avatar, recolorPortrait32(avatar, donor, variant.name)] : [avatar];
-        })
-        .sort((left, right) => portrait32Rank(left) - portrait32Rank(right)),
       critters: catalog ? otherSeeds.map(s => catalog.get(s)) : [],
     };
   }, [catalog]);
   const identity = gallerySeed
-    ? (selectedDensity === 32 ? displayed.ready : displayed.flat).find(avatar => avatar.seed === gallerySeed)
+    ? (selectedDensity === 32 ? readyAvatars : displayed.flat).find(avatar => avatar.seed === gallerySeed)
     : catalog?.get(seed) ?? (selected?.seed === seed ? selected : null);
   const isFlatGroup = Boolean(gallerySeed) || FLAT_GROUP_CRITTER_SEEDS.has(seed);
 
@@ -176,9 +130,13 @@ export function PixelOmniStudio() {
               if (!tileSeed) setSeed(icon.seed);
               setError('');
             }}>
-            <PixelSceneTile object={object} avatar={icon} density={density} size={size} background={background}
-              christmas={christmas} emotion={emotion} avatarRole={avatarRole} badgePosition={badgePosition}
-              lead={icon.seed === leadAvatarSeed} decorative />
+            {density === 32
+              ? <PixelOmniTile avatar={icon} size={size} background={background} scene={scene?.id} emotion={emotion}
+                badge={avatarRole} badgePosition={badgePosition} badgeColor={badgeColor} theme={theme}
+                lead={icon.seed === leadAvatarSeed} decorative />
+              : <PixelSceneTile object={object} avatar={icon} size={size} background={background}
+                badge={avatarRole} badgePosition={badgePosition} badgeColor={badgeColor} theme={theme}
+                lead={icon.seed === leadAvatarSeed} decorative />}
             <span className="pixel-omni-card-name" data-avatar-name="">{icon.name}</span>
           </button>;
         })}
@@ -186,13 +144,14 @@ export function PixelOmniStudio() {
     </section>;
   }
 
-  return <div className="pixel-omni-studio" data-badge-color={badgeColor}>
+  return <div className="pixel-omni-studio">
     <div className="pixel-omni-toolbar-row">
       <aside className="pixel-omni-builder" aria-label="Selected pixel avatar preview" tabIndex={0}>
         <div className="pixel-omni-hero" aria-busy={!isGrid && !identity}>
           {isGrid && <PixelGridTile avatar={gridReference} density={selectedDensity} size={160} background={background} />}
-          {identity && <PixelSceneTile object={object} avatar={identity} density={selectedDensity} size={160} background={background}
-            christmas={christmas} emotion={emotion} />}
+          {identity && (selectedDensity === 32
+            ? <PixelOmniTile avatar={identity} size={160} background={background} scene={scene?.id} emotion={emotion} />
+            : <PixelSceneTile object={object} avatar={identity} size={160} background={background} />)}
         </div>
         <div className="pixel-omni-preview-heading">
           <h2 aria-live="polite">{object?.label ?? (isGrid ? 'Grid' : identity?.name || 'Finding your character…')}</h2>
@@ -245,7 +204,7 @@ export function PixelOmniStudio() {
     </div>
     <section className="pixel-omni-gallery-scroll" aria-label="Pixel avatars" tabIndex={0}
       style={{ '--pixel-icon-size': `${size}px` }} aria-busy={!catalog}>
-      {gallery(displayed.ready, '32 × 32 avatars', 32, true)}
+      {gallery(readyAvatars, '32 × 32 avatars', 32, true)}
       <hr className="pixel-omni-collection-divider" />
       {gallery(displayed.flat, '16 × 16 avatars', 16)}
       {!!displayed.flat.length && (!!displayed.critters.length || !catalog) && <hr className="pixel-omni-collection-divider" />}

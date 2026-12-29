@@ -1,4 +1,4 @@
-import { createPortrait32, PORTRAIT_32_SIZE as size, roundEye32 } from './portrait-32.js';
+import { createPortrait32, PORTRAIT_32_SIZE as size, resizeRoundEye32 } from './portrait-32.js';
 
 // Mirror the filled spans across the center. Keep a similar thickness in
 // the crown, side arms and feet, with a rounded join at each arm root.
@@ -26,10 +26,11 @@ function shaded(x, y) {
   return headEdge || lowerEdge || footEdge;
 }
 
+const eye = resizeRoundEye32(5, 7);
 const parts = [
   ['cheeks', [[9, 20, ['pp']], [21, 20, ['pp']]]],
-  ['eye-left', [[8, 13, roundEye32]]],
-  ['eye-right', [[17, 13, roundEye32]]],
+  ['eye-left', [[9, 13, eye]]],
+  ['eye-right', [[18, 13, eye]]],
   ['mouth', [[14, 21, ['i..i', '.ii.']]]],
 ];
 

@@ -9,37 +9,6 @@
 .pixel-omni-scene-tile { position: relative; display: grid; flex: none; }
 .pixel-omni-scene-tile > *, .pixel-omni-scene-portrait > svg { grid-area: 1 / 1; }
 .pixel-omni-scene-portrait { display: grid; clip-path: var(--pixel-scene-clip, none); }
-.pixel-omni-role-initials {
-  position: absolute;
-  left: 50%;
-  inset-block-end: clamp(-2px, calc(15% - 9px), 16px);
-  transform: translateX(-50%);
-  inline-size: max-content;
-  padding: 3px 6px;
-  border-radius: 999px;
-  background: #343434;
-  box-shadow: 0 0 0 1px var(--page-bg);
-  color: #f7f7f7;
-  font: 600 11px/1 system-ui, sans-serif;
-}
-.pixel-omni-role-initials[data-position='left'] { left: calc(50% - 16px); }
-.pixel-omni-role-initials[data-position='center'] { transform: translate(-50%, 12px); }
-.pixel-omni-role-initials[data-position='right'] { left: calc(50% + 16px); }
-.pixel-omni-role-initials[data-initial-count='2'] { letter-spacing: .075em; }
-.pixel-omni-studio[data-badge-color='light'] .pixel-omni-role-initials {
-  background: #fff;
-  color: #000;
-  box-shadow: 0 0 0 1px var(--line-color);
-}
-html[data-theme='dark'] .pixel-omni-studio[data-badge-color='light'] .pixel-omni-role-initials {
-  background: #000;
-  color: #fff;
-}
-html[data-theme='dark'] .pixel-omni-studio[data-badge-color='dark'] .pixel-omni-role-initials {
-  background: #f7f7f7;
-  color: #343434;
-}
-.pixel-omni-role-prefix { font-size: .85em; line-height: 0; }
 .pixel-omni-preview-heading { text-align: center; }
 .pixel-omni-preview-heading h2 { margin: 0; font: 400 clamp(18px, 2vw, 24px)/1.2 'Minecraft', monospace; text-transform: uppercase; overflow-wrap: anywhere; }
 .pixel-omni-seed-row, .pixel-omni-gallery-tools, .pixel-omni-gallery-switches { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }

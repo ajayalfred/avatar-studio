@@ -95,3 +95,9 @@ export function createPortrait32(art, avatar, { filled, shaded, parts, surface, 
     portraitTransform: `${transform} ${portraitTransform(artwork)}`,
   };
 }
+
+export function portraitSeedHash(seed) {
+  let hash = 1769247851;
+  for (const character of seed) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  return Math.imul(hash ^ (hash >>> 16), 2246822519) >>> 0;
+}

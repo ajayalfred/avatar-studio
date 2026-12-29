@@ -1,4 +1,4 @@
-import { blinkPixelFrame, eyeComponents } from './activities.js';
+import { blinkPixelFrame, eyeComponents } from './blink.js';
 import { addExpressionCheeks, isAgentExpression, paintAgentExpression } from './agent-expressions.js';
 import { pixelLoopStep } from './loop-timing.js';
 import { portraitFrame } from './placement.js';

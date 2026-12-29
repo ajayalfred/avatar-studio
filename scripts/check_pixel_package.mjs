@@ -10,12 +10,8 @@ import { createElement as h, StrictMode, act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
-import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
-import { FLAT_GROUP_CRITTERS, FLAT_GROUP_CRITTER_SEEDS, OTHER_GROUP_CRITTER_SEEDS, collectionPixelIdentity } from '../src/pixel-omni/collections.js';
-import { createPixelIdentity, getPixelArtwork, REPRESENTATIVE_SEEDS } from '../src/pixel-omni/generator.js';
-import { renderPixelSvg } from '../src/pixel-omni/export-artwork.js';
-import { actionPixelFrame, blinkPixelFrame } from '../src/pixel-omni/activities.js';
-import { fitPrimaryPortrait } from '../src/pixel-omni/placement.js';
+import { buildPortraitCatalog32 } from '../src/pixel-omni/catalog-32.js';
+import { PIXEL_OBJECTS } from '../src/pixel-omni/objects.js';
 
 const root = path.resolve('.'), fixture = await mkdtemp(path.join(tmpdir(), 'pixel-consumer-'));
 let dom, mounted;
@@ -29,101 +25,76 @@ try {
     { cwd: fixture, stdio: 'pipe', timeout: 30000 });
   const installed = path.join(fixture, 'node_modules/@omnitar/pixel');
   const imported = entry => import(pathToFileURL(path.join(installed, 'dist', entry)));
-  const { PixelOmni, PIXEL_SCENES, PIXEL_EMOTIONS, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
-  const { avatars, originalAvatars, otto } = await imported('avatars/index.js');
-  const generator = await imported('generator.js'), output = await imported('export.js'), catalog = await imported('catalog.js');
-  assert.equal(avatars.length, 51);
-  assert.equal(originalAvatars.length, 25);
-  assert.equal(catalog.avatars.length, 51);
-  assert(!avatars.some(avatar => avatar.seed === 'agent-6'), 'Fizz is excluded from the primary catalog');
-  assert.equal((await imported('avatars/fizz.js')).fizz.name, 'Fizz', 'Fizz remains available through its existing individual import');
-  assert.equal(PIXEL_SCENES.length, 15);
-  assert.deepEqual(PIXEL_EMOTIONS.map(item => item.id), ['default', 'smiling', 'laughing', 'sleeping']);
-  const sleeping = new JSDOM(renderToStaticMarkup(h(PixelOmni, { avatar: otto, emotion: 'sleeping', scene: 'reading', pixelDensity: 32, animated: false })), { contentType: 'image/svg+xml' });
-  assert(sleeping.window.document.querySelector('[data-pixel-emotion-prop] path[d^="M"]'), 'the installed archive includes Sleeping Zzz in server output');
-  assert(sleeping.window.document.querySelector('[data-pixel-action] path[d^="M"]'), 'emotion composes with the selected scene in server output');
-  sleeping.window.close();
-  assert.deepEqual(PIXEL_DETAILS, [16, 12, 8]);
+  const { PixelOmni, PixelOmniTile, PIXEL_SCENES, PIXEL_EMOTIONS, PIXEL_DENSITY, PIXEL_SIZES } = await imported('index.js');
+  const { avatars, otto, pip } = await imported('avatars/index.js');
+  const catalog = await imported('catalog.js'), output = await imported('export.js');
+  const canonical = await buildPortraitCatalog32();
+  assert.equal(avatars.length, 64);
+  assert.deepEqual(avatars, canonical, 'package ships the exact 32-grid gallery and all recolors');
+  assert.deepEqual(catalog.avatars.map(avatar => avatar.seed), avatars.map(avatar => avatar.seed));
+  assert(avatars.every(avatar => avatar.artwork.n === 32 && !avatar.frames && avatar.name !== 'Grid'));
+  assert.deepEqual(PIXEL_SCENES.map(({ id }) => id), ['default', ...PIXEL_OBJECTS.map(({ id }) => id), 'christmas']);
+  assert.deepEqual(PIXEL_EMOTIONS.map(({ id }) => id), ['default', 'smiling', 'laughing', 'sleeping']);
+  assert.equal(PIXEL_DENSITY, 32);
   assert.deepEqual(PIXEL_SIZES, [24, 32, 40, 48, 64, 96, 128]);
-  assert.deepEqual(Object.keys(manifest.peerDependencies), ['react','react-dom']);
-  assert(!manifest.dependencies, 'the package uses only peer React/ReactDOM');
+  assert.deepEqual(catalog.scenes, PIXEL_SCENES);
+  assert.deepEqual(catalog.emotions, PIXEL_EMOTIONS);
+  assert.equal(catalog.density, PIXEL_DENSITY);
+  assert.deepEqual(catalog.sizes, PIXEL_SIZES);
+  assert.deepEqual(Object.keys(manifest.peerDependencies), ['react', 'react-dom']);
+  assert(!manifest.dependencies, 'the archive has no runtime dependencies beyond the peers');
   const files = execFileSync('tar', ['-tf', archive], { encoding: 'utf8' }).trim().split('\n');
-  assert(files.every(file => /^package\/(dist\/|README\.md$|THIRD_PARTY_NOTICES\.txt$|package\.json$)/.test(file)), 'only compiled output, package docs and required license notices are shipped');
-  assert(files.includes('package/THIRD_PARTY_NOTICES.txt'),'Lucide license ships in the archive');
-  const notices=await readFile(path.join(installed,'THIRD_PARTY_NOTICES.txt'),'utf8');
-  assert(notices.includes('ISC License')&&notices.includes('Cole Bemis'),'Lucide and Feather notices remain intact');
+  assert(files.every(file => /^package\/(dist\/|README\.md$|THIRD_PARTY_NOTICES\.txt$|package\.json$)/.test(file)));
+  assert.equal(files.filter(file => /^package\/dist\/avatars\/.*\.js$/.test(file)).length, avatars.length + 1);
+  assert(!files.some(file => /(?:grid|generator|atlas)\.js$/.test(file)));
+  const notices = await readFile(path.join(installed, 'THIRD_PARTY_NOTICES.txt'), 'utf8');
+  assert(notices.includes('ISC License') && notices.includes('Cole Bemis'));
 
-  const canonical = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
-    collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
-  for (const [index, avatar] of avatars.entries()) {
-    const identity = canonical[index];
-    assert.equal(avatar.seed, identity.seed);
-    assert.equal(avatar.name, identity.name);
-    assert.deepEqual(avatar.colors, identity.colors);
-    const individual = await imported(`avatars/${avatar.name.toLowerCase()}.js`);
-    assert.equal(individual[avatar.name.toLowerCase()], avatar, 'individual and aggregate imports share definitions');
-    for (const detail of PIXEL_DETAILS) {
-      const art = avatar.frames[detail], { placement, ...unchangedArtwork } = art;
-      const original = getPixelArtwork(identity, detail);
-      assert.deepEqual(unchangedArtwork, original, `${avatar.name}/${detail} exact canonical pixels, layers, anchors and rim`);
-      assert(placement.scale > 0 && Number.isFinite(placement.scale), 'portrait presentation has a finite positive optical scale');
-      for (const closed of [false, true]) {
-        const raw = blinkPixelFrame(identity, original, closed), placed = blinkPixelFrame(avatar, art, closed);
-        assert.deepEqual(placed.pixels, raw.pixels, `${avatar.name}/${detail} keeps every open/blinking native pixel without resampling`);
-        assert.deepEqual(placed.layers[0].placement, placement);
-        const xs = placed.pixels.map(p => p.x), ys = placed.pixels.map(p => p.y);
-        const scaleX = placement.scale * (placement.widthScale ?? 1);
-        const left = Math.min(...xs) * scaleX + placement.x, right = (Math.max(...xs) + 1) * scaleX + placement.x;
-        const top = Math.min(...ys) * placement.scale + placement.y, bottom = (Math.max(...ys) + 1) * placement.scale + placement.y;
-        assert(Math.abs(left - (art.tile - right)) < 1e-9 && Math.abs(top - (art.tile - bottom)) < 1e-9,
-          `${avatar.name}/${detail} keeps the full visible outline centered in both blink poses`);
-        assert(left >= art.tile * 0.09 - 1e-9 && top >= art.tile * 0.09 - 1e-9 &&
-          right <= art.tile * 0.91 + 1e-9 && bottom <= art.tile * 0.91 + 1e-9,
-          `${avatar.name}/${detail} keeps its complete open/blinking silhouette inside the 9% safety inset`);
-      }
-      for (const scene of PIXEL_SCENES.filter(scene => scene.id !== 'default')) assert.deepEqual(
-        actionPixelFrame(avatar, art, scene.id, 3),
-        actionPixelFrame(identity, scene.id === 'christmas' ? fitPrimaryPortrait(original, identity) : original, scene.id, 3),
-        'scene objects retain their corner anchor; Christmas alone follows the fitted crown');
-      for (const scene of PIXEL_SCENES) assert.equal(output.pixelSvg(avatar, { detail, scene: scene.id }),
-        renderPixelSvg(identity, art, { detail, action: scene.id }), `${avatar.name}/${detail}/${scene.id} canonical still export`);
-      const markup = renderToStaticMarkup(h(PixelOmni, { avatar, detail, animated: false }));
-      assert(markup.includes(`viewBox="0 0 ${avatar.frames[detail].tile} ${avatar.frames[detail].tile}"`));
-    }
+  for (const avatar of avatars) {
+    const name = avatar.name.toLowerCase();
+    assert.equal((await imported('avatars/' + name + '.js'))[name], avatar);
+    assert(Number.isFinite(avatar.artwork.placement.scale) && avatar.artwork.placement.scale > 0);
   }
-  const cat = await generator.createPixelIdentity('agent-87');
-  assert.equal(cat.name, 'pink cat');
-  for (const detail of PIXEL_DETAILS) assert.deepEqual(cat.frames[detail],
-    fitPrimaryPortrait(getPixelArtwork(await createPixelIdentity('agent-87'), detail), cat), 'Other critters use the same optical sizing and centering');
-  const otherSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...OTHER_GROUP_CRITTER_SEEDS])]
-    .filter(seed => !FLAT_GROUP_CRITTER_SEEDS.has(seed));
-  assert.equal(otherSeeds.length, 50);
-  for (const seed of otherSeeds) {
-    const original = await createPixelIdentity(seed), generated = await generator.createPixelIdentity(seed);
-    for (const detail of PIXEL_DETAILS) {
-      const raw = getPixelArtwork(original, detail), art = generated.frames[detail];
-      assert.deepEqual(art, fitPrimaryPortrait(raw, original), `${seed}/${detail}: installed generator uses the shared optical fit`);
-      for (const closed of [false, true]) assert.deepEqual(blinkPixelFrame(generated, art, closed).pixels,
-        blinkPixelFrame(original, raw, closed).pixels, 'Other critters retain their exact native blink pixels');
-      assert.deepEqual(actionPixelFrame(generated, art, 'reading', 3), actionPixelFrame(original, raw, 'reading', 3),
-        'Other critter scene objects keep their independent geometry and corner anchor');
-      assert.equal(output.pixelSvg(generated, { detail, scene: 'reading' }),
-        renderPixelSvg(original, art, { detail, action: 'reading' }), 'installed still exports use the normalized portrait');
-    }
-  }
-  for (const avatar of avatars.filter(avatar => avatar.kind !== 'flat')) assert.deepEqual(
-    (await generator.createPixelIdentity(avatar.seed)).frames, avatar.frames, 'Studio seeded primary avatars match individual package imports');
-  for (const scene of PIXEL_SCENES) {
-    const markup = renderToStaticMarkup(h(PixelOmni, { avatar: otto, scene: scene.id, animated: false }));
+
+  for (const { id } of PIXEL_SCENES) {
+    const markup = renderToStaticMarkup(h(PixelOmni, { avatar: otto, scene: id, animated: false }));
     const parsed = new JSDOM(markup, { contentType: 'image/svg+xml' });
     const svg = parsed.window.document.documentElement;
-    assert.equal(svg.getAttribute('width'), '48');
-    assert.equal(svg.getAttribute('aria-label'), 'Otto');
-    if (scene.id !== 'default') assert(svg.querySelector('[data-pixel-action] path[d]:not([d=""])'), 'SSR includes scene objects');
+    assert.equal(svg.getAttribute('width'), '64');
+    assert.equal(svg.getAttribute('viewBox'), '0 0 44 44');
+    assert.equal(svg.dataset.pixelState, id);
+    if (id === 'default') assert(svg.querySelector('[data-pixel-rest] [data-pixel-role]'));
+    else if (id === 'christmas') assert(svg.querySelector('[data-hat-role][d^="M"]'));
+    else {
+      assert.equal(svg.dataset.pixelObject, id);
+      assert(svg.querySelector('[data-object-role][d^="M"]'));
+      assert.equal(svg.querySelector('[data-pixel-portrait]').style.display, 'none');
+    }
+    const still = new JSDOM(output.pixelSvg(otto, { scene: id }), { contentType: 'image/svg+xml' });
+    assert(still.window.document.querySelector('path[d^="M"]'));
+    assert.equal(still.window.document.documentElement.getAttribute('viewBox'), '0 0 44 44');
     parsed.window.close();
+    still.window.close();
   }
 
-  const backgroundOptions = { backgroundColor: '#123456', backgroundOpacity: 0.25, backgroundRadius: 0 };
+  const sleeping = renderToStaticMarkup(h(PixelOmni, { avatar: otto, emotion: 'sleeping', scene: 'christmas', animated: false }));
+  const sleepingDom = new JSDOM(sleeping, { contentType: 'image/svg+xml' });
+  assert(sleepingDom.window.document.querySelector('[data-emotion-role][d^="M"]'));
+  assert(sleepingDom.window.document.querySelector('[data-hat-role][d^="M"]'));
+  sleepingDom.window.close();
+
+  const badgeDom = new JSDOM(renderToStaticMarkup(h(PixelOmniTile, {
+    avatar: otto, badge: { initials: 'L', label: 'Lead' }, lead: true, theme: 'dark', badgePosition: 'center', animated: false,
+  })));
+  const badge = badgeDom.window.document.querySelector('.pixel-omni-role-initials');
+  assert.equal(badge.textContent, '★L');
+  assert.equal(badge.dataset.position, 'center');
+  assert.equal(badge.style.color, 'rgb(255, 255, 255)');
+  assert.equal(badge.style.background, 'rgb(0, 0, 0)');
+  assert.equal(badgeDom.window.document.querySelector('svg').getAttribute('aria-label'), 'Otto, Lead');
+  badgeDom.window.close();
+
+  const backgroundOptions = { background: true, backgroundColor: '#123456', backgroundOpacity: 0.25, backgroundRadius: 0 };
   for (const markup of [renderToStaticMarkup(h(PixelOmni, { avatar: otto, animated: false, ...backgroundOptions })),
     output.pixelSvg(otto, backgroundOptions)]) {
     const parsed = new JSDOM(markup, { contentType: 'image/svg+xml' });
@@ -131,59 +102,51 @@ try {
     assert.equal(tile.getAttribute('fill'), '#123456');
     assert.equal(tile.getAttribute('fill-opacity'), '0.25');
     assert.equal(tile.getAttribute('rx'), '0');
-    assert([...parsed.window.document.querySelectorAll('path')].every(node => !node.hasAttribute('opacity') && !node.hasAttribute('fill-opacity')),
-      'background transparency does not affect avatar or scene paths');
     parsed.window.close();
   }
-  const clamped = new JSDOM(output.pixelSvg(otto, { backgroundOpacity: 2, backgroundRadius: 100 }), { contentType: 'image/svg+xml' });
-  assert.equal(clamped.window.document.querySelector('rect').getAttribute('rx'), '11');
-  assert.equal(clamped.window.document.querySelector('rect').getAttribute('fill-opacity'), null, 'full opacity is the default');
-  clamped.window.close();
-  const oldDocument = Object.getOwnPropertyDescriptor(globalThis, 'document'), paints = [];
-  const context = { globalAlpha: 1, beginPath() {}, roundRect(...args) { this.rounded = args; },
-    fill() { paints.push({ color: this.fillStyle, alpha: this.globalAlpha, rounded: this.rounded }); },
-    fillRect(x, y, width, height) { paints.push({ alpha: this.globalAlpha, x, y, width, height }); } };
-  Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement() {
-    return { getContext: () => context, toBlob: callback => callback(new Blob(['png'])) };
-  } } });
-  try {
-    await output.pixelPng(otto, { ...backgroundOptions, scale: 2 });
-    assert.deepEqual(paints[0], { color: '#123456', alpha: 0.25, rounded: [0, 0, 44, 44, 0] });
-    assert(paints.length > 1 && paints.slice(1).every(paint => paint.alpha === 1), 'PNG foreground pixels remain opaque');
-    const milo = avatars.find(avatar => avatar.name === 'Milo');
-    for (const detail of PIXEL_DETAILS) {
-      paints.length = 0;
-      await output.pixelPng(milo, { detail, background: false, scale: 64 });
-      const art = milo.frames[detail], pixels = blinkPixelFrame(milo, art, false).pixels;
-      const parsed = new JSDOM(output.pixelSvg(milo, { detail, background: false }), { contentType: 'image/svg+xml' });
-      const transform = parsed.window.document.querySelector('g[transform]').getAttribute('transform');
-      const [, translate, scale] = transform.match(/translate\(([^)]+)\) scale\(([^)]+)\)/);
-      const [tx, ty] = translate.split(' ').map(Number), [sx, sy] = scale.split(' ').map(Number);
-      assert.equal(sx, sy * 1.08, 'Milo SVG is precisely 8% wider with its accepted height');
-      assert.equal(Math.min(...paints.map(p => p.x)), Math.round((Math.min(...pixels.map(p => p.x)) * sx + tx) * 64));
-      assert.equal(Math.max(...paints.map(p => p.x + p.width)), Math.round(((Math.max(...pixels.map(p => p.x)) + 1) * sx + tx) * 64));
-      assert.equal(Math.min(...paints.map(p => p.y)), Math.round((Math.min(...pixels.map(p => p.y)) * sy + ty) * 64));
-      assert.equal(Math.max(...paints.map(p => p.y + p.height)), Math.round(((Math.max(...pixels.map(p => p.y)) + 1) * sy + ty) * 64));
-      parsed.window.close();
+
+  const pngEnvironment = {
+    document: Object.getOwnPropertyDescriptor(globalThis, 'document'),
+    Image: Object.getOwnPropertyDescriptor(globalThis, 'Image'),
+  };
+  let painted;
+  const canvas = {
+    getContext: () => ({ drawImage(image) { painted = image.markup; } }),
+    toBlob: callback => callback(new Blob(['png'], { type: 'image/png' })),
+  };
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => canvas } });
+  Object.defineProperty(globalThis, 'Image', { configurable: true, value: class {
+    async decode() {
+      const response = await fetch(this.src);
+      this.markup = await response.text();
     }
+  } });
+  try {
+    const png = await output.pixelPng(otto, { scale: 2, scene: 'thinking', ...backgroundOptions });
+    assert.equal(png.type, 'image/png');
+    assert.equal(canvas.width, 88);
+    assert.equal(canvas.height, 88);
+    assert.equal(painted, output.pixelSvg(otto, { size: 88, scene: 'thinking', ...backgroundOptions }));
   } finally {
-    if (oldDocument) Object.defineProperty(globalThis, 'document', oldDocument); else delete globalThis.document;
+    for (const [key, descriptor] of Object.entries(pngEnvironment)) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete globalThis[key];
+    }
   }
 
-  await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, type PixelScene } from '@omnitar/pixel';
+  await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, PixelOmniTile, type PixelScene, type PixelEmotion } from '@omnitar/pixel';
 import { otto } from '@omnitar/pixel/avatars/otto';
 import { avatars } from '@omnitar/pixel/avatars';
-import { createPixelIdentity } from '@omnitar/pixel/generator';
-import { scenes } from '@omnitar/pixel/catalog';
+import { scenes, emotions, sizes, density } from '@omnitar/pixel/catalog';
 import { pixelSvg, pixelPng } from '@omnitar/pixel/export';
-const scene: PixelScene = 'reading';
-export const enterprise: PixelScene[] = ['planning', 'fetching-data', 'analyzing', 'writing', 'designing', 'testing', 'processing', 'paused', 'stopped', 'waiting', 'christmas'];
+const scene: PixelScene = 'pull-requests';
+const emotion: PixelEmotion = 'smiling';
 export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background
-  backgroundColor="#123456" backgroundOpacity={0.5} backgroundRadius={3} aria-label="Reading" />;
-export const seeded = createPixelIdentity('agent-87');
-export const still = pixelSvg(avatars[0], {scene, backgroundColor: '#123456', backgroundOpacity: 0.5, backgroundRadius: 3});
-export const png = () => pixelPng(otto, {detail: 8, scene});
-export const available = scenes;
+  backgroundColor="#123456" backgroundOpacity={0.5} backgroundRadius={3} />;
+export const lead = <PixelOmniTile avatar={otto} emotion={emotion} badge={{ initials: 'L' }} lead badgeColor="light" theme="dark" />;
+export const still = pixelSvg(avatars[0], { scene, background: true, backgroundColor: '#123456', backgroundOpacity: 0.5 });
+export const png = () => pixelPng(otto, { scale: 2, emotion });
+export const available = { scenes, emotions, sizes, density };
 `);
   await symlink(path.join(root, 'node_modules/@types'), path.join(fixture, 'node_modules/@types'), 'dir');
   execFileSync(process.execPath, [path.join(root, 'node_modules/typescript/bin/tsc'), '--noEmit', '--strict',
@@ -192,9 +155,8 @@ export const available = scenes;
   const bundle = await build({ stdin: { contents: "import {PixelOmni} from '@omnitar/pixel'; import {otto} from '@omnitar/pixel/avatars/otto'; export {PixelOmni,otto};",
     resolveDir: fixture }, bundle: true, write: false, metafile: true, format: 'esm', packages: 'bundle',
     external: ['react', 'react-dom', 'react/jsx-runtime'], logLevel: 'silent' });
-  assert(Object.keys(bundle.metafile.inputs).every(file => !/generator\.js|atlas|@omnitar\/(react|illustrations|scenes)\//.test(file)),
-    'Otto-only consumers do not include the seed atlas or other Omnitar workspaces');
-  assert(!bundle.outputFiles[0].text.includes('flat:blob'), 'Otto-only bundles omit unrelated characters');
+  assert(Object.keys(bundle.metafile.inputs).every(file => !/generator\.js|atlas|@omnitar\/(react|illustrations|scenes)\//.test(file)));
+  assert(!bundle.outputFiles[0].text.includes('flat:blob'), 'individual imports omit unrelated characters');
 
   // A simulated DOM checks React ownership/cleanup without starting a browser.
   dom = new JSDOM('<div id="root"></div>', { pretendToBeVisual: true });
@@ -217,25 +179,25 @@ export const available = scenes;
   const { createRoot } = await import('react-dom/client');
   mounted = createRoot(doc.getElementById('root'));
   const render = props => act(async () => mounted.render(h(StrictMode, null,
-    h(PixelOmni, { avatar: otto, ...props }), h(PixelOmni, { avatar: cat, ...props }))));
+    h(PixelOmni, { avatar: otto, ...props }), h(PixelOmni, { avatar: pip, ...props }))));
   const tick = time => { const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(callback => callback(time)); };
-  await render({ animated: false, scene: 'reading' });
+  await render({ animated: false, scene: 'default' });
   assert.equal(frames.size, 0, 'static mode never schedules animation work');
   await render({ scene: 'reading' });
   assert.equal(frames.size, 1, 'duplicate instances and StrictMode share one clock');
   const svg = doc.querySelector('svg'), eyes = svg.querySelector('[data-pixel-part="eye-left"]');
   assert.equal(svg.querySelector('[data-pixel-blink]').getAttribute('transform'), svg.querySelector('[data-pixel-rest]').getAttribute('transform'),
     'blinking retains the normalized portrait fit');
-  tick(0); tick(325);
-  assert([...svg.querySelectorAll('[data-pixel-action] path')].every(path => !path.getAttribute('d')), 'layered transports keep the clear midpoint');
+  tick(0); tick(276);
+  assert([...svg.querySelectorAll('[data-pixel-scene-drawing] path')].every(path => !path.getAttribute('d')), 'layered transports keep the clear midpoint');
   tick(700);
   assert.equal(svg.dataset.pixelState, 'reading');
-  assert.equal(svg.querySelector('[data-pixel-transport-avatar]'),null,'the avatar never enters a transport layer');
-  const foregroundBefore = svg.querySelector('[data-pixel-action]').innerHTML, clockBefore = [...frames.keys()];
+  assert.equal(svg.querySelector('[data-pixel-portrait]').style.display, 'none', 'activity replaces the portrait');
+  const foregroundBefore = svg.querySelector('[data-pixel-scene-drawing]').innerHTML, clockBefore = [...frames.keys()];
   await render({ scene: 'reading', ...backgroundOptions });
   assert.equal(doc.querySelector('svg'), svg);
   assert.equal(svg.querySelector('[data-pixel-part="eye-left"]'), eyes);
-  assert.equal(svg.querySelector('[data-pixel-action]').innerHTML, foregroundBefore);
+  assert.equal(svg.querySelector('[data-pixel-scene-drawing]').innerHTML, foregroundBefore);
   assert.deepEqual([...frames.keys()], clockBefore, 'background styling does not restart playback');
   assert.equal(svg.querySelector('rect').getAttribute('fill-opacity'), '0.25');
   assert.equal(svg.querySelector('rect').getAttribute('rx'), '0');
@@ -259,16 +221,28 @@ export const available = scenes;
   await render({ scene: 'searching', animated: false });
   assert.equal(frames.size, 0);
   assert.equal(svg.dataset.pixelState, 'searching');
-  assert.equal(svg.querySelector('[data-pixel-rest]').style.display, '');
+  assert.equal(svg.querySelector('[data-pixel-portrait]').style.display, 'none');
   await render({ scene: 'reading', active: false });
   assert.equal(frames.size, 0, 'inactive mode does not schedule');
   await render({ scene: 'default' });
   assert.equal(frames.size, 1);
+  const liveFace = svg.querySelector('[data-pixel-blink]');
+  let sawOpenGlance = false;
+  for (let time = 3000; time < 14000 && !sawOpenGlance; time += 60) {
+    tick(time);
+    sawOpenGlance = svg.dataset.pixelBlink === 'open' && liveFace.style.display === '';
+  }
+  assert(sawOpenGlance, 'the idle actor uses a separate eye pose between blinks');
+  await render({ scene: 'default', animated: false });
+  assert.equal(doc.querySelector('svg'), svg);
+  assert.equal(liveFace.style.display, 'none', 'still mode restores the original resting eyes');
+  assert.equal(frames.size, 0);
+  await render({ scene: 'default' });
   await act(async () => mounted.unmount()); mounted = null;
   assert.equal(frames.size, 0);
   assert.equal(observer.observed.size, 0);
   assert(observer.disconnected);
-  console.log('PASS @omnitar/pixel archive: 51 primary avatars, 153 detail frames, preserved Fizz import, all scene exports, SSR, TypeScript, isolated bundles, static/animated switching and StrictMode lifecycle.');
+  console.log('PASS @omnitar/pixel archive: 64 authored 32-grid avatars, scene SVGs, role badges, SSR, TypeScript, isolated imports and shared motion lifecycle.');
 } finally {
   if (mounted) await act(async () => mounted.unmount());
   dom?.window.close();

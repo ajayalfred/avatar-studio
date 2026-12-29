@@ -36,17 +36,19 @@ Preserve the simplified outlines, restrained edge shading and original palette
 values. Orbit, Margo, Bibi, Quill, Sundae, Pogo, Nibbles, Hattie, Bubbles, Rivet,
 Rory, Pomme, Stella, Vixie, Peep, Ducky and Koda appear in the 16 × 16 gallery.
 
-Pixel Omni is independently packaged as `@omnitar/pixel` in `packages/pixel`. Studio
-consumes this package. Build/pack with `npm run pack:pixel`; when tests are
-authorized, `npm run check:pixel` verifies its installed archive. Start integrations
-with `docs/INSTALL_PIXEL.md` and `packages/pixel/README.md`. Individual
-`@omnitar/pixel/avatars/otto` imports include only pixel artwork; optional
-`/generator`, `/catalog` and `/export` entries remain separate. Preserve the
-canonical artwork/motion sources in `src/pixel-omni/`, independent versioning,
-React/ReactDOM19 peer dependencies, DOM-free server imports and per-document animation cleanup.
-Do not add a dependency on the Flat 2D, Hairline or ink illustration packages.
-The archive workflow is available now; npm publication requires separate user
-authorization. Package builds need no Python or regeneration of approved art.
+Pixel Omni is independently packaged as `@omnitar/pixel` in `packages/pixel`.
+Studio renders its 32-grid gallery from the package's 64 named avatars and
+recolors. The package includes the current Scenes and Emotion choices,
+`PixelOmni` with an SVG ref, and `PixelOmniTile` for optional themed role badges.
+Keep the Grid reference, 16-grid portraits and arbitrary seed generation in
+Studio. Individual avatar imports contain one 32-grid asset. Keep separate
+`/catalog` and `/export` entries and preserve the React/ReactDOM 19 peers,
+DOM-free server imports and shared per-document animation cleanup.
+Build and pack with `npm run pack:pixel`. When tests are authorized, use
+`npm run check:pixel` to check the installed archive. Start integrations with
+`docs/INSTALL_PIXEL.md` and `packages/pixel/README.md`. Package builds use
+existing artwork without Python. Registry publication requires separate
+authorization.
 Primary-group and Other critters portraits use the same optical sizing at all three details. Generated seed avatars use this fit too. Start
 from the64%-height fit, balance visible pixel area toward35% of the tile, and
 limit corrections to20% larger/12% smaller. Preserve the accepted optical

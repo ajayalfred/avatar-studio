@@ -68,41 +68,28 @@ You can send this prompt along with the GitHub URL:
 
 ## Install Pixel Omni in another app
 
-Pixel Omni has its own independent **`@omnitar/pixel`** package. It includes all 51
-primary-group pixel avatars, 13 enterprise activities plus Christmas, blinking and Dissolve/Beam
-transitions. The optional generator preserves arbitrary seeded critters. It has
-no dependency on the separate Flat 2D, Scenes or New Scenes packages, and needs
-no Studio CSS or fonts. The consuming app needs React 19.
+Install the **`@omnitar/pixel`** package for the 64 named avatars from the
+32 × 32 gallery, current scenes and emotions, and optional role badges.
+It needs React 19 and works without Studio CSS.
 
 ```sh
 npm ci
 npm run pack:pixel
-git rev-parse HEAD
 ```
 
-Copy `outputs/omnitar-pixel-0.9.0.tgz` into the target app's `vendor/` folder:
-
-```sh
-npm install ./vendor/omnitar-pixel-0.9.0.tgz
-```
+Copy `outputs/omnitar-pixel-1.0.0.tgz` to the target app's `vendor/` directory
+and run `npm install ./vendor/omnitar-pixel-1.0.0.tgz` there.
 
 ```tsx
-'use client';
-import { PixelOmni } from '@omnitar/pixel';
+import { PixelOmniTile } from '@omnitar/pixel';
 import { otto } from '@omnitar/pixel/avatars/otto';
 
-<PixelOmni avatar={otto} size={48} scene="reading" animated background />
+<PixelOmniTile avatar={otto} size={40} badge={{ initials: 'L', label: 'Lead' }} lead />
 ```
 
-Use individual avatar imports to avoid loading unrelated artwork. Change `scene`
-to select an activity or return to `"default"`; set `animated={false}` for a
-still. `@omnitar/pixel/generator`, `/catalog` and `/export` are separate optional
-entries. Node.js 22+ is required to build/pack; Python is not required. The package
-is ready for npm publication but currently installs from the archive. Keep the
-archive and lockfile in the target app and record the source SHA/local changes.
-See the [Pixel Omni integration guide](docs/INSTALL_PIXEL.md) and
-[complete package API](packages/pixel/README.md). When tests are authorized,
-`npm run check:pixel` verifies the actual archive in an isolated consumer.
+Select an activity with `scene`, an expression with `emotion`, or a still with
+`animated={false}`. `PixelOmni` is the standalone SVG component. See the
+[installation guide](docs/INSTALL_PIXEL.md) and [package API](packages/pixel/README.md).
 
 ## Install the illustrations in another app
 
@@ -231,12 +218,11 @@ motion; only their colors and portrait padding differ.
 Size choices are 24, 32, 40, 48, 64, 96 and 128px. The seeded generator retains its
 12 colors and arbitrary seeds. The labeled Tile background switch controls
 the pastel tiles and defaults off on page load. Avatar names use regular all-caps
-text and wrap inside their cells. The reusable package retains16/12/8 detail
-and SVG/PNG export APIs; exports capture the selected scene as a still. Open `#/pixel-omni` from the page menu. See
+text and wrap inside their cells. The reusable package ships the 32-grid cast and includes SVG/PNG still exports. Open `#/pixel-omni` from the page menu. See
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
 regeneration; the React studio and runtime live in `src/pixel-omni/`.
 
-Install the independently packaged `@omnitar/pixel`0.9.0 archive
+Install the independently packaged `@omnitar/pixel` 1.0.0 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 
