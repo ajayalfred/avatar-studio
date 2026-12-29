@@ -1,5 +1,6 @@
 import { transitionPixelFrame } from './poses.js';
-import { blinkOffset, pixelActionStepDuration, pixelActionInitialStep } from './activities.js';
+import { blinkOffset, isPixelBlinkClosed, pixelActionStepDuration, pixelActionInitialStep } from './activities.js';
+import { christmasFlickPose } from './christmas.js';
 import { PIXEL_EMOTION_STEP_DURATION } from './emotions.js';
 import { motionSceneFrame, motionFramePaths, motionExpressionPaths, motionCuePaths, regridForeground } from './motion-density.js';
 
@@ -80,7 +81,7 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
   const offset = blinkOffset(`${identity.seed}:${instance}`);
   let current, previous, previousBlink, elapsed = 0, baseElapsed = same ? retained.baseElapsed : 0;
   let emotionElapsed = same && retained.emotion === emotion ? retained.emotionElapsed || 0 : 0;
-  const eyesClosed = () => (baseElapsed + offset) % 2500 < 140;
+  const eyesClosed = () => isPixelBlinkClosed(baseElapsed, offset);
   function staticMotion() {
     const win = svg.ownerDocument.defaultView;
     return typeof win?.requestAnimationFrame !== 'function' || win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -130,6 +131,10 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
       paint(() => transitionPixelFrame(plan, phase, transition, 1 / (density?.step ?? 1)), `transition:${phase}`, true);
     } else if (action === 'default') {
       paint(() => sceneFrame(0), 'default', false, false);
+    } else if (action === 'christmas' && density?.authored) {
+      const time = elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0);
+      const pose = christmasFlickPose(time);
+      paint(() => sceneFrame(pose), pose);
     } else {
       const phase = initialStep + Math.floor(Math.max(0, elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0)) / pixelActionStepDuration(action));
       paint(() => sceneFrame(phase), `action:${phase % 8}`);

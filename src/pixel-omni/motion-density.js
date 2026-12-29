@@ -1,4 +1,5 @@
 import { actionPixelFrame } from './activities.js';
+import { christmas32PixelFrame } from './christmas.js';
 import { emotionPixelFrame, sleepingPixelFrame } from './emotions.js';
 import { processingPixels } from './enterprise-scenes.js';
 import { pixelFramePaths } from './poses.js';
@@ -28,6 +29,7 @@ export function regridForeground(frame, nativeTile, from, to) {
 
 export function motionSceneFrame(identity, art, density, scene, phase = 3) {
   if (scene === 'default') return { tile: density?.tile ?? art.tile, colors: identity.colors, pixels: [] };
+  if (scene === 'christmas' && density?.authored) return christmas32PixelFrame(density.artwork, phase);
   const frame = actionPixelFrame(identity, art, scene, phase);
   if (!density) return frame;
   let grids = sceneFrames.get(frame);

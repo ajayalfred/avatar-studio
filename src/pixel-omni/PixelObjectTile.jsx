@@ -1,13 +1,14 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { PixelOmni } from '@omnitar/pixel';
 import { pixelBackground } from './background.js';
+import { christmasFlickPose } from './christmas.js';
 import { subscribePixelMotion } from './motion.js';
 import { motionFramePaths, motionSceneFrame } from './motion-density.js';
 import { EMPTY_OBJECT_FRAME, objectArtwork, objectTransitionFrame, THOUGHT_DOTS } from './objects.js';
 import { getPortraitDensity } from './portrait-density.js';
 
 const MORPH_STEPS = 12;
-const MORPH_STEP_DURATION = 42;
+const MORPH_STEP_DURATION = 46;
 const { tile } = EMPTY_OBJECT_FRAME;
 const FULL_PORTRAIT_MASK = {
   tile,
@@ -19,6 +20,7 @@ const FULL_PORTRAIT_MASK = {
 const colors = {
   o: '#383044', p: '#FFF9EC', s: '#D8CEC9', q: '#ECE1D5', l: '#796E81', u: '#AAA0A8', w: '#FFFFFF',
   b: '#3D698F', c: '#D5E6EE', v: '#608DAC', j: '#A9BECF', n: '#34374A', k: '#484E67', m: '#9AE6BD', g: '#287656',
+  e: '#A33551', f: '#F7E2E6',
 };
 const thoughtDotColors = Object.fromEntries(THOUGHT_DOTS.map(role => [role, colors.o]));
 
@@ -35,10 +37,33 @@ function ChristmasHat({ avatar, density, size }) {
   const artwork = avatar.frames[16];
   const portrait = getPortraitDensity(artwork, density, avatar);
   const frame = motionSceneFrame(avatar, artwork, portrait, 'christmas');
-  return <svg width={size} height={size} viewBox={`0 0 ${artwork.tile} ${artwork.tile}`}
+  const ref = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!portrait?.authored) return;
+    const svg = ref.current;
+    const paths = [...svg.querySelectorAll('[data-hat-role]')];
+    let elapsed = 0, pose = 'rest';
+    function paint(next) {
+      if (pose === next) return;
+      pose = next;
+      const shapes = motionFramePaths(motionSceneFrame(avatar, artwork, portrait, 'christmas', next));
+      for (const path of paths) path.setAttribute('d', shapes[path.dataset.hatRole] ?? '');
+    }
+    return subscribePixelMotion({ svg, visible: true, step(delta) {
+      elapsed += delta;
+      paint(christmasFlickPose(elapsed));
+    }, finish() {
+      elapsed = 0;
+      paint('rest');
+    } });
+  }, [avatar, artwork, portrait]);
+
+  const paths = motionFramePaths(frame);
+  return <svg ref={ref} width={size} height={size} viewBox={`0 0 ${artwork.tile} ${artwork.tile}`}
     shapeRendering="crispEdges" aria-hidden="true">
     <g transform={portrait?.transform}>
-      {Object.entries(motionFramePaths(frame)).map(([role, d]) => <path key={role} d={d} fill={frame.colors[role]} />)}
+      {Object.entries(paths).map(([role, d]) => <path key={role} data-hat-role={role} d={d} fill={frame.colors[role]} />)}
     </g>
   </svg>;
 }

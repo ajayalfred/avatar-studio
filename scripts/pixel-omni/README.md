@@ -133,7 +133,7 @@ seed samples at48/144px; use `species` for the68-critter collection.
 ## Scenes and motion
 
 The Scene row sits under Detail. Default keeps the original avatar still apart
-from paired-eye blinks every 2.5 seconds, independently phased per instance.
+from paired-eye blinks every four seconds, independently phased per instance.
 All12 activity scenes keep the default avatar present behind the animated object.
 Both collections use the same critter scene drawing grids (16/14/10 at the three
 detail settings), object geometry and motion phases. Portrait padding only

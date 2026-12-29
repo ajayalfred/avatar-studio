@@ -1,11 +1,12 @@
 import { transitionPixelFrame } from './poses.js';
+import * as workflow from './workflow-objects.js';
 
 const DENSITY = 32;
 const PAD = 6;
 const TILE = DENSITY + PAD * 2;
 const PHASES = 16;
 const STEP_DURATION = 160;
-const SPINNER_STEP_DURATION = 50;
+const SPINNER_STEP_DURATION = 75;
 const THOUGHT_SHIMMER_STEPS = 24;
 const THOUGHT_SHIMMER_STEP_DURATION = 36;
 export const THOUGHT_DOTS = ['dot1', 'dot2', 'dot3'];
@@ -49,11 +50,16 @@ function objectCanvas() {
     }
   }
 
-  return { cells, dot, rect, panel, ellipse, silhouette };
+  return { cells, dot, rect, panel, ellipse, inEllipse, silhouette };
 }
 
 function inEllipse(x, y, cx, cy, rx, ry) {
   return ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1;
+}
+
+function bubbleFill(x, y, cx, cy, rx, ry) {
+  if (inEllipse(x, y, cx, cy, rx, ry)) return 'w';
+  return y + .5 >= cy + 2 ? 'a' : 'h';
 }
 
 function inRoundedRect(x, y, left, top, width, height, radius) {
@@ -61,34 +67,6 @@ function inRoundedRect(x, y, left, top, width, height, radius) {
   const cx = Math.max(left + radius, Math.min(x + .5, left + width - radius));
   const cy = Math.max(top + radius, Math.min(y + .5, top + height - radius));
   return Math.hypot(x + .5 - cx, y + .5 - cy) <= radius;
-}
-
-function writing({ panel, rect }, phase) {
-  panel(5, 1, 22, 30, 'p');
-  rect(25, 3, 1, 26, 'q');
-  rect(6, 28, 19, 2, 'q');
-  rect(7, 2, 16, 1, 'w');
-  rect(9, 5, 11, 2, 'a');
-  rect(9, 7, 8, 1, 'h');
-  rect(22, 5, 2, 2, 'h');
-  rect(22, 7, 2, 1, 'a');
-  rect(9, 10, 14, 1, 's');
-
-  const rows = [[12, [4, 3, 5]], [15, [6, 3, 2]], [18, [3, 5]], [22, [5, 3, 4]], [25, [6, 3]]];
-  let cursor = [9, 12];
-  rows.forEach(([y, words], index) => {
-    const elapsed = phase - 1 - index * 2;
-    if (elapsed < 0) return;
-    const width = words.reduce((sum, word) => sum + word, words.length - 1);
-    const written = Math.min(width, 2 + elapsed * 7);
-    let x = 9;
-    for (const word of words) {
-      rect(x, y, Math.max(0, Math.min(word, 9 + written - x)), 1, 'l');
-      x += word + 1;
-    }
-    cursor = [9 + written, y];
-  });
-  if (phase <= 11 && phase !== 0) rect(cursor[0], cursor[1] - 1, 1, 3, 'o');
 }
 
 function reading({ dot, rect }, phase, inbetween) {
@@ -106,18 +84,21 @@ function reading({ dot, rect }, phase, inbetween) {
   }
 
   const page = Math.floor(phase / 8);
-  const beat = phase % 8;
-  rect(4, 8, 7, 2, page === 0 ? 'a' : 'v');
-  rect(20, 9, 7, 1, page === 0 ? 'a' : 'v');
-  const widths = page === 0 ? [8, 9, 6, 7] : [6, 8, 9, 6];
+  const beat = phase % 8 + inbetween;
+  const turn = Math.max(0, Math.min(1, (beat - 4) / 3.5));
+  const left = turn === 1 ? 1 - page : page;
+  const right = turn > 0 ? 1 - page : page;
+  const widths = [[8, 9, 6, 7], [6, 8, 9, 6]];
+  rect(4, 8, 7, 2, left === 0 ? 'a' : 'v');
+  rect(20, 9, 7, 1, right === 0 ? 'a' : 'v');
   [12, 15, 18, 21].forEach((y, index) => {
-    rect(4, y, widths[index], 1, beat === index ? 'o' : 'l');
-    rect(19, y, widths[3 - index], 1, beat === index + 2 ? 'o' : 'l');
+    const ink = Math.floor(beat) === index ? 'o' : 'l';
+    rect(4, y, widths[left][index], 1, ink);
+    rect(19, y, widths[right][3 - index], 1, ink);
   });
 
-  if (beat < 4) return;
-  const progress = (beat - 4 + inbetween) / 4;
-  const sweep = Math.round(12 * (1 - 2 * progress));
+  if (beat < 4 || turn === 1) return;
+  const sweep = Math.round(13 * (1 - 2 * turn));
   const reach = Math.max(1, Math.abs(sweep));
   for (let offset = 0; offset <= reach; offset++) {
     const x = sweep > 0 ? 16 + offset : 15 - offset;
@@ -132,9 +113,11 @@ function reading({ dot, rect }, phase, inbetween) {
   }
 }
 
-function searching({ dot, rect, ellipse }, phase) {
-  const dx = [-2, -2, -1, -1, 0, 1, 1, 2, 2, 2, 2, 1, 1, 0, -1, -2][phase];
-  const dy = phase >= 5 && phase <= 11 ? 1 : 0;
+function searching({ dot, rect, ellipse }, phase, inbetween) {
+  const time = phase + inbetween;
+  const sweep = Math.min(time, PHASES - time);
+  const dx = Math.min(2, Math.max(-2, Math.round(sweep - 3.5)));
+  const dy = dx >= 1 ? 1 : 0;
   for (let i = 0; i < 11; i++) {
     rect(19 + i + dx, 19 + i + dy, 3, 3, 'r');
     dot(20 + i + dx, 20 + i + dy, 'd');
@@ -154,7 +137,7 @@ function searching({ dot, rect, ellipse }, phase) {
       if (inEllipse(column, y, 12.5 + dx, 12.5 + dy, 7, 7)) dot(column, y, 'c');
     }
   }
-  if (phase >= 8 && phase <= 11) rect(13, 14, 4, 1, 'b');
+  if (dx === 2) rect(13, 14, 4, 1, 'b');
 }
 
 const thoughtBubble = [
@@ -173,7 +156,7 @@ const thoughtBubble = [
   'rwwwwwwwwwwwwwwwwwwwwwwwwwwwwwr',
   'rwwwwwwwwwwwwwwwwwwwwwwwwwwwwwr',
   'rwwwwwwwwwwwwwwwwwwwwwwwwwwwwr.',
-  '.rwwwwwwwwwwwwwwwwwwwwwwwwwwwr.',
+  '.raaaaaahhhhhhhhhhhhhhhaaaaaar.',
   '.rqqqqqqqqqqrrrrrrqqqqqqqqqqr..',
   '..rrqqqqqqrr......rrqqqqqqqrr..',
   '....rrrrrr..........rrqqqrr....',
@@ -191,11 +174,21 @@ const thoughtBubble = [
 function thinking({ dot, rect }) {
   const left = 1, top = 2;
   thoughtBubble.forEach((row, y) => [...row].forEach((role, x) => {
-    if (role !== '.') dot(left + x, top + y, role);
+    if (role === '.') return;
+    let fill = role === 'q' ? 'a' : role;
+    if (role === 'w') {
+      if (y < 13) {
+        const touchesRim = thoughtBubble[y - 1]?.[x] === 'r' || row[x - 1] === 'r' || row[x + 1] === 'r';
+        fill = touchesRim ? 'h' : 'w';
+      } else {
+        fill = bubbleFill(x, y, 15.5, 11, 12, 6);
+      }
+    }
+    dot(left + x, top + y, fill);
   }));
 
   THOUGHT_DOTS.forEach((role, index) => {
-    const x = left + 7 + index * 7, y = top + 10;
+    const x = left + 7 + index * 7, y = top + 9;
     rect(x + 1, y, 2, 4, role);
     rect(x, y + 1, 4, 2, role);
   });
@@ -206,125 +199,97 @@ function thoughtShimmer(frame) {
     const dotOpacity = Object.fromEntries(THOUGHT_DOTS.map((role, index) => {
       const angle = (step / THOUGHT_SHIMMER_STEPS - index / THOUGHT_DOTS.length) * 2 * Math.PI;
       const brightness = (1 + Math.cos(angle)) / 2;
-      return [role, (.67 + .33 * brightness).toFixed(3)];
+      return [role, (.3 + .7 * brightness).toFixed(3)];
     }));
     return { ...frame, dotOpacity };
   });
 }
 
-function planning({ panel, rect }, phase) {
-  panel(2, 5, 28, 24, 'p');
-  rect(3, 6, 26, 6, 'a');
-  rect(3, 11, 26, 1, 'd');
+function planning({ dot, panel, rect }, phase, inbetween) {
+  panel(1, 5, 30, 24, 'p');
+  rect(2, 6, 28, 4, 'a');
+  rect(2, 10, 28, 1, 'd');
+  rect(2, 27, 28, 1, 'q');
   for (const x of [8, 22]) {
     rect(x, 3, 3, 5, 'r');
     rect(x + 1, 3, 1, 2, 'h');
   }
-  for (let day = 0; day < 6; day++) {
-    const x = 7 + day % 3 * 7, y = 15 + Math.floor(day / 3) * 6;
-    rect(x, y, 4, 4, day === Math.min(5, Math.floor(phase / 2)) ? 'o' : 'q');
+  for (const x of [7, 14, 21, 28]) rect(x, 12, 1, 14, 'q');
+
+  const time = phase + inbetween;
+  const tasks = [
+    [8, 13, 9, 1, 'h'],
+    [13, 18, 10, 5, 'a'],
+    [19, 23, 6, 9, 'h'],
+  ];
+  for (const [x, y, width, start, fill] of tasks) {
+    const progress = Math.max(0, Math.min(1, (time - start) / 3));
+    const length = Math.ceil(width * progress);
+    rect(4, y + 1, 2, 1, length ? 'r' : 's');
+    rect(x, y, length, 3, 'r');
+    if (length > 2) rect(x + 1, y + 1, length - 2, 1, fill);
+  }
+
+  if (time >= 12) rect(26, 23, 3, 3, 'r');
+  if (time >= 12.5) {
+    rect(25, 24, 5, 1, 'r');
+    rect(27, 22, 1, 5, 'r');
+    dot(27, 24, 'h');
   }
 }
 
-function fetching({ rect, ellipse, dot, panel }, phase) {
-  rect(2, 6, 24, 19, 'r');
-  ellipse(14, 25, 12, 5, 'r');
-  rect(3, 6, 22, 19, 'a');
-  ellipse(14, 25, 11, 4, 'a');
-  rect(22, 7, 3, 19, 'd');
-  ellipse(14, 6, 12, 5, 'r');
-  ellipse(14, 6, 11, 4, 'h');
-  ellipse(14, 6, 8, 2.5, 'p');
-
-  const activeTier = 2 - Math.floor((phase - 1) / 3);
-  for (let x = 3; x < 25; x++) {
-    const curve = Math.floor(3.8 * Math.sqrt(1 - ((x + .5 - 14) / 11) ** 2));
-    [7, 14, 21].forEach((y, tier) => {
-      dot(x, y + curve, tier === activeTier ? 'h' : 'd');
-      if (tier > 0 && x > 5 && x < 23) dot(x, y + curve + 1, tier === activeTier ? 'p' : 'h');
-    });
-  }
-  for (const y of [11, 18, 25]) rect(5, y, 2, 1, 'h');
-  const y = phase < 3 || phase > 13 ? 16 : phase < 7 ? 14 : 12;
-  panel(21, y, 11, 13, 'p');
-  rect(25, y + 3, 3, 2, 'o');
-  rect(23, y + 5, 7, 2, 'o');
-  rect(25, y + 7, 3, 4, 'o');
+function traceCard({ dot, rect }, x, y, width, height, progress) {
+  if (progress >= 1) rect(x + 1, y + 1, width - 2, height - 2, 'w');
+  const perimeter = 2 * (width + height) - 4;
+  let remaining = Math.floor(perimeter * Math.min(1, progress));
+  for (let offset = 0; offset < width && remaining > 0; offset++, remaining--) dot(x + offset, y, 'b');
+  for (let offset = 1; offset < height && remaining > 0; offset++, remaining--) dot(x + width - 1, y + offset, 'b');
+  for (let offset = width - 2; offset >= 0 && remaining > 0; offset--, remaining--) dot(x + offset, y + height - 1, 'b');
+  for (let offset = height - 2; offset > 0 && remaining > 0; offset--, remaining--) dot(x, y + offset, 'b');
 }
 
-function analyzing({ panel, rect }, phase) {
-  panel(1, 5, 30, 23, 'p');
-  rect(2, 6, 28, 4, 'a');
-  rect(2, 9, 28, 1, 'd');
-  rect(4, 7, 2, 1, 'w');
-  rect(7, 7, 1, 1, 'h');
-  rect(9, 7, 1, 1, 'h');
-  rect(22, 7, 6, 1, 'h');
-  rect(12, 11, 1, 14, 's');
-  rect(4, 13, 6, 2, 'a');
-  rect(4, 16, phase >= 6 && phase < 14 ? 6 : 4, 1, 'l');
-  rect(4, 20, 6, 2, 'j');
-  rect(4, 23, 5, 1, 'l');
-  for (const y of [13, 17, 21]) rect(15, y, 12, 1, 'q');
-  rect(15, 24, 13, 1, 'l');
-  const bars = [[16, 3, 4, 7, 'd'], [20, 6, 7, 10, 'v'], [24, 9, 10, 8, 'b']];
-  for (const [x, start, before, after, color] of bars) {
-    const progress = Math.max(0, Math.min(1, (phase - start) / 2, (15 - phase) / 3));
-    const height = Math.round(before + (after - before) * progress);
-    rect(x, 24 - height, 3, height, color);
-  }
-}
-
-function designing({ panel, rect }, phase) {
+function designing(canvas, phase, inbetween) {
+  const { panel, rect } = canvas;
   panel(1, 5, 30, 23, 'c');
   rect(2, 6, 3, 20, 'v');
   rect(5, 6, 1, 20, 'q');
   rect(6, 25, 24, 2, 'j');
-  const segments = [
-    [10, 10, 15, 2], [23, 12, 2, 10], [10, 20, 13, 2], [10, 12, 2, 8],
-    [16, 12, 2, 8], [18, 15, 5, 2],
-  ];
-  segments.slice(0, Math.floor(phase / 2) + 1).forEach(([x, y, width, height], index) => {
-    rect(x, y, width, height, index < 4 ? 'b' : 'o');
-  });
-}
 
-function testing({ panel, rect, dot }, phase) {
-  panel(4, 4, 24, 27, 'd');
-  rect(5, 5, 22, 25, 'a');
-  rect(7, 6, 18, 22, 'p');
-  rect(7, 27, 18, 1, 'q');
-  panel(10, 1, 12, 7, 'd');
-  rect(12, 2, 8, 1, 'a');
-  rect(14, 4, 4, 1, 'h');
-  [11, 17, 23].forEach((y, index) => {
-    if (phase >= 2 + index * 4) {
-      for (const [x, dy] of [[9, 1], [10, 2], [11, 1], [12, 0]]) dot(x, y + dy, 'g');
-    } else {
-      rect(9, y, 4, 4, 'u');
-      rect(10, y + 1, 2, 2, 'p');
-    }
-    rect(15, y + 1, index === 1 ? 7 : 8, 1, 'l');
-    if (index < 2) rect(15, y + 3, 5, 1, 's');
-  });
+  const time = phase + inbetween;
+  rect(8, 8, Math.min(20, 2 + Math.floor(time * 10)), 3, 'b');
+  if (time >= 2) rect(10, 9, 6, 1, 'w');
+
+  traceCard(canvas, 8, 13, 12, 10, (time - 2) / 4);
+  if (time >= 6) {
+    // One preview tile and a pair of supporting cards form the finished layout.
+    rect(10, 17, 8, 4, 'c');
+    rect(12, 18, 4, 3, 'v');
+    rect(13, 17, 2, 1, 'v');
+    rect(10, 15, 3, 1, 'b');
+  }
+  traceCard(canvas, 22, 13, 6, 4, (time - 6) / 2.5);
+  if (time >= 8.5) rect(24, 14, 2, 2, 'v');
+  traceCard(canvas, 22, 19, 6, 4, (time - 8.5) / 2.5);
+  if (time >= 11) rect(23, 20, 4, 1, 'b');
 }
 
 function processing({ dot, ellipse, silhouette }, phase) {
   silhouette((x, y) => inEllipse(x, y, 16, 16, 14, 14), (x, y) => y >= 26 ? 'q' : 'p');
   const rotation = phase / PHASES;
+  const ringRadius = 8.15;
   const tail = .09, head = .82;
   for (let y = 5; y < 27; y++) {
     for (let x = 5; x < 27; x++) {
       const dx = x + .5 - 16, dy = y + .5 - 16;
-      const radius = Math.hypot(dx, dy);
-      if (radius < 7.55 || radius > 10.8) continue;
+      const distance = Math.hypot(dx, dy);
+      if (distance < ringRadius - 1.6 || distance > ringRadius + 1.65) continue;
       const angle = (Math.atan2(dy, dx) / (2 * Math.PI) - rotation + 2) % 1;
       if (angle >= tail && angle <= head) dot(x, y, angle < .25 ? 't' : angle < .44 ? 'a' : angle < .60 ? 'd' : 'o');
     }
   }
-  for (const [position, role, radius] of [[tail, 't', 1.45], [head, 'o', 1.65]]) {
+  for (const [position, role, capRadius] of [[tail, 't', 1.45], [head, 'o', 1.65]]) {
     const angle = (rotation + position) * 2 * Math.PI;
-    ellipse(16 + 9.15 * Math.cos(angle), 16 + 9.15 * Math.sin(angle), radius, radius, role);
+    ellipse(16 + ringRadius * Math.cos(angle), 16 + ringRadius * Math.sin(angle), capRadius, capRadius, role);
   }
 }
 
@@ -365,81 +330,99 @@ const questionMark = [
   '.....666....',
 ];
 
-function waiting({ silhouette }, phase) {
+function waiting({ silhouette }, phase, inbetween) {
   // The tail joins the round badge as one silhouette, underneath the glyph.
   const tail = (x, y) => y >= 22 && y <= 29 && x >= 7 - Math.max(0, y - 26) && x <= 13 - Math.max(0, y - 24);
   const badge = (x, y) => inEllipse(x, y, 16, 14.5, 14.5, 13) || tail(x, y);
-  silhouette(badge, (x, y) => inEllipse(x, y, 14.5, 12.5, 14.5, 12.5) ? 'w' : 'p');
+  silhouette(badge, (x, y) => bubbleFill(x, y, 16, 14.5, 11, 9.75));
   const revealed = phase - 2;
+  const cleared = Math.max(0, Math.floor((phase + inbetween - 12) * 4.5));
   const visibleMark = (x, y) => {
+    if (y < 7 + cleared) return false;
     const step = Number(questionMark[y - 7]?.[x - 10]);
     return step > 0 && step <= revealed;
   };
   silhouette(visibleMark, () => 'r', 'o');
 }
 
-function folder({ panel, rect }, phase, inbetween) {
-  panel(1, 4, 13, 12, 'd');
-  panel(1, 8, 30, 18, 'd');
-  rect(2, 5, 10, 3, 'a');
-  const progress = phase + inbetween;
-  const top = 10 - Math.round(5 * Math.max(0, Math.min(1, (progress - 2) / 3, (14 - progress) / 3)));
-  rect(4, top, 23, 14 - top, 'q');
-  rect(5, top, 21, 13 - top, 'p');
-  rect(8, top + 2, 8, 1, 's');
-  if (top < 9) rect(8, top + 4, 12, 1, 'l');
-  panel(0, 13, 32, 15, 'a');
-  rect(1, 14, 29, 1, 'h');
-  rect(30, 15, 1, 11, 'd');
-  rect(1, 25, 30, 2, 'd');
-  rect(4, 18, 10, 1, 'h');
-  rect(4, 19, 7, 1, 'h');
-}
-
-function terminal({ panel, rect, dot }, phase) {
-  panel(1, 5, 30, 23, 's');
-  rect(2, 6, 28, 4, 'a');
-  rect(2, 9, 28, 1, 'd');
-  for (const [x, role] of [[4, 'w'], [6, 'h'], [8, 'h']]) dot(x, 7, role);
-  rect(22, 7, 6, 1, 'h');
-  rect(3, 11, 26, 15, 'n');
-  rect(4, 12, 24, 1, 'k');
-  for (let i = 0; i < 5; i++) dot(6 + Math.min(i, 4 - i), 15 + i, 'm');
-
-  const command = [['110', '101', '110', '101'], ['101', '101', '101', '111'], ['101', '111', '111', '101']];
-  const typed = Math.min(3, Math.floor(phase / 2));
-  command.slice(0, typed).forEach((glyph, index) => {
-    glyph.forEach((row, y) => [...row].forEach((cell, x) => {
-      if (cell === '1') dot(11 + index * 4 + x, 15 + y, 'm');
-    }));
-  });
-  if (phase < 8 && phase % 2 === 0) rect(11 + typed * 4, 15, 1, 4, 'w');
-  if (phase >= 8 && phase < 11) rect(6, 22, (phase - 7) * 4, 1, 'v');
-  if (phase >= 11) {
-    for (const [x, y] of [[6, 22], [7, 23], [8, 22], [9, 21]]) dot(x, y, 'm');
-    rect(12, 22, 12, 1, 'j');
-  }
-}
-
 const definitions = {
   reading: ['Reading', reading, 3],
   searching: ['Searching', searching, 9],
-  thinking: ['Thinking', thinking],
-  planning: ['Planning', planning],
-  'fetching-data': ['Fetching Data', fetching],
-  analyzing: ['Analyzing', analyzing],
-  writing: ['Writing', writing, 12],
-  designing: ['Designing', designing],
-  testing: ['Testing', testing],
+  planning: ['Planning', planning, 13],
+  'fetching-data': ['Fetching Data', workflow.fetching, 13],
+  analyzing: ['Analyzing', workflow.analyzing, 13],
+  writing: ['Writing', workflow.writing, 13],
+  designing: ['Designing', designing, 13],
+  testing: ['Testing', workflow.testing, 13],
   processing: ['Processing', processing],
   paused: ['Paused', paused, 0, true],
   stopped: ['Stopped', stopped, 0, true],
   waiting: ['Waiting for You', waiting],
-  folder: ['Folder', folder],
-  terminal: ['Terminal', terminal],
+  thinking: ['Thinking', thinking],
+  folder: ['Folder', workflow.folder, 13],
+  browsing: ['Browsing', workflow.browsing, 13],
+  chatting: ['Chatting', workflow.chatting, 13],
+  'pull-requests': ['Pull requests', workflow.pullRequests, 13],
+  tasks: ['Tasks', workflow.tasks, 13],
+  subagents: ['Subagents', workflow.subagents, 13],
+  terminal: ['Terminal', workflow.terminal, 13],
+  'search-text': ['Search text', workflow.searchText, 13],
+  spaces: ['Spaces', workflow.spaces, 13],
+  diffs: ['Diffs', workflow.diffs, 13],
 };
 export const PIXEL_OBJECTS = Object.entries(definitions).map(([id, [label, draw, still = 11, steady = false]]) =>
   ({ id, label, draw, still, steady }));
+
+const pacedObjects = new Set([
+  'reading', 'searching', 'planning', 'fetching-data', 'analyzing', 'writing', 'designing', 'testing', 'waiting', 'folder',
+  'browsing', 'chatting', 'pull-requests', 'tasks', 'subagents', 'terminal', 'search-text', 'spaces', 'diffs',
+]);
+
+// Advance the finished content and its replacement inside the existing frame.
+// Each entry describes the part of the object that belongs to the page or run.
+const pageAdvances = {
+  planning: { area: [2, 11, 28, 16], axis: 'x', edge: 's' },
+  analyzing: { area: [3, 11, 26, 15], axis: 'x', edge: 's' },
+  writing: { area: [6, 5, 19, 22], edge: 's' },
+  designing: { area: [6, 7, 24, 17], axis: 'x', edge: 'j' },
+  testing: { area: [7, 8, 18, 19], edge: 's' },
+  chatting: { area: [0, 0, 32, 32] },
+  'pull-requests': { area: [4, 5, 24, 22], axis: 'x', edge: 's' },
+  subagents: { area: [1, 11, 30, 18], axis: 'x', edge: 's' },
+  terminal: { area: [3, 11, 26, 16], edge: 'k' },
+  spaces: { area: [3, 5, 26, 22], axis: 'x', edge: 's' },
+  diffs: { area: [3, 11, 26, 16], edge: 's' },
+};
+
+function advancePage(from, to, { area: [left, top, width, height], axis = 'y', edge }) {
+  const inPage = ({ x, y }) => x >= left + PAD && x < left + PAD + width
+    && y >= top + PAD && y < top + PAD + height;
+  const start = (axis === 'x' ? left : top) + PAD;
+  const span = axis === 'x' ? width : height;
+  const outgoing = from.pixels.filter(inPage);
+  const incoming = to.pixels.filter(inPage);
+  const oldFrame = from.pixels.filter(pixel => !inPage(pixel));
+  const newFrame = to.pixels.filter(pixel => !inPage(pixel));
+  const steps = 10;
+
+  return Array.from({ length: steps }, (_, index) => {
+    const progress = (index + 1) / steps;
+    const offset = Math.round(span * progress ** 2 * (3 - 2 * progress));
+    if (offset === 0) return from;
+    if (offset === span) return to;
+    const pixels = [...(progress < .5 ? oldFrame : newFrame)];
+    for (const pixel of outgoing) {
+      const moved = { ...pixel, [axis]: pixel[axis] - offset };
+      if (inPage(moved)) pixels.push(moved);
+    }
+    for (const pixel of incoming) {
+      const moved = { ...pixel, [axis]: pixel[axis] + span - offset };
+      if (edge && pixel[axis] === start) moved.role = edge;
+      if (inPage(moved)) pixels.push(moved);
+    }
+    return { tile: TILE, pixels };
+  });
+}
 
 const framesByObject = new WeakMap();
 const transitions = new WeakMap();
@@ -447,7 +430,7 @@ const transitions = new WeakMap();
 export function objectArtwork(object) {
   if (framesByObject.has(object)) return framesByObject.get(object);
   const shimmer = object.id === 'thinking';
-  const substeps = object.id === 'reading' || object.id === 'folder' ? 2 : 1;
+  const substeps = pacedObjects.has(object.id) ? 2 : 1;
   const frames = Array.from({ length: object.steady || shimmer ? 1 : PHASES * substeps }, (_, frame) => {
     const canvas = objectCanvas();
     object.draw(canvas, Math.floor(frame / substeps), (frame % substeps) / substeps);
@@ -456,9 +439,12 @@ export function objectArtwork(object) {
     return { tile: TILE, pixels };
   });
   const stepDuration = object.id === 'processing' ? SPINNER_STEP_DURATION : STEP_DURATION / substeps;
+  const pageAdvance = pageAdvances[object.id];
+  const still = frames[object.still * substeps];
+  if (pageAdvance) frames.push(...advancePage(frames.at(-1), frames[0], pageAdvance));
   const artwork = shimmer
     ? { frames: thoughtShimmer(frames[0]), still: frames[0], stepDuration: THOUGHT_SHIMMER_STEP_DURATION }
-    : { frames, still: frames[object.still * substeps], stepDuration };
+    : { frames, still, stepDuration };
   framesByObject.set(object, artwork);
   return artwork;
 }

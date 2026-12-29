@@ -124,7 +124,18 @@ export function blinkPixelFrame(identity,art,closed=false){
   });
 }
 
-export function blinkOffset(seed){let hash=2166136261;for(const letter of String(seed))hash=Math.imul(hash^letter.charCodeAt(0),16777619);return(hash>>>0)%2500;}
+export const PIXEL_BLINK_INTERVAL = 4000;
+const BLINK_DURATION = 140;
+
+export function blinkOffset(seed) {
+  let hash = 2166136261;
+  for (const letter of String(seed)) hash = Math.imul(hash ^ letter.charCodeAt(0), 16777619);
+  return (hash >>> 0) % PIXEL_BLINK_INTERVAL;
+}
+
+export function isPixelBlinkClosed(elapsed, offset) {
+  return (elapsed + offset) % PIXEL_BLINK_INTERVAL < BLINK_DURATION;
+}
 
 // Scene objects sit in front of the same avatar used by the live controller.
 export function scenePixelFrame(identity, art, action = 'default', step = 3, closed = false) {

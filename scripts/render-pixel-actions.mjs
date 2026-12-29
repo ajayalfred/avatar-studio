@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {FLAT_PIXEL_AVATARS} from '../src/pixel-omni/flat-cast.js';
 import {getPixelArtwork} from '../src/pixel-omni/generator.js';
-import {PIXEL_ACTIONS,actionPixelFrame,scenePixelFrame,blinkPixelFrame,blinkOffset,pixelActionStepDuration,pixelActionInitialStep} from '../src/pixel-omni/activities.js';
+import {PIXEL_ACTIONS,actionPixelFrame,scenePixelFrame,blinkPixelFrame,blinkOffset,isPixelBlinkClosed,pixelActionStepDuration,pixelActionInitialStep} from '../src/pixel-omni/activities.js';
 import {pixelFramePaths,transitionPixelFrame} from '../src/pixel-omni/poses.js';
 import {PIXEL_TRANSITION_DURATION} from '../src/pixel-omni/motion.js';
 import {fitPrimaryPortrait} from '../src/pixel-omni/placement.js';
@@ -57,7 +57,7 @@ if(!process.argv.includes('--stills')){
     const time=frame*1000/12;
     const poses=PIXEL_ACTIONS.map((action,i)=>{
       const icon=icons[i],art=getArtwork(icon),rest=actionPixelFrame(icon,art);
-      if(action.id==='default'||time<500||time>=5400+PIXEL_TRANSITION_DURATION)return blinkPixelFrame(icon,art,(time+blinkOffset(icon.seed))%2500<140);
+      if(action.id==='default'||time<500||time>=5400+PIXEL_TRANSITION_DURATION)return blinkPixelFrame(icon,art,isPixelBlinkClosed(time,blinkOffset(icon.seed)));
       const initialStep=pixelActionInitialStep(action.id),goal=scenePixelFrame(icon,art,action.id,initialStep);
       if(time<500+PIXEL_TRANSITION_DURATION)return transitionPixelFrame({...goal,initial:rest},(time-500)/PIXEL_TRANSITION_DURATION,transitionStyle);
       if(time<5400)return scenePixelFrame(icon,art,action.id,initialStep+Math.floor((time-500-PIXEL_TRANSITION_DURATION)/pixelActionStepDuration(action.id)));

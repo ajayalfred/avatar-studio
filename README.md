@@ -154,15 +154,17 @@ scrolls independently, with extra left padding inside its avatar region. On narr
 screens the preview docks below the gallery.
 The gallery toolbar stays above its own scrolling critter region, with a divider
 spanning the gallery edge to edge. Emotion offers Default, Smiling, Laughing,
-Searching, Reading, Focused and Sleeping. The Scenes row below it offers a
-standalone object for each enterprise scene, plus Folder and Terminal. Selecting
-one replaces each portrait and the preview with that object in the avatar's
-palette. Scenes and portraits dissolve and form in place on the same timing.
+Searching, Reading, Focused and Sleeping. The Scenes row below it offers
+standalone work objects, including Browsing, Chatting, Pull requests, Tasks,
+Subagents, Terminal, Search text, Spaces and Diffs. Selecting a scene replaces
+each portrait and the preview with that object in the avatar's palette.
+Scenes and portraits dissolve and form in place on the same timing.
 Writing fills the page line by line, Reading turns a page, and each
 other activity loops through its own action. Paused and Stopped show steady
 symbols. Each object uses one 32 × 32 design at every display size. Choose
 Avatars to return to portraits or Christmas to put Santa hats on the 32 × 32
-avatars. Emotion applies to those avatars, including their selected preview.
+avatars. The hat's tip and pom-pom flick briefly while the brim stays in place.
+Emotion applies to those avatars, including their selected preview.
 The 16 × 16 avatars show their default faces with independent blinks.
 Focused uses Squircle’s flat-topped eyes and straight mouth. Sleeping includes
 rising Zzz. Scenes buttons fill the available width and
@@ -186,7 +188,7 @@ contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain thei
 previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
 eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
 keep their original faces. Flat 2D tiles add one native pixel of padding per side.
-Default avatars blink independently every 2.5 seconds and otherwise stay still.
+Default avatars blink independently every four seconds and otherwise stay still.
 The gallery toolbar’s **Scene** control has13 enterprise activities in front of the default avatar:
 Reading, Searching, Thinking, Planning, Fetching Data, Analyzing, Writing,
 Designing, Testing, Processing, Paused, Stopped and Waiting

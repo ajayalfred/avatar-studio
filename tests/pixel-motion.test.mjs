@@ -236,7 +236,7 @@ test('every action export keeps the default avatar underneath its foreground obj
   }
 });
 
-test('one shared clock owns independent2.5s blinks, scene changes, reduced motion, visibility and teardown',()=>{
+test('one shared clock owns independent four-second blinks, scene changes, reduced motion, visibility and teardown',()=>{
   const icon=FLAT_PIXEL_AVATARS[0],art=getPixelArtwork(icon);
   const paths=Object.entries(pixelFramePaths(actionPixelFrame(icon,art))).map(([role,d])=>`<path d="${d}" fill="${icon.colors[role]}"/>`).join('');
   const overlay=Object.entries({...icon.colors,...PIXEL_ACTION_COLORS}).map(([role,color])=>`<path data-action-role="${role}" fill="${color}" d=""/>`).join('');
@@ -256,10 +256,10 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     assert.equal(frames.size,1);
     const starts=[[],[]],previous=[false,false];
     // The first sample can fall inside a blink; measure complete cycles afterward.
-    for(let time=0;time<=10000;time+=10){tick(time);[first,second].forEach((svg,i)=>{const closed=svg.dataset.pixelBlink==='closed';if(time>0&&closed&&!previous[i])starts[i].push(time);previous[i]=closed;});}
-    for(const times of starts){assert(times.length>=3);for(let i=1;i<times.length;i++)assert.equal(times[i]-times[i-1],2500);}
+    for(let time=0;time<=16000;time+=10){tick(time);[first,second].forEach((svg,i)=>{const closed=svg.dataset.pixelBlink==='closed';if(time>0&&closed&&!previous[i])starts[i].push(time);previous[i]=closed;});}
+    for(const times of starts){assert(times.length>=3);for(let i=1;i<times.length;i++)assert.equal(times[i]-times[i-1],4000);}
     assert.notEqual(starts[0][0],starts[1][0],'instances have different blink phases');
-    let now=10000;
+    let now=16000;
     const advance=delta=>tick(now+=delta);
     const duration=PIXEL_TRANSITION_DURATION;
     const empty={tile:art.tile,colors:icon.colors,pixels:[]};
@@ -369,11 +369,11 @@ test('one shared clock owns independent2.5s blinks, scene changes, reduced motio
     advance(10);
     advance(duration);
     const activeBlinks=[];let wasClosed=first.dataset.pixelBlink==='closed';
-    for(let i=0;i<520;i++){
+    for(let i=0;i<820;i++){
       tick(now+=10);const closed=first.dataset.pixelBlink==='closed';
       if(closed&&!wasClosed)activeBlinks.push(now);wasClosed=closed;
     }
     assert(activeBlinks.length>=2,'avatar continues blinking while an action runs');
-    for(let i=1;i<activeBlinks.length;i++)assert.equal(activeBlinks[i]-activeBlinks[i-1],2500);
+    for(let i=1;i<activeBlinks.length;i++)assert.equal(activeBlinks[i]-activeBlinks[i-1],4000);
   }finally{disposeFirst();disposeSecond();assert.equal(frames.size,0);assert.equal(observer.observed.size,0);assert(observer.disconnected);dom.window.close();}
 });

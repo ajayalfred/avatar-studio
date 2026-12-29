@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { FLAT_PIXEL_AVATARS, FLAT_PIXEL_DETAILS } from '../src/pixel-omni/flat-cast.js';
 import { pixelSvg, getPixelArtwork } from '../src/pixel-omni/generator.js';
-import { blinkPixelFrame, blinkOffset } from '../src/pixel-omni/activities.js';
+import { PIXEL_BLINK_INTERVAL, blinkPixelFrame, blinkOffset, isPixelBlinkClosed } from '../src/pixel-omni/activities.js';
 import { pixelFramePaths } from '../src/pixel-omni/poses.js';
 
 const output = process.argv[2] || 'outputs/pixel-omni/flat-cast-v5';
@@ -99,9 +99,10 @@ if (beforeFile) {
 if (process.argv.includes('--blink')) {
   const framesDir = path.join(output, 'blink-frames');
   await mkdir(framesDir, { recursive: true });
-  for (let step = 0; step < 36; step++) {
+  const framesPerSecond = 12, frameCount = PIXEL_BLINK_INTERVAL * framesPerSecond / 1000;
+  for (let step = 0; step < frameCount; step++) {
     const tiles = FLAT_PIXEL_AVATARS.map((icon, index) => {
-      const art = getPixelArtwork(icon), closed = (step * 1000 / 12 + blinkOffset(`${icon.seed}:review`)) % 2500 < 140;
+      const art = getPixelArtwork(icon), closed = isPixelBlinkClosed(step * 1000 / framesPerSecond, blinkOffset(`${icon.seed}:review`));
       const frame = blinkPixelFrame(icon, art, closed), x = index % 5 * 120 + 28, y = Math.floor(index / 5) * 104 + 40;
       return `<svg x="${x}" y="${y}" width="64" height="64" viewBox="0 0 ${art.tile} ${art.tile}" shape-rendering="crispEdges"><rect width="${art.tile}" height="${art.tile}" rx="4" fill="${icon.background}"/>${Object.entries(pixelFramePaths(frame)).map(([role, d]) => `<path d="${d}" fill="${frame.colors[role]}"/>`).join('')}</svg><text x="${x + 32}" y="${y + 82}" fill="#eee" text-anchor="middle" font-family="monospace" font-size="12">${icon.name}</text>`;
     }).join('');
@@ -111,7 +112,7 @@ if (process.argv.includes('--blink')) {
     if (png.status) throw new Error(png.stderr);
   }
   const gifFile = path.join(output, 'blink-64.gif');
-  const gif = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', '12', '-i', path.join(framesDir, '%03d.png'), '-filter_complex', '[0:v]split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none', '-loop', '0', gifFile], { encoding: 'utf8' });
+  const gif = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', String(framesPerSecond), '-i', path.join(framesDir, '%03d.png'), '-frames:v', String(frameCount), '-filter_complex', '[0:v]split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none', '-loop', '0', gifFile], { encoding: 'utf8' });
   if (gif.status) throw new Error(gif.stderr);
   manifest.blinkPreview = { file: 'blink-64.gif', sha256: hash(await readFile(gifFile)) };
 }
