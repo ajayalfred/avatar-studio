@@ -38,29 +38,34 @@ export function readingPixelFrame(identity, art, phase = 0) {
 }
 
 export function pixelFramePaths(frame) {
-  const cells = Array(frame.tile * frame.tile).fill('.'), paths = {};
+  const cells = Array(frame.tile * frame.tile).fill('.');
   for (const { x, y, role } of frame.pixels) cells[y * frame.tile + x] = role;
-  for (let y = 0; y < frame.tile; y++) for (let x = 0; x < frame.tile;) {
-    const role = cells[y * frame.tile + x], start = x;
-    while (x < frame.tile && cells[y * frame.tile + x] === role) x++;
+  return pixelGridPaths(cells, frame.tile);
+}
+
+export function pixelGridPaths(cells, tile) {
+  const paths = {};
+  for (let y = 0; y < tile; y++) for (let x = 0; x < tile;) {
+    const role = cells[y * tile + x], start = x;
+    while (x < tile && cells[y * tile + x] === role) x++;
     if (role !== '.') paths[role] = (paths[role] || '') + `M${start} ${y}h${x - start}v1h-${x - start}Z`;
   }
   return paths;
 }
 
-export function transitionPixelFrame(scene, progress, style = 'dissolve') {
-  const frame = transitionFramePixels(scene, progress, style);
+export function transitionPixelFrame(scene, progress, style = 'dissolve', pixelScale = 1) {
+  const frame = transitionFramePixels(scene, progress, style, pixelScale);
   if (progress <= 0 || progress >= 1 || (!scene.layers && !scene.initial.layers)) return frame;
   const before = scene.initial.layers || [], after = scene.layers || [];
   const empty = { tile: scene.tile, colors: frame.colors, pixels: [] };
   return { ...frame, layers: ['portrait', 'foreground'].map(kind => {
     const source = before.find(layer => layer.kind === kind), target = after.find(layer => layer.kind === kind);
     if (!source && !target) return null;
-    return { ...(target || source), ...transitionFramePixels({ ...(target || empty), initial: source || empty }, progress, style), kind };
+    return { ...(target || source), ...transitionFramePixels({ ...(target || empty), initial: source || empty }, progress, style, pixelScale), kind };
   }).filter(Boolean) };
 }
 
-function transitionFramePixels(scene, progress, style) {
+function transitionFramePixels(scene, progress, style, pixelScale) {
   if (progress <= 0) return scene.initial;
   if (progress >= 1) return scene;
   const pixels = new Map();
@@ -68,6 +73,7 @@ function transitionFramePixels(scene, progress, style) {
   // Separate departures and arrivals, with a clear beat between them. There is
   // no pixel correspondence between an avatar silhouette and an incoming prop.
   const beam = style === 'beam';
+  const inPlace = style === 'dissolve-in-place';
   const arriving = progress > .54;
   if (progress >= .46 && !arriving) return { tile: scene.tile, colors, pixels: [] };
   const frame = arriving ? scene : scene.initial;
@@ -81,9 +87,13 @@ function transitionFramePixels(scene, progress, style) {
     const delay = beam ? (arriving ? row : 1 - row) * .5 + noise * .16 : noise * .66;
     const local = Math.max(0, Math.min(1, (time - delay) / .34));
     if (arriving ? local === 0 || local < noise * .75 : local >= 1 || local > .25 + noise * .75) continue;
+    if (inPlace) {
+      put(x, y, role);
+      continue;
+    }
     const movement = arriving ? 1 - local : local;
     const travel = Math.round(movement * (beam ? Math.max(3, scene.tile * .35) : Math.max(2, scene.tile * .14)));
-    const scatter = beam ? 0 : Math.round(movement * (1 + noise * 2)) * ((x + y) % 2 ? 1 : -1);
+    const scatter = beam ? 0 : Math.round(movement * (1 + noise * 2) * pixelScale) * ((x + y) % 2 ? 1 : -1);
     put(x + scatter, y - travel, role);
     // Sparse two-cell streaks, rather than translucent ghosts or a solid scanline.
     if (beam && local > 0 && local < 1 && noise < .18) put(x, y - travel - 1, role);

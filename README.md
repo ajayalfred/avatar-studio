@@ -147,20 +147,40 @@ the same optical sizing and centered framing. The120-seed sample collection
 has been removed; arbitrary seed generation remains available for Other critters.
 `src/pixel-omni/collections.js` records group membership and
 single-word character names and original color/species aliases.
-Pixel Omni opens at40px and fixed16×16 detail. A280px-wide full-height right panel holds
-the selected preview, with a centered heading, the avatar32px above vertical
-center and independent speech controls anchored at the bottom. The left gallery
+Pixel Omni opens at 64px with the 32 × 32 Otto selected. A280px-wide full-height right panel holds
+the selected preview, with a centered heading and the avatar32px above vertical
+center. The left gallery
 scrolls independently, with extra left padding inside its avatar region. On narrow
 screens the preview docks below the gallery.
 The gallery toolbar stays above its own scrolling critter region, with a divider
-spanning the gallery edge to edge. Emotion sits above Scene, with Default plus
-Happy, Curious, Surprised and Sleepy. The selected facial
-expression loops across both groups and the preview independently of scene
-objects; Sleepy includes rising Zzz. Scene buttons fill the available width and
+spanning the gallery edge to edge. Emotion offers Default, Smiling, Laughing,
+Searching, Reading, Focused and Sleeping. The Scenes row below it offers a
+standalone object for each enterprise scene, plus Folder and Terminal. Selecting
+one replaces each portrait and the preview with that object in the avatar's
+palette. Scenes and portraits dissolve and form in place on the same timing.
+Writing fills the page line by line, Reading turns a page, and each
+other activity loops through its own action. Paused and Stopped show steady
+symbols. Each object uses one 32 × 32 design at every display size. Choose
+Avatars to return to portraits or Christmas to put Santa hats on the 32 × 32
+avatars. Emotion applies to those avatars, including their selected preview.
+The 16 × 16 avatars show their default faces with independent blinks.
+Focused uses Squircle’s flat-topped eyes and straight mouth. Sleeping includes
+rising Zzz. Scenes buttons fill the available width and
 wrap naturally as needed, without truncation or a forced row break. Wrapped rows
-align under Default and both row/button gaps are4px. Size and Tile background sit below. Size shows32/40/48 plus a chevron menu for24/64/96/128,
-with hover, click and keyboard support. Search, the All critters title, detail
-selector and download buttons are removed from Studio.
+align under Avatars and both row/button gaps are4px. Size and Tile
+background sit below. Size shows32/40/48 plus a chevron menu for24/64/96/128,
+with hover, click and keyboard support. Search, the All critters title and
+download buttons are removed from Studio.
+Otto, Pip, Blob, Squircle, Mochi, Gemma and Dewey have artwork drawn directly
+on the 32 × 32 grid in `src/pixel-omni/first-row-32.js` and `otto-32.js`.
+They sit with the Grid tile in the 32 × 32 section. The 16 × 16 section includes
+the complete Primary group, followed by Other critters at 16 × 16. Each section
+has a small uppercase heading and a divider. At 32-grid density, portraits use an extra cell
+of inset shading along the lower and right edges, with Otto as the reference.
+The redrawn open eyes use Otto’s 7 × 7 eye as a base, with proportions
+adapted to each avatar’s 16-grid expression and glints at the upper left.
+Mochi has closed eyes. At 32-grid density, Smiling uses Mochi’s closed-eye arcs
+and smile, with the eyes lifting at most one grid cell from their resting position.
 Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
 previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
@@ -212,25 +232,7 @@ and SVG/PNG export APIs; exports capture the selected scene as a still. Open `#/
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
 regeneration; the React studio and runtime live in `src/pixel-omni/`.
 
-The selected avatar also previews an optional floating speech bubble. Speech
-previews start off on page load and apply only to the selected avatar. One
-Speech bubble position control selects Top, Right, Bottom or Left. Bubbles use
-a plain rounded container without arrows. Light theme uses white and dark text;
-dark theme uses black with white text. The right panel keeps the Speech bubble
-and Text shimmer switches, position selector and editable message. Scene choices
-contain no speech button, and the gallery previews no speech bubbles.
-
-The reusable `PixelOmniSpeech` export accepts caller-owned `message`,
-`messageStream`, `messageShimmer`, `messageMaxWidth`, `speechPosition` and
-`speechTheme`. ReactDOM portals keep messages above surrounding content without
-moving avatars, cards or controls. Bubbles track scrolling/resizing and stay
-within the viewport. Words append with brief reveals and punctuation pauses;
-previously revealed text never restarts. Speech uses regular 13px body text with
-8px internal padding and a softer shadow. The optional workflow-card shimmer
-retains its1800ms/28px sweep. Message changes preserve the live avatar and blink
-phase. See [the speech API](packages/pixel/README.md#speech-bubbles).
-SVG/PNG downloads capture the avatar and scene; HTML speech is a separate
-composition. Install the independently packaged `@omnitar/pixel`0.9.0 archive
+Install the independently packaged `@omnitar/pixel`0.9.0 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

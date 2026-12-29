@@ -32,11 +32,13 @@ export function fitPrimaryPortrait(artwork, identity) {
   } };
 }
 
-export function portraitTransform(artwork) {
+export function portraitTransform(artwork, portrait) {
+  if (portrait?.portraitTransform) return portrait.portraitTransform;
   const p = artwork.placement;
-  if (!p) return undefined;
+  if (!p) return portrait?.transform;
   const scale = p.widthScale ? `${p.scale * p.widthScale} ${p.scale}` : p.scale;
-  return `translate(${p.x} ${p.y}) scale(${scale})`;
+  const placement = `translate(${p.x} ${p.y}) scale(${scale})`;
+  return portrait ? `${placement} ${portrait.transform}` : placement;
 }
 
 // Retain integer native pixels for transports, and the portrait's independent

@@ -9,12 +9,32 @@ export const ENTERPRISE_SCENES = Object.freeze([
   'waiting', 'paused', 'stopped', 'processing',
 ]);
 
+export function processingPixels(width, height, flat, step) {
+  const cx = (width - 1) / 2, cy = (height - 1) / 2;
+  const radius = Math.min(cx, cy) + .2;
+  const colors = flat ? ['l', 'b', 'o'] : ['L', 'B', 'O'];
+  const pixels = [];
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const r = Math.hypot(x - cx, y - cy);
+    if (r > radius) continue;
+    let role = '_paper';
+    if (r >= radius * .37 && r <= radius * .77) {
+      const sector = Math.floor((Math.atan2(y - cy, x - cx) + Math.PI * 2) / (Math.PI / 4)) % 8;
+      const phase = (sector - step + 8) % 8;
+      if (phase >= 2) role = colors[Math.min(2, phase - 2)];
+    }
+    pixels.push({ x, y, role });
+  }
+  return pixels;
+}
+
 function drawing(art, action, step) {
   if (ENTERPRISE_OBJECTS.includes(action)) return drawEnterpriseObject(art, action, step);
   const flat = Boolean(art.layers), base = flat ? 'b' : 'B', ink = flat ? 'i' : 'E';
-  const outline = flat ? 'o' : 'O', light = flat ? 'l' : 'L';
+  const outline = flat ? 'o' : 'O';
   const limit = Math.floor(art.tile * .6);
-  const w = action === 'thinking' ? art.tile : action === 'processing' ? limit - 2 : limit;
+  if (action === 'processing') return processingPixels(limit - 2, limit - 2, flat, step);
+  const w = action === 'thinking' ? art.tile : limit;
   const h = action === 'thinking' ? Math.floor(art.tile * .6) : w;
   const pixels = new Map();
   const put = (x, y, role) => {
@@ -25,11 +45,6 @@ function drawing(art, action, step) {
     for (let y = Math.round(y0); y <= Math.round(y1); y++)
       for (let x = Math.round(x0); x <= Math.round(x1); x++) put(x, y, role);
   };
-  const circle = (role, cx, cy, radius) => {
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
-      if (Math.hypot(x - cx, y - cy) <= radius) put(x, y, role);
-  };
-  const cx = (w - 1) / 2, cy = (h - 1) / 2;
 
   if (action === 'thinking') {
     // A single broad rounded cloud reaches the tile's upper-right corner.
@@ -66,16 +81,6 @@ function drawing(art, action, step) {
     glyph.forEach((row, dy) => [...row].forEach((cell, dx) => {
       if (cell === '#') put(x + dx, y + dy, step < 4 ? ink : outline);
     }));
-  } else if (action === 'processing') {
-    const radius = Math.min(cx, cy) + .2;
-    circle('_paper', cx, cy, radius);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const r = Math.hypot(x - cx, y - cy);
-      if (r < radius * .37 || r > radius * .77) continue;
-      const sector = Math.floor((Math.atan2(y - cy, x - cx) + Math.PI * 2) / (Math.PI / 4)) % 8;
-      const phase = (sector - step + 8) % 8;
-      if (phase >= 2) put(x, y, phase === 2 ? light : phase === 3 ? base : outline);
-    }
   }
   return [...pixels.values()];
 }

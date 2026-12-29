@@ -1,13 +1,13 @@
 import type { CSSProperties, ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
 
 export type PixelDetail = 16 | 12 | 8;
+export type PixelDensity = 16 | 32 | 48 | 64;
 export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'planning' |
   'fetching-data' | 'analyzing' | 'writing' | 'designing' |
   'testing' | 'processing' | 'paused' | 'stopped' | 'waiting' | 'christmas';
 export type PixelTransition = 'dissolve' | 'beam';
-export type PixelEmotion = 'default' | 'happy' | 'curious' | 'surprised' | 'sleepy';
-export type PixelSpeechPosition = 'top' | 'right' | 'bottom' | 'left';
-export type PixelSpeechTheme = 'light' | 'dark';
+export type PixelEmotion = 'default' | 'smiling' | 'laughing' | 'searching' | 'reading' | 'focused' | 'sleeping'
+  | 'happy' | 'curious' | 'surprised';
 
 export interface PixelArtwork {
   readonly n: number;
@@ -48,6 +48,8 @@ export interface PixelBackgroundOptions {
 export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height' | 'color' | 'size'>, PixelBackgroundOptions {
   avatar: PixelAvatarDefinition;
   detail?: PixelDetail;
+  /** Optional working grid for artwork and motion. Preserves the displayed size. */
+  pixelDensity?: PixelDensity;
   size?: number | string;
   scene?: PixelScene;
   /** A looping facial expression, independent of scene objects. Default preserves the original face and blinks. */
@@ -63,28 +65,6 @@ export interface PixelOmniProps extends Omit<SVGProps<SVGSVGElement>, 'children'
 }
 
 export type PixelOmniComponent = ForwardRefExoticComponent<PixelOmniProps & RefAttributes<SVGSVGElement>>;
-
-export interface PixelOmniSpeechProps extends PixelOmniProps {
-  /** Caller-owned message; empty/whitespace hides the bubble without remounting the avatar. */
-  message?: string;
-  /** Defaults true; shares the workflow card's 1800ms text shimmer. Honors active/animated/reduced motion. */
-  messageShimmer?: boolean;
-  /** Append words at a readable cadence with brief reveals and punctuation pauses. Default true. Respects visibility/reduced motion. */
-  messageStream?: boolean;
-  /** Floating bubble width in CSS pixels or a CSS length, capped by the viewport. Default 280. Never changes avatar layout. */
-  messageMaxWidth?: number | string;
-  /** Position of the bubble relative to the avatar. Default top. */
-  speechPosition?: PixelSpeechPosition;
-  /** Light = white bubble/dark text; dark = black bubble/white text. Default light. */
-  speechTheme?: PixelSpeechTheme;
-  containerClassName?: string;
-  containerStyle?: CSSProperties & {
-    '--omni-speech-background'?: string;
-    '--omni-speech-color'?: string;
-    '--omni-speech-shimmer-base'?: string;
-  };
-}
-export type PixelOmniSpeechComponent = ForwardRefExoticComponent<PixelOmniSpeechProps & RefAttributes<SVGSVGElement>>;
 
 export interface PixelExportOptions extends PixelBackgroundOptions {
   detail?: PixelDetail;

@@ -3,7 +3,7 @@ import test from 'node:test';
 import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
 import { getPixelArtwork } from '../src/pixel-omni/generator.js';
 import { blinkPixelFrame } from '../src/pixel-omni/activities.js';
-import { emotionPixelFrame, sleepyPixelFrame, PIXEL_EMOTIONS } from '../src/pixel-omni/emotions.js';
+import { emotionPixelFrame, sleepingPixelFrame, PIXEL_EMOTIONS } from '../src/pixel-omni/emotions.js';
 
 test('every happy portrait keeps at least one pixel between eyes and mouth throughout its loop', () => {
   for (const avatar of FLAT_PIXEL_AVATARS) for (const detail of [16, 12, 8]) {
@@ -20,7 +20,7 @@ test('every happy portrait keeps at least one pixel between eyes and mouth throu
   }
 });
 
-test('emotions preserve body silhouettes, default faces and blinks; Sleepy has a bounded rising cue', () => {
+test('emotions preserve body silhouettes, default faces and blinks; Sleeping has a bounded rising cue', () => {
   for (const avatar of FLAT_PIXEL_AVATARS) for (const detail of [16, 12, 8]) {
     const art = getPixelArtwork(avatar, detail);
     for (const closed of [false, true]) assert.deepEqual(emotionPixelFrame(avatar, art, 'default', 3, closed), blinkPixelFrame(avatar, art, closed));
@@ -29,11 +29,11 @@ test('emotions preserve body silhouettes, default faces and blinks; Sleepy has a
       const frame = emotionPixelFrame(avatar, art, emotion.id, phase);
       assert.deepEqual(new Set(frame.pixels.map(p => `${p.x}:${p.y}`)), expected, `${avatar.name}/${detail}/${emotion.id} preserves every silhouette pixel`);
     }
-    const cue = sleepyPixelFrame(avatar, art, 3);
+    const cue = sleepingPixelFrame(avatar, art, 3);
     assert(cue.pixels.length > 14, 'the full Zzz appears during the loop');
     assert(cue.pixels.every(p => p.x >= 0 && p.x < art.tile && p.y >= 0 && p.y < art.tile));
-    assert(sleepyPixelFrame(avatar, art, 4).pixels.length < cue.pixels.length, 'letters shrink as they drift away');
-    assert.equal(sleepyPixelFrame(avatar, art, 6).pixels.length, 1, 'the last letter dwindles to one pixel');
-    assert.equal(sleepyPixelFrame(avatar, art, 7).pixels.length, 0, 'the cue clears before looping');
+    assert(sleepingPixelFrame(avatar, art, 4).pixels.length < cue.pixels.length, 'letters shrink as they drift away');
+    assert.equal(sleepingPixelFrame(avatar, art, 6).pixels.length, 1, 'the last letter dwindles to one pixel');
+    assert.equal(sleepingPixelFrame(avatar, art, 7).pixels.length, 0, 'the cue clears before looping');
   }
 });

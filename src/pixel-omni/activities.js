@@ -114,7 +114,11 @@ export function blinkPixelFrame(identity,art,closed=false){
       const xs=group.map(i=>i%art.n),ys=group.map(i=>Math.floor(i/art.n)),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
       if(group.length===1)continue;
       const squeeze=top===bottom, start=squeeze?(left<art.n/2?right:left):left,end=squeeze?start:right;
-      for(let x=start;x<=end;x++)if(art.cells[bottom*art.n+x]!=='.')grid[bottom*art.n+x]=ink;
+      const stroke = art.pixelScale ? Math.max(1, Math.round(art.pixelScale * .6)) : 1;
+      for (let x = start; x <= end; x++) for (let y = bottom + 1 - stroke; y <= bottom; y++) {
+        const index = y * art.n + x, role = art.cells[index];
+        if (role && role !== '.') grid[index] = ink;
+      }
     }
     return portraitFrame(art,{...frame,pixels:grid.flatMap((role,index)=>role==='.'?[]:[{x:index%art.n+art.pad,y:Math.floor(index/art.n)+art.pad,role}]).concat(art.overflow||[])});
   });

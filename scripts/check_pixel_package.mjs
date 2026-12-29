@@ -29,7 +29,7 @@ try {
     { cwd: fixture, stdio: 'pipe', timeout: 30000 });
   const installed = path.join(fixture, 'node_modules/@omnitar/pixel');
   const imported = entry => import(pathToFileURL(path.join(installed, 'dist', entry)));
-  const { PixelOmni, PixelOmniSpeech, PIXEL_SCENES, PIXEL_EMOTIONS, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
+  const { PixelOmni, PIXEL_SCENES, PIXEL_EMOTIONS, PIXEL_DETAILS, PIXEL_SIZES } = await imported('index.js');
   const { avatars, originalAvatars, otto } = await imported('avatars/index.js');
   const generator = await imported('generator.js'), output = await imported('export.js'), catalog = await imported('catalog.js');
   assert.equal(avatars.length, 51);
@@ -38,11 +38,11 @@ try {
   assert(!avatars.some(avatar => avatar.seed === 'agent-6'), 'Fizz is excluded from the primary catalog');
   assert.equal((await imported('avatars/fizz.js')).fizz.name, 'Fizz', 'Fizz remains available through its existing individual import');
   assert.equal(PIXEL_SCENES.length, 15);
-  assert.deepEqual(PIXEL_EMOTIONS.map(item => item.id), ['default', 'happy', 'curious', 'surprised', 'sleepy']);
-  const sleepy = new JSDOM(renderToStaticMarkup(h(PixelOmni, { avatar: otto, emotion: 'sleepy', scene: 'reading', animated: false })), { contentType: 'image/svg+xml' });
-  assert(sleepy.window.document.querySelector('[data-pixel-emotion-prop] path[d^="M"]'), 'the installed archive includes Sleepy Zzz in server output');
-  assert(sleepy.window.document.querySelector('[data-pixel-action] path[d^="M"]'), 'emotion composes with the selected scene in server output');
-  sleepy.window.close();
+  assert.deepEqual(PIXEL_EMOTIONS.map(item => item.id), ['default', 'smiling', 'laughing', 'searching', 'reading', 'focused', 'sleeping']);
+  const sleeping = new JSDOM(renderToStaticMarkup(h(PixelOmni, { avatar: otto, emotion: 'sleeping', scene: 'reading', animated: false })), { contentType: 'image/svg+xml' });
+  assert(sleeping.window.document.querySelector('[data-pixel-emotion-prop] path[d^="M"]'), 'the installed archive includes Sleeping Zzz in server output');
+  assert(sleeping.window.document.querySelector('[data-pixel-action] path[d^="M"]'), 'emotion composes with the selected scene in server output');
+  sleeping.window.close();
   assert.deepEqual(PIXEL_DETAILS, [16, 12, 8]);
   assert.deepEqual(PIXEL_SIZES, [24, 32, 40, 48, 64, 96, 128]);
   assert.deepEqual(Object.keys(manifest.peerDependencies), ['react','react-dom']);
@@ -52,8 +52,6 @@ try {
   assert(files.includes('package/THIRD_PARTY_NOTICES.txt'),'Lucide license ships in the archive');
   const notices=await readFile(path.join(installed,'THIRD_PARTY_NOTICES.txt'),'utf8');
   assert(notices.includes('ISC License')&&notices.includes('Cole Bemis'),'Lucide and Feather notices remain intact');
-  const speech=renderToStaticMarkup(h(PixelOmniSpeech,{avatar:otto,message:'Fetching <account> records',animated:false}));
-  assert(speech.includes('Fetching &lt;account&gt; records')&&speech.includes('data-speech-body=')&&!speech.includes('data-speech-arrow='),'installed arrowless speech composition renders safely on the server');
 
   const canonical = [...FLAT_PIXEL_AVATARS, ...await Promise.all(FLAT_GROUP_CRITTERS.map(async entry =>
     collectionPixelIdentity(await createPixelIdentity(entry.seed))))];
@@ -172,7 +170,7 @@ try {
     if (oldDocument) Object.defineProperty(globalThis, 'document', oldDocument); else delete globalThis.document;
   }
 
-  await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, PixelOmniSpeech, type PixelScene, type PixelOmniSpeechProps } from '@omnitar/pixel';
+  await writeFile(path.join(fixture, 'entry.tsx'), `import { PixelOmni, type PixelScene } from '@omnitar/pixel';
 import { otto } from '@omnitar/pixel/avatars/otto';
 import { avatars } from '@omnitar/pixel/avatars';
 import { createPixelIdentity } from '@omnitar/pixel/generator';
@@ -182,8 +180,6 @@ const scene: PixelScene = 'reading';
 export const enterprise: PixelScene[] = ['planning', 'fetching-data', 'analyzing', 'writing', 'designing', 'testing', 'processing', 'paused', 'stopped', 'waiting', 'christmas'];
 export const view = <PixelOmni avatar={otto} scene={scene} size={48} animated background
   backgroundColor="#123456" backgroundOpacity={0.5} backgroundRadius={3} aria-label="Reading" />;
-export const speaking: PixelOmniSpeechProps = { avatar: otto, message: 'Fetching account records', messageShimmer: true, messageStream: true, messageMaxWidth: 280, speechPosition: 'top', speechTheme: 'light' };
-export const speaker = <PixelOmniSpeech {...speaking} containerStyle={{ '--omni-speech-background': '#000' }} />;
 export const seeded = createPixelIdentity('agent-87');
 export const still = pixelSvg(avatars[0], {scene, backgroundColor: '#123456', backgroundOpacity: 0.5, backgroundRadius: 3});
 export const png = () => pixelPng(otto, {detail: 8, scene});
