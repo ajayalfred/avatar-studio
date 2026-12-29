@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { PixelGridTile } from './PixelGridTile.jsx';
 import { PixelSceneTile } from './PixelObjectTile.jsx';
 import { PixelSizeControl } from './PixelSizeControl.jsx';
+import { SegmentedControl } from '../components/SegmentedControl.jsx';
 import { PIXEL_EMOTIONS } from '@omnitar/pixel';
 import { originalAvatars as FLAT_PIXEL_AVATARS } from '@omnitar/pixel/avatars';
 import { createPixelIdentity, REPRESENTATIVE_SEEDS } from '@omnitar/pixel/generator';
@@ -12,7 +13,7 @@ import { PIXEL_OBJECTS } from './objects.js';
 import './pixel-omni.css';
 import { pixelSceneLabel } from './scene-labels.js';
 
-const omittedPortrait32Seeds = new Set(['flat:asymmetric-triangle']);
+const omittedPortrait32Seeds = new Set(['flat:asymmetric-triangle', 'flat:cloud']);
 const portrait32Variants = new Map([
   ['flat:starfish', 'flat:four-petal-flower', 'Lilac'],
   ['flat:sun', 'agent-24'],
@@ -20,7 +21,6 @@ const portrait32Variants = new Map([
   ['flat:circle', 'agent-8'],
   ['flat:blob', 'agent-33'],
   ['flat:mochi', 'agent-315'],
-  ['flat:cloud', 'agent-36'],
   ['agent-48', 'agent-20'],
   ['agent-58', 'agent-48', 'Slate'],
   ['flat:rounded-diamond', 'agent-100', 'Garnet'],
@@ -52,13 +52,41 @@ const allSeeds = [...new Set([...REPRESENTATIVE_SEEDS, ...FLAT_GROUP_CRITTER_SEE
 const otherSeeds = allSeeds.filter(seed => !FLAT_GROUP_CRITTER_SEEDS.has(seed));
 const gridReference = FLAT_PIXEL_AVATARS[0];
 const sceneOptions = [...PIXEL_OBJECTS, { id: 'christmas', label: 'Christmas' }];
+const leadAvatarSeed = 'flat:starfish';
+const leadPreviewRole = { seed: leadAvatarSeed, initials: 'L', label: 'Lead' };
+const previewRoles = [
+  { seed: 'flat:teardrop', initials: 'I', label: 'Investigator' },
+  { seed: 'flat:blob', initials: 'RP', label: 'Reproducer' },
+  { seed: 'recolor:flat:starfish:flat:four-petal-flower', initials: 'OP', label: 'Otto PR Reviewer' },
+  { seed: 'flat:mochi', initials: 'FT', label: 'Feature Triager' },
+  { seed: 'flat:circle', initials: 'FE', label: 'Frontend Engineer' },
+  { seed: 'flat:squircle', initials: 'RV', label: 'Reviewer' },
+  { seed: 'flat:capsule', initials: 'RR', label: 'Reliability Reviewer' },
+];
+const previewRolesBySeed = new Map([leadPreviewRole, ...previewRoles].map(role => [role.seed, role]));
+const badgePositions = ['Left', 'Center', 'Right'].map(label => ({ value: label.toLowerCase(), label, content: label }));
+const badgeColors = ['Dark', 'Light'].map(label => ({ value: label.toLowerCase(), label, content: label }));
+
+function portraitSeedHash(seed) {
+  let hash = 1769247851;
+  for (const character of seed) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  return Math.imul(hash ^ (hash >>> 16), 2246822519) >>> 0;
+}
 
 function portrait32Rank(avatar) {
-  if (avatar.seed === gridReference.seed) return -1;
-  // A fixed hash keeps the shuffle stable across reloads and catalog updates.
-  let hash = 1769247851;
-  for (const character of avatar.seed) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
-  return Math.imul(hash ^ (hash >>> 16), 2246822519) >>> 0;
+  return avatar.seed === gridReference.seed ? -1 : portraitSeedHash(avatar.seed);
+}
+
+function previewRole(avatar) {
+  // Keep the examples from the mockup and give the rest of the gallery stable demo roles.
+  return previewRolesBySeed.get(avatar.seed) ?? previewRoles[portraitSeedHash(avatar.seed) % previewRoles.length];
+}
+
+function PixelToggle({ label, checked, onClick }) {
+  return <button type="button" className="pixel-omni-switch" role="switch" aria-label={label} aria-checked={checked} onClick={onClick}>
+    <span>{label}</span>
+    <span className="pixel-omni-switch-track" aria-hidden="true"><span className="pixel-omni-switch-thumb" /></span>
+  </button>;
 }
 
 export function PixelOmniStudio() {
@@ -66,6 +94,9 @@ export function PixelOmniStudio() {
   const [{ gallerySeed, density: selectedDensity }, setSelection] = useState({ gallerySeed: gridReference.seed, density: 32 });
   const [size, setSize] = useState(64);
   const [background, setBackground] = useState(false);
+  const [showRoleInitials, setShowRoleInitials] = useState(true);
+  const [badgePosition, setBadgePosition] = useState('right');
+  const [badgeColor, setBadgeColor] = useState('dark');
   const [emotion, setEmotion] = useState('default');
   const [scene, setScene] = useState(null);
   const [catalog, setCatalog] = useState(null);
@@ -90,6 +121,7 @@ export function PixelOmniStudio() {
   const isGrid = gallerySeed === 'grid';
   const christmas = scene?.id === 'christmas';
   const object = christmas ? null : scene;
+  const showRoles = showRoleInitials && !object;
   const displayed = useMemo(() => {
     const flat = [...FLAT_PIXEL_AVATARS];
     if (catalog) for (const entry of FLAT_GROUP_CRITTERS) {
@@ -135,24 +167,26 @@ export function PixelOmniStudio() {
           const subject = object?.label ?? (flat ? `pixel ${icon.shape}` : '');
           const variant = flat || density === 32 ? `${density} × ${density}` : `seed ${icon.seed}`;
           const label = [icon.name, subject, variant].filter(Boolean).join(', ');
+          const avatarRole = showRoles ? previewRole(icon) : undefined;
           return <button type="button" className="pixel-omni-card" key={icon.seed}
             aria-pressed={identity?.seed === icon.seed && selectedDensity === density}
-            aria-label={label} onClick={() => {
+            aria-label={label} aria-description={avatarRole?.label} onClick={() => {
               const tileSeed = density === 32 || flat || FLAT_GROUP_CRITTER_SEEDS.has(icon.seed) ? icon.seed : null;
               setSelection({ gallerySeed: tileSeed, density });
               if (!tileSeed) setSeed(icon.seed);
               setError('');
             }}>
             <PixelSceneTile object={object} avatar={icon} density={density} size={size} background={background}
-              christmas={christmas} emotion={emotion} decorative />
-            <span className="pixel-omni-card-name">{icon.name}</span>
+              christmas={christmas} emotion={emotion} avatarRole={avatarRole} badgePosition={badgePosition}
+              lead={icon.seed === leadAvatarSeed} decorative />
+            <span className="pixel-omni-card-name" data-avatar-name="">{icon.name}</span>
           </button>;
         })}
       </div>
     </section>;
   }
 
-  return <div className="pixel-omni-studio">
+  return <div className="pixel-omni-studio" data-badge-color={badgeColor}>
     <div className="pixel-omni-toolbar-row">
       <aside className="pixel-omni-builder" aria-label="Selected pixel avatar preview" tabIndex={0}>
         <div className="pixel-omni-hero" aria-busy={!isGrid && !identity}>
@@ -194,10 +228,18 @@ export function PixelOmniStudio() {
         </div>
         <div className="pixel-omni-gallery-tools">
           <div className="pixel-omni-option pixel-omni-size-option"><span>Size</span><PixelSizeControl value={size} onChange={setSize} /></div>
-          <button type="button" className="pixel-omni-background-switch" role="switch" aria-label="Tile background" aria-checked={background} onClick={() => setBackground(value => !value)}>
-            <span>Tile background</span>
-            <span className="pixel-omni-switch-track" aria-hidden="true"><span className="pixel-omni-switch-thumb" /></span>
-          </button>
+          <div className="pixel-omni-gallery-switches">
+            <PixelToggle label="Tile background" checked={background} onClick={() => setBackground(value => !value)} />
+            <PixelToggle label="Role initials" checked={showRoleInitials} onClick={() => setShowRoleInitials(value => !value)} />
+            <div className="pixel-omni-option">
+              <span>Badge position</span>
+              <SegmentedControl label="Badge position" value={badgePosition} options={badgePositions} onChange={setBadgePosition} />
+            </div>
+            <div className="pixel-omni-option">
+              <span>Badge color</span>
+              <SegmentedControl label="Badge color" value={badgeColor} options={badgeColors} onChange={setBadgeColor} />
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -69,7 +69,8 @@ function ChristmasHat({ avatar, density, size }) {
   </svg>;
 }
 
-export function PixelSceneTile({ object, avatar, density, size, background, christmas, emotion, decorative = false }) {
+export function PixelSceneTile({ object, avatar, density, size, background, christmas, emotion, avatarRole,
+  badgePosition = 'right', lead = false, decorative = false }) {
   const artwork = avatar.frames[16];
   const { color, radius } = pixelBackground(avatar, artwork);
   const accent = avatar.colors.b ?? avatar.colors.B, light = avatar.colors.l ?? avatar.colors.L;
@@ -185,6 +186,7 @@ export function PixelSceneTile({ object, avatar, density, size, background, chri
 
   const showLayer = object || morphing || displayedPortrait !== portrait;
   const showHat = displayedPortrait === 'christmas';
+  const showRole = avatarRole && displayedPortrait !== null;
   return <span className="pixel-omni-scene-tile" ref={stage} style={{
     width: size, height: size, backgroundColor: background ? color : undefined,
     borderRadius: radius * size / artwork.tile,
@@ -192,6 +194,7 @@ export function PixelSceneTile({ object, avatar, density, size, background, chri
     {displayedPortrait !== null && <span className="pixel-omni-scene-portrait">
       <PixelOmni key={density} avatar={avatar} pixelDensity={density} size={size} background={false}
         emotion={density === 32 ? emotion : 'default'} decorative={decorative || Boolean(object)}
+        aria-label={showRole ? `${avatar.name}, ${avatarRole.label}` : undefined}
         data-pixel-costume={showHat ? 'christmas' : undefined} />
       {showHat && <ChristmasHat avatar={avatar} density={density} size={size} />}
     </span>}
@@ -205,5 +208,11 @@ export function PixelSceneTile({ object, avatar, density, size, background, chri
       </defs>
       {Object.entries(palette).map(([role, fill]) => <path key={role} data-object-role={role} fill={fill} />)}
     </svg>}
+    {showRole && <span className="pixel-omni-role-initials" data-position={badgePosition}
+      data-initial-count={avatarRole.initials.length + Number(lead)}
+      aria-hidden="true" title={avatarRole.label}>
+      {lead && <span className="pixel-omni-role-prefix">★</span>}
+      {avatarRole.initials}
+    </span>}
   </span>;
 }

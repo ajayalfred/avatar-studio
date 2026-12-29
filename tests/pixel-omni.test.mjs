@@ -243,7 +243,7 @@ test('Pixel Omni keeps the gallery grids, size menu and unified Scenes controls'
     };
     const previewHeading = () => document.querySelector('.pixel-omni-preview-heading h2').textContent;
     const readyNames = [
-      'Otto', 'Sol', 'Clover', 'Pip', 'Blob', 'Mochi', 'Nimbus', 'Misty', 'Gooey',
+      'Otto', 'Sol', 'Clover', 'Pip', 'Blob', 'Mochi', 'Misty', 'Gooey',
       'Gemma', 'Ruby', 'Dewey', 'Tilda', 'Bean', 'Brio', 'Squircle', 'Puff',
       'Milo', 'Felix', 'Hugo', 'Penny', 'Echo', 'Inky', 'Tango', 'Ollie', 'Boo', 'Wisp',
       'Juno', 'Faye', 'Cora', 'Amie', 'Axel', 'Roary',
@@ -262,6 +262,7 @@ test('Pixel Omni keeps the gallery grids, size menu and unified Scenes controls'
     assert.equal(gridCard.querySelector('.pixel-omni-card-name').textContent, 'Grid');
     const displayedNames = readyCards.map(card => card.querySelector('.pixel-omni-card-name').textContent);
     assert.equal(displayedNames[0], 'Otto');
+    assert(!displayedNames.includes('Rivet'), 'Rivet is omitted with its 32-grid pair');
     assert.equal(new Set(displayedNames).size, readyCards.length, 'originals and recolors have distinct names');
     const bodyFill = '[data-pixel-part="body"] [data-pixel-role="b"]';
     const cardsBySeed = new Map(readyCards.map(card => [card.querySelector('[data-pixel-avatar]').dataset.pixelAvatar, card]));
