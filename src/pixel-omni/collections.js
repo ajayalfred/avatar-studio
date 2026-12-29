@@ -35,6 +35,58 @@ export const OTHER_NAMED_CRITTERS = Object.freeze([
   { seed: 'agent-6', name: 'Fizz', originalName: 'sky potion' },
 ].map(Object.freeze));
 
+const otherCritterNames = new Map([
+  ['agent-87', 'Mimi'],
+  ['agent-17', 'Fern'],
+  ['agent-104', 'Teddy'],
+  ['agent-7', 'Bun'],
+  ['agent-20', 'Squeak'],
+  ['agent-12', 'Hopper'],
+  ['agent-206', 'Bao'],
+  ['agent-0', 'Hoot'],
+  ['agent-186', 'Truffle'],
+  ['agent-42', 'Spot'],
+  ['agent-84', 'Eddie'],
+  ['agent-35', 'Chutney'],
+  ['agent-9', 'Tux'],
+  ['agent-418', 'Tusk'],
+  ['agent-56', 'Moo'],
+  ['agent-25', 'Fawn'],
+  ['agent-102', 'Woolly'],
+  ['agent-30', 'Honey'],
+  ['agent-92', 'Rascal'],
+  ['agent-24', 'Dusk'],
+  ['agent-67', 'Zed'],
+  ['agent-47', 'Button'],
+  ['agent-60', 'Spike'],
+  ['agent-76', 'Ember'],
+  ['agent-50', 'Stripe'],
+  ['agent-13', 'Splash'],
+  ['agent-21', 'Claw'],
+  ['agent-22', 'Prickle'],
+  ['agent-140', 'Nova'],
+  ['agent-207', 'Draco'],
+  ['agent-1', 'Dot'],
+  ['agent-8', 'Gigi'],
+  ['agent-74', 'Flutter'],
+  ['agent-5', 'Sunny'],
+  ['agent-15', 'Luna'],
+  ['agent-242', 'Cosmo'],
+  ['agent-157', 'Sprinkle'],
+  ['agent-191', 'Dough'],
+  ['agent-114', 'Berry'],
+  ['agent-43', 'Yolk'],
+  ['agent-70', 'Bloom'],
+  ['agent-95', 'Sprout'],
+  ['agent-11', 'Flurry'],
+  ['agent-315', 'Poppy'],
+  ['agent-125', 'Bolt'],
+  ['agent-249', 'Saucer'],
+  ['agent-75', 'Pearl'],
+  ['agent-126', 'Toast'],
+  ['agent-81', 'Bramble'],
+]);
+
 export const FLAT_GROUP_CRITTER_SEEDS = new Set(FLAT_GROUP_CRITTERS.map(icon => icon.seed));
 // Pink Hedgehog came from the seed study, so retain it in the lower gallery too.
 export const OTHER_GROUP_CRITTER_SEEDS = Object.freeze(['agent-81']);
@@ -42,6 +94,8 @@ export const OTHER_GROUP_CRITTER_SEEDS = Object.freeze(['agent-81']);
 export function collectionPixelIdentity(identity) {
   const entry = FLAT_GROUP_CRITTERS.find(icon => icon.seed === identity.seed)
     || OTHER_NAMED_CRITTERS.find(icon => icon.seed === identity.seed);
-  if (!entry) return identity;
-  return { ...identity, name: entry.name, originalName: entry.originalName };
+  if (entry) return { ...identity, name: entry.name, originalName: entry.originalName };
+  const species = identity.species?.match(/[a-z]+$/i)?.[0] ?? 'Critter';
+  const name = otherCritterNames.get(identity.seed) ?? species[0].toUpperCase() + species.slice(1);
+  return { ...identity, name, originalName: identity.name };
 }

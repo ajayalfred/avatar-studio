@@ -1,7 +1,5 @@
 import { createOtto32 } from './otto-32.js';
-import { createPortrait32, focusedEye32, PORTRAIT_32_SIZE as size, resizeRoundEye32, roundEye32 } from './portrait-32.js';
-
-const closedEye = ['iiiii', 'iiiii'];
+import { createPortrait32, focusedEye32, happyEye32, neutralMouth32, PORTRAIT_32_SIZE as size, resizeRoundEye32, roundEye32 } from './portrait-32.js';
 
 // Each row gives the left edge of a mirrored fill. A pair bounds a half-row
 // where Blob's lobes need an opening in the center.
@@ -16,7 +14,7 @@ const designs = {
     ],
     eyes: [[8, 12], [19, 12]],
     eye: resizeRoundEye32(5, 6),
-    mouth: [14, 20, ['.ii.', 'iiii', 'iiii', '.ii.']],
+    mouth: [14, 21, neutralMouth32],
   },
   // Blob: two soft lobes above and below a slightly pinched waist.
   blob: {
@@ -27,7 +25,7 @@ const designs = {
       2, 3, 4, [5, 14], [6, 13], [8, 11], null, null,
     ],
     eyes: [[7, 11], [18, 11]],
-    mouth: [14, 21, ['iiii', '.ii.']],
+    mouth: [14, 21, neutralMouth32],
     cheeks: [[7, 19, ['pp']], [23, 19, ['pp']]],
     sideShadeStart: 7,
   },
@@ -52,7 +50,7 @@ const designs = {
       3, 4, 6, 9, null, null, null, null,
     ],
     eyes: [[8, 15], [19, 15]],
-    eye: closedEye,
+    eye: happyEye32,
     mouth: [13, 21, ['i....i', '.iiii.', '..ii..']],
     cheeks: [[7, 21, ['pp']], [23, 21, ['pp']]],
     sideShadeStart: 12,

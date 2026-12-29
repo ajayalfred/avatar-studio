@@ -4,7 +4,7 @@ const readings = new WeakMap();
 export const READING_COLORS = Object.freeze({ _paper: '#FFF5DF', _crease: '#DFCFB1', _line: '#97836A', _gold: '#EAAF3D', _success: '#64B987' });
 
 export function defaultPixelFrame(identity, art) {
-  return portraitFrame(art, { tile: art.tile, colors: { ...identity.colors, ...READING_COLORS }, pixels: art.cells.flatMap((role, index) =>
+  return portraitFrame(art, { tile: art.tile, colors: { ...(art.colors ?? identity.colors), ...READING_COLORS }, pixels: art.cells.flatMap((role, index) =>
     role === '.' ? [] : [{ x: index % art.n + art.pad, y: Math.floor(index / art.n) + art.pad, role }]).concat(art.overflow || []) });
 }
 

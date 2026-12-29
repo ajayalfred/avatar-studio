@@ -5,8 +5,7 @@ import { resizeFaceGlyph, resizeRoundEye32, stampFaceGlyph } from './portrait-32
 
 export const PIXEL_EMOTIONS = Object.freeze([
   ['default', 'DEFAULT'], ['smiling', 'SMILING'], ['laughing', 'LAUGHING'],
-  ['searching', 'SEARCHING'], ['reading', 'READING'],
-  ['focused', 'FOCUSED'], ['sleeping', 'SLEEPING'],
+  ['sleeping', 'SLEEPING'],
 ].map(([id, label]) => Object.freeze({ id, label })));
 
 const emotionIds = new Set([...PIXEL_EMOTIONS.map(({ id }) => id), 'happy', 'curious', 'surprised']);
@@ -138,7 +137,7 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
   const inside = (x, y) => x >= 0 && x < art.n && y >= 0 && y < art.n && !['.', 'o', 'O', 'T'].includes(body[y * art.n + x]);
   const put = (x, y, role = ink) => { if (inside(x, y)) grid[y * art.n + x] = role; };
   if (isAgentExpression(emotion)) {
-    paintAgentExpression(art, face, emotion, step, closed, grid, inside);
+    paintAgentExpression(art, face, emotion, step, grid, inside);
     if (emotion === 'laughing' && flat && art.n === 32) {
       // Shift the composed face as a unit so the mouth keeps its shape and spacing.
       const { n } = art;
@@ -228,15 +227,48 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
     }
     if (smiling) addExpressionCheeks(art, eyes, grid);
   }
-  const frame = portraitFrame(art, { tile: art.tile, colors: identity.colors,
+  const frame = portraitFrame(art, { tile: art.tile, colors: art.colors ?? identity.colors,
     pixels: grid.flatMap((role, i) => role === '.' ? [] : [{ x: i % art.n + art.pad, y: Math.floor(i / art.n) + art.pad, role }]).concat(art.overflow || []) });
   if (frames.size >= 32) frames.delete(frames.keys().next().value);
   frames.set(key, frame);
   return frame;
 }
 
+const sleepGlyphs32 = [
+  ['11111', '...1.', '..1..', '.1...', '11111'],
+  ['1111', '..1.', '.1..', '1111'],
+  ['111', '.1.', '111'],
+  ['1'],
+];
+const sleepGlyphByAge = [0, 0, 0, 1, 1, 1, 2, 2, 3];
+
+function sleepingPixels32(tile, phase, ink, light) {
+  const step = (Math.floor(phase * 2) % 16 + 16) % 16;
+  const pixels = new Map();
+  for (const offset of [0, 3, 6]) {
+    const age = step - offset;
+    const glyph = sleepGlyphs32[sleepGlyphByAge[age]];
+    if (!glyph) continue;
+    const left = tile - 8 + Math.floor(age / 2);
+    const top = 17 - age - Math.floor((age + 1) * 2 / 3);
+    const letter = stampFaceGlyph(glyph, left, top, ink);
+    // A thin light edge keeps the small letters readable on dark surfaces.
+    if (glyph.length > 1) for (const { x, y } of letter) {
+      const edge = y * tile + x + 1;
+      if (!pixels.has(edge)) pixels.set(edge, { x: x + 1, y, role: light });
+    }
+    for (const pixel of letter) pixels.set(pixel.y * tile + pixel.x, pixel);
+  }
+  return [...pixels.values()];
+}
+
 /** A separate unscaled foreground cue; it never moves the avatar or scene object. */
 export function sleepingPixelFrame(identity, art, phase = 3) {
+  if (art.n === 32) {
+    const ink = identity.colors.o ? 'o' : 'O';
+    const light = identity.colors.l ? 'l' : 'L';
+    return { tile: art.tile, colors: identity.colors, pixels: sleepingPixels32(art.tile, phase, ink, light) };
+  }
   const step = (Math.floor(phase) % 8 + 8) % 8;
   const role = art.layers ? 'o' : 'O', pixels = [];
   const shapes = [['111', '010', '111'], ['11', '01', '11'], ['11', '01'], ['1']];

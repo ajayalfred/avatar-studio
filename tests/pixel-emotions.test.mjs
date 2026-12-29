@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { FLAT_PIXEL_AVATARS } from '../src/pixel-omni/flat-cast.js';
-import { getPixelArtwork } from '../src/pixel-omni/generator.js';
+import { createPixelIdentity, getPixelArtwork } from '../src/pixel-omni/generator.js';
 import { blinkPixelFrame } from '../src/pixel-omni/activities.js';
 import { emotionPixelFrame, sleepingPixelFrame, PIXEL_EMOTIONS } from '../src/pixel-omni/emotions.js';
+import { getPortraitDensity } from '../src/pixel-omni/portrait-density.js';
+import { motionCuePaths } from '../src/pixel-omni/motion-density.js';
 
 test('every happy portrait keeps at least one pixel between eyes and mouth throughout its loop', () => {
   for (const avatar of FLAT_PIXEL_AVATARS) for (const detail of [16, 12, 8]) {
@@ -17,6 +19,27 @@ test('every happy portrait keeps at least one pixel between eyes and mouth throu
         assert(Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y)) > 1, `${avatar.name}/${detail}/${phase} eyes never touch smile corners`);
       }
     }
+  }
+});
+
+test('32-grid Sleeping draws finer Zzz on both flat and seeded palettes', async () => {
+  for (const avatar of [FLAT_PIXEL_AVATARS[0], await createPixelIdentity('agent-44')]) {
+    const source = getPixelArtwork(avatar);
+    const density = getPortraitDensity(source, 32, avatar);
+    const ink = source.layers ? 'o' : 'O';
+    const light = source.layers ? 'l' : 'L';
+    const frames = Array.from({ length: 16 }, (_, tick) => sleepingPixelFrame(avatar, density.artwork, tick / 2));
+    assert(frames.every(frame => frame.pixels.every(({ x, y }) => x >= frame.tile - 8 && x < frame.tile && y >= 0 && y < frame.tile)));
+    const first = frames[0].pixels.filter(pixel => pixel.role === ink);
+    assert.equal(new Set(first.map(pixel => pixel.x)).size, 5);
+    assert.equal(new Set(first.map(pixel => pixel.y)).size, 5);
+    assert(Math.min(...frames[1].pixels.map(pixel => pixel.y)) < Math.min(...frames[0].pixels.map(pixel => pixel.y)),
+      'the cue moves within the first expression phase');
+    assert(frames[6].pixels.length > frames[0].pixels.length, 'the smaller letters follow the lead Z');
+    assert.equal(frames[14].pixels.length, 1);
+    assert.equal(frames[15].pixels.length, 0);
+    const mounted = motionCuePaths(avatar, source, density, 3);
+    assert(mounted[ink] && mounted[light], 'the live cue uses both roles in the avatar’s palette');
   }
 });
 

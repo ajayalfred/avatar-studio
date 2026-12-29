@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
-const visibleSizes = [32, 40, 48];
-const moreSizes = [24, 64, 96, 128];
+const visibleSizes = [32, 40, 48, 64];
+const moreSizes = [24, 96, 128];
 
 export function PixelSizeControl({ value, onChange }) {
   const [open, setOpen] = useState(false);

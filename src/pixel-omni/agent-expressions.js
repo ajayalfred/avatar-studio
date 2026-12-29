@@ -1,19 +1,14 @@
-import { focusedEye32, resizeFaceGlyph, roundEye32, stampFaceGlyph } from './portrait-32.js';
+import { resizeFaceGlyph, stampFaceGlyph } from './portrait-32.js';
 
 const slit = ['iiiiii'];
 const squeeze = ['i....', 'iii..', '..iii', 'iii..', 'i....'];
 const mirror = rows => rows.map(row => [...row].reverse().join(''));
-const line = ['iiii'];
 const softBreath = ['.ii.', 'iiii', '.ii.'];
 
 const expressions = {
   laughing: { eye: squeeze, right: mirror(squeeze), lower: 1, raise: [0, 0, 1, 1, 1, 0, 0, 0],
     mouth: ['iiiiiiiiii', 'iwwwwwwwwi', 'iiiiiiiiii', '.iiiiiiii.', '.iiiiiiii.', '..iiiiii..'],
     shortMouth: ['iiiiiiiiii', 'iwwwwwwwwi', '.iiiiiiii.', '.iiiiiiii.', '..iiiiii..'], cheeks: true },
-  searching: { eye: roundEye32, look: [0, -1, -2, -2, -1, 0, 2, 2], mouth: line },
-  reading: { eye: roundEye32, look: [-1, 0, 1, 2, -1, 0, 1, 2], lower: 2,
-    raise: [1, 1, 1, 1, 0, 0, 0, 0], mouth: ['.ii.', 'iiii'] },
-  focused: { eye: focusedEye32, mouth: line },
   sleeping: { eye: slit, lower: 1, mouth: softBreath, shortMouth: ['.ii.'] },
 };
 
@@ -26,24 +21,24 @@ function clears(pixel, others) {
   return others.every(other => Math.max(Math.abs(pixel.x - other.x), Math.abs(pixel.y - other.y)) > 1);
 }
 
-function fitEye(rows, eye, dx, dy, widthLimit, scale, face, fits) {
+function fitEye(rows, eye, dy, widthLimit, scale, face, fits) {
   const width = Math.min(widthLimit, Math.max(1, Math.round(rows[0].length * scale)));
   const height = Math.max(1, Math.round(rows.length * scale));
-  function fitWidth(w, offsets) {
+  function fitWidth(w, verticalOffsets) {
     const resized = resizeFaceGlyph(rows, w, Math.max(1, Math.round(height * w / width)));
-    for (const [x, y] of offsets) {
-      const pixels = stampFaceGlyph(resized, Math.round(eye.cx - w / 2) + x,
+    for (const y of verticalOffsets) {
+      const pixels = stampFaceGlyph(resized, Math.round(eye.cx - w / 2),
         Math.round(eye.cy - resized.length / 2) + y, face.ink, face.flat ? 'w' : 'W');
       if (pixels.length && pixels.every(fits)) return pixels;
     }
     return undefined;
   }
   for (let w = width; w >= Math.max(1, width - 1); w--) {
-    const pixels = fitWidth(w, [[dx, dy], [0, dy]]);
+    const pixels = fitWidth(w, [dy]);
     if (pixels) return pixels;
   }
   for (let w = width; w > 0; w--) {
-    const pixels = fitWidth(w, [[dx, dy - 1], [dx, dy + 1], [0, 0]]);
+    const pixels = fitWidth(w, [dy - 1, dy + 1, 0]);
     if (pixels) return pixels;
   }
   return [];
@@ -63,7 +58,7 @@ export function addExpressionCheeks(art, eyes, grid) {
   }
 }
 
-export function paintAgentExpression(art, face, emotion, step, closed, grid, inside) {
+export function paintAgentExpression(art, face, emotion, step, grid, inside) {
   const { eyes, mouth, body, ink, flat } = face;
   if (!eyes.length) return;
   const profile = expressions[emotion], n = art.n, scale = n / 32;
@@ -73,14 +68,12 @@ export function paintAgentExpression(art, face, emotion, step, closed, grid, ins
   const otherInk = flat ? [] : positions(art.cells.flatMap((role, i) => role === ink && !eyeIndices.has(i) ? [i] : []));
   const paintedEyes = [];
   const gap = eyes.length === 2 ? eyes[1].cx - eyes[0].cx : Infinity;
-  const open = profile.eye === roundEye32 || profile.eye === focusedEye32;
   for (const [side, eye] of eyes.entries()) {
-    const rows = closed && open ? slit : side === 1 && profile.right ? profile.right : profile.eye;
-    const dx = Math.round((profile.look?.[step] ?? 0) * scale);
+    const rows = side === 1 && profile.right ? profile.right : profile.eye;
     const dy = Math.round(((profile.lower ?? 0) - (profile.raise?.[step] ?? 0)) * scale);
     const width = Math.max(1, Math.floor(gap - 2));
     const otherEye = positions(eyes[1 - side]?.cells ?? []);
-    const pixels = fitEye(rows, eye, dx, dy, width, scale, face, pixel => inside(pixel.x, pixel.y) &&
+    const pixels = fitEye(rows, eye, dy, width, scale, face, pixel => inside(pixel.x, pixel.y) &&
       clears(pixel, originalMouth) && clears(pixel, paintedEyes) && clears(pixel, otherEye) &&
       !otherInk.some(p => p.x === pixel.x && p.y === pixel.y));
     if (pixels.length) {

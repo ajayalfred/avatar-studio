@@ -6,6 +6,7 @@ import { pixelFramePaths } from './poses.js';
 
 const sceneFrames = new WeakMap();
 const paths = new WeakMap();
+const sleepingPaths = new Map();
 
 // Move a foreground frame between two whole-pixel grids over the same tile.
 // This is also used when someone changes density halfway through a dissolve.
@@ -61,6 +62,11 @@ export function motionExpressionPaths(identity, art, density, emotion, phase, cl
 }
 
 export function motionCuePaths(identity, art, density, phase) {
+  if (density?.authored) {
+    const key = `${density.tile}:${identity.kind}:${phase}`;
+    if (!sleepingPaths.has(key)) sleepingPaths.set(key, pixelFramePaths(sleepingPixelFrame(identity, density.artwork, phase)));
+    return sleepingPaths.get(key);
+  }
   const frame = sleepingPixelFrame(identity, art, phase);
   return pixelFramePaths(regridForeground(frame, art.tile, undefined, density));
 }

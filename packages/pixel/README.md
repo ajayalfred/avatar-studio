@@ -37,8 +37,8 @@ After a separate npm publication, installation can use
 
 ## Changes in 0.9.0
 
-Emotion offers Default, Smiling, Laughing, Searching, Reading, Focused and
-Sleeping. Sleeping adds rising Zzz.
+Emotion offers Default, Smiling, Laughing, and Sleeping. At 32-grid density,
+Sleeping draws a rising Zzz trail directly on the finer grid.
 Evaluating and Connecting are removed from the scene catalog and TypeScript
 choices. Update callers using those scene values before upgrading.
 
@@ -145,11 +145,11 @@ Fizz is in Other critters rather than the primary group; its existing individual
 | `detail` | `16` | `16`, `12` or `8`; preserves the selected artwork's native padding. |
 | `pixelDensity` | Authored grid | Use `16`, `32`, `48` or `64` cells per side for the avatar and motion. Display size and scene objects keep their original scale. |
 | `scene` | `"default"` | Default portrait or one of the activities below. |
-| `emotion` | `"default"` | `"smiling"`, `"laughing"`, `"searching"`, `"reading"`, `"focused"`, or `"sleeping"`. Each expression plays independently of the scene. |
+| `emotion` | `"default"` | `"smiling"`, `"laughing"`, or `"sleeping"`. Each expression plays independently of the scene. |
 | `animated` | `true` | Blinking, activity loops and scene transitions. False shows an open-eye still with no animation scheduler. |
 | `active` | `true` | False releases playback and shows a still; useful for app-controlled tabs. Re-enabling resumes the retained controller state. |
 | `background` | `true` | Show the avatar's pastel tile. False gives a transparent backdrop. |
-| `backgroundColor` | Avatar's background | Override the tile fill color. |
+| `backgroundColor` | Muted tint of the avatar's primary color | Override the tile fill color. |
 | `backgroundOpacity` | `1` | Tile-only opacity, clamped to `0`–`1`. Avatar and scene objects remain opaque. |
 | `backgroundRadius` | `floor(native sprite width / 4)` | Corner radius in native SVG grid units, clamped to `0`–half the tile width. Use `0` for square corners. |
 | `transition` | `"dissolve"` | `"dissolve"` or `"beam"`;650ms transport for foreground objects only. The avatar stays visible and blinking. |
@@ -209,8 +209,8 @@ The exported `PIXEL_EMOTIONS` list and `PixelEmotion` type provide the available
 `<PixelOmni avatar={otto} emotion="smiling" scene="reading" />` keeps the reading
 object running while the face loops. Changing emotion preserves the SVG, scene
 phase and independent blink timing. All portraits and seeded critters use the
-same expression vocabulary, fitted to their existing face and body. Focused
-uses Squircle’s flat-topped eyes and straight mouth. Sleeping has rising pixel Zzz.
+same expression vocabulary, fitted to their existing face and body. Sleeping
+draws a rising pixel Zzz trail with smaller trailing letters.
 The earlier `happy`, `curious`, and `surprised` props remain
 accepted for existing consumers. Reduced motion or disabled playback shows a
 still expression, and offscreen/hidden loops pause.

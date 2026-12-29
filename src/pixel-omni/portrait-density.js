@@ -1,10 +1,21 @@
 import { getFaceAnatomy } from './emotions.js';
 import { pixelGridPaths } from './poses.js';
 import { authoredPortraits32 } from './first-row-32.js';
+import { primaryPortraits32 } from './primary-portraits-32.js';
 
 export const PIXEL_DENSITIES = Object.freeze([16, 32, 48, 64]);
 
 const portraits = new WeakMap();
+
+function authoredPortrait32(avatar) {
+  return avatar?.kind === 'flat'
+    ? authoredPortraits32.get(avatar.id) ?? primaryPortraits32.get(avatar.id)
+    : primaryPortraits32.get(avatar?.portraitSeed ?? avatar?.seed);
+}
+
+export function hasAuthoredPortrait32(avatar) {
+  return Boolean(authoredPortrait32(avatar));
+}
 
 function paddedGrid(art, cells, overflow = []) {
   const grid = Array(art.tile * art.tile).fill('.');
@@ -135,10 +146,11 @@ export function getPortraitDensity(art, density, avatar) {
   if (!variants) portraits.set(art, variants = new Map());
   const isFlat32 = density === 32 && avatar?.kind === 'flat';
   const isOtto = isFlat32 && avatar.id === 'starfish';
-  const authored = isFlat32 && art.n === 16 ? authoredPortraits32.get(avatar.id) : undefined;
-  const key = authored || isOtto ? avatar.id : density;
+  const authored = density === 32 && art.n === 16 ? authoredPortrait32(avatar) : undefined;
+  const key = authored || isOtto ? avatar.seed ?? avatar.id : density;
   if (!variants.has(key)) {
-    variants.set(key, authored ? authored(art, avatar) : createPortraitDensity(art, density, density === 32 && !isOtto));
+    const body = avatar?.portraitSeed ? { ...avatar, seed: avatar.portraitSeed } : avatar;
+    variants.set(key, authored ? authored(art, body) : createPortraitDensity(art, density, density === 32 && !isOtto));
   }
   return variants.get(key);
 }

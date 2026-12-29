@@ -30,7 +30,7 @@ export function getSeededPixelArtwork(identity, detail = 16) {
   const level = PIXEL_DETAILS.indexOf(detail);
   if (level === -1) throw new RangeError('Pixel detail must be 16, 12 or 8.');
   const index = atlas.variants[identity.variant][level];
-  const key = identity.seed === 'agent-2' ? `${index}:sundae-v1` : index;
+  const key = identity.seed === 'agent-2' || identity.seed === 'agent-4' ? `${index}:${identity.seed}` : index;
   if (!decoded.has(key)) {
     const [n, encoded] = atlas.sprites[index];
     let cells = [];

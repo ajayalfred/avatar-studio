@@ -38,8 +38,8 @@ try {
   assert(!avatars.some(avatar => avatar.seed === 'agent-6'), 'Fizz is excluded from the primary catalog');
   assert.equal((await imported('avatars/fizz.js')).fizz.name, 'Fizz', 'Fizz remains available through its existing individual import');
   assert.equal(PIXEL_SCENES.length, 15);
-  assert.deepEqual(PIXEL_EMOTIONS.map(item => item.id), ['default', 'smiling', 'laughing', 'searching', 'reading', 'focused', 'sleeping']);
-  const sleeping = new JSDOM(renderToStaticMarkup(h(PixelOmni, { avatar: otto, emotion: 'sleeping', scene: 'reading', animated: false })), { contentType: 'image/svg+xml' });
+  assert.deepEqual(PIXEL_EMOTIONS.map(item => item.id), ['default', 'smiling', 'laughing', 'sleeping']);
+  const sleeping = new JSDOM(renderToStaticMarkup(h(PixelOmni, { avatar: otto, emotion: 'sleeping', scene: 'reading', pixelDensity: 32, animated: false })), { contentType: 'image/svg+xml' });
   assert(sleeping.window.document.querySelector('[data-pixel-emotion-prop] path[d^="M"]'), 'the installed archive includes Sleeping Zzz in server output');
   assert(sleeping.window.document.querySelector('[data-pixel-action] path[d^="M"]'), 'emotion composes with the selected scene in server output');
   sleeping.window.close();

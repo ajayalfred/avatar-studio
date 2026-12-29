@@ -5,7 +5,7 @@ import { portraitTransform } from './placement.js';
 
 const escapeXml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
 
-/** A standalone SVG, with the original pastel tile and whole-pixel outline. */
+/** A standalone SVG with a tinted tile and whole-pixel outline. */
 export function renderPixelSvg(identity, art, { detail = 16, size = 320, background = true, action = 'default', ...backgroundOptions } = {}) {
   const { tile, paths, layers } = art;
   const tileStyle = pixelBackground(identity, art, backgroundOptions);

@@ -140,21 +140,18 @@ All Vercel commands for this repository target [databricks-design/agentic-coding
 
 ## Run the Studio locally
 
-**Pixel Omni** shows a gallery with a curated Flat 2D group: the25 named
-avatars plus26 user-selected critters in the requested order. A divider separates
-these51 cards from50 other critters, including both hedgehogs. Both groups use
+**Pixel Omni** shows a gallery with a curated group of 51 avatars and 50 other
+critters, including both hedgehogs. Both groups use
 the same optical sizing and centered framing. The120-seed sample collection
 has been removed; arbitrary seed generation remains available for Other critters.
 `src/pixel-omni/collections.js` records group membership and
-single-word character names and original color/species aliases.
-Pixel Omni opens at 64px with the 32 × 32 Otto selected. A280px-wide full-height right panel holds
-the selected preview, with a centered heading and the avatar32px above vertical
-center. The left gallery
-scrolls independently, with extra left padding inside its avatar region. On narrow
-screens the preview docks below the gallery.
-The gallery toolbar stays above its own scrolling critter region, with a divider
-spanning the gallery edge to edge. Emotion offers Default, Smiling, Laughing,
-Searching, Reading, Focused and Sleeping. The Scenes row below it offers
+single-word display names and original color/species aliases.
+Pixel Omni opens at 64px with the 32 × 32 Otto selected. The selected preview
+occupies a square to the left of the toolbar, with the name centered below the
+artwork. On narrow screens the preview sits above the controls. The full-width
+gallery scrolls independently below both, separated by an edge-to-edge divider.
+Its centered content is capped at 1120px, which fits up to ten default-size tiles per row.
+Emotion offers Default, Smiling, Laughing, and Sleeping. The Scenes row below it offers
 standalone work objects, including Browsing, Chatting, Pull requests, Tasks,
 Subagents, Terminal, Search text, Spaces and Diffs. Selecting a scene replaces
 each portrait and the preview with that object in the avatar's palette.
@@ -166,27 +163,32 @@ Avatars to return to portraits or Christmas to put Santa hats on the 32 × 32
 avatars. The hat's tip and pom-pom flick briefly while the brim stays in place.
 Emotion applies to those avatars, including their selected preview.
 The 16 × 16 avatars show their default faces with independent blinks.
-Focused uses Squircle’s flat-topped eyes and straight mouth. Sleeping includes
-rising Zzz. Scenes buttons fill the available width and
+Sleeping draws Zzz directly on the 32 × 32 grid. Smaller letters follow the
+lead Z as the trail rises, shrinks, and clears. Scenes buttons fill the available width and
 wrap naturally as needed, without truncation or a forced row break. Wrapped rows
-align under Avatars and both row/button gaps are4px. Size and Tile
-background sit below. Size shows32/40/48 plus a chevron menu for24/64/96/128,
+align under Avatars and both row/button gaps are4px. Tile background sits next
+to Size below. Size shows 32/40/48/64 plus a chevron menu for 24/96/128,
 with hover, click and keyboard support. Search, the All critters title and
 download buttons are removed from Studio.
-Otto, Pip, Blob, Squircle, Mochi, Gemma and Dewey have artwork drawn directly
-on the 32 × 32 grid in `src/pixel-omni/first-row-32.js` and `otto-32.js`.
-They sit with the Grid tile in the 32 × 32 section. The 16 × 16 section includes
-the complete Primary group, followed by Other critters at 16 × 16. Each section
-has a small uppercase heading and a divider. At 32-grid density, portraits use an extra cell
-of inset shading along the lower and right edges, with Otto as the reference.
+The 32 × 32 section shows a curated set of hand-drawn portraits and the Grid tile. The
+first seven designs live in `src/pixel-omni/first-row-32.js` and `otto-32.js`.
+The remaining designs live in `src/pixel-omni/primary-portraits-32.js`.
+The 32 × 32 portraits and their recolors use a fixed shuffled order after
+Grid and Otto. Recolors use palettes from the 16 × 16 Primary and Other
+critters sections.
+The complete Primary group appears at 16 × 16, followed by Other critters.
+Each section has a small uppercase heading and a divider. At 32-grid density,
+portraits use inset shading along the lower and right edges, with Otto as the reference.
 The redrawn open eyes use Otto’s 7 × 7 eye as a base, with proportions
 adapted to each avatar’s 16-grid expression and glints at the upper left.
-Mochi has closed eyes. At 32-grid density, Smiling uses Mochi’s closed-eye arcs
+Mochi and Tango share the same closed-eye arcs in their default 32-grid portraits.
+At 32-grid density, Smiling uses closed-eye arcs
 and smile, with the eyes lifting at most one grid cell from their resting position.
 Sixteen pixel silhouettes have clearer shape-specific
 contours; Mochi, Bean, Nimbus, Brio, Penny, Sol, Echo, Faye and Puff retain their
 previous pixels. Otto’s tapered starfish has a raised face, Sky Cow’s highlighted
-eyes, pink cat’s blue background and no eyebrow-like bars. The other24 avatars
+eyes and no eyebrow-like bars. When enabled, each tile uses a muted tint of the
+avatar’s primary color. The other24 avatars
 keep their original faces. Flat 2D tiles add one native pixel of padding per side.
 Default avatars blink independently every four seconds and otherwise stay still.
 The gallery toolbar’s **Scene** control has13 enterprise activities in front of the default avatar:

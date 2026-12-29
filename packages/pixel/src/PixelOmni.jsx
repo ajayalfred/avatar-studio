@@ -24,6 +24,7 @@ export const PixelOmni = forwardRef(function PixelOmni({
   const { tile } = artwork;
   const portrait = getPortraitDensity(artwork, pixelDensity, avatar);
   const { paths, layers } = portrait ?? artwork;
+  const portraitColors = portrait?.artwork.colors ?? avatar.colors;
   const transform = portraitTransform(artwork, portrait);
   const tileStyle = pixelBackground(avatar, artwork, { backgroundColor, backgroundOpacity, backgroundRadius });
   const ref = useRef(null), instance = useId();
@@ -41,7 +42,7 @@ export const PixelOmni = forwardRef(function PixelOmni({
     if (!animated || !active) return;
     const cleanup = bindPixelAction(ref.current, artwork, avatar, scene, instance, transition, emotionRef.current, portraitRef.current);
     return () => cleanup(true);
-  }, [animated, active, scene, artwork, avatar.seed, avatar.colors, instance, transition]);
+  }, [animated, active, scene, artwork, avatar.seed, avatar.colors, portraitColors, instance, transition]);
   useLayoutEffect(() => { setPixelDensity(ref.current, portrait); }, [portrait]);
   useEffect(() => { setPixelEmotion(ref.current, emotion); }, [emotion]);
   // Reset live attributes when switching from animated playback to a still.
@@ -69,11 +70,11 @@ export const PixelOmni = forwardRef(function PixelOmni({
       fillOpacity={tileStyle.opacity} shapeRendering="geometricPrecision" />}
     <g data-pixel-rest="" transform={transform} style={{ display: emotion === 'default' ? undefined : 'none' }}>
       {layers ? layers.map(layer => <g key={layer.id} data-pixel-part={layer.id}>
-        {Object.entries(layer.paths).map(([role, d]) => <path key={role} data-pixel-role={role} d={d} fill={avatar.colors[role]} />)}
+        {Object.entries(layer.paths).map(([role, d]) => <path key={role} data-pixel-role={role} d={d} fill={portraitColors[role]} />)}
       </g>) : Object.entries(paths).map(([role, d]) => <path key={role} d={d} fill={avatar.colors[role]} />)}
     </g>
     <g data-pixel-blink="" transform={transform} style={{ display: emotion === 'default' ? 'none' : undefined }}>
-      {Object.entries(avatar.colors).map(([role, color]) => <path key={role} data-blink-role={role} fill={color} d={expression[role] || ''} />)}
+      {Object.entries(portraitColors).map(([role, color]) => <path key={role} data-blink-role={role} fill={color} d={expression[role] || ''} />)}
     </g>
     <g data-pixel-action="" transform={portrait?.transform} style={{ display: scene === 'default' ? 'none' : '' }}>
       {Object.entries({ ...avatar.colors, ...PIXEL_ACTION_COLORS }).map(([role, color]) =>

@@ -79,7 +79,7 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
   const cue = svg.querySelector('[data-pixel-emotion-prop]');
   const cuePaths = new Map([...(cue?.querySelectorAll('[data-emotion-role]') || [])].map(path => [path.dataset.emotionRole, path]));
   const offset = blinkOffset(`${identity.seed}:${instance}`);
-  let current, previous, previousBlink, elapsed = 0, baseElapsed = same ? retained.baseElapsed : 0;
+  let current, previous, previousBlink, previousCue, elapsed = 0, baseElapsed = same ? retained.baseElapsed : 0;
   let emotionElapsed = same && retained.emotion === emotion ? retained.emotionElapsed || 0 : 0;
   const eyesClosed = () => isPixelBlinkClosed(baseElapsed, offset);
   function staticMotion() {
@@ -90,6 +90,17 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
     const still = staticMotion();
     paintBackground(!still && eyesClosed(), still);
   }
+  function paintCue(still) {
+    if (!cue) return;
+    const rate = density?.authored ? 2 : 1;
+    const phase = emotion !== 'sleeping' ? null : still ? 3
+      : (Math.floor(emotionElapsed * rate / PIXEL_EMOTION_STEP_DURATION) % (8 * rate)) / rate;
+    if (previousCue === phase) return;
+    previousCue = phase;
+    cue.style.display = phase === null ? 'none' : '';
+    const framePaths = phase === null ? {} : motionCuePaths(identity, artwork, density, phase);
+    for (const [role, path] of cuePaths) path.setAttribute('d', framePaths[role] || '');
+  }
   function paintBackground(closed, still = false) {
     const expressing = emotion !== 'default';
     const phase = expressing ? still ? 3 : Math.floor(emotionElapsed / PIXEL_EMOTION_STEP_DURATION) % 8 : 0;
@@ -97,14 +108,10 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
     blink.style.display = closed || expressing ? '' : 'none';
     svg.dataset.pixelBlink = closed ? 'closed' : 'open';
     svg.dataset.pixelEmotion = emotion;
+    paintCue(still);
     const key = `${emotion}:${phase}:${closed}`;
     if (previousBlink === key) return;
     previousBlink = key;
-    if (cue) {
-      cue.style.display = emotion === 'sleeping' ? '' : 'none';
-      const framePaths = emotion === 'sleeping' ? motionCuePaths(identity, artwork, density, phase) : {};
-      for (const [role, path] of cuePaths) path.setAttribute('d', framePaths[role] || '');
-    }
     if (closed || expressing) {
       const framePaths = motionExpressionPaths(identity, artwork, density, emotion, phase, closed);
       for (const [role, path] of blinkPaths) path.setAttribute('d', framePaths[role] || '');
@@ -181,6 +188,7 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
     density = next;
     plan = { ...sceneFrame(initialStep), initial: regridForeground(plan.initial, artwork.tile, old, density) };
     previousBlink = undefined;
+    previousCue = undefined;
     previous = undefined;
     refreshPortrait();
     if (staticMotion()) paint(() => sceneFrame(3), 'reduced', false, action !== 'default');

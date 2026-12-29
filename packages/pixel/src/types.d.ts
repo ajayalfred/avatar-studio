@@ -6,7 +6,7 @@ export type PixelScene = 'default' | 'reading' | 'searching' | 'thinking' | 'pla
   'fetching-data' | 'analyzing' | 'writing' | 'designing' |
   'testing' | 'processing' | 'paused' | 'stopped' | 'waiting' | 'christmas';
 export type PixelTransition = 'dissolve' | 'beam';
-export type PixelEmotion = 'default' | 'smiling' | 'laughing' | 'searching' | 'reading' | 'focused' | 'sleeping'
+export type PixelEmotion = 'default' | 'smiling' | 'laughing' | 'sleeping'
   | 'happy' | 'curious' | 'surprised';
 
 export interface PixelArtwork {
@@ -37,7 +37,7 @@ export interface PixelAvatarDefinition {
 
 export interface PixelBackgroundOptions {
   background?: boolean;
-  /** Tile fill color; defaults to the avatar's original pastel background. */
+  /** Tile fill color; defaults to a muted tint of the avatar's primary color. */
   backgroundColor?: string;
   /** Tile-only opacity, clamped to 0–1. Defaults to 1. */
   backgroundOpacity?: number;
