@@ -31,6 +31,14 @@
   color: #000;
   box-shadow: 0 0 0 1px var(--line-color);
 }
+html[data-theme='dark'] .pixel-omni-studio[data-badge-color='light'] .pixel-omni-role-initials {
+  background: #000;
+  color: #fff;
+}
+html[data-theme='dark'] .pixel-omni-studio[data-badge-color='dark'] .pixel-omni-role-initials {
+  background: #f7f7f7;
+  color: #343434;
+}
 .pixel-omni-role-prefix { font-size: .85em; line-height: 0; }
 .pixel-omni-preview-heading { text-align: center; }
 .pixel-omni-preview-heading h2 { margin: 0; font: 400 clamp(18px, 2vw, 24px)/1.2 'Minecraft', monospace; text-transform: uppercase; overflow-wrap: anywhere; }
@@ -70,7 +78,7 @@
 .pixel-omni-size-menu button[aria-checked='true'] { background: var(--selected-bg); color: var(--selected-text); }
 .pixel-omni-size-menu button:hover, .pixel-omni-size-menu button:focus-visible { background: var(--selected-bg); color: var(--text-color); outline-offset: -2px; }
 .pixel-omni-group-title { margin: 0 0 12px; color: var(--muted-text); font-weight: 400; line-height: 1.5; text-transform: uppercase; }
-.pixel-omni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(100px, calc(var(--pixel-icon-size) + 2px))), 1fr)); gap: 32px; }
+.pixel-omni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(100px, calc(var(--pixel-icon-size) + 2px))), 1fr)); gap: 24px; }
 .pixel-omni-collection-divider { margin: 32px 0; border: 0; border-top: 1px solid var(--line-color); }
 .pixel-omni-gallery-scroll > * { max-width: 1120px; margin-inline: auto; }
 .pixel-omni-card { display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: inline-size; aspect-ratio: 1; gap: 20px; min-width: 0; padding: 0; border: 1px solid transparent; border-radius: 8px; }

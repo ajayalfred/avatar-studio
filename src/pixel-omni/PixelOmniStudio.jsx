@@ -65,7 +65,7 @@ const previewRoles = [
 ];
 const previewRolesBySeed = new Map([leadPreviewRole, ...previewRoles].map(role => [role.seed, role]));
 const badgePositions = ['Left', 'Center', 'Right'].map(label => ({ value: label.toLowerCase(), label, content: label }));
-const badgeColors = ['Dark', 'Light'].map(label => ({ value: label.toLowerCase(), label, content: label }));
+const badgeColors = ['Light', 'Dark'].map(label => ({ value: label.toLowerCase(), label, content: label }));
 
 function portraitSeedHash(seed) {
   let hash = 1769247851;
@@ -96,7 +96,7 @@ export function PixelOmniStudio() {
   const [background, setBackground] = useState(false);
   const [showRoleInitials, setShowRoleInitials] = useState(true);
   const [badgePosition, setBadgePosition] = useState('right');
-  const [badgeColor, setBadgeColor] = useState('dark');
+  const [badgeColor, setBadgeColor] = useState('light');
   const [emotion, setEmotion] = useState('default');
   const [scene, setScene] = useState(null);
   const [catalog, setCatalog] = useState(null);
