@@ -9,6 +9,7 @@ const STEP_DURATION = 160;
 const SPINNER_STEP_DURATION = 75;
 const THOUGHT_SHIMMER_STEPS = 24;
 const THOUGHT_SHIMMER_STEP_DURATION = 36;
+const QUESTION_CLEAR_PHASE = 12;
 export const THOUGHT_DOTS = ['dot1', 'dot2', 'dot3'];
 export const EMPTY_OBJECT_FRAME = { tile: TILE, pixels: [] };
 
@@ -336,7 +337,7 @@ function waiting({ silhouette }, phase, inbetween) {
   const badge = (x, y) => inEllipse(x, y, 16, 14.5, 14.5, 13) || tail(x, y);
   silhouette(badge, (x, y) => bubbleFill(x, y, 16, 14.5, 11, 9.75));
   const revealed = phase - 2;
-  const cleared = Math.max(0, Math.floor((phase + inbetween - 12) * 4.5));
+  const cleared = Math.max(0, Math.floor((phase + inbetween - QUESTION_CLEAR_PHASE) * 4.5));
   const visibleMark = (x, y) => {
     if (y < 7 + cleared) return false;
     const step = Number(questionMark[y - 7]?.[x - 10]);
@@ -441,10 +442,11 @@ export function objectArtwork(object) {
   const stepDuration = object.id === 'processing' ? SPINNER_STEP_DURATION : STEP_DURATION / substeps;
   const pageAdvance = pageAdvances[object.id];
   const still = frames[object.still * substeps];
+  const holdAfter = object.id === 'waiting' ? QUESTION_CLEAR_PHASE * substeps : frames.length;
   if (pageAdvance) frames.push(...advancePage(frames.at(-1), frames[0], pageAdvance));
   const artwork = shimmer
     ? { frames: thoughtShimmer(frames[0]), still: frames[0], stepDuration: THOUGHT_SHIMMER_STEP_DURATION }
-    : { frames, still, stepDuration };
+    : { frames, still, stepDuration, holdAfter };
   framesByObject.set(object, artwork);
   return artwork;
 }

@@ -1,7 +1,8 @@
 import { transitionPixelFrame } from './poses.js';
 import { blinkOffset, isPixelBlinkClosed, pixelActionStepDuration, pixelActionInitialStep } from './activities.js';
 import { christmasFlickPose } from './christmas.js';
-import { PIXEL_EMOTION_STEP_DURATION } from './emotions.js';
+import { PIXEL_EMOTION_STEP_DURATION, pixelEmotionPhase } from './emotions.js';
+import { pixelLoopStep } from './loop-timing.js';
 import { motionSceneFrame, motionFramePaths, motionExpressionPaths, motionCuePaths, regridForeground } from './motion-density.js';
 
 const clocks = new WeakMap(), bindings = new WeakMap(), states = new WeakMap();
@@ -94,7 +95,7 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
     if (!cue) return;
     const rate = density?.authored ? 2 : 1;
     const phase = emotion !== 'sleeping' ? null : still ? 3
-      : (Math.floor(emotionElapsed * rate / PIXEL_EMOTION_STEP_DURATION) % (8 * rate)) / rate;
+      : pixelLoopStep(emotionElapsed, PIXEL_EMOTION_STEP_DURATION / rate, 8 * rate) / rate;
     if (previousCue === phase) return;
     previousCue = phase;
     cue.style.display = phase === null ? 'none' : '';
@@ -103,7 +104,7 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
   }
   function paintBackground(closed, still = false) {
     const expressing = emotion !== 'default';
-    const phase = expressing ? still ? 3 : Math.floor(emotionElapsed / PIXEL_EMOTION_STEP_DURATION) % 8 : 0;
+    const phase = expressing ? still ? 3 : pixelEmotionPhase(emotionElapsed, emotion) : 0;
     rest.style.display = closed || expressing ? 'none' : '';
     blink.style.display = closed || expressing ? '' : 'none';
     svg.dataset.pixelBlink = closed ? 'closed' : 'open';
@@ -143,7 +144,8 @@ export function bindPixelAction(svg, artwork, identity, action = 'default', inst
       const pose = christmasFlickPose(time);
       paint(() => sceneFrame(pose), pose);
     } else {
-      const phase = initialStep + Math.floor(Math.max(0, elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0)) / pixelActionStepDuration(action));
+      const time = elapsed - (changing ? PIXEL_TRANSITION_DURATION : 0);
+      const phase = initialStep + pixelLoopStep(time, pixelActionStepDuration(action), 8);
       paint(() => sceneFrame(phase), `action:${phase % 8}`);
     }
   }

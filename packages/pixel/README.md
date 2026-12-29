@@ -176,8 +176,9 @@ Scenes: `default`, `reading`, `searching`, `thinking`, `planning`, `fetching-dat
 `waiting`, `christmas`. Paused and Stopped use steady symbols while the avatar still blinks.
 Thinking uses a wide rounded cloud against the top-right tile edges, with
 centered dots; other objects stay within their bottom-right 60% region.
-Christmas is a steady crown-mounted accessory with a red cap, white trim and
-outlined white pom-pom. Use `<PixelOmni avatar={otto} scene="christmas" />`;
+Christmas is a crown-mounted accessory with a red cap, white trim and outlined
+white pom-pom. On authored 32-grid portraits the tip flicks briefly, then rests.
+Use `<PixelOmni avatar={otto} scene="christmas" />`;
 SVG/PNG exports support the same scene. The hat follows
 each portrait’s optical fit and stays clear of the eyes; it does not resize the
 avatar. It is the crown-placement exception to the usual object corner.
@@ -200,7 +201,8 @@ Activities retain the blinking default avatar behind the foreground object.
 Changing scenes transports only the foreground objects with fully opaque pixels.
 The avatar stays visible and blinking through Default, scene-to-scene switches,
 interruptions and returns to Default; it never dissolves or gets recreated.
-Size/background changes retain the mounted SVG and playback. Reduced motion
+Animated scenes and emotions hold for four seconds between passes at their
+usual playback speed. Size/background changes retain the mounted SVG and playback. Reduced motion
 shows a still; hidden documents and offscreen instances stop advancing. All
 instances in a document share one animation clock and observer, with independent
 blink phases. The last unmount releases subscriptions and scheduled work.

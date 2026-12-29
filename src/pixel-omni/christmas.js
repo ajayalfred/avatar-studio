@@ -1,3 +1,5 @@
+import { pixelLoopStep } from './loop-timing.js';
+
 // Crown-mounted pixel accessory. Use the live portrait fit, without resizing
 // or repainting the avatar underneath it.
 export const CHRISTMAS_COLORS = Object.freeze({
@@ -20,11 +22,10 @@ const hatInk = {
   r: '_santaRed', s: '_santaShade', w: '_santaWhite', t: '_santaTrim', e: '_santaPomEdge',
 };
 const nativeHats = new WeakMap();
-const flickPoses = ['nudge', 'flick', 'nudge', 'rest', 'dip', 'rest'];
+const flickPoses = ['rest', 'nudge', 'flick', 'nudge', 'rest', 'dip', 'rest'];
 
 export function christmasFlickPose(elapsed) {
-  const beat = Math.floor((elapsed % 3400 - 2380) / 85);
-  return flickPoses[beat] ?? 'rest';
+  return flickPoses[pixelLoopStep(elapsed, 85, flickPoses.length)];
 }
 
 export function christmas32PixelFrame(art, pose) {

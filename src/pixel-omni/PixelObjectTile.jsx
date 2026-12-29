@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { PixelOmni } from '@omnitar/pixel';
 import { pixelBackground } from './background.js';
 import { christmasFlickPose } from './christmas.js';
+import { pixelLoopStep } from './loop-timing.js';
 import { subscribePixelMotion } from './motion.js';
 import { motionFramePaths, motionSceneFrame } from './motion-density.js';
 import { EMPTY_OBJECT_FRAME, objectArtwork, objectTransitionFrame, THOUGHT_DOTS } from './objects.js';
@@ -173,8 +174,8 @@ export function PixelSceneTile({ object, avatar, density, size, background, chri
           finish();
         } else {
           if (state.morphing) settle();
-          const phase = Math.floor((elapsed - duration) / animation.stepDuration);
-          paint(animation.frames[phase % animation.frames.length]);
+          const phase = pixelLoopStep(elapsed - duration, animation.stepDuration, animation.frames.length, animation.holdAfter);
+          paint(animation.frames[phase]);
         }
       },
       finish,

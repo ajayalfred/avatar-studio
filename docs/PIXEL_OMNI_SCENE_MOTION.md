@@ -26,6 +26,11 @@ Use that approach for the other standalone objects registered in
 
 Choose a loop that fits the action. Watch the end and start together at 32px
 and 64px so you can see whether the last beat leads naturally into the first.
+Give scenes and emotions a four-second still hold between passes. Keep their
+active passes at the original pace. Smiling eases into a grin with two small eye
+lifts. Laughing opens and closes the mouth in small steps through each chuckle.
+Both settle back to the soft smile. Sleeping keeps its closed-eye face as the
+Zzz trail clears and rests before the next pass.
 
 - **Reverse a reversible action.** In Folder, the flap opens, the page rises
   and holds, the page slides back in, and the flap closes. Browsing follows
@@ -36,8 +41,8 @@ and 64px so you can see whether the last beat leads naturally into the first.
   frame steady while the finished content leaves and fresh content arrives.
   Fetching Data sends its packet up into the receiver before the next scan.
   Reading turns the next page in the same direction each time.
-- **Keep continuous motion continuous.** Processing rotates in one direction
-  and Thinking pulses in sequence. Waiting for You holds its completed
-  question mark, then clears it for the next redraw. Paused and Stopped use
-  steady poses. The 32-grid Christmas hat keeps its brim still while the tip
-  flicks and settles.
+- **Resume in the same direction.** Processing rotates in one direction and
+  Thinking pulses in sequence when each starts again. Waiting for You rests
+  on its completed question mark, then clears it for the next redraw. Paused
+  and Stopped use steady poses. The 32-grid Christmas hat keeps its brim still
+  while the tip flicks and settles.

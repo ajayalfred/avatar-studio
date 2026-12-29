@@ -1,5 +1,6 @@
 import { blinkPixelFrame, eyeComponents } from './activities.js';
 import { addExpressionCheeks, isAgentExpression, paintAgentExpression } from './agent-expressions.js';
+import { pixelLoopStep } from './loop-timing.js';
 import { portraitFrame } from './placement.js';
 import { resizeFaceGlyph, resizeRoundEye32, stampFaceGlyph } from './portrait-32.js';
 
@@ -11,12 +12,45 @@ export const PIXEL_EMOTIONS = Object.freeze([
 const emotionIds = new Set([...PIXEL_EMOTIONS.map(({ id }) => id), 'happy', 'curious', 'surprised']);
 export const isPixelEmotion = emotion => emotionIds.has(emotion);
 export const PIXEL_EMOTION_STEP_DURATION = 300;
+const EMOTION_STEPS = 8;
 const anatomy = new WeakMap(), cache = new WeakMap();
 
 // Mochi's closed-eye arc, with narrower stamps for eyes set close together.
 const happyEyes32 = [null, ['1'], ['11', '11'], ['.1.', '111', '1.1'],
   ['.11.', '1111', '1..1'], ['.111.', '11111', '11.11'], ['.1111.', '111111', '11..11']];
-const happySmiles32 = [['1....1', '.1111.', '..11..'], ['1..1', '.11.']];
+const smileMouths32 = [['1..1', '.11.'], ['1...1', '.111.'], ['1....1', '.1111.', '..11..']];
+
+const smilePoses = {
+  rest: { openness: 1, mouth: 0 },
+  soften: { openness: .85, mouth: 0 },
+  squint: { openness: .65, mouth: 1 },
+  narrow: { openness: .45, mouth: 1, cheeks: 1 },
+  arc: { openness: 0, mouth: 1, cheeks: 1 },
+  grin: { openness: 0, mouth: 2, cheeks: 1 },
+  warm: { openness: 0, mouth: 2, cheeks: 2 },
+  lift: { openness: 0, mouth: 2, cheeks: 2, lift: true },
+};
+// Keep the 2.4s pass and use shorter steps to articulate the eyes and mouth.
+const faceBeats = {
+  smiling: [
+    'rest', 'soften', 'squint', 'narrow', 'arc', 'grin',
+    'warm', 'lift', 'lift', 'warm', 'warm', 'warm',
+    'lift', 'lift', 'warm', 'warm', 'warm', 'grin',
+    'arc', 'narrow', 'squint', 'soften', 'rest', 'rest',
+  ],
+  laughing: [
+    'rest', 'soften', 'squint', 'narrow', 'arc', 0,
+    0, 1, 2, 3, 2, 1,
+    0, 1, 2, 3, 2, 1,
+    0, 'arc', 'narrow', 'squint', 'soften', 'rest',
+  ],
+};
+
+export function pixelEmotionPhase(elapsed, emotion) {
+  const steps = faceBeats[emotion]?.length ?? EMOTION_STEPS;
+  const duration = PIXEL_EMOTION_STEP_DURATION * EMOTION_STEPS / steps;
+  return pixelLoopStep(elapsed, duration, steps) * EMOTION_STEPS / steps;
+}
 
 function fitsAwayFrom({ x, y }, indices, size, gap) {
   return indices.every(index => Math.max(Math.abs(x - index % size), Math.abs(y - Math.floor(index / size))) > gap);
@@ -36,7 +70,7 @@ function fitHappyEye32(eye, side, width, ink, stroke, closed, lifted, fits) {
   return [];
 }
 
-function happySmile(art, { eyes, mouth, ink, flat }, inside, otherInk) {
+function happySmile(art, { eyes, mouth, ink, flat }, inside, otherInk, beat) {
   if (!eyes.length) return undefined;
   const { n } = art;
   const center = mouth.length
@@ -44,19 +78,26 @@ function happySmile(art, { eyes, mouth, ink, flat }, inside, otherInk) {
     : (eyes[0].cx + eyes.at(-1).cx) / 2;
   const eyeBottom = Math.max(...eyes.map(eye => eye.bottom));
   const scale = n / 32;
+  const eyeClearance = beat ? 1 : 0;
   const preferredTop = mouth.length ? Math.floor(Math.min(...mouth) / n) : eyeBottom + Math.max(2, Math.round(3 * scale));
-  for (const source of happySmiles32) {
-    const rows = resizeFaceGlyph(source, Math.max(2, Math.round(source[0].length * scale)), Math.max(2, Math.round(source.length * scale)));
-    const left = Math.round(center - rows[0].length / 2);
+  const sources = beat ? smileMouths32 : [smileMouths32[0], smileMouths32[2]];
+  const sizes = sources.map(source => resizeFaceGlyph(source,
+    Math.max(2, Math.round(source[0].length * scale)), Math.max(2, Math.round(source.length * scale))));
+  const fits = pixel => {
+    const role = art.cells[pixel.y * n + pixel.x];
+    return inside(pixel.x, pixel.y) && (flat ? role !== 'p' : ['B', 'D', 'L', 'W'].includes(role)) &&
+      fitsAwayFrom(pixel, otherInk, n, 1);
+  };
+  for (let size = sizes.length - 1; size >= 0; size--) {
+    const rows = sizes[size];
+    const shapes = beat ? sizes.slice(0, size + 1) : [rows];
     for (const shift of [0, 1, -1, 2, -2, 3]) {
       const top = preferredTop + shift;
-      if (top <= eyeBottom) continue;
-      const smile = stampFaceGlyph(rows, left, top, ink);
-      if (smile.every(pixel => {
-        const role = art.cells[pixel.y * n + pixel.x];
-        return inside(pixel.x, pixel.y) && (flat ? role !== 'p' : ['B', 'D', 'L', 'W'].includes(role)) &&
-          fitsAwayFrom(pixel, otherInk, n, 1);
-      })) return smile;
+      if (top <= eyeBottom + eyeClearance) continue;
+      // Widen around one center and raise the corners off a fixed baseline.
+      const glyphs = shapes.map(shape => stampFaceGlyph(shape, Math.round(center - shape[0].length / 2),
+        top + rows.length - shape.length, ink));
+      if (glyphs.every(glyph => glyph.every(fits))) return glyphs[beat ? Math.min(beat.mouth, size) : 0];
     }
   }
   return undefined;
@@ -105,6 +146,7 @@ export function getFaceAnatomy(art) {
     }
     const substrate = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] || 'B';
     return { cells, cx: (left + right + 1) / 2, cy: (top + bottom + 1) / 2, bottom,
+      width: right - left + 1, height: bottom - top + 1,
       restore: index => flat ? body[index] : art.eyeBaseCells?.[index] || substrate };
   }).sort((a, b) => a.cx - b.cx);
   const mouth = flat ? art.layers.find(layer => layer.id === 'mouth')?.cells.flatMap((role, i) => role === '.' ? [] : [i]) || [] : [];
@@ -117,14 +159,18 @@ export function getFaceAnatomy(art) {
 export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0, closed = false) {
   if (emotion === 'default') return blinkPixelFrame(identity, art, closed);
   if (!isPixelEmotion(emotion)) throw new RangeError(`Unknown Pixel Omni emotion: ${emotion}`);
+  const step = (Math.floor(phase) % EMOTION_STEPS + EMOTION_STEPS) % EMOTION_STEPS;
+  const beats = faceBeats[emotion];
+  const pose = beats ? beats.at(Math.floor(phase * beats.length / EMOTION_STEPS + 1e-8) % beats.length) : step;
+  const smileBeat = beats && smilePoses[pose];
+  const blinkEyes = closed && smileBeat?.openness !== 0;
   let palettes = cache.get(art);
   if (!palettes) cache.set(art, palettes = new WeakMap());
   let frames = palettes.get(identity.colors);
   if (!frames) palettes.set(identity.colors, frames = new Map());
-  const step = (Math.floor(phase) % 8 + 8) % 8, key = `${emotion}:${step}:${closed}`;
+  const key = `${emotion}:${pose}:${blinkEyes}`;
   if (frames.has(key)) return frames.get(key);
-  const smiling = emotion === 'smiling';
-  if (smiling) emotion = 'happy';
+  if (smileBeat) emotion = 'happy';
   const face = getFaceAnatomy(art);
   const { eyes, mouth, body, ink, flat } = face;
   const unit = art.pixelScale ?? 1;
@@ -137,7 +183,7 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
   const inside = (x, y) => x >= 0 && x < art.n && y >= 0 && y < art.n && !['.', 'o', 'O', 'T'].includes(body[y * art.n + x]);
   const put = (x, y, role = ink) => { if (inside(x, y)) grid[y * art.n + x] = role; };
   if (isAgentExpression(emotion)) {
-    paintAgentExpression(art, face, emotion, step, grid, inside);
+    paintAgentExpression(art, face, emotion, pose, grid, inside);
     if (emotion === 'laughing' && flat && art.n === 32) {
       // Shift the composed face as a unit so the mouth keeps its shape and spacing.
       const { n } = art;
@@ -148,10 +194,11 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
       }
     }
   } else if (eyes.length) {
-    const smilePose = smiling || happy32;
+    const smilePose = Boolean(smileBeat) || happy32;
     const eyeIndices = smilePose && !flat ? new Set(eyes.flatMap(eye => eye.cells)) : null;
     const otherInk = eyeIndices ? art.cells.flatMap((role, index) => role === ink && !eyeIndices.has(index) ? [index] : []) : [];
-    const smile = smilePose ? happySmile(art, face, inside, otherInk) : undefined;
+    const restingEyes = smileBeat?.openness === 1;
+    const smile = smilePose ? happySmile(art, face, inside, otherInk, smileBeat) : undefined;
     const smileIndices = smile ? smile.map(pixel => pixel.y * art.n + pixel.x) : mouth;
     const gap = eyes.length === 2 ? eyes[1].cx - eyes[0].cx : 4 * unit;
     const wide = Math.max(1, Math.min(happy32 ? 6 : cells(3), Math.floor(gap - unit)));
@@ -163,8 +210,23 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
       for (const pixel of pixels) put(pixel.x, pixel.y, pixel.role);
     }
     eyes.forEach((eye, side) => {
+      if (restingEyes && !blinkEyes) return;
       if (happy32) {
-        paintEye(eye, fitHappyEye32(eye, side, wide, ink, stroke, closed, step >= 2 && step <= 5, fits));
+        if (smileBeat?.openness > 0 && !blinkEyes && eye.height >= 4) {
+          const width = Math.max(1, Math.min(eye.width, Math.floor(gap - unit)));
+          const height = Math.min(eye.height - 1, Math.max(3, Math.round(eye.height * smileBeat.openness)));
+          const rows = resizeRoundEye32(width, height);
+          const left = Math[side === 0 ? 'floor' : 'ceil'](eye.cx - width / 2);
+          const squint = stampFaceGlyph(rows, left,
+            Math.round(eye.cy - height / 2), ink, flat ? 'w' : 'W');
+          if (squint.length && squint.every(fits)) {
+            paintEye(eye, squint);
+            return;
+          }
+        }
+        const arc = fitHappyEye32(eye, side, wide, ink, stroke, blinkEyes, !smileBeat && step >= 2 && step <= 5, fits);
+        const lifted = smileBeat?.lift ? arc.map(pixel => ({ ...pixel, y: pixel.y - 1 })) : arc;
+        paintEye(eye, lifted.every(fits) ? lifted : arc);
         return;
       }
       const glyph = [];
@@ -175,10 +237,11 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
       const drawStroke = (x, y) => {
         for (let vertical = 0; vertical < stroke; vertical++) draw(x, y + vertical);
       };
-      if (closed) {
+      if (blinkEyes) {
         for (let x = 0; x < width; x++) drawStroke(left + x, eye.bottom + 1 - stroke);
       } else if (emotion === 'happy') {
-        const lift = dense ? [0, .15, .45, .8, 1, .8, .45, .15][step] : Number(step >= 3 && step <= 5);
+        const lift = smileBeat ? Number(Boolean(smileBeat.lift))
+          : dense ? [0, .15, .45, .8, 1, .8, .45, .15][step] : Number(step >= 3 && step <= 5);
         for (let x = 0; x < width; x++) {
           const edge = width === 1 ? 1 : Math.abs(2 * x / (width - 1) - 1);
           drawStroke(left + x, top + Math.round((edge ** 2 - lift) * unit));
@@ -225,7 +288,7 @@ export function emotionPixelFrame(identity, art, emotion = 'default', phase = 0,
         for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) put(Math.floor(cx - width / 2) + x, cy + y);
       }
     }
-    if (smiling) addExpressionCheeks(art, eyes, grid);
+    if (smileBeat?.cheeks) addExpressionCheeks(art, eyes, grid, smileBeat.cheeks);
   }
   const frame = portraitFrame(art, { tile: art.tile, colors: art.colors ?? identity.colors,
     pixels: grid.flatMap((role, i) => role === '.' ? [] : [{ x: i % art.n + art.pad, y: Math.floor(i / art.n) + art.pad, role }]).concat(art.overflow || []) });
