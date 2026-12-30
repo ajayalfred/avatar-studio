@@ -22,6 +22,97 @@ function checkmark(dot, x, y, ink = 'g') {
   }
 }
 
+const completionCheck = [[0, 2], [1, 3], [2, 4], [3, 3], [4, 2], [5, 1], [6, 0]];
+export const RUN_HANDOFF_PHASE = 11;
+const RUN_HANDOFF_DURATION = 4.5;
+
+function drawCompletion(rect, left, top, ink, amount = 1) {
+  const visible = Math.round(completionCheck.length * amount);
+  for (const [x, y] of completionCheck.slice(0, visible)) rect(left + x, top + y, 1, 2, ink);
+}
+
+function clipRows(rect, start, end) {
+  return (x, y, width, height, ink) => {
+    const top = Math.max(start, y), bottom = Math.min(end, y + height);
+    if (top < bottom) rect(x, top, width, bottom - top, ink);
+  };
+}
+
+const clockHands = [[0, -3], [2, -2], [3, 0], [2, 2], [0, 3], [-2, 2], [-3, 0], [-2, -2]];
+const HISTORY_PAGE_HEIGHT = 21;
+
+function drawHistoryPage(rect, top, rows) {
+  rect(4, top, 17, HISTORY_PAGE_HEIGHT, 'r');
+  rect(3, top + 1, 19, HISTORY_PAGE_HEIGHT - 2, 'r');
+  rect(4, top + 1, 17, HISTORY_PAGE_HEIGHT - 2, 'h');
+  rect(4, top + 1, 17, 3, 'a');
+  rect(6, top + 4, 13, 1, 'r');
+  rows.forEach((amount, index) => {
+    const y = top + 6 + 6 * index;
+    rect(14, y + 2, Math.ceil(5 * amount), 1, 'o');
+    drawCompletion(rect, 6, y, 'o', amount);
+  });
+}
+
+export function runHistory({ dot, ellipse, panel, rect }, phase, inbetween) {
+  const time = phase + inbetween;
+  const top = 10, bottom = top + HISTORY_PAGE_HEIGHT;
+  const travel = ease(progress(time, RUN_HANDOFF_PHASE, RUN_HANDOFF_DURATION));
+  const offset = Math.round(HISTORY_PAGE_HEIGHT * travel);
+
+  panel(8, 2, 19, 24, 'p');
+  drawCompletion(rect, 11, 4, 'g');
+  rect(19, 6, 5, 1, 'o');
+
+  // File the completed page while a fresh record follows it through the stack.
+  const paper = clipRows(rect, top, bottom);
+  drawHistoryPage(paper, top - offset, [progress(time, 2, 3), progress(time, 5.6, 3.6)]);
+  if (offset > 0) drawHistoryPage(paper, bottom - offset, [0, 0]);
+
+  ellipse(24.5, 24.5, 6.5, 6.5, 'r');
+  ellipse(24.5, 24.5, 5.5, 5.5, 'a');
+  ellipse(24.5, 24.5, 4, 4, 'w');
+  dot(21, 24, 'l');
+  dot(24, 27, 'l');
+  const tick = Math.floor(clockHands.length * progress(time, 0, 10)) % clockHands.length;
+  const [x, y] = clockHands[tick];
+  for (let step = 0; step <= 3; step++) dot(24 + Math.round(x * step / 3), 24 + Math.round(y * step / 3), 'o');
+  dot(25, 24, 'o');
+  dot(26, 25, 'o');
+}
+
+export function overnightStars({ dot, rect }, brightStar) {
+  [[11, 6], [29, 9]].forEach(([x, y], index) => {
+    dot(x, y, 'a');
+    if (brightStar === undefined || brightStar === index) {
+      rect(x - 1, y, 3, 1, 'a');
+      rect(x, y - 1, 1, 3, 'a');
+    }
+  });
+}
+
+export function overnightRun({ inEllipse, panel, rect, silhouette }, phase, inbetween) {
+  const time = phase + inbetween;
+  const travel = ease(progress(time, RUN_HANDOFF_PHASE, RUN_HANDOFF_DURATION));
+  silhouette((x, y) => inEllipse(x, y, 23, 6.5, 5.7, 5.7)
+    && !inEllipse(x, y, 26, 4.9, 4.73, 4.73), () => 'a');
+
+  panel(4, 12, 24, 16, 'h');
+  rect(6, 14, 20, 12, 'n');
+  rect(1, 27, 30, 2, 'r');
+  rect(2, 27, 28, 1, 'p');
+  rect(3, 29, 26, 1, 'r');
+  rect(13, 27, 6, 1, 'h');
+
+  const written = Math.round(12 * progress(time, 1, 6.5));
+  rect(10, 23, 12, 1, 'k');
+  // Scroll the finished result off the screen as one item.
+  const offset = Math.round(10 * travel);
+  const screen = clipRows(rect, 14, 26);
+  screen(10, 23 - offset, written, 1, 't');
+  drawCompletion(screen, 13, 16 - offset, 'm', progress(time, 7.5, 2.5));
+}
+
 export function writing({ rect }, phase, inbetween) {
   const time = phase + inbetween;
   rect(4, 1, 24, 30, 'r');
@@ -213,24 +304,103 @@ export function chatting({ panel, rect, dot }, phase, inbetween) {
   }
 }
 
-const pullRequestRoute = [
-  [22, 10], [22, 11], [22, 12], [22, 13], [22, 14], [22, 15],
-  [21, 16], [20, 17], [19, 18], [18, 19], [17, 20], [16, 21],
-  [15, 21], [14, 21], [13, 21], [12, 21], [11, 21],
-];
+export const REVIEW_HANDOFF_PHASE = 12;
 
-export function pullRequests({ panel, rect }, phase, inbetween) {
+function reviewHandoff(time) {
+  return ease(progress(time, REVIEW_HANDOFF_PHASE, 3.5));
+}
+
+function drawReviewBadge({ ellipse, rect }, x, y, scale, checked) {
+  if (scale === 0) return;
+  const radius = 5.6 * scale;
+  ellipse(x + .5, y + .5, radius, radius, 'r');
+  if (radius > 1) ellipse(x + .5, y + .5, radius - 1, radius - 1, 'm');
+  if (radius >= 5) drawCompletion(rect, x - 3, y - 2, 'reviewCheck', checked);
+}
+
+function drawReviewDiff(rect, top, time) {
+  rect(5, top + 1, 22, 5, 'f');
+  rect(5, top + 8, 22, 5, 'reviewSurface');
+  rect(7, top + 3, 3, 1, 'e');
+  rect(7, top + 10, 3, 1, 'reviewInk');
+  rect(8, top + 9, 1, 3, 'reviewInk');
+  rect(12, top + 3, 10, 2, 'e');
+  rect(12, top + 10, 12, 2, 'reviewInk');
+
+  for (const [row, start, color] of [[1, .75, 'e'], [8, 3.75, 'reviewInk']]) {
+    if (time < start || time >= start + 2.75) continue;
+    const scan = Math.round(18 * progress(time, start, 2.25));
+    rect(5 + scan, top + row, 4, 1, color);
+    rect(5 + scan, top + row + 4, 4, 1, color);
+    rect(5 + scan, top + row, 1, 5, color);
+  }
+}
+
+export function diffReview(canvas, phase, inbetween) {
+  const { panel, rect } = canvas;
   const time = phase + inbetween;
-  panel(3, 3, 26, 27, 'p');
-  rect(9, 9, 2, 14, 'r');
-  const drawn = Math.ceil(pullRequestRoute.length * progress(time, 1.5, 8.5));
-  for (const [x, y] of pullRequestRoute.slice(0, drawn)) rect(x, y, 2, 2, 'b');
-  panel(7, 6, 6, 6, 'a');
-  panel(20, 6, 6, 6, 'c', 'b');
-  panel(7, 20, 6, 6, time >= 10.5 ? 'g' : 'h');
-  rect(9, 8, 2, 2, 'w');
-  rect(22, 8, 2, 2, 'w');
-  rect(9, 22, 2, 2, 'w');
+  const handoff = reviewHandoff(time);
+  panel(2, 4, 28, 24, 'p');
+  rect(3, 5, 26, 5, 'h');
+  rect(3, 10, 26, 1, 'd');
+  rect(5, 7, 7, 2, 'r');
+  rect(14, 7, 4, 2, 't');
+
+  const height = 14, top = 12, bottom = top + height;
+  const offset = Math.round(height * handoff);
+  const viewport = clipRows(rect, top, bottom);
+  drawReviewDiff(viewport, top - offset, time);
+  if (offset > 0) drawReviewDiff(viewport, bottom - offset, 0);
+
+  drawReviewBadge(canvas, 25, 7, ease(progress(time, 7, 1.75)) * (1 - handoff), progress(time, 8.75, 2.25));
+}
+
+function drawReviewComment({ panel, rect }, open, scale) {
+  const width = Math.round((8 + 7 * open) * scale);
+  const height = Math.round((7 + 4 * open) * scale);
+  if (width < 3 || height < 3) return;
+  const x = Math.round(28 - 3.5 * open - width / 2);
+  const y = 16 - Math.ceil(height / 2);
+  const fill = open > 0 ? 'w' : 'h';
+  if (width >= 6) {
+    rect(x + 1, y + height - 2, 3, 3, 'r');
+    rect(x, y + height - 1, 2, 3, 'r');
+  }
+  panel(x, y, width, height, fill);
+  if (width >= 6) rect(x + 1, y + height - 2, 2, 1, fill);
+  const dots = width >= 13 ? 3 : width >= 10 ? 2 : 1;
+  const dotWidth = Math.min(2, width - 2);
+  for (let index = 0; index < dots; index++) {
+    const offset = Math.floor((width - 4 * (dots - 1) - dotWidth) / 2) + index * 4;
+    rect(x + offset, 15, dotWidth, dots > 1 ? 2 : 1, 'r');
+  }
+}
+
+export function resolveComment(canvas, phase, inbetween) {
+  const { panel, rect } = canvas;
+  const time = phase + inbetween;
+  const handoff = reviewHandoff(time);
+  const open = ease(progress(time, .75, 3));
+  const edit = progress(time, 5, 2.75);
+  panel(2, 4, 25, 24, 'p');
+  rect(3, 5, 23, 5, 'h');
+  rect(3, 9, 23, 1, 'd');
+  for (const x of [5, 9, 13]) rect(x, 6, 2, 2, 'r');
+  rect(6, 13, 12, 1, 'l');
+  rect(6, 22, 13, 1, 'l');
+  rect(6, 25, 7, 1, 's');
+
+  // Scroll the edited line out before the next comment enters.
+  const viewport = clipRows(rect, 16, 20);
+  const offset = Math.round(4 * handoff);
+  viewport(4, 16 - offset, Math.round(20 * open), 4, edit === 1 ? 'reviewSurface' : 'h');
+  viewport(6, 17 - offset, 9 + Math.round(5 * edit), 2, edit === 1 ? 'reviewInk' : 'o');
+  if (offset > 0) viewport(6, 21 - offset, 9, 2, 'o');
+
+  const closing = ease(progress(time, 7.75, 1.5));
+  if (closing < 1) drawReviewComment(canvas, open, 1 - closing);
+  drawReviewBadge(canvas, 25, 17, ease(progress(time, 8.5, 1.5)) * (1 - handoff), progress(time, 10, 1.5));
+  if (handoff > .5) drawReviewComment(canvas, 0, progress(handoff, .5, .5));
 }
 
 export function tasks({ panel, rect }, phase, inbetween) {

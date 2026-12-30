@@ -5,6 +5,7 @@ const colors = {
   o: '#383044', p: '#FFF9EC', s: '#D8CEC9', q: '#ECE1D5', l: '#796E81', u: '#AAA0A8', w: '#FFFFFF',
   b: '#3D698F', c: '#D5E6EE', v: '#608DAC', j: '#A9BECF', n: '#34374A', k: '#484E67', m: '#9AE6BD', g: '#287656',
   e: '#A33551', f: '#F7E2E6',
+  reviewSurface: '#E4DBF5', reviewInk: '#523873', reviewCheck: '#206747',
 };
 const thoughtDotColors = Object.fromEntries(THOUGHT_DOTS.map(role => [role, colors.o]));
 

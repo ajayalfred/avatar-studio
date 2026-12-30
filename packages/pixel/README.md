@@ -14,10 +14,10 @@ npm ci
 npm run pack:pixel
 ```
 
-Copy `outputs/omnitar-pixel-1.1.0.tgz` to the consuming app and install it there:
+Copy `outputs/omnitar-pixel-1.2.0.tgz` to the consuming app and install it there:
 
 ```sh
-npm install ./vendor/omnitar-pixel-1.1.0.tgz
+npm install ./vendor/omnitar-pixel-1.2.0.tgz
 ```
 
 React and ReactDOM 19 are peers. Use the archive for installation until a registry
@@ -78,9 +78,10 @@ visible in `default` or `christmas`. Scene changes use the Studio's in-place
 pixel dissolve. Expressions and scene loops keep their pauses, and offscreen,
 hidden and reduced-motion views use the shared motion clock.
 
-- `reading`, `searching`, `planning`, `fetching-data`, `analyzing`, `writing`, `designing`, `testing`
+- `reading`, `searching`, `planning`, `run-history`, `overnight-run`
+- `fetching-data`, `analyzing`, `writing`, `designing`, `testing`
 - `processing`, `paused`, `stopped`, `waiting`, `thinking`
-- `folder`, `browsing`, `chatting`, `pull-requests`, `tasks`, `subagents`
+- `folder`, `browsing`, `chatting`, `pull-requests` (PR - Diff Review), `resolve-comment` (PR - Resolve a Comment), `tasks`, `subagents`
 - `terminal`, `search-text`, `spaces`, `diffs`, `christmas`
 
 The root entry exports `PIXEL_DENSITY`, `PIXEL_SIZES`, `PIXEL_SCENES`,
@@ -102,6 +103,14 @@ const png = await pixelPng(otto, { scale: 2, scene: 'thinking' }); // Browser ca
 
 The still exports use the same artwork, scene, emotion and tile settings as the
 component. The role badge is part of the HTML tile composition.
+
+## Updating to 1.2
+
+Use `run-history` for AUTO - Run history or `overnight-run` for AUTO - Overnight run.
+Overnight run keeps the stars twinkling during the laptop's hold. The existing
+`pull-requests` ID now plays PR - Diff Review. Use `resolve-comment` for
+PR - Resolve a Comment. Both review scenes use lavender highlights and mint
+check badges. Waiting for You holds its question mark before the redraw.
 
 ## Updating to 1.1
 

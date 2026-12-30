@@ -3,7 +3,7 @@ import { christmasFlickPose } from '../../../src/pixel-omni/christmas.js';
 import { emotionPixelFrame, PIXEL_EMOTION_STEP_DURATION, pixelEmotionPhase, sleepingPixelFrame } from '../../../src/pixel-omni/emotions.js';
 import { pixelLoopStep } from '../../../src/pixel-omni/loop-timing.js';
 import { subscribePixelMotion } from '../../../src/pixel-omni/motion-clock.js';
-import { EMPTY_OBJECT_FRAME, objectTransitionFrame } from '../../../src/pixel-omni/objects.js';
+import { EMPTY_OBJECT_FRAME, objectFrameAtTime, objectTransitionFrame } from '../../../src/pixel-omni/objects.js';
 import { pixelFramePaths } from '../../../src/pixel-omni/poses.js';
 import { idleGazeArtwork } from './idle-gaze.js';
 import { hatDrawing, objectDrawing } from './scene.js';
@@ -161,8 +161,7 @@ export function bindPlayback(svg, previous, { avatar, scene, emotion, animation,
       state.transitioning = false;
       state.sceneTime -= MORPH_STEPS * MORPH_STEP_DURATION;
     }
-    const phase = animation && pixelLoopStep(state.sceneTime, animation.stepDuration, animation.frames.length, animation.holdAfter);
-    const frame = animation?.frames[phase] ?? EMPTY_OBJECT_FRAME;
+    const frame = animation ? objectFrameAtTime(animation, state.sceneTime) : EMPTY_OBJECT_FRAME;
     paintScene(frame, targetMask, scene === 'christmas', christmasFlickPose(state.sceneTime), false);
   }
 

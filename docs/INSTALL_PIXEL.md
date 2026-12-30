@@ -7,8 +7,8 @@ avatar its own scene, display size, tile settings and badge.
 1. Use Node.js 22+ and a React 19 application.
 2. From the `main` branch of [avatar-studio](https://github.com/ajayalfred/avatar-studio),
    run `git pull --ff-only origin main`, `npm ci`, and `npm run pack:pixel`.
-3. Copy `outputs/omnitar-pixel-1.1.0.tgz` to the consuming app's `vendor/` directory.
-   Run `npm install ./vendor/omnitar-pixel-1.1.0.tgz` in that app. Record the source
+3. Copy `outputs/omnitar-pixel-1.2.0.tgz` to the consuming app's `vendor/` directory.
+   Run `npm install ./vendor/omnitar-pixel-1.2.0.tgz` in that app. Record the source
    commit and keep the archive with the consuming app's lockfile.
 4. Import individual avatar definitions for the avatars the app uses.
 
@@ -40,7 +40,7 @@ Use `@omnitar/pixel/catalog` for avatar names and import paths and
 
 For the integrating agent:
 
-> Install the `@omnitar/pixel` 1.1.0 archive built from avatar-studio with
+> Install the `@omnitar/pixel` 1.2.0 archive built from avatar-studio with
 > `npm run pack:pixel`. Vendor the archive and record its source commit.
 > Import each 32-grid avatar from its individual subpath. Drive `scene`,
 > `emotion`, `size`, `background` and badge props from the application's state.

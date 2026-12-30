@@ -2,10 +2,9 @@ import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { LegacyPixelOmni } from './LegacyPixelOmni.jsx';
 import { PixelRoleBadge } from './PixelRoleBadge.jsx';
 import { PixelBackdrop } from './PixelBackdrop.jsx';
-import { pixelLoopStep } from './loop-timing.js';
 import { subscribePixelMotion } from './motion.js';
 import { motionFramePaths } from './motion-density.js';
-import { EMPTY_OBJECT_FRAME, objectArtwork, objectTransitionFrame, THOUGHT_DOTS } from './objects.js';
+import { EMPTY_OBJECT_FRAME, objectArtwork, objectFrameAtTime, objectTransitionFrame, THOUGHT_DOTS } from './objects.js';
 import { objectDrawing, objectPalette } from './object-drawing.js';
 
 const MORPH_STEPS = 12;
@@ -119,8 +118,7 @@ export function PixelSceneTile({ object, avatar, size, background, badge, badgeC
           finish();
         } else {
           if (state.morphing) settle();
-          const phase = pixelLoopStep(elapsed - duration, animation.stepDuration, animation.frames.length, animation.holdAfter);
-          paint(animation.frames[phase]);
+          paint(objectFrameAtTime(animation, elapsed - duration));
         }
       },
       finish,

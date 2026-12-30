@@ -2,9 +2,9 @@ import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
 
 export type PixelDensity = 32;
 export type PixelSize = 24 | 32 | 40 | 48 | 64 | 96 | 128;
-export type PixelScene = 'default' | 'reading' | 'searching' | 'planning' | 'fetching-data' |
+export type PixelScene = 'default' | 'reading' | 'searching' | 'planning' | 'run-history' | 'overnight-run' | 'fetching-data' |
   'analyzing' | 'writing' | 'designing' | 'testing' | 'processing' | 'paused' | 'stopped' |
-  'waiting' | 'thinking' | 'folder' | 'browsing' | 'chatting' | 'pull-requests' | 'tasks' |
+  'waiting' | 'thinking' | 'folder' | 'browsing' | 'chatting' | 'pull-requests' | 'resolve-comment' | 'tasks' |
   'subagents' | 'terminal' | 'search-text' | 'spaces' | 'diffs' | 'christmas';
 export type PixelEmotion = 'default' | 'smiling' | 'laughing' | 'sleeping';
 export type PixelBadgePosition = 'left' | 'center' | 'right';

@@ -1,4 +1,5 @@
 import { transitionPixelFrame } from './poses.js';
+import { pixelLoopStep } from './loop-timing.js';
 import * as workflow from './workflow-objects.js';
 
 const DENSITY = 32;
@@ -9,6 +10,7 @@ const STEP_DURATION = 160;
 const SPINNER_STEP_DURATION = 75;
 const THOUGHT_SHIMMER_STEPS = 24;
 const THOUGHT_SHIMMER_STEP_DURATION = 36;
+const STAR_TWINKLE_STEP_DURATION = 320;
 const QUESTION_CLEAR_PHASE = 12;
 export const THOUGHT_DOTS = ['dot1', 'dot2', 'dot3'];
 export const EMPTY_OBJECT_FRAME = { tile: TILE, pixels: [] };
@@ -350,6 +352,8 @@ const definitions = {
   reading: ['Reading', reading, 3],
   searching: ['Searching', searching, 9],
   planning: ['Planning', planning, 13],
+  'run-history': ['AUTO - Run history', workflow.runHistory, 10, false, workflow.RUN_HANDOFF_PHASE],
+  'overnight-run': ['AUTO - Overnight run', workflow.overnightRun, 10, false, workflow.RUN_HANDOFF_PHASE],
   'fetching-data': ['Fetching Data', workflow.fetching, 13],
   analyzing: ['Analyzing', workflow.analyzing, 13],
   writing: ['Writing', workflow.writing, 13],
@@ -358,12 +362,13 @@ const definitions = {
   processing: ['Processing', processing],
   paused: ['Paused', paused, 0, true],
   stopped: ['Stopped', stopped, 0, true],
-  waiting: ['Waiting for You', waiting],
+  waiting: ['Waiting for You', waiting, 11, false, QUESTION_CLEAR_PHASE],
   thinking: ['Thinking', thinking],
   folder: ['Folder', workflow.folder, 13],
   browsing: ['Browsing', workflow.browsing, 13],
   chatting: ['Chatting', workflow.chatting, 13],
-  'pull-requests': ['Pull requests', workflow.pullRequests, 13],
+  'pull-requests': ['PR - Diff Review', workflow.diffReview, 11.5, false, workflow.REVIEW_HANDOFF_PHASE],
+  'resolve-comment': ['PR - Resolve a Comment', workflow.resolveComment, 11.5, false, workflow.REVIEW_HANDOFF_PHASE],
   tasks: ['Tasks', workflow.tasks, 13],
   subagents: ['Subagents', workflow.subagents, 13],
   terminal: ['Terminal', workflow.terminal, 13],
@@ -371,12 +376,13 @@ const definitions = {
   spaces: ['Spaces', workflow.spaces, 13],
   diffs: ['Diffs', workflow.diffs, 13],
 };
-export const PIXEL_OBJECTS = Object.entries(definitions).map(([id, [label, draw, still = 11, steady = false]]) =>
-  ({ id, label, draw, still, steady }));
+export const PIXEL_OBJECTS = Object.entries(definitions).map(([id, [label, draw, still = 11, steady = false, holdPhase]]) =>
+  ({ id, label, draw, still, steady, holdPhase }));
 
 const pacedObjects = new Set([
-  'reading', 'searching', 'planning', 'fetching-data', 'analyzing', 'writing', 'designing', 'testing', 'waiting', 'folder',
-  'browsing', 'chatting', 'pull-requests', 'tasks', 'subagents', 'terminal', 'search-text', 'spaces', 'diffs',
+  'reading', 'searching', 'planning', 'run-history', 'overnight-run',
+  'fetching-data', 'analyzing', 'writing', 'designing', 'testing', 'waiting', 'folder',
+  'browsing', 'chatting', 'pull-requests', 'resolve-comment', 'tasks', 'subagents', 'terminal', 'search-text', 'spaces', 'diffs',
 ]);
 
 // Advance the finished content and its replacement inside the existing frame.
@@ -388,7 +394,6 @@ const pageAdvances = {
   designing: { area: [6, 7, 24, 17], axis: 'x', edge: 'j' },
   testing: { area: [7, 8, 18, 19], edge: 's' },
   chatting: { area: [0, 0, 32, 32] },
-  'pull-requests': { area: [4, 5, 24, 22], axis: 'x', edge: 's' },
   subagents: { area: [1, 11, 30, 18], axis: 'x', edge: 's' },
   terminal: { area: [3, 11, 26, 16], edge: 'k' },
   spaces: { area: [3, 5, 26, 22], axis: 'x', edge: 's' },
@@ -428,27 +433,47 @@ function advancePage(from, to, { area: [left, top, width, height], axis = 'y', e
 const framesByObject = new WeakMap();
 const transitions = new WeakMap();
 
+function drawObjectFrame(draw) {
+  const canvas = objectCanvas();
+  draw(canvas);
+  const pixels = canvas.cells.flatMap((role, index) => role === '.' ? [] :
+    [{ x: index % TILE, y: Math.floor(index / TILE), role }]);
+  return { tile: TILE, pixels };
+}
+
+function addOvernightStars(artwork) {
+  const bothStars = drawObjectFrame(workflow.overnightStars).pixels;
+  const twinkles = [0, 1].map(index => drawObjectFrame(canvas => workflow.overnightStars(canvas, index)).pixels);
+  const combine = (frame, stars) => ({ ...frame, pixels: [...frame.pixels, ...stars] });
+  const twinkleFrames = artwork.frames.map(frame => twinkles.map(stars => combine(frame, stars)));
+  return { ...artwork, frames: twinkleFrames.map(([frame]) => frame), twinkleFrames, still: combine(artwork.still, bothStars) };
+}
+
 export function objectArtwork(object) {
   if (framesByObject.has(object)) return framesByObject.get(object);
   const shimmer = object.id === 'thinking';
   const substeps = pacedObjects.has(object.id) ? 2 : 1;
-  const frames = Array.from({ length: object.steady || shimmer ? 1 : PHASES * substeps }, (_, frame) => {
-    const canvas = objectCanvas();
-    object.draw(canvas, Math.floor(frame / substeps), (frame % substeps) / substeps);
-    const pixels = canvas.cells.flatMap((role, index) => role === '.' ? [] :
-      [{ x: index % TILE, y: Math.floor(index / TILE), role }]);
-    return { tile: TILE, pixels };
-  });
+  const frames = Array.from({ length: object.steady || shimmer ? 1 : PHASES * substeps }, (_, frame) =>
+    drawObjectFrame(canvas => object.draw(canvas, Math.floor(frame / substeps), (frame % substeps) / substeps)));
   const stepDuration = object.id === 'processing' ? SPINNER_STEP_DURATION : STEP_DURATION / substeps;
   const pageAdvance = pageAdvances[object.id];
   const still = frames[object.still * substeps];
-  const holdAfter = object.id === 'waiting' ? QUESTION_CLEAR_PHASE * substeps : frames.length;
+  const holdAfter = object.holdPhase === undefined ? frames.length : object.holdPhase * substeps;
   if (pageAdvance) frames.push(...advancePage(frames.at(-1), frames[0], pageAdvance));
-  const artwork = shimmer
+  let artwork = shimmer
     ? { frames: thoughtShimmer(frames[0]), still: frames[0], stepDuration: THOUGHT_SHIMMER_STEP_DURATION }
     : { frames, still, stepDuration, holdAfter };
+  if (object.id === 'overnight-run') artwork = addOvernightStars(artwork);
   framesByObject.set(object, artwork);
   return artwork;
+}
+
+export function objectFrameAtTime(artwork, elapsed) {
+  const phase = pixelLoopStep(elapsed, artwork.stepDuration, artwork.frames.length, artwork.holdAfter);
+  if (!artwork.twinkleFrames) return artwork.frames[phase];
+  // The laptop holds its completed result while the stars keep alternating.
+  const twinkle = Math.floor(elapsed / STAR_TWINKLE_STEP_DURATION) % 2;
+  return artwork.twinkleFrames[phase][twinkle];
 }
 
 export function objectTransitionFrame(from, to, progress) {

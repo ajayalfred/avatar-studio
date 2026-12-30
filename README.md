@@ -77,8 +77,8 @@ npm ci
 npm run pack:pixel
 ```
 
-Copy `outputs/omnitar-pixel-1.1.0.tgz` to the target app's `vendor/` directory
-and run `npm install ./vendor/omnitar-pixel-1.1.0.tgz` there.
+Copy `outputs/omnitar-pixel-1.2.0.tgz` to the target app's `vendor/` directory
+and run `npm install ./vendor/omnitar-pixel-1.2.0.tgz` there.
 
 ```tsx
 import { PixelOmniTile } from '@omnitar/pixel';
