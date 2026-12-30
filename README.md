@@ -77,8 +77,8 @@ npm ci
 npm run pack:pixel
 ```
 
-Copy `outputs/omnitar-pixel-1.0.0.tgz` to the target app's `vendor/` directory
-and run `npm install ./vendor/omnitar-pixel-1.0.0.tgz` there.
+Copy `outputs/omnitar-pixel-1.1.0.tgz` to the target app's `vendor/` directory
+and run `npm install ./vendor/omnitar-pixel-1.1.0.tgz` there.
 
 ```tsx
 import { PixelOmniTile } from '@omnitar/pixel';
@@ -217,12 +217,12 @@ motion; only their colors and portrait padding differ.
 
 Size choices are 24, 32, 40, 48, 64, 96 and 128px. The seeded generator retains its
 12 colors and arbitrary seeds. The labeled Tile background switch controls
-the pastel tiles and defaults off on page load. Avatar names use regular all-caps
+the diffused avatar glows and defaults off on page load. Avatar names use regular all-caps
 text and wrap inside their cells. The reusable package ships the 32-grid cast and includes SVG/PNG still exports. Open `#/pixel-omni` from the page menu. See
 [scripts/pixel-omni/README.md](scripts/pixel-omni/README.md) for provenance and
 regeneration; the React studio and runtime live in `src/pixel-omni/`.
 
-Install the independently packaged `@omnitar/pixel` 1.0.0 archive
+Install the independently packaged `@omnitar/pixel` 1.1.0 archive
 using [the integration guide](docs/INSTALL_PIXEL.md); React19 and ReactDOM19
 remain external peers. npm registry publication has not been performed.
 

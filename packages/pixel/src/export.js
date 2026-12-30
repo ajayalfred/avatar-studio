@@ -1,4 +1,4 @@
-import { pixelBackground } from '../../../src/pixel-omni/background.js';
+import { pixelBackgroundSvg, pixelExportTile } from '../../../src/pixel-omni/background.js';
 import { CHRISTMAS_COLORS } from '../../../src/pixel-omni/christmas.js';
 import { PIXEL_EMOTIONS } from '../../../src/pixel-omni/emotions.js';
 import { EMPTY_OBJECT_FRAME } from '../../../src/pixel-omni/objects.js';
@@ -23,9 +23,9 @@ export function pixelSvg(avatar, {
   const animation = sceneArtwork(scene);
   if (!PIXEL_EMOTIONS.some(item => item.id === emotion)) throw new RangeError('Unknown Pixel Omni emotion: ' + emotion);
   const { tile, layers } = artwork;
+  const { viewBox } = pixelExportTile(tile, background, backgroundRadius);
   const palette = artwork.colors ?? avatar.colors;
-  const backdrop = background ? pixelBackground(avatar, artwork, { backgroundColor, backgroundOpacity, backgroundRadius }) : null;
-  const backgroundMarkup = backdrop ? `<rect width="${tile}" height="${tile}" rx="${backdrop.radius}" fill="${escapeXml(backdrop.color)}" fill-opacity="${backdrop.opacity}" shape-rendering="geometricPrecision"/>` : '';
+  const backgroundMarkup = background ? pixelBackgroundSvg(avatar, artwork, { backgroundColor, backgroundOpacity, backgroundRadius }) : '';
   let artworkMarkup;
   if (animation) {
     const { paths, opacity } = objectDrawing(animation.still);
@@ -38,11 +38,12 @@ export function pixelSvg(avatar, {
     artworkMarkup = `<g transform="${portraitTransform(artwork)}">${portrait}</g>${cue}${hat}`;
   }
   const name = animation ? PIXEL_SCENES.find(item => item.id === scene).label : avatar.name;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeXml(size)}" height="${escapeXml(size)}" viewBox="0 0 ${tile} ${tile}" shape-rendering="crispEdges"><title>${escapeXml(name)}</title>${backgroundMarkup}${artworkMarkup}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeXml(size)}" height="${escapeXml(size)}" viewBox="${viewBox}" shape-rendering="crispEdges"><title>${escapeXml(name)}</title>${backgroundMarkup}${artworkMarkup}</svg>`;
 }
 
 export async function pixelPng(avatar, { scale = 16, ...options } = {}) {
-  const size = Math.round(getArtwork(avatar).tile * scale);
+  const { extent } = pixelExportTile(getArtwork(avatar).tile, options.background, options.backgroundRadius);
+  const size = Math.round(extent * scale);
   if (!Number.isFinite(size) || size < 1) throw new RangeError('Pixel PNG scale must produce a positive image size.');
   const svg = pixelSvg(avatar, { ...options, size });
   const canvas = document.createElement('canvas');

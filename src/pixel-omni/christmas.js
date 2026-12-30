@@ -7,15 +7,11 @@ export const CHRISTMAS_COLORS = Object.freeze({
   _santaWhite: '#FFFCF8', _santaTrim: '#D5DEE2', _santaPomEdge: '#A5AEB9',
 });
 
-const capRows = [
-  [0.43, 0.61], [0.29, 0.77], [0.17, 0.89], [0.12, 0.91], [0.08, 0.88],
-  [0.06, 0.84], [0.02, 0.82], [0.02, 0.85], [0, 0.89], [0.04, 0.96],
-];
 const floppyTips = {
-  rest: { rows: ['rrrr....', 'rrrrr...', '.rrrrr..', '..rrrss.', '....rss.', '......s.'], pom: [7, 6] },
-  nudge: { rows: ['rrrrr....', 'rrrrrrr..', '.rrrrrrr.', '..rrrrss.', '.....sss.'], pom: [8, 5] },
-  flick: { rows: ['rrrrrr...', 'rrrrrrrr.', '.rrrrrrs.', '..rrrrss.', '......s..'], pom: [8, 4] },
-  dip: { rows: ['rrrr...', 'rrrrr..', '.rrrrr.', '..rrrrr', '...rrrs', '.....ss', '......s'], pom: [6, 7] },
+  rest: { rows: ['.rrr....', 'rrrrrs..', '.rrrrrs.', '...rrsss', '.....ss.', '......s.'], pom: [9, 6] },
+  nudge: { rows: ['.rrrr....', 'rrrrrrs..', '.rrrrrss.', '...rrrsss', '......ss.'], pom: [10, 5] },
+  flick: { rows: ['.rrrrr....', 'rrrrrrrrs.', '.rrrrrrrss', '....rrrss.', '.......s..'], pom: [10, 4] },
+  dip: { rows: ['.rr.....', 'rrrrr...', '.rrrrs..', '..rrrrs.', '...rrss.', '....rrs.', '......s.'], pom: [8, 7] },
 };
 const pomPom = ['..tt..', '.twwt.', 'twwwwe', 'twwwwe', '.ewwe.', '..ee..'];
 const hatInk = {
@@ -59,15 +55,17 @@ function drawNativeHats(art) {
   const brimX = Math.max(1, Math.min(tile - width - 7, Math.round((left + right - width) / 2)));
   const brimY = Math.max(5, Math.min(Math.round(top + (bottom - top) * .17) + 2, Math.floor(eyeTop) - 3));
   const capHeight = Math.min(brimY - 1, Math.round(width * .55) + 2);
+  const curvedHeight = capHeight - 3;
   const capTop = brimY - capHeight;
-  const tipX = brimX + Math.round(width * .69);
-  const tipY = capTop + 1;
-  const drop = Math.max(0, Math.min(2, faceCeiling - brimY - 3));
+  const peak = Math.round((width - 1) * .54);
+  const tipX = brimX + peak;
+  const tipY = capTop;
+  const yOffset = Math.max(0, Math.min(2, faceCeiling - brimY - 3)) - 1;
 
   for (const [name, tip] of Object.entries(floppyTips)) {
     const cells = new Map();
     function put(x, row, ink) {
-      const y = row + drop;
+      const y = row + yOffset;
       if (x >= 0 && x < tile && y >= 0 && y < tile) cells.set(y * tile + x, { x, y, role: hatInk[ink] });
     }
     function stamp(rows, x, y) {
@@ -77,15 +75,23 @@ function drawNativeHats(art) {
     }
 
     stamp(tip.rows, tipX, tipY);
+    let previousFirst = peak + 1;
     for (let row = 0; row < capHeight; row++) {
-      const [start, end] = capRows[Math.round(row * (capRows.length - 1) / (capHeight - 1))];
-      const flare = row >= capHeight - 2 ? 1 : 0;
-      const first = Math.round((width - 1) * start) - flare;
-      const last = Math.round((width - 1) * end) + flare;
+      const fraction = row / (capHeight - 1);
+      const bend = row < curvedHeight ? Math.sin(Math.PI * row / curvedHeight) : 0;
+      // Give the left slope a fuller shoulder as it sweeps into the curl.
+      const leftSweep = 5 * fraction * (1 - fraction) ** 2;
+      const first = Math.round(peak * (1 - fraction) - leftSweep) + Number(row === 0);
+      const last = Math.min(width - 1, Math.round(peak + 1 + (width - peak - 2) * fraction + bend));
+      const leftFoldWidth = fraction >= .25 && fraction < .55 ? 2 : 1;
+      const leftEdgeEnd = Math.max(first + leftFoldWidth - 1, previousFirst - 1);
+      const foldWidth = row < curvedHeight ? 1 : 2;
       for (let column = first; column <= last; column++) {
-        const fold = column >= last - 1 && row >= 3;
-        put(brimX + column, capTop + row, fold || row === capHeight - 1 ? 's' : 'r');
+        const leftEdge = row > 0 && column <= leftEdgeEnd;
+        const rightFold = row >= 3 && column > last - foldWidth;
+        put(brimX + column, capTop + row, leftEdge || rightFold || row === capHeight - 1 ? 's' : 'r');
       }
+      previousFirst = first;
     }
     stamp(pomPom, tipX + tip.pom[0] - 3, tipY + tip.pom[1] - 3);
     for (let row = 0; row < 3; row++) {

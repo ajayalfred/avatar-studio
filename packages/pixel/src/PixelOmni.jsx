@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef } from 'react';
-import { pixelBackground } from '../../../src/pixel-omni/background.js';
+import { PixelBackdrop } from '../../../src/pixel-omni/PixelBackdrop.jsx';
 import { CHRISTMAS_COLORS } from '../../../src/pixel-omni/christmas.js';
 import { PIXEL_EMOTIONS } from '../../../src/pixel-omni/emotions.js';
 import { EMPTY_OBJECT_FRAME } from '../../../src/pixel-omni/objects.js';
@@ -13,7 +13,7 @@ import { hatDrawing, objectDrawing, objectPalette, PIXEL_SCENES, sceneArtwork } 
 export const PixelOmni = forwardRef(function PixelOmni({
   avatar, size = 64, scene = 'default', emotion = 'default', animated = true, active = true,
   background = false, backgroundColor, backgroundOpacity, backgroundRadius,
-  decorative = false, style, 'aria-label': label, ...svgProps
+  decorative = false, style, overflow, 'aria-label': label, ...svgProps
 }, forwardedRef) {
   const artwork = getArtwork(avatar);
   const animation = sceneArtwork(scene);
@@ -21,7 +21,6 @@ export const PixelOmni = forwardRef(function PixelOmni({
   const { tile, layers } = artwork;
   const portraitColors = artwork.colors ?? avatar.colors;
   const transform = portraitTransform(artwork);
-  const tileStyle = pixelBackground(avatar, artwork, { backgroundColor, backgroundOpacity, backgroundRadius });
   const sceneTransform = 'scale(' + tile / EMPTY_OBJECT_FRAME.tile + ')';
   const costume = scene === 'christmas';
   const drawing = objectDrawing(animation?.still ?? EMPTY_OBJECT_FRAME);
@@ -43,6 +42,7 @@ export const PixelOmni = forwardRef(function PixelOmni({
   const sceneLabel = animation ? PIXEL_SCENES.find(item => item.id === scene).label : avatar.name;
   return <svg {...svgProps} ref={svg} xmlns="http://www.w3.org/2000/svg" viewBox={'0 0 ' + tile + ' ' + tile}
     width={size} height={size} shapeRendering="crispEdges" data-pixel-avatar={avatar.seed}
+    overflow={overflow ?? (background && backgroundRadius === undefined ? 'visible' : undefined)}
     data-pixel-object={animation ? scene : undefined} data-pixel-state={scene} data-pixel-emotion={emotion}
     data-pixel-costume={costume ? 'christmas' : undefined} data-pixel-transition="dissolve"
     data-pixel-portrait-visible={String(!animation)}
@@ -53,8 +53,8 @@ export const PixelOmni = forwardRef(function PixelOmni({
         <path data-pixel-mask="" transform={sceneTransform} />
       </clipPath>
     </defs>
-    {background && <rect width={tile} height={tile} rx={tileStyle.radius} fill={tileStyle.color}
-      fillOpacity={tileStyle.opacity} shapeRendering="geometricPrecision" />}
+    {background && <PixelBackdrop avatar={avatar} artwork={artwork}
+      backgroundColor={backgroundColor} backgroundOpacity={backgroundOpacity} backgroundRadius={backgroundRadius} />}
     <g data-pixel-portrait="" style={{ display: animation ? 'none' : undefined }}>
       <g data-pixel-rest="" transform={transform} style={{ display: emotion === 'default' ? undefined : 'none' }}>
         {layers.map(layer => <g key={layer.id} data-pixel-part={layer.id}>

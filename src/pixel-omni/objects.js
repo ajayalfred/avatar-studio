@@ -119,26 +119,26 @@ function searching({ dot, rect, ellipse }, phase, inbetween) {
   const sweep = Math.min(time, PHASES - time);
   const dx = Math.min(2, Math.max(-2, Math.round(sweep - 3.5)));
   const dy = dx >= 1 ? 1 : 0;
-  for (let i = 0; i < 11; i++) {
-    rect(19 + i + dx, 19 + i + dy, 3, 3, 'r');
-    dot(20 + i + dx, 20 + i + dy, 'd');
-    dot(20 + i + dx, 19 + i + dy, 'a');
+  const lensX = 13.5 + dx, lensY = 13.5 + dy;
+  for (let i = 0; i < 8; i++) {
+    const x = 18 + i + dx, y = 18 + i + dy;
+    rect(x, y, 2, 2, 'r');
+    dot(x + 1, y, 'a');
   }
-  ellipse(12.5 + dx, 12.5 + dy, 12.5, 12.5, 'r');
-  ellipse(12.5 + dx, 12.5 + dy, 11.5, 11.5, 'd');
-  ellipse(11.9 + dx, 11.9 + dy, 10.5, 10.5, 'a');
-  ellipse(12.5 + dx, 12.5 + dy, 9.4, 9.4, 'c');
-  ellipse(12 + dx, 12 + dy, 8.6, 8.6, 'w');
-  rect(8 + dx, 6 + dy, 5, 1, 'c');
-  rect(6 + dx, 8 + dy, 2, 2, 'c');
-  rect(5 + dx, 10 + dy, 1, 3, 'c');
+  ellipse(lensX, lensY, 8.5, 8.5, 'r');
+  ellipse(lensX, lensY, 7.5, 7.5, 'd');
+  ellipse(lensX - .4, lensY - .4, 7, 7, 'a');
+  ellipse(lensX, lensY, 6.1, 6.1, 'c');
+  ellipse(lensX - .25, lensY - .25, 5.8, 5.8, 'w');
+  rect(11 + dx, 9 + dy, 4, 1, 'c');
+  rect(9 + dx, 10 + dy, 2, 2, 'c');
 
-  for (const [x, y, length] of [[7, 11, 12], [9, 14, 7], [10, 17, 11]]) {
+  for (const [x, y, length] of [[10, 12, 8], [11, 14, 5], [12, 16, 7]]) {
     for (let column = x; column < x + length; column++) {
-      if (inEllipse(column, y, 12.5 + dx, 12.5 + dy, 7, 7)) dot(column, y, 'c');
+      if (inEllipse(column, y, lensX, lensY, 4.9, 4.9)) dot(column, y, 'c');
     }
   }
-  if (dx === 2) rect(13, 14, 4, 1, 'b');
+  if (dx === 2) rect(14, 14, 3, 1, 'b');
 }
 
 const thoughtBubble = [

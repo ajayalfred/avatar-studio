@@ -105,6 +105,20 @@ try {
     parsed.window.close();
   }
 
+  const renderedGlow = new JSDOM(renderToStaticMarkup(h(PixelOmni, {
+    avatar: otto, animated: false, background: true,
+  })), { contentType: 'image/svg+xml' });
+  const exportedGlow = new JSDOM(output.pixelSvg(otto, { background: true }), { contentType: 'image/svg+xml' });
+  const otherGlow = new JSDOM(output.pixelSvg(pip, { background: true }), { contentType: 'image/svg+xml' });
+  const backdrop = doc => doc.window.document.querySelector('path[data-pixel-background]');
+  assert.equal(backdrop(renderedGlow).getAttribute('d'), backdrop(exportedGlow).getAttribute('d'));
+  assert.notEqual(backdrop(exportedGlow).getAttribute('d'), backdrop(otherGlow).getAttribute('d'));
+  assert(backdrop(renderedGlow).getAttribute('filter'), 'the live backdrop diffuses the seeded path');
+  assert(exportedGlow.window.document.querySelector('feGaussianBlur'), 'the still export retains the diffusion filter');
+  assert(exportedGlow.window.document.documentElement.getAttribute('viewBox').startsWith('-'),
+    'the standalone export leaves room for the glow beyond the portrait tile');
+  for (const doc of [renderedGlow, exportedGlow, otherGlow]) doc.window.close();
+
   const pngEnvironment = {
     document: Object.getOwnPropertyDescriptor(globalThis, 'document'),
     Image: Object.getOwnPropertyDescriptor(globalThis, 'Image'),
@@ -228,7 +242,7 @@ export const available = { scenes, emotions, sizes, density };
   assert.equal(frames.size, 1);
   const liveFace = svg.querySelector('[data-pixel-blink]');
   let sawOpenGlance = false;
-  for (let time = 3000; time < 14000 && !sawOpenGlance; time += 60) {
+  for (let time = 3000; time < 18000 && !sawOpenGlance; time += 60) {
     tick(time);
     sawOpenGlance = svg.dataset.pixelBlink === 'open' && liveFace.style.display === '';
   }

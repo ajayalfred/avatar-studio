@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { LegacyPixelOmni } from './LegacyPixelOmni.jsx';
 import { PixelRoleBadge } from './PixelRoleBadge.jsx';
-import { pixelBackground } from './background.js';
+import { PixelBackdrop } from './PixelBackdrop.jsx';
 import { pixelLoopStep } from './loop-timing.js';
 import { subscribePixelMotion } from './motion.js';
 import { motionFramePaths } from './motion-density.js';
@@ -21,7 +21,6 @@ const FULL_PORTRAIT_MASK = {
 export function PixelSceneTile({ object, avatar, size, background, badge, badgeColor, theme,
   badgePosition = 'right', lead = false, decorative = false }) {
   const artwork = avatar.frames[16];
-  const { color, radius } = pixelBackground(avatar, artwork);
   const palette = objectPalette(avatar);
   const animation = object && objectArtwork(object);
   const portrait = animation ? null : 'default';
@@ -130,10 +129,11 @@ export function PixelSceneTile({ object, avatar, size, background, badge, badgeC
   }, [animation, portrait, portraitMask, clipId]);
 
   const showLayer = object || morphing || displayedPortrait !== portrait;
-  return <span className="pixel-omni-scene-tile" ref={stage} style={{
-    width: size, height: size, backgroundColor: background ? color : undefined,
-    borderRadius: radius * size / artwork.tile,
-  }}>
+  return <span className="pixel-omni-scene-tile" ref={stage} style={{ width: size, height: size }}>
+    {background && <svg width={size} height={size} viewBox={`0 0 ${artwork.tile} ${artwork.tile}`}
+      overflow="visible" aria-hidden="true" focusable="false">
+      <PixelBackdrop avatar={avatar} artwork={artwork} />
+    </svg>}
     {displayedPortrait !== null && <span className="pixel-omni-scene-portrait">
       <LegacyPixelOmni avatar={avatar} size={size} background={false} decorative={decorative || Boolean(object)} />
     </span>}

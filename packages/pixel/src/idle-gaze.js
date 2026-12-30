@@ -1,7 +1,7 @@
 import { resizeFaceGlyph } from '../../../src/pixel-omni/portrait-32.js';
 
 const STEP_MS = 120;
-const REST_MS = 4000;
+const REST_MS = 8000;
 // Look up from the side, pause at that same spot on the way back, then center the eyes.
 const side = [2, 0];
 const steps = [

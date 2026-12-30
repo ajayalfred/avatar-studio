@@ -35,13 +35,13 @@ export interface PixelAvatarDefinition {
 }
 
 export interface PixelBackgroundOptions {
-  /** Tile background, off by default. */
+  /** Diffused color glow, off by default. */
   background?: boolean;
-  /** Defaults to a muted tint of the avatar's primary color. */
+  /** Defaults to the avatar's primary color, muted for rounded tiles. */
   backgroundColor?: string;
   /** Tile-only opacity, clamped to 0–1. Defaults to 1. */
   backgroundOpacity?: number;
-  /** Native grid units, default 8. Clamped to 0–half the padded tile width. */
+  /** Opts into a rounded tile. Radius in native grid units, clamped to 0–half the padded tile width. */
   backgroundRadius?: number;
 }
 

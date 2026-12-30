@@ -14,10 +14,10 @@ npm ci
 npm run pack:pixel
 ```
 
-Copy `outputs/omnitar-pixel-1.0.0.tgz` to the consuming app and install it there:
+Copy `outputs/omnitar-pixel-1.1.0.tgz` to the consuming app and install it there:
 
 ```sh
-npm install ./vendor/omnitar-pixel-1.0.0.tgz
+npm install ./vendor/omnitar-pixel-1.1.0.tgz
 ```
 
 React and ReactDOM 19 are peers. Use the archive for installation until a registry
@@ -54,10 +54,10 @@ ref and SVG attributes such as `className`, `style` and `aria-label` to the SVG.
 | `size` | 64px by default. Studio presets are 24, 32, 40, 48, 64, 96 and 128. Custom numeric sizes and SVG length strings also work. |
 | `emotion` | `default`, `smiling`, `laughing`, `sleeping`. Default uses the avatar's expression, independent blinks, and occasional alternating glances. |
 | `scene` | `default` or a scene ID listed below |
-| `background` | Off by default. Enable for a muted tint based on the avatar's primary color. |
+| `background` | Off by default. Enable for a diffused glow in the avatar's primary color. |
 | `backgroundColor` | CSS color override for the tile |
 | `backgroundOpacity` | Tile-only opacity from 0 to 1, default 1 |
-| `backgroundRadius` | Tile corner radius in native grid units, default 8 |
+| `backgroundRadius` | Opt into a solid, rounded tile with this corner radius in native grid units. |
 | `animated` | True by default. Use false to render the selected still. |
 | `active` | True by default. Use false to suspend motion and show the selected still. |
 | `decorative` | False by default. Use true when surrounding UI already labels the artwork. |
@@ -102,6 +102,14 @@ const png = await pixelPng(otto, { scale: 2, scene: 'thinking' }); // Browser ca
 
 The still exports use the same artwork, scene, emotion and tile settings as the
 component. The role badge is part of the HTML tile composition.
+
+## Updating to 1.1
+
+With `background` enabled, each avatar gets a soft glow whose shape is seeded
+from its identity. SVG and PNG exports account for the glow's full spread.
+Pass `backgroundRadius={8}` to use a rounded, muted tile. The release also
+updates the Christmas hat, reduces the Searching magnifying glass and spaces
+idle glances farther apart.
 
 ## Upgrading from 0.9
 

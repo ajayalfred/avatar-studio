@@ -5,7 +5,7 @@ import { bindPixelAction, setPixelEmotion, setPixelDensity } from './motion.js';
 import { isPixelEmotion } from './emotions.js';
 import { PIXEL_ACTIONS, PIXEL_ACTION_COLORS } from './activities.js';
 import { motionSceneFrame, motionFramePaths, motionExpressionPaths, motionCuePaths } from './motion-density.js';
-import { pixelBackground } from './background.js';
+import { PixelBackdrop } from './PixelBackdrop.jsx';
 import { portraitTransform } from './placement.js';
 import { getPortraitDensity } from './portrait-density.js';
 
@@ -14,7 +14,7 @@ export const LegacyPixelOmni = forwardRef(function LegacyPixelOmni({
   avatar, detail = 16, pixelDensity, size = 48, scene = 'default', animated = true,
   active = true, background = true, transition = 'dissolve', emotion = 'default', decorative = false,
   backgroundColor, backgroundOpacity, backgroundRadius,
-  className, style, 'aria-label': label, ...svgProps
+  className, style, overflow, 'aria-label': label, ...svgProps
 }, forwardedRef) {
   const artwork = avatar.frames[detail];
   if (!PIXEL_ACTIONS.some(item => item.id === scene)) throw new RangeError(`Unknown Pixel Omni scene: ${scene}`);
@@ -25,7 +25,6 @@ export const LegacyPixelOmni = forwardRef(function LegacyPixelOmni({
   const { paths, layers } = portrait ?? artwork;
   const portraitColors = portrait?.artwork.colors ?? avatar.colors;
   const transform = portraitTransform(artwork, portrait);
-  const tileStyle = pixelBackground(avatar, artwork, { backgroundColor, backgroundOpacity, backgroundRadius });
   const ref = useRef(null), instance = useId();
   const emotionRef = useRef(emotion);
   emotionRef.current = emotion;
@@ -63,10 +62,11 @@ export const LegacyPixelOmni = forwardRef(function LegacyPixelOmni({
   }, [animated, active, foreground, scene, transition, emotion, expression, cue]);
   return <svg {...svgProps} ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${tile} ${tile}`}
     width={size} height={size} shapeRendering="crispEdges" data-pixel-avatar={avatar.seed}
+    overflow={overflow ?? (background && backgroundRadius === undefined ? 'visible' : undefined)}
     className={className} style={{ display: 'block', flexShrink: 0, imageRendering: 'pixelated', ...style }}
     role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : label ?? avatar.name} aria-hidden={decorative || undefined}>
-    {background && <rect width={tile} height={tile} rx={tileStyle.radius} fill={tileStyle.color}
-      fillOpacity={tileStyle.opacity} shapeRendering="geometricPrecision" />}
+    {background && <PixelBackdrop avatar={avatar} artwork={artwork}
+      backgroundColor={backgroundColor} backgroundOpacity={backgroundOpacity} backgroundRadius={backgroundRadius} />}
     <g data-pixel-rest="" transform={transform} style={{ display: emotion === 'default' ? undefined : 'none' }}>
       {layers ? layers.map(layer => <g key={layer.id} data-pixel-part={layer.id}>
         {Object.entries(layer.paths).map(([role, d]) => <path key={role} data-pixel-role={role} d={d} fill={portraitColors[role]} />)}
